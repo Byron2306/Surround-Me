@@ -1,6 +1,6 @@
 # The Unfinished Circuit
 
-The town entry now starts a first playable chapter instead of the Samsarra review scene.
+The town entry starts The Unfinished Circuit. Fresh journeys now begin with Phase 1 — The First Walk; established saves retain their progression. See [FIRST-WALK.md](FIRST-WALK.md) for the opening and its separate journey save.
 
 ## Play
 
@@ -39,7 +39,7 @@ Reload returns to the last rest point, not an arbitrary combat position. Uncolle
 
 ## Verification and limits
 
-121 Node tests pass. A native Canvas + lightweight DOM smoke driver loads the actual game modules and assets, presses E for the briefing, clears nearby encounters via the normal damage/death hooks, completes each objective, buys a skill upgrade, executes all three Warden patterns, checks death recovery, and reloads the saved chapter.
+127 Node tests pass. A native Canvas + lightweight DOM smoke driver loads the actual game modules and assets, presses E for the briefing, clears nearby encounters via the normal damage/death hooks, completes each objective, buys a skill upgrade, executes all three Warden patterns, checks death recovery, and reloads the saved chapter.
 
 The smoke driver is a controlled integration check, not an automated player or a difficulty/balance playthrough. External artwork and audio playback are disabled/stubbed in that driver. It does not validate browser layout, GPU behavior or audio. A real interactive browser playtest is still needed; the available Chromium could not launch in this environment.
 

@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-30",
+  "phase": "Phase 1 \u2014 The First Walk",
+  "baseline_remote_commit": "950b4a8d570a0b7e3829e967bbb383ceeebb5bf7",
+  "unit_tests": 127,
+  "opening_local_threat_budget": 1,
+  "initial_total_actors": 1,
+  "threshold_total_actors": 2,
+  "before": [
+    {
+      "x": 50,
+      "y": 60,
+      "medianMs": 57.73,
+      "p95Ms": 78.48,
+      "costs": {
+        "terrain": 2.1353728333332587,
+        "ground": 1.8959829333333797,
+        "haze": 1.246200399999998,
+        "scenery": 2.859641566666718,
+        "effects": 0.19396690000000186,
+        "vignette": 0.5632808333332833,
+        "hud": 0.7936523333333755,
+        "finish": 47.04362716666671
+      }
+    },
+    {
+      "x": 72,
+      "y": 20,
+      "medianMs": 65.46,
+      "p95Ms": 80.34,
+      "costs": {
+        "terrain": 0.6092775333332915,
+        "ground": 1.7126765666666868,
+        "haze": 1.070280633333368,
+        "scenery": 1.4982193666666115,
+        "effects": 0.15789220000018153,
+        "vignette": 0.4888597333332351,
+        "hud": 0.7987358333331032,
+        "finish": 58.62181180000017
+      }
+    },
+    {
+      "x": 80,
+      "y": 36,
+      "medianMs": 62.07,
+      "p95Ms": 85.3,
+      "costs": {
+        "terrain": 0.7061213666666541,
+        "ground": 1.646231900000021,
+        "haze": 1.4357357000001987,
+        "scenery": 1.6420654000000774,
+        "effects": 0.09409319999989142,
+        "vignette": 0.46325799999995076,
+        "hud": 0.7903020000000349,
+        "finish": 51.52600843333324
+      }
+    },
+    {
+      "x": 74,
+      "y": 61,
+      "medianMs": 61.45,
+      "p95Ms": 70.8,
+      "costs": {
+        "terrain": 1.9537536000001032,
+        "ground": 1.3862680666664646,
+        "haze": 1.1548931666667461,
+        "scenery": 1.7453396999999315,
+        "effects": 0.060875866666719965,
+        "vignette": 0.4515221666667761,
+        "hud": 0.7293901333331936,
+        "finish": 49.61634736666668
+      }
+    }
+  ],
+  "after": [
+    {
+      "x": 50,
+      "y": 60,
+      "medianMs": 56.17,
+      "p95Ms": 67.79,
+      "costs": {
+        "terrain": 1.8294490000000072,
+        "ground": 1.3604900666667312,
+        "haze": 1.0924536999999874,
+        "scenery": 2.2840177666666635,
+        "effects": 0.13548683333324335,
+        "vignette": 0.5092746000000715,
+        "hud": 0.7310869000000365,
+        "finish": 43.72555523333323
+      }
+    },
+    {
+      "x": 72,
+      "y": 20,
+      "medianMs": 63.95,
+      "p95Ms": 69.26,
+      "costs": {
+        "terrain": 0.5357277333334121,
+        "ground": 1.354939166666706,
+        "haze": 1.0654282999999243,
+        "scenery": 1.258396633333329,
+        "effects": 0.09330999999992853,
+        "vignette": 0.46841096666673065,
+        "hud": 0.7981085333333491,
+        "finish": 54.2579663666667
+      }
+    },
+    {
+      "x": 80,
+      "y": 36,
+      "medianMs": 58.08,
+      "p95Ms": 66.9,
+      "costs": {
+        "terrain": 0.507099100000111,
+        "ground": 1.2986294333331898,
+        "haze": 1.3351937333332897,
+        "scenery": 1.4982931999998375,
+        "effects": 0.07780233333360227,
+        "vignette": 0.4642147666667371,
+        "hud": 0.724788199999845,
+        "finish": 50.039145766666785
+      }
+    },
+    {
+      "x": 74,
+      "y": 61,
+      "medianMs": 56.5,
+      "p95Ms": 64.36,
+      "costs": {
+        "terrain": 1.8720543666666343,
+        "ground": 1.378100466666789,
+        "haze": 1.234972466666538,
+        "scenery": 1.5665795666665874,
+        "effects": 0.05877180000006775,
+        "vignette": 0.4355665666666029,
+        "hud": 0.7289595000000192,
+        "finish": 47.608833600000196
+      }
+    }
+  ],
+  "mean_scene_median_ms": {
+    "before": 61.677499999999995,
+    "after": 58.675
+  },
+  "benchmark_fixture": "Set briefing, departure-waypoint, bag and clinic-threshold flags; 12 warmup + 30 sampled frames per scene, seed 2306, 1440x900 CSS viewport, 16 ms simulated step. Includes 1 ms harness yield. Encounter counts intentionally differ because of opening gating.",
+  "no_observed_scene_median_regression": true,
+  "scope": "Native Canvas/lightweight DOM with local art and stubbed audio; not browser/GPU FPS or a human pacing playthrough. Small timing differences may reflect host variance.",
+  "full_world_route_body_collision_check": true,
+  "reading_pauses_simulation": true,
+  "full_chapter_and_warden_patterns": true,
+  "death_recovery": true,
+  "opening_save_reload": true,
+  "legacy_save_reload": true,
+  "separate_save_preserves_original_slot": true,
+  "interactive_browser_playthrough": "PENDING",
+  "measured_human_play_duration": null
+}

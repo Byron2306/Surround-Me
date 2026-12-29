@@ -1,3 +1,4 @@
+import {FIRST_WALK_OBJECTIVES,openingAllows} from './first-walk.mjs';
 import {CHAPTER_START} from './town-chapter.mjs';
 export const JOURNEY_KEY='surround-me:unfinished-circuit:v1';
 export const OBJECTIVES=[
@@ -10,11 +11,14 @@ export const OBJECTIVES=[
  {id:'return',title:'Bring back what remains',x:50,y:60,requires:['warden'],action:'Return to the Keeper’s field desk',note:'You return with supplies and names. No one calls it salvation. There is work left for tomorrow.',reward:{insight:20}},
  {id:'memorial',title:'No inscription required',x:77,y:86,requires:['briefing'],optional:true,action:'Read the memorial ledger',note:'A space was left beneath every name. It was not waiting for an explanation.',reward:{}},
 ];
+// Keep prerequisites ordered for validating saved flags.
+OBJECTIVES.splice(1,0,...FIRST_WALK_OBJECTIVES.slice(0,-1));
+OBJECTIVES.splice(OBJECTIVES.findIndex(o=>o.id==='records'),0,FIRST_WALK_OBJECTIVES.at(-1));
 const objectiveMap=new Map(OBJECTIVES.map(o=>[o.id,o]));
 const finite=(v,min,max,fallback=min)=>Number.isFinite(v)?Math.min(max,Math.max(min,Math.floor(v))):fallback;
 export class TownJourney {
  constructor(saved=null){
-  this.flags=new Set();this.defeated=new Set();this.checkpoint={...CHAPTER_START};this.gameProgress=null;this.warning='';
+  this.firstWalk=!saved||saved.firstWalkVersion===1;this.flags=new Set();this.defeated=new Set();this.checkpoint={...CHAPTER_START};this.gameProgress=null;this.warning='';
   if(saved){
    if(saved.version!==1||!Array.isArray(saved.flags)||!Array.isArray(saved.defeated))throw new Error('Unsupported or malformed journey');
    for(const o of OBJECTIVES)if(saved.flags.includes(o.id)&&o.requires.every(id=>this.flags.has(id)))this.flags.add(o.id);
@@ -25,8 +29,8 @@ export class TownJourney {
    this.gameProgress=saved.progress&&typeof saved.progress==='object'?saved.progress:null;
   }
  }
- active(){return OBJECTIVES.filter(o=>!this.flags.has(o.id)&&o.requires.every(id=>this.flags.has(id)));}
- can(id){const o=objectiveMap.get(id);return !!o&&!this.flags.has(id)&&o.requires.every(r=>this.flags.has(r));}
+ active(){return OBJECTIVES.filter(o=>this.can(o.id));}
+ can(id){const o=objectiveMap.get(id);return !!o&&!this.flags.has(id)&&openingAllows(this,id)&&o.requires.every(r=>this.flags.has(r));}
  interact(id,{danger=false}={}){
   const o=objectiveMap.get(id);if(!o)return{ok:false,message:'There is nothing to examine.'};
   if(danger)return{ok:false,message:'Something is too close. Make room before examining this.'};
@@ -38,7 +42,9 @@ export class TownJourney {
   }
   if(!this.can(id))return{ok:false,message:'Another part of the circuit is still missing.'};
   if(o.kind==='boss')return{ok:false,message:'The Warden must be confronted before you can return.'};
-  this.flags.add(id);return{ok:true,id,reward:o.reward,message:o.note};
+  this.flags.add(id);
+  const pauseToRead=(o.opening&&!o.automatic)||(this.firstWalk&&['briefing','medicine'].includes(id));
+  return{ok:true,id,reward:this.firstWalk&&id==='medicine'?{}:o.reward,message:o.note,reading:pauseToRead?{title:o.title,text:id==='briefing'?'The Keeper sets an empty satchel on the desk. “Clinic first. Leave through the stone gate, follow Chapel Road around the south wall, then turn north onto Market Street. Follow it east to the avenue and the clinic entrance. Someone left a delivery out on Market Street. Look at it before you go in. Bring the supplies back here; we will talk about the school afterwards.”':o.note}:null};
  }
  onDefeat(id){
   if(this.defeated.has(id))return null;this.defeated.add(id);
@@ -48,7 +54,7 @@ export class TownJourney {
   return null;
  }
  get complete(){return this.flags.has('return');}
- serialize(progress=null){return{version:1,flags:[...this.flags],defeated:[...this.defeated],checkpointId:this.checkpointId??null,progress:progress??this.gameProgress};}
+ serialize(progress=null){return{version:1,firstWalkVersion:this.firstWalk?1:0,flags:[...this.flags],defeated:[...this.defeated],checkpointId:this.checkpointId??null,progress:progress??this.gameProgress};}
 }
 export function loadJourney(storage){
  let raw;
@@ -79,7 +85,7 @@ export function saveJourney(storage,journey,progress){
  catch{journey.warning='Saving is unavailable in this browser. This journey will last for this session.';return false;}
 }
 export function nearestStation(journey,player,range=2.2){
- return OBJECTIVES.filter(o=>o.requires.every(id=>journey.flags.has(id))&&(journey.can(o.id)||['medicine','records','return'].includes(o.id)))
+ return OBJECTIVES.filter(o=>!o.automatic&&openingAllows(journey,o.id)&&o.requires.every(id=>journey.flags.has(id))&&(journey.can(o.id)||['medicine','records','return'].includes(o.id)))
   .map(o=>({...o,distance:Math.hypot(o.x-player.x,o.y-player.y)})).filter(o=>o.distance<range).sort((a,b)=>a.distance-b.distance)[0]??null;
 }
 

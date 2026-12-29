@@ -1,3 +1,4 @@
+import {firstWalkSaveKey} from './world-art/first-walk.mjs';
 import {indexTownCollision} from './world-art/town-collision.mjs';
 import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=1';
 import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=1';
@@ -14638,6 +14639,7 @@ function gameLoop(timestamp) {
     gameTime = TIME.elapsed; // keep phase clock in sync
     
     handleInput();
+    if(townRuntime?.reading){lastTime=timestamp;input.clearFrame();render();return;}
     
     // During dialogue, still render but pause simulation
     if (!dialogueActive) {
@@ -15014,6 +15016,8 @@ async function init() {
     document.addEventListener('title-start', handleTitleStart);
     document.addEventListener('controls-dismiss', handleControlsDismiss);
     if (titleScreen) {
+        const firstWalkLink=document.getElementById('first-walk-link');
+        firstWalkLink?.addEventListener('click',event=>event.stopPropagation());
         const civicLink = document.getElementById('civic-playtest-link');
         if (civicLink) {
             civicLink.hidden = CIVIC_REVIEW;
@@ -15146,11 +15150,11 @@ async function init() {
     giveStartingItems();
     if(TOWN_REVIEW) {
         townRuntime=createTownRuntime({player,inventory,progression,economy,greyline,psychStats,blocked:isBlockedAt,direction:angleToDir8,
-            storage:{getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)},
+            storage:{getItem:key=>localStorage.getItem(firstWalkSaveKey(key,suburbQuery.get('first-walk')==='1')),setItem:(key,value)=>localStorage.setItem(firstWalkSaveKey(key,suburbQuery.get('first-walk')==='1'),value)},
             enemies:()=>enemies,createEnemy:(type,x,y)=>new Enemy(type,x,y),projectile:p=>particles.push(p),
             boss:actor=>{bossEntity=actor;bossSpawned=true;}});
         computeEquipBonuses();
-        townHUD=mountTownJournal(townRuntime,document,open=>{townJournalOpen=open;input.clearFrame();},()=>gameState===GameState.HUB||gameState===GameState.EXPLORING);
+        townHUD=mountTownJournal(townRuntime,document,open=>{townJournalOpen=open;if(open){input.keys={};input.mouse.down=input.mouse.rightDown=false;}input.clearFrame();},()=>gameState===GameState.HUB||gameState===GameState.EXPLORING);
         window.addEventListener('pagehide',()=>townRuntime.save());
         document.addEventListener('visibilitychange',()=>{if(document.hidden)townRuntime.save();});
     }

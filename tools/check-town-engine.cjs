@@ -25,7 +25,7 @@ const param=()=>new Proxy({value:0},{get:(o,k)=>k in o?o[k]:()=>{}});
 const audioNode=()=>new Proxy({gain:param(),frequency:param(),Q:param(),detune:param(),playbackRate:param(),pan:param()},{get:(o,k)=>k in o?o[k]:()=>audioNode()});
 class SilentContext{constructor(){this.state='running';this.sampleRate=44100;this.currentTime=0;this.destination=audioNode();}resume(){return Promise.resolve();}suspend(){return Promise.resolve();}createBuffer(c,l,s){return{duration:l/s,getChannelData:()=>new Float32Array(l)};}decodeAudioData(){return Promise.resolve({duration:1});}}
 for(const k of ['createGain','createOscillator','createBufferSource','createBiquadFilter','createStereoPanner','createConvolver','createDynamicsCompressor','createWaveShaper','createDelay'])SilentContext.prototype[k]=audioNode;
-const local=new Map();if(process.env.TOWN_SAVE_PATH)local.set('surround-me:unfinished-circuit:v1',fs.readFileSync(process.env.TOWN_SAVE_PATH,'utf8'));Object.assign(window,{innerWidth:1440,innerHeight:900,devicePixelRatio:1,location:{search:'?district=town&town-debug=1',href:'http://localhost/?district=town&town-debug=1',reload(){}},localStorage:{getItem:k=>local.get(k)??null,setItem:(k,v)=>local.set(k,v),removeItem:k=>local.delete(k)},AudioContext:SilentContext,webkitAudioContext:SilentContext,Image:TestImage,matchMedia:()=>({matches:false,addEventListener(){}})});
+const saveKey='surround-me:unfinished-circuit:v1'+(process.env.TOWN_SEPARATE?':first-walk':'');const local=new Map();if(process.env.TOWN_SEPARATE)local.set('surround-me:unfinished-circuit:v1','Existing chapter sentinel');if(process.env.TOWN_SAVE_PATH)local.set(saveKey,fs.readFileSync(process.env.TOWN_SAVE_PATH,'utf8'));Object.assign(window,{innerWidth:1440,innerHeight:900,devicePixelRatio:1,location:{search:'?district=town&town-debug=1'+(process.env.TOWN_SEPARATE?'&first-walk=1':''),href:'http://localhost/?district=town&town-debug=1'+(process.env.TOWN_SEPARATE?'&first-walk=1':''),reload(){}},localStorage:{getItem:k=>local.get(k)??null,setItem:(k,v)=>local.set(k,v),removeItem:k=>local.delete(k)},AudioContext:SilentContext,webkitAudioContext:SilentContext,Image:TestImage,matchMedia:()=>({matches:false,addEventListener(){}})});
 const requestAnimationFrame=f=>{raf.set(++rafId,f);return rafId;};
 const fetchLocal=async input=>{let p=String(input);if(/^https?:/.test(p))return new Response('',{status:404});if(p.startsWith('file:'))p=new URL(p).pathname;if(!path.isAbsolute(p))p=path.join(root,p.split('?')[0]);try{return new Response(fs.readFileSync(p));}catch{return new Response('',{status:404});}};
 const logger={log(){},info(){},warn(){},error(...a){errors.push(a.map(String).join(' '));}};
@@ -45,11 +45,19 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  if(document.getElementById('town-journey').style.display!=='none'||document.getElementById('town-boss').style.display!=='none')throw Error('Town HUD leaked onto title screen');
  if(d.blocked(d.player.x,d.player.y))throw Error('Player checkpoint is blocked');
  for(const e of d.enemies)if(d.blocked(e.x,e.y))throw Error('Enemy blocked at '+e.encounterId);
+ if(!process.env.TOWN_BENCH){
+  const {FIRST_WALK_ROUTE}=await import(root+'/world-art/first-walk.mjs');
+  for(let i=1;i<FIRST_WALK_ROUTE.length;i++){const a=FIRST_WALK_ROUTE[i-1],b=FIRST_WALK_ROUTE[i];for(let n=0;n<=200;n++){
+   const x=a.x+(b.x-a.x)*n/200,y=a.y+(b.y-a.y)*n/200;
+   for(const [dx,dy]of [[0,0],[.24,0],[-.24,0],[0,.24],[0,-.24]])if(d.blocked(x+dx,y+dy))throw Error('Full world opening route blocked at '+x+','+y);
+  }}console.log('FIRST_WALK_FULL_WORLD_ROUTE_PASS');
+ }
  // Exercise actual engine E-interaction path and reward integration.
  document.dispatchEvent(new window.CustomEvent('title-start'));document.dispatchEvent(new window.CustomEvent('controls-dismiss'));
  clock=performance.now();
  async function frames(count=1){for(let n=0;n<count;n++){clock+=16;const callbacks=[...raf.values()];raf.clear();for(const f of callbacks)f(clock);document.getElementById('game-canvas')._nativeCanvas?.getContext('2d').getImageData(0,0,1,1);await new Promise(r=>realTimeout(r,1));}}
  if(process.env.TOWN_BENCH){
+  if(process.env.TOWN_BENCH_OPENING){for(const id of ['briefing','holdfast-gate','chapel-road','market-turn','delivery-bag','clinic-threshold'])d.runtime.journey.flags.add(id);d.runtime.sync(true);}
   const samples=[];
   for(const [x,y]of [[50,60],[72,20],[80,36],[74,61]]){
    Object.assign(d.player,{x,y,invulnTimer:999});await frames(12);
@@ -61,15 +69,17 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  }
  await frames(8);
  if(!d.runtime.journey.complete){window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'e'}));await frames(2);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'e'}));if(!d.runtime.journey.flags.has('briefing'))throw Error('Briefing did not complete through E input');}
+ if(d.runtime.reading){if(document.getElementById('town-reading').style.display!=='flex')throw Error('Opening note not visible');const t=d.enemies[0]?.stateTimer;await frames(2);if(d.enemies[0]?.stateTimer!==t)throw Error('Reading did not pause simulation');document.getElementById('town-reading').querySelector('button').click();}
  console.log('BRIEFING_REWARD',d.progression.insightTotal,'ENCOUNTERS',d.enemies.length);
  for(let n=0;n<20;n++)d.tick(.05);
  if(!process.env.TOWN_SAVE_PATH){
-  for(const [id,x,y]of [['medicine',86.25,50],['records',92.5,80.5],['water',88,88],['signal',64,89.5]]){
+  for(const [id,x,y]of [['holdfast-gate',41,63],['chapel-road',44,67],['market-turn',72,67],['delivery-bag',74,61],['clinic-threshold',90,52],['medicine',86.25,50],['first-return',50,60],['records',92.5,80.5],['water',88,88],['signal',64,89.5]]){
    Object.assign(d.player,{x,y,invulnTimer:999});if(d.blocked(x,y))throw Error(id+' interaction point blocked');
    d.runtime.update(.1);
    for(const e of [...d.enemies])if(!e.dead&&Math.hypot(e.x-x,e.y-y)<12)e.takeDamage(1000000,x,y,'probe');
    d.interact();if(!d.runtime.journey.flags.has(id))throw Error('Objective did not complete: '+id);
    if(id==='records'){d.interact();if(d.runtime.journey.checkpointId!=='records')throw Error('Field rest checkpoint missing');window.handleSkillUpgrade('snare');if(d.progression.skillUpgrades.snare.level!==1)throw Error('Skill upgrade not wired');}
+   if(d.runtime.reading){if(document.getElementById('town-reading').style.display!=='flex')throw Error('Reading panel not open at '+id);document.getElementById('town-reading').querySelector('button').click();}
    await frames(2);console.log('OBJECTIVE_PASS',id);
   }
   const boss=d.enemies.find(e=>e.encounterId==='crossing-warden');if(!boss)throw Error('Warden did not spawn');
@@ -79,7 +89,7 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
   boss.takeDamage(1000000,80,95,'probe');if(!d.runtime.journey.flags.has('warden'))throw Error('Native boss death did not advance chapter');
   Object.assign(d.player,{x:50,y:60});d.interact();if(!d.runtime.journey.complete)throw Error('Return objective incomplete');
   const points=d.progression.skillPoints;d.interact();if(points!==d.progression.skillPoints)throw Error('Duplicate return reward');
-  d.runtime.save();fs.writeFileSync('/tmp/surround-chapter-save.json',window.localStorage.getItem('surround-me:unfinished-circuit:v1'));
+  d.runtime.save();fs.writeFileSync('/tmp/surround-chapter-save.json',window.localStorage.getItem(saveKey));
   console.log('CHAPTER_COMPLETE',JSON.stringify({rank:d.progression.level,points,defeated:d.runtime.journey.defeated.size,patterns:[...patterns],checkpoint:d.runtime.journey.checkpointId}));
   // Exercise the actual game-loop death path outside the hub.
   Object.assign(d.player,{x:88,y:88,health:0,invulnTimer:0});await frames(3);
@@ -89,6 +99,7 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  await frames(3);
 
  const canvas=document.getElementById('game-canvas');fs.writeFileSync('/tmp/surround-chapter-engine.png',canvas._nativeCanvas.toBuffer('image/png'));
+ if(process.env.TOWN_SEPARATE){if(local.get('surround-me:unfinished-circuit:v1')!=='Existing chapter sentinel')throw Error('Opening overwrote the existing chapter');console.log('SEPARATE_JOURNEY_SAVE_PASS');}
  console.log('ENGINE_ERRORS',JSON.stringify(errors));if(errors.some(x=>!x.includes('asset')&&!x.includes('image')&&!x.includes('Audio')))throw Error('Unexpected engine error');
  console.log('ENGINE_SMOKE_PASS');
 })().catch(e=>{console.error(e.stack);process.exitCode=1;});

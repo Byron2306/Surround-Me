@@ -68,8 +68,9 @@ const profiles={lingering:{reach:1.35,tell:.85,recover:1.2},watchful:{reach:9,te
  deferred:{reach:2,tell:1.2,recover:3},remembered:{reach:1.7,tell:.9,recover:1.3},hollow_warden:{reach:4,tell:1.25,recover:1.7}};
 export function townTactics(type,snapshot){
  const p={...profiles[type]},g=snapshot.g??0,pressure=Math.min(1,(snapshot.rank??1)/12),aware=snapshot.awareness??.5,agency=snapshot.agency??.5;
+ if(snapshot.firstWalk){p.tell=1.6;p.recover=2.1;}
  p.tell=Math.max(.6,p.tell+(g<-.4?.25:0)-(g>.4?.10:0));
- p.pace=(g>.4?1.12:g<-.4?1.04:1)+(snapshot.staticTime>3?.12:0);
+ p.pace=snapshot.firstWalk ? .8 : (g>.4?1.12:g<-.4?1.04:1)+(snapshot.staticTime>3?.12:0);
  p.flank=(g>.4||snapshot.trend>.3)&&['huddled','drifting','remembered'].includes(type);
  p.feint=g>.55&&['rehearsed','remembered'].includes(type);
  p.investigate=(4+aware*2+pressure*2)*(1+(1-agency)*.15);p.echo=pressure>.25&&type==='remembered';return p;

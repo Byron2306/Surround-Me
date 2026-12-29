@@ -34,7 +34,7 @@ test('installation retains existing town and civic landmarks while clearing new-
  for(const s of old.filter(s=>s.id))assert.ok(w.structures.includes(s));assert.equal(w.props.length,0);
 });
 test('objectives permit clinic and school in either order, but never skip prerequisites or the Warden',()=>{
- for(const order of [['medicine','records'],['records','medicine']]){const j=new TownJourney();assert.equal(j.interact('signal').ok,false);assert.equal(j.interact('briefing').ok,true);
+ for(const order of [['medicine','records'],['records','medicine']]){const j=new TownJourney({version:1,flags:[],defeated:[]});assert.equal(j.interact('signal').ok,false);assert.equal(j.interact('briefing').ok,true);
  for(const id of order)assert.equal(j.interact(id).ok,true);assert.equal(j.interact('water').ok,true);assert.equal(j.interact('signal').ok,true);
  assert.equal(j.interact('warden').ok,false);assert.equal(j.interact('return').ok,false);
  assert.equal(j.onDefeat('crossing-warden').id,'warden');assert.equal(j.interact('return').ok,true);assert.ok(j.complete);}
@@ -44,7 +44,7 @@ test('danger prevents examining and repeated objectives cannot award another rew
  assert.ok(j.interact('briefing').reward);assert.equal(j.interact('briefing').reward,undefined);
 });
 test('checkpoints require both field notes; completed progress survives a reload',()=>{
- const j=new TownJourney();for(const id of ['briefing','medicine'])j.interact(id);
+ const j=new TownJourney({version:1,flags:[],defeated:[]});for(const id of ['briefing','medicine'])j.interact(id);
  assert.notEqual(j.interact('medicine').rest,true);j.interact('records');assert.equal(j.interact('medicine').rest,true);
  j.onDefeat('ash-watchful');const st=storage();assert.ok(saveJourney(st,j,{level:3}));const reload=loadJourney(st);
  assert.ok(reload.flags.has('records'));assert.ok(reload.defeated.has('ash-watchful'));assert.equal(reload.checkpoint.x,86.25);
