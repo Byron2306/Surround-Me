@@ -1,6 +1,9 @@
+import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=1';
+import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=1';
+import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs';
 import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=3';
 import { createGroundAtlas } from './verge-ground.mjs';
-import { civicStart, civicAssetIds, civicLocation, civicHazePools, civicDressingSites,
+import { civicStart, civicAssetIds, civicLocation, civicExposure, civicHazePools, civicDressingSites,
     civicSigns, civicStreetCells, huddledPositions, prepareCivicTown, buildCivicGround, drawCivicGround,
     drawCivicLandmark, drawCivicSign, civicHuddledPose, civicStrikeClear } from './world-art/civic-town.mjs?v=2';
 import { createFringeArtKit } from './world-art/fringe-art-kit-v1/kit-runtime.mjs?v=1';
@@ -2954,10 +2957,14 @@ const suburbQuery = new URLSearchParams(window.location.search);
 const TOWN_REVIEW = suburbQuery.get('district') === 'town' || (!suburbQuery.has('district') && !suburbQuery.has('suburb') && !suburbQuery.has('fringe'));
 const CIVIC_REVIEW = TOWN_REVIEW || suburbQuery.get('district') === 'civic';
 let townPlan = null;
+let chapterPlan = null;
+let townRuntime = null;
+let townHUD = null;
+let townJournalOpen = false;
 const SUBURB_REVIEW = CIVIC_REVIEW || suburbQuery.get('suburb') === '1';
 const FOUR_HOUSE_FRINGE = CIVIC_REVIEW || suburbQuery.get('fringe') === '4';
 const samsarraMode = suburbQuery.get('samsarra');
-const SAMSARRA_REVIEW = SUBURB_REVIEW && (samsarraMode === '1' || (FOUR_HOUSE_FRINGE && samsarraMode !== '0'));
+const SAMSARRA_REVIEW = SUBURB_REVIEW && !TOWN_REVIEW && (samsarraMode === '1' || (FOUR_HOUSE_FRINGE && samsarraMode !== '0'));
 let samsarraStatus = null;
 let fringeHazePools = null;
 let civicGround = null;
@@ -5060,7 +5067,7 @@ const player = {
         const block=suburbReview?.area;
         const onFringe=block && this.x>=block.minX && this.x<=block.maxX &&
             this.y>=block.minY && this.y<=block.maxY;
-        if (!onFringe && !(TOWN_REVIEW && inTownArea(this.x,this.y)) && distSqC > hazeThreshold * hazeThreshold) {
+        if (!onFringe && !(CIVIC_REVIEW && civicExposure(this.x,this.y)<=0) && !(TOWN_REVIEW && (inTownArea(this.x,this.y) || inChapterArea(this.x,this.y))) && distSqC > hazeThreshold * hazeThreshold) {
             const distFromCenter = Math.sqrt(distSqC);
             const hazeDmg = (distFromCenter - hazeThreshold) * 2 * dt;
             this.health -= hazeDmg;
@@ -6168,6 +6175,14 @@ update(dt) {
         this.snaredSlowTimer = Math.max(0, this.snaredSlowTimer - dt);
         
         if (this.stunTimer > 0) return;
+        if (this.town && townRuntime) {
+            if(Math.abs(this.knockbackX)+Math.abs(this.knockbackY)>.01) {
+                moveTownActor(this,{x:this.x+this.knockbackX*dt,y:this.y+this.knockbackY*dt},Math.hypot(this.knockbackX,this.knockbackY)*dt,(x,y)=>isBlockedAt(x,y)||hubSafe({x,y}));
+                this.knockbackX*=Math.exp(-7*dt);this.knockbackY*=Math.exp(-7*dt);
+            }
+            townRuntime.enemyStep(this,dt);
+            return;
+        }
 
 
         // Each enemy reads the same Greyline inputs without mutating the shared board.
@@ -8234,6 +8249,7 @@ update(dt) {
             if (audioEngine) audioEngine.playDeath(this.type);
             
             this.onDeath();
+            if(this.encounterId && townRuntime)townRuntime.onKill(this);
         }
     }
     
@@ -8661,10 +8677,12 @@ function spawnEnemies() {
 // ============================================================
 function updateParticles(dt) {
     particles = particles.filter(p => {
+        const previous={x:p.x,y:p.y};
         p.timer -= dt;
         p.x += (p.vx || 0) * dt;
         p.y += (p.vy || 0) * dt;
         
+        if(TOWN_REVIEW && (p.townShot || p.type==='player_bullet') && (!lineClear(previous,p,isBlockedAt) || (p.townShot && hubSafe(p))))return false;
         // Legacy generic projectile
         if (p.type === 'projectile') {
             const dx = player.x - p.x;
@@ -9180,6 +9198,8 @@ const drawGroundHaze = createHazeRenderer(() => document.createElement('canvas')
 
 // globally available adaptive throttling for arrays
 function adaptiveArray(arr) {
+    // Enemy simulation and combat hit tests cannot depend on rendering quality.
+    if (arr === enemies) return arr;
     if (typeof window !== 'undefined' && window.frameLag > 24 && arr && arr.length > 20) {
         const q = window.perfQuality || 1;
         return arr.slice(0, Math.max(1, Math.ceil(arr.length * q)));
@@ -9251,6 +9271,7 @@ function render() {
     if (suburbReview) drawSuburbGround(ctx, suburbReview, worldToScreen, cam, loadedImages, event);
     if (civicGround) drawCivicGround(ctx, civicGround, worldToScreen, cam, loadedImages, event,
         {width:W/camera.zoom,height:H/camera.zoom});
+    if(townRuntime) drawTownSignals(ctx,townRuntime,enemies,worldToScreen,cam);
     for (const dressing of civicDressing) {
         if (dressing.left+cam.x>W/camera.zoom || dressing.left+cam.x+600<0 ||
             dressing.top+cam.y>H/camera.zoom || dressing.top+cam.y+340<0) continue;
@@ -9289,7 +9310,7 @@ function render() {
         renderables.push({ type: 'fringe_lamp', y: pos.y, pos });
     }
 
-    if (civicGround) for (const sign of [...civicSigns, ...(townPlan?.signs ?? [])]) {
+    if (civicGround) for (const sign of [...civicSigns.filter(sign=>!TOWN_REVIEW || !['HOSPITAL RD','SCHOOL RD','MEMORIAL RD','BRIDGE RD'].includes(sign.text)), ...(townPlan?.signs ?? []), ...(chapterPlan?.signs ?? [])]) {
         const pos=worldToScreen(sign.x,sign.y);
         renderables.push({type:'civic_sign',data:sign,y:pos.y,pos});
     }
@@ -14425,6 +14446,9 @@ function handleInput() {
         if (nearestNPC && !activeDialogue && !shopOpen) {
             interactPrompt.textContent = nearestNPC.id === 'mender' ? `E — trade with ${nearestNPC.name}` : `E — speak to ${nearestNPC.name}`;
             interactPrompt.classList.add('visible');
+        } else if(townRuntime?.nearest() && !activeDialogue && !shopOpen) {
+            interactPrompt.textContent='E — '+townRuntime.nearest().action;
+            interactPrompt.classList.add('visible');
         } else {
             interactPrompt.classList.remove('visible');
         }
@@ -14457,6 +14481,7 @@ function handleInput() {
     // ── E KEY — context sensitive ──
     // Near NPC in hub: talk (or trade with Sable). Otherwise: Adaptive Snare.
     if (input.keys['e']) {
+        if(townRuntime?.interact()) { input.keys['e']=false;return; }
         if (nearestNPC) {
             if (nearestNPC.id === 'mender') {
                 openShop();
@@ -14568,7 +14593,7 @@ function gameLoop(timestamp) {
     
     if (!gameStarted) return;
     if (gameState === GameState.TITLE || gameState === GameState.CONTROLS) return;
-    if (inventoryOpen || upgradeOpen || shopOpen || settingsOpen || settingsOverlayOpen) {
+    if (inventoryOpen || upgradeOpen || shopOpen || settingsOpen || settingsOverlayOpen || townJournalOpen) {
         lastTime = timestamp;
         input.clearFrame();
         return;
@@ -14576,7 +14601,7 @@ function gameLoop(timestamp) {
     // Dialogue pauses gameplay but still renders
     const dialogueActive = !!activeDialogue;
     
-    const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
+    const dt = Math.min(0.05, Math.max(0, (timestamp - lastTime) / 1000));
     lastTime = timestamp;
     TIME.elapsed += dt;
     gameTime = TIME.elapsed; // keep phase clock in sync
@@ -14604,7 +14629,7 @@ function gameLoop(timestamp) {
         const wasDashing = player.dashTimer > 0;
         player.update(simDt, dt);
         if (civicStatus) {
-            const label = (townPlan && townLocation(player.x,player.y)) || civicLocation(player.x,player.y);
+            const label = (chapterPlan && chapterLocation(player.x,player.y)) || (townPlan && townLocation(player.x,player.y)) || civicLocation(player.x,player.y);
             if (civicStatus.textContent !== label) civicStatus.textContent = label;
         }
         const dx = wasDashing ? 0 : player.x - fromX;
@@ -14673,6 +14698,7 @@ function gameLoop(timestamp) {
     
     // Enemies only update outside hub — hub is safe
     if (!dialogueActive) {
+        if(townRuntime)townRuntime.update(dt);
         for (const enemy of adaptiveArray(enemies)) {
             // Push enemies away from hub if they stray too close
             const hubX = WORLD_SIZE / 2;
@@ -14701,7 +14727,7 @@ function gameLoop(timestamp) {
     }
     
     // Respawn — only when exploring
-    if (gameState === GameState.EXPLORING && !dialogueActive && !SAMSARRA_REVIEW) {
+    if (gameState === GameState.EXPLORING && !dialogueActive && !SAMSARRA_REVIEW && !TOWN_REVIEW) {
         const aliveCount = enemies.filter(e => !e.dead).length;
         if (aliveCount < 8 && Math.random() < 0.005) {
             spawnWave();
@@ -14725,6 +14751,7 @@ function gameLoop(timestamp) {
         player.burden += 15;
         player.x = WORLD_SIZE / 2;
         player.y = WORLD_SIZE / 2 + 2;
+        if(townRuntime)townRuntime.recover();
         greyline.value = 0.5;
         greyline.momentum = 0;
         gameState = GameState.HUB;
@@ -14746,6 +14773,7 @@ function gameLoop(timestamp) {
     
     render();
     updateUI();
+    townHUD?.update(dt,player,enemies,gameState===GameState.HUB || gameState===GameState.EXPLORING);
     input.clearFrame();
 }
 
@@ -15003,6 +15031,7 @@ async function init() {
     if (SUBURB_REVIEW) {
         const panel=document.createElement('div');
         panel.dataset.fringeControls = '';
+        if(TOWN_REVIEW)panel.hidden=true;
         panel.style.cssText='position:fixed;bottom:10px;left:10px;z-index:99999;background:#211d16;color:#eee;padding:10px;font:14px system-ui';
         document.body.appendChild(panel);
         try {
@@ -15028,7 +15057,8 @@ async function init() {
                     if(missingTown.length) throw new Error('Town art missing: '+missingTown.join(', '));
                     townPlan=prepareTownExpansion(world,structureBounds,buildTownPlan());
                     prepareHoldfastArt(world,structureBounds);
-                    civicGround=[...buildTownGround(townPlan),...civicGround].sort((a,b)=>(a.stage??0)-(b.stage??0));
+                    chapterPlan=prepareChapterWorld(world,structureBounds,buildChapterPlan());
+                    civicGround=[...buildTownGround(townPlan),...buildChapterGround(chapterPlan),...civicGround].sort((a,b)=>(a.stage??0)-(b.stage??0));
                 }
                 if (FRINGE_CRAFT_ART) civicDressing = civicDressingSites.map(mailbox=>
                     buildFringeDressing({layout:{cells:civicStreetCells},mailbox},worldToScreen)).filter(Boolean);
@@ -15037,7 +15067,7 @@ async function init() {
                 civicStatus = document.createElement('div');
                 civicStatus.textContent = civicLocation(player.x,player.y);
                 panel.appendChild(civicStatus);
-                for (const {x,y} of huddledPositions) {
+                for (const {x,y} of (TOWN_REVIEW ? [] : huddledPositions)) {
                     const actor = new Enemy('huddled',x,y);
                     actor.civicHuddle = {form:'ordinary',attack:0,recover:0,stride:0};
                     enemies.push(actor);
@@ -15079,6 +15109,16 @@ async function init() {
     
     // Give starting items
     giveStartingItems();
+    if(TOWN_REVIEW) {
+        townRuntime=createTownRuntime({player,inventory,progression,economy,greyline,psychStats,blocked:isBlockedAt,direction:angleToDir8,
+            storage:{getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)},
+            enemies:()=>enemies,createEnemy:(type,x,y)=>new Enemy(type,x,y),projectile:p=>particles.push(p),
+            boss:actor=>{bossEntity=actor;bossSpawned=true;}});
+        computeEquipBonuses();
+        townHUD=mountTownJournal(townRuntime,document,open=>{townJournalOpen=open;input.clearFrame();},()=>gameState===GameState.HUB||gameState===GameState.EXPLORING);
+        window.addEventListener('pagehide',()=>townRuntime.save());
+        document.addEventListener('visibilitychange',()=>{if(document.hidden)townRuntime.save();});
+    }
     
     const pScreen = worldToScreen(player.x, player.y);
     camera.x = pScreen.x;
@@ -15188,6 +15228,11 @@ async function init() {
         }
     });
     
+    if(TOWN_REVIEW && suburbQuery.has('town-debug'))window.__townDebug={
+        get runtime(){return townRuntime;},get player(){return player;},get enemies(){return enemies;},get world(){return world;},
+        get progression(){return progression;},get gameState(){return gameState;},blocked:isBlockedAt,
+        interact:()=>townRuntime.interact(),tick:dt=>{townRuntime.update(dt);for(const e of enemies)e.update(dt);},
+    };
     // Start the loop — it won't actually update until gameStarted
     requestAnimationFrame(gameLoop);
 }
@@ -15255,6 +15300,7 @@ function updateUpgradeUI() {
 // Global handlers for upgrade buttons (accessible from onclick)
 window.handleSkillUpgrade = function(key) {
     if (progression.upgradeSkill(key)) {
+        townRuntime?.save();
         updateUpgradeUI();
         // Play upgrade sound
         if (audioEngine && audioEngine.ctx) {
@@ -15277,6 +15323,7 @@ window.handleSkillUpgrade = function(key) {
 
 window.handlePassiveUpgrade = function(key) {
     if (progression.upgradePassive(key)) {
+        townRuntime?.save();
         updateUpgradeUI();
         if (audioEngine && audioEngine.ctx) {
             const ctx = audioEngine.ctx;

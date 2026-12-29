@@ -1,0 +1,83 @@
+// Native engine smoke driver: requires linkedom and @napi-rs/canvas; run with --experimental-vm-modules.
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const {parseHTML}=require(process.env.TOWN_DOM_MODULE||'linkedom');
+const {createCanvas,loadImage,DOMMatrix}=require('@napi-rs/canvas');
+const {webcrypto}=require('node:crypto');
+const root=process.argv[2]||process.cwd();
+const {window}=parseHTML(fs.readFileSync(root+'/index.html','utf8'));const {document}=window;
+const realTimeout=setTimeout,errors=[],raf=new Map();let rafId=0;let clock=performance.now();
+const imageSource=i=>i?._image??i?._nativeCanvas??i;
+const proto=Object.getPrototypeOf(document.createElement('canvas'));
+for(const [name,def]of [['width',300],['height',150]])Object.defineProperty(proto,name,{configurable:true,get(){return this._nativeCanvas?.[name]??def;},set(v){this._nativeCanvas??=createCanvas(300,150);this._nativeCanvas[name]=v;}});
+proto.getContext=function(){this._nativeCanvas??=createCanvas(300,150);this._proxyContext??=new Proxy(this._nativeCanvas.getContext('2d'),{get:(obj,key)=>{
+ if(key==='drawImage')return(i,...a)=>obj.drawImage(imageSource(i),...a);
+ if(key==='createPattern')return(i,...a)=>obj.createPattern(imageSource(i),...a);
+ const v=obj[key];return typeof v==='function'?v.bind(obj):v;},set:(obj,k,v)=>{obj[k]=v;return true;}});return this._proxyContext;};
+proto.getBoundingClientRect=()=>({x:0,y:0,left:0,top:0,width:1440,height:900});
+class TestImage{
+ set src(v){this._src=String(v);this._promise=(async()=>{let p=this._src;if(p.startsWith('file:'))p=new URL(p).pathname;
+ if(/^https?:/.test(p))throw Error('External art disabled in smoke harness');if(!path.isAbsolute(p))p=path.join(root,p.split('?')[0]);
+ this._image=await loadImage(p);this.onload?.();return this;})();this._promise.catch(e=>this.onerror?.(e));}
+ get src(){return this._src;}get width(){return this._image?.width??0;}get height(){return this._image?.height??0;}
+ get naturalWidth(){return this.width;}get naturalHeight(){return this.height;}decode(){return this._promise;}close(){}
+}
+const param=()=>new Proxy({value:0},{get:(o,k)=>k in o?o[k]:()=>{}});
+const audioNode=()=>new Proxy({gain:param(),frequency:param(),Q:param(),detune:param(),playbackRate:param(),pan:param()},{get:(o,k)=>k in o?o[k]:()=>audioNode()});
+class SilentContext{constructor(){this.state='running';this.sampleRate=44100;this.currentTime=0;this.destination=audioNode();}resume(){return Promise.resolve();}suspend(){return Promise.resolve();}createBuffer(c,l,s){return{duration:l/s,getChannelData:()=>new Float32Array(l)};}decodeAudioData(){return Promise.resolve({duration:1});}}
+for(const k of ['createGain','createOscillator','createBufferSource','createBiquadFilter','createStereoPanner','createConvolver','createDynamicsCompressor','createWaveShaper','createDelay'])SilentContext.prototype[k]=audioNode;
+const local=new Map();if(process.env.TOWN_SAVE_PATH)local.set('surround-me:unfinished-circuit:v1',fs.readFileSync(process.env.TOWN_SAVE_PATH,'utf8'));Object.assign(window,{innerWidth:1440,innerHeight:900,devicePixelRatio:1,location:{search:'?district=town&town-debug=1',href:'http://localhost/?district=town&town-debug=1',reload(){}},localStorage:{getItem:k=>local.get(k)??null,setItem:(k,v)=>local.set(k,v),removeItem:k=>local.delete(k)},AudioContext:SilentContext,webkitAudioContext:SilentContext,Image:TestImage,matchMedia:()=>({matches:false,addEventListener(){}})});
+const requestAnimationFrame=f=>{raf.set(++rafId,f);return rafId;};
+const fetchLocal=async input=>{let p=String(input);if(/^https?:/.test(p))return new Response('',{status:404});if(p.startsWith('file:'))p=new URL(p).pathname;if(!path.isAbsolute(p))p=path.join(root,p.split('?')[0]);try{return new Response(fs.readFileSync(p));}catch{return new Response('',{status:404});}};
+const logger={log(){},info(){},warn(){},error(...a){errors.push(a.map(String).join(' '));}};
+const context=vm.createContext({window,document,console:logger,Image:TestImage,DOMMatrix,URL,URLSearchParams,Blob,Response,crypto:webcrypto,performance,Math,Date,JSON,Float32Array,Uint8Array,Uint32Array,Uint8ClampedArray,ArrayBuffer,Map,Set,Promise,location:window.location,localStorage:window.localStorage,
+ requestAnimationFrame,cancelAnimationFrame:id=>raf.delete(id),setTimeout:(f,t,...a)=>{const h=realTimeout(f,t,...a);h.unref();return h;},clearTimeout,
+ fetch:fetchLocal,createImageBitmap:async blob=>loadImage(Buffer.from(await blob.arrayBuffer())),getComputedStyle:()=>({fontSize:'28px'}),CustomEvent:window.CustomEvent,Event:window.Event,
+ Audio:class{play(){return Promise.resolve();}pause(){}addEventListener(){}removeEventListener(){}load(){}}});
+Object.assign(window,{requestAnimationFrame,cancelAnimationFrame:id=>raf.delete(id),fetch:fetchLocal});
+const modules=new Map();
+function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modules.get(file);const promise=(async()=>{const m=new vm.SourceTextModule(fs.readFileSync(file,'utf8'),{context,identifier:file,initializeImportMeta:meta=>{meta.url='file://'+file;},importModuleDynamically:async(spec,from)=>{const d=await moduleAt(path.resolve(path.dirname(from.identifier),spec.split('?')[0]));if(d.status==='linked')await d.evaluate();return d;}});await m.link((spec,from)=>moduleAt(path.resolve(path.dirname(from.identifier),spec.split('?')[0])));return m;})();modules.set(file,promise);return promise;}
+(async()=>{
+ const game=await moduleAt(root+'/game.js');await game.evaluate();
+ for(let i=0;i<400&&!window.__townDebug;i++)await new Promise(r=>realTimeout(r,25));
+ const d=window.__townDebug;if(!d)throw Error('Engine startup did not reach the town debug surface: '+errors.join('\n'));
+ console.log('ENGINE_START',JSON.stringify({structures:d.world.structures.length,enemies:d.enemies.length,chapterFlags:[...d.runtime.journey.flags],player:{x:d.player.x,y:d.player.y}}));
+ if(document.getElementById('town-journey').style.display!=='none'||document.getElementById('town-boss').style.display!=='none')throw Error('Town HUD leaked onto title screen');
+ if(d.blocked(d.player.x,d.player.y))throw Error('Player checkpoint is blocked');
+ for(const e of d.enemies)if(d.blocked(e.x,e.y))throw Error('Enemy blocked at '+e.encounterId);
+ // Exercise actual engine E-interaction path and reward integration.
+ document.dispatchEvent(new window.CustomEvent('title-start'));document.dispatchEvent(new window.CustomEvent('controls-dismiss'));
+ clock=performance.now();
+ async function frames(count=1){for(let n=0;n<count;n++){clock+=16;const callbacks=[...raf.values()];raf.clear();for(const f of callbacks)f(clock);await new Promise(r=>realTimeout(r,1));}}
+ await frames(8);
+ if(!d.runtime.journey.complete){window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'e'}));await frames(2);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'e'}));if(!d.runtime.journey.flags.has('briefing'))throw Error('Briefing did not complete through E input');}
+ console.log('BRIEFING_REWARD',d.progression.insightTotal,'ENCOUNTERS',d.enemies.length);
+ for(let n=0;n<20;n++)d.tick(.05);
+ if(!process.env.TOWN_SAVE_PATH){
+  for(const [id,x,y]of [['medicine',86.25,50],['records',92.5,80.5],['water',88,88],['signal',64,89.5]]){
+   Object.assign(d.player,{x,y,invulnTimer:999});if(d.blocked(x,y))throw Error(id+' interaction point blocked');
+   d.runtime.update(.1);
+   for(const e of [...d.enemies])if(!e.dead&&Math.hypot(e.x-x,e.y-y)<12)e.takeDamage(1000000,x,y,'probe');
+   d.interact();if(!d.runtime.journey.flags.has(id))throw Error('Objective did not complete: '+id);
+   if(id==='records'){d.interact();if(d.runtime.journey.checkpointId!=='records')throw Error('Field rest checkpoint missing');window.handleSkillUpgrade('snare');if(d.progression.skillUpgrades.snare.level!==1)throw Error('Skill upgrade not wired');}
+   await frames(2);console.log('OBJECTIVE_PASS',id);
+  }
+  const boss=d.enemies.find(e=>e.encounterId==='crossing-warden');if(!boss)throw Error('Warden did not spawn');
+  Object.assign(d.player,{x:80,y:95,invulnTimer:999});window.frameLag=60;window.perfQuality=.2;const oldBossTime=boss.stateTimer;await frames(2);if(boss.stateTimer<=oldBossTime)throw Error('Low rendering quality froze the Warden');const patterns=new Set();
+  for(let n=0;n<360;n++){d.tick(.05);if(boss.town.mode==='windup')patterns.add(boss.town.pattern);}
+  if(patterns.size!==3)throw Error('Boss did not execute three patterns: '+[...patterns]);
+  boss.takeDamage(1000000,80,95,'probe');if(!d.runtime.journey.flags.has('warden'))throw Error('Native boss death did not advance chapter');
+  Object.assign(d.player,{x:50,y:60});d.interact();if(!d.runtime.journey.complete)throw Error('Return objective incomplete');
+  const points=d.progression.skillPoints;d.interact();if(points!==d.progression.skillPoints)throw Error('Duplicate return reward');
+  d.runtime.save();fs.writeFileSync('/tmp/surround-chapter-save.json',window.localStorage.getItem('surround-me:unfinished-circuit:v1'));
+  console.log('CHAPTER_COMPLETE',JSON.stringify({rank:d.progression.level,points,defeated:d.runtime.journey.defeated.size,patterns:[...patterns],checkpoint:d.runtime.journey.checkpointId}));
+  // Exercise the actual game-loop death path outside the hub.
+  Object.assign(d.player,{x:88,y:88,health:0,invulnTimer:0});await frames(3);
+  if(Math.hypot(d.player.x-d.runtime.journey.checkpoint.x,d.player.y-d.runtime.journey.checkpoint.y)>.1)throw Error('Death did not restore field checkpoint');
+  console.log('DEATH_RECOVERY_PASS');
+ }else{if(!d.runtime.journey.complete||d.runtime.journey.checkpointId!=='records'||d.progression.skillUpgrades.snare.level!==1)throw Error('Reload lost journey, checkpoint or purchased skill');console.log('ENGINE_RELOAD_PASS');}
+ await frames(3);
+
+ const canvas=document.getElementById('game-canvas');fs.writeFileSync('/tmp/surround-chapter-engine.png',canvas._nativeCanvas.toBuffer('image/png'));
+ console.log('ENGINE_ERRORS',JSON.stringify(errors));if(errors.some(x=>!x.includes('asset')&&!x.includes('image')&&!x.includes('Audio')))throw Error('Unexpected engine error');
+ console.log('ENGINE_SMOKE_PASS');
+})().catch(e=>{console.error(e.stack);process.exitCode=1;});

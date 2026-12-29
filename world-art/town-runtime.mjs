@@ -1,0 +1,99 @@
+import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs';
+import {TOWN_ENCOUNTERS,findTownSpawn,attachTownEncounter,stepTownEnemy,advanceTownHazards,hubSafe} from './town-encounters.mjs';
+export function createTownRuntime(ctx){
+ const staticCollision=new Map();
+ const cachedBlocked=(x,y)=>{const key=`${x},${y}`;if(staticCollision.has(key))return staticCollision.get(key);
+  const value=ctx.blocked(x,y);if(staticCollision.size>40000)staticCollision.clear();staticCollision.set(key,value);return value;};
+ const journey=loadJourney(ctx.storage);restoreProgress(journey.gameProgress,ctx.progression,ctx.economy,ctx.inventory,ctx.player);
+ const runtime={journey,hazards:[],snapshot:null,journalOpen:false,notice:journey.warning||'Read the Keeper’s field note at the Holdfast gate. E examines; J opens your journal.',noticeTime:10,
+  saveTimer:0,syncTimer:0,restTimer:0,lastSave:null,
+  save(){const p=captureProgress(ctx.progression,ctx.economy,ctx.inventory,ctx.player),json=JSON.stringify(journey.serialize(p));if(json===this.lastSave)return true;const ok=saveJourney(ctx.storage,journey,p);if(ok)this.lastSave=json;return ok;},
+  inform(message){this.notice=message;this.noticeTime=8;},
+  reward(result){
+   if(!result)return;this.inform(result.message);
+   if(result.reward){ctx.progression.skillPoints+=result.reward.skillPoints??0;
+    const xp=result.reward.insight??0;ctx.progression.insightCurrent+=xp;ctx.progression.insightTotal+=xp;
+    while(ctx.progression.insightCurrent>=ctx.progression.insightToNext)ctx.progression.levelUp();}
+   this.save();this.sync(true);
+  },
+  sync(force=false){
+   if(this.syncTimer>0&&!force)return;this.syncTimer=.8;
+   const actors=ctx.enemies();
+   for(const entry of TOWN_ENCOUNTERS){
+    if(journey.defeated.has(entry.id)||actors.some(e=>e.encounterId===entry.id)||!entry.requires.every(id=>journey.flags.has(id)))continue;
+    const pos=findTownSpawn(entry,ctx.blocked,ctx.player);if(!pos)continue;
+    const actor=attachTownEncounter(ctx.createEnemy(entry.type,pos.x,pos.y),entry);actors.push(actor);
+    if(actor.isBoss)ctx.boss?.(actor);
+   }
+  },
+  update(dt){
+   this.noticeTime=Math.max(0,this.noticeTime-dt);this.restTimer=Math.max(0,this.restTimer-dt);this.saveTimer-=dt;this.syncTimer-=dt;
+   this.snapshot=Object.freeze({x:ctx.player.x,y:ctx.player.y,vx:ctx.player.vx,vy:ctx.player.vy,g:ctx.greyline.g??0,trend:ctx.greyline.momentum??0,
+    awareness:ctx.psychStats.awareness.value,agency:ctx.psychStats.agency.value,rank:ctx.progression.level});
+   this.sync();this.hazards=advanceTownHazards(this.hazards,dt,{player:ctx.player,blocked:ctx.blocked,damage:n=>ctx.player.takeDamage(n)});
+   if(this.saveTimer<=0){this.saveTimer=6;this.save();}
+  },
+  enemyStep(e,dt){
+   stepTownEnemy(e,dt,{allies:ctx.enemies(),snapshot:this.snapshot??{...ctx.player,g:ctx.greyline.g??0,rank:ctx.progression.level},blocked:cachedBlocked,
+    damage:n=>{if(!hubSafe(ctx.player))ctx.player.takeDamage(n);},direction:ctx.direction,
+    hazard:h=>{if(!hubSafe(h)&&!ctx.blocked(h.x,h.y))this.hazards.push(h);},
+    projectile:(from,to,damage,speed)=>{const d=Math.hypot(to.x-from.x,to.y-from.y)||1;
+     ctx.projectile({type:'watchful_bolt',townShot:true,x:from.x,y:from.y,vx:(to.x-from.x)/d*speed,vy:(to.y-from.y)/d*speed,damage,timer:3,size:3,hitRadius:.5});}});
+  },
+  onKill(e){const result=journey.onDefeat(e.encounterId);if(result)this.reward(result);else this.save();},
+  nearest(){return nearestStation(journey,ctx.player);},
+  interact(){
+   const station=this.nearest();if(!station)return false;
+   const danger=ctx.enemies().some(e=>!e.dead&&Math.hypot(e.x-ctx.player.x,e.y-ctx.player.y)<7);
+   if(journey.flags.has(station.id)&&['medicine','records'].includes(station.id)&&this.restTimer>0){this.inform('Rest is available again shortly.');return true;}
+   const result=journey.interact(station.id,{danger});
+   if(result.rest){ctx.player.health=ctx.player.maxHealth;ctx.player.stamina=ctx.player.maxStamina;ctx.player.burden=Math.max(0,ctx.player.burden-12);this.restTimer=20;}
+   this.reward(result);return true;
+  },
+  recover(){this.hazards=[];Object.assign(ctx.player,journey.checkpoint);ctx.player.invulnTimer=3;
+   for(const e of ctx.enemies())if(e.town&&!e.dead){e.x=e.town.home.x;e.y=e.town.home.y;e.town.mode='patrol';e.town.aim=null;e.town.timer=0;e.town.memory=0;e.town.navPoint=null;}
+   this.inform('You return to the last rest point. What you learned remains.');this.save();
+  },
+ };
+ const cp=journey.checkpoint;if(!ctx.blocked(cp.x,cp.y))Object.assign(ctx.player,cp);
+ runtime.sync(true);return runtime;
+}
+export function drawTownSignals(ctx,runtime,enemies,project,cam){
+ const circle=(p,r,fill,stroke)=>{const q=project(p.x,p.y);ctx.beginPath();ctx.ellipse(q.x+cam.x,q.y+cam.y,r*45.255,r*22.627,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=1.6;ctx.stroke();};
+ for(const e of enemies)if(!e.dead&&e.town?.mode==='windup'&&e.town.aim){
+  const t=e.town,f=1-t.timer/t.windup;circle(t.aim,t.radius,'rgba(153,112,67,.13)',f>.7?'#e8c28a':'#b49b79');
+  const a=project(e.x,e.y),b=project(t.aim.x,t.aim.y);ctx.beginPath();ctx.moveTo(a.x+cam.x,a.y+cam.y);ctx.lineTo(b.x+cam.x,b.y+cam.y);ctx.strokeStyle='rgba(227,184,121,.65)';ctx.stroke();
+ }
+ for(const h of runtime.hazards)circle(h,h.radius,h.warmup>0?'rgba(129,101,156,.14)':'rgba(123,76,148,.36)',h.warmup>0?'#b2a3c0':'#dba6e0');
+ const signals=runtime.journey.active().filter(o=>!o.optional||runtime.journalOpen);
+ for(const o of signals){const d=Math.hypot(o.x-runtime.snapshot?.x,o.y-runtime.snapshot?.y);if(d>20&&!runtime.journalOpen)continue;
+  const p=project(o.x,o.y),x=p.x+cam.x,y=p.y+cam.y;ctx.beginPath();ctx.moveTo(x,y-16);ctx.lineTo(x+5,y-8);ctx.lineTo(x,y);ctx.lineTo(x-5,y-8);ctx.closePath();ctx.fillStyle=o.kind==='boss'?'#c87877':'#d5cda2';ctx.fill();
+  if(d<5){ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillStyle='#e9dfc8';ctx.fillText(o.title,x,y-22);}
+ }
+}
+export function mountTownJournal(runtime,document,onToggle,canOpen){
+ const style=document.createElement('style');style.textContent=`#town-journey{position:fixed;left:16px;top:130px;width:min(310px,calc(100vw - 32px));z-index:45;color:#ded5c4;font:13px/1.5 system-ui;pointer-events:none;text-shadow:0 1px 3px #000}#town-journey details{background:#141b19ec;border:1px solid #5d6657;padding:12px;pointer-events:auto;max-height:60vh;overflow:auto}#town-journey summary{cursor:pointer;color:#ddd1ab;font-weight:600}#town-journey .task{padding:7px 0;border-top:1px solid #465044}#town-journey .muted{color:#999f91}#town-notice{margin-top:8px;background:#18201ce8;padding:8px 12px;border-left:2px solid #a29a74}#town-objective{margin:7px 0;font-weight:600}#town-save-warning{color:#e0b198}#town-boss{position:fixed;bottom:150px;left:30%;width:40%;text-align:center;color:#debcba;font:14px system-ui;z-index:44}#town-boss progress{display:block;width:100%;height:8px;accent-color:#96545b}@media(max-height:650px){#town-journey{top:75px;font-size:11px;width:250px}}`;
+ document.head.appendChild(style);const box=document.createElement('aside');box.id='town-journey';box.style.display='none';box.setAttribute('aria-label','Town journey');
+ const objective=document.createElement('div');objective.id='town-objective';const details=document.createElement('details');
+ const summary=document.createElement('summary');summary.textContent='Journal [J] · progression and field notes';details.appendChild(summary);
+ const tasks=document.createElement('div');details.appendChild(tasks);const notice=document.createElement('div');notice.id='town-notice';notice.setAttribute('role','status');
+ const warning=document.createElement('div');warning.id='town-save-warning';box.append(objective,details,notice,warning);document.body.appendChild(box);
+ const boss=document.createElement('div');boss.id='town-boss';boss.style.display='none';const bossName=document.createElement('span');bossName.textContent='THE HOLLOW WARDEN';const bar=document.createElement('progress');boss.append(bossName,bar);document.body.appendChild(boss);
+ details.addEventListener('toggle',()=>{runtime.journalOpen=details.open;onToggle(details.open);});
+ const handler=e=>{if(e.key.toLowerCase()==='j'&&!e.repeat&&canOpen()){details.open=!details.open;e.preventDefault();}if(['Escape','p','P','i','I','Tab'].includes(e.key)&&details.open){details.open=false;}};
+ document.addEventListener('keydown',handler);let lastText='',tick=0;
+ return{update(dt,player,enemies,playing){
+  box.style.display=playing?'':'none';boss.style.display='none';if(!playing)return;tick-=dt;if(tick>0)return;tick=.2;
+  const active=runtime.journey.active().filter(o=>!o.optional),nearest=active.slice().sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y))[0];
+  const direction=nearest?['E','SE','S','SW','W','NW','N','NE'][(Math.round(Math.atan2(nearest.x-player.x+nearest.y-player.y,2*(nearest.x-player.x-nearest.y+player.y))/(Math.PI/4))+8)%8]:'';
+  objective.textContent=runtime.journey.complete?'The unfinished circuit · Chapter complete':nearest?`${nearest.title} · ${Math.round(Math.hypot(nearest.x-player.x,nearest.y-player.y)*2)} m ${direction}`:'Find a way back to the Holdfast';
+  notice.hidden=runtime.noticeTime<=0;notice.textContent=runtime.notice;warning.textContent=runtime.journey.warning;
+  const text=JSON.stringify([...runtime.journey.flags]);if(text!==lastText){lastText=text;tasks.replaceChildren();
+   for(const o of OBJECTIVES){const done=runtime.journey.flags.has(o.id),available=o.requires.every(id=>runtime.journey.flags.has(id));const entry=document.createElement('div');entry.className='task'+(!available?' muted':'');
+    const title=document.createElement('strong');title.textContent=`${done?'✓':available?'◇':'○'} ${o.title}${o.optional?' (optional)':''}`;const desc=document.createElement('div');desc.textContent=done?o.note:available?o.action:'Follow the earlier field notes.';entry.append(title,desc);tasks.appendChild(entry);}
+   const hint=document.createElement('p');hint.textContent='E examines / rests · P spends skill points · C uses a potion. Milestones add choices; fixed tactics still invite pressure.';tasks.appendChild(hint);
+  }
+  const w=enemies.find(e=>e.encounterId==='crossing-warden'&&!e.dead&&Math.hypot(e.x-player.x,e.y-player.y)<22);
+  if(w){boss.style.display='';bar.max=w.maxHealth;bar.value=Math.max(0,w.health);}
+ }};
+}
