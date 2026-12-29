@@ -11,8 +11,8 @@ const storage=()=>{const data=new Map();return{getItem:k=>data.get(k)??null,setI
 function base(){return{level:1,insightCurrent:0,insightTotal:0,insightToNext:50,killCount:0,skillPoints:0,
  skillUpgrades:{snare:{level:0,maxLevel:3}},passiveUpgrades:{vitality:{level:0,maxLevel:5,effect(){}}},
  levelUp(){this.insightCurrent-=this.insightToNext;this.level++;this.skillPoints++;this.insightToNext=Math.floor(50*1.35**(this.level-1));}};}
-test('chapter has eight additional homes, accessible clinic/school and separate building footprints',()=>{
- const p=buildChapterPlan(),old=buildTownPlan();assert.equal(p.homes.length,8);assert.equal(p.landmarks.length,3);
+test('chapter has twenty-five additional homes, accessible clinic/school and separate building footprints',()=>{
+ const p=buildChapterPlan(),old=buildTownPlan();assert.equal(p.homes.length,25);assert.equal(p.shops.length,3);assert.equal(p.landmarks.length,3);
  const all=[...p.buildings,...old.buildings];for(const s of p.buildings){const b=structureBounds(s);assert.ok(b.minX>=2&&b.maxX<=98&&b.minY>=2&&b.maxY<=98);
   for(const t of all.filter(t=>t!==s)){const a=structureBounds(t);assert.ok(b.minX>=a.maxX||b.maxX<=a.minX||b.minY>=a.maxY||b.maxY<=a.minY,s.id+' overlaps '+t.id);}
   for(const c of p.layout.cells.filter(c=>c.role==='road'))assert.ok(!inside(c,b),'road crosses '+s.id);

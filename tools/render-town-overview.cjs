@@ -43,7 +43,7 @@ const path=require('node:path');
  }
  ctx.restore();
  ctx.fillStyle='#d8d1bd';ctx.font='32px sans-serif';ctx.fillText('SURROUND ME — THE UNFINISHED CIRCUIT',65,65);
- ctx.font='20px sans-serif';ctx.fillText('30 homes · Clinic · School · Memorial Garden · Crossing · 27 authored enemy placements',65,103);
+ ctx.font='20px sans-serif';ctx.fillText('47 homes · 7 street shops · Clinic · School · Memorial Garden · Crossing · 27 authored enemy placements',65,103);
  ctx.fillStyle='#999f92';ctx.font='17px sans-serif';ctx.fillText('Chapter overview · diamonds: objectives · circles: encounters · native engine flow / save / reload checks passed',65,137);
  const labels=[...plan.signs,...chapterPlan.signs,{x:50,y:53,text:'THE HOLDFAST · REALISTIC CHAPEL + COURTYARD'},{x:24,y:72,text:'FRINGE STREET · ORIGINAL FOUR HOMES'},
   ...world.structures.filter(s=>s.type==='civicLandmark').map(s=>({x:s.x,y:s.y+1,text:({roxy:'ROXY CINEMA',hall:'TOWN HALL',rail:'RAIL LOADING GANTRY',pump:'WATERWORKS · PUMP HOUSE'})[s.id]})),

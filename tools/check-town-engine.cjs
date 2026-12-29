@@ -29,7 +29,8 @@ const local=new Map();if(process.env.TOWN_SAVE_PATH)local.set('surround-me:unfin
 const requestAnimationFrame=f=>{raf.set(++rafId,f);return rafId;};
 const fetchLocal=async input=>{let p=String(input);if(/^https?:/.test(p))return new Response('',{status:404});if(p.startsWith('file:'))p=new URL(p).pathname;if(!path.isAbsolute(p))p=path.join(root,p.split('?')[0]);try{return new Response(fs.readFileSync(p));}catch{return new Response('',{status:404});}};
 const logger={log(){},info(){},warn(){},error(...a){errors.push(a.map(String).join(' '));}};
-const context=vm.createContext({window,document,console:logger,Image:TestImage,DOMMatrix,URL,URLSearchParams,Blob,Response,crypto:webcrypto,performance,Math,Date,JSON,Float32Array,Uint8Array,Uint32Array,Uint8ClampedArray,ArrayBuffer,Map,Set,Promise,location:window.location,localStorage:window.localStorage,
+let benchSeed=2306;const engineMath=Object.create(Math);if(process.env.TOWN_BENCH)engineMath.random=()=>{benchSeed=(Math.imul(benchSeed,1664525)+1013904223)>>>0;return benchSeed/4294967296;};
+const context=vm.createContext({window,document,console:logger,Image:TestImage,DOMMatrix,URL,URLSearchParams,Blob,Response,crypto:webcrypto,performance,Math:engineMath,Date,JSON,Float32Array,Uint8Array,Uint32Array,Uint8ClampedArray,ArrayBuffer,Map,Set,Promise,location:window.location,localStorage:window.localStorage,
  requestAnimationFrame,cancelAnimationFrame:id=>raf.delete(id),setTimeout:(f,t,...a)=>{const h=realTimeout(f,t,...a);h.unref();return h;},clearTimeout,
  fetch:fetchLocal,createImageBitmap:async blob=>loadImage(Buffer.from(await blob.arrayBuffer())),getComputedStyle:()=>({fontSize:'28px'}),CustomEvent:window.CustomEvent,Event:window.Event,
  Audio:class{play(){return Promise.resolve();}pause(){}addEventListener(){}removeEventListener(){}load(){}}});
@@ -47,7 +48,17 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  // Exercise actual engine E-interaction path and reward integration.
  document.dispatchEvent(new window.CustomEvent('title-start'));document.dispatchEvent(new window.CustomEvent('controls-dismiss'));
  clock=performance.now();
- async function frames(count=1){for(let n=0;n<count;n++){clock+=16;const callbacks=[...raf.values()];raf.clear();for(const f of callbacks)f(clock);await new Promise(r=>realTimeout(r,1));}}
+ async function frames(count=1){for(let n=0;n<count;n++){clock+=16;const callbacks=[...raf.values()];raf.clear();for(const f of callbacks)f(clock);document.getElementById('game-canvas')._nativeCanvas?.getContext('2d').getImageData(0,0,1,1);await new Promise(r=>realTimeout(r,1));}}
+ if(process.env.TOWN_BENCH){
+  const samples=[];
+  for(const [x,y]of [[50,60],[72,20],[80,36],[74,61]]){
+   Object.assign(d.player,{x,y,invulnTimer:999});await frames(12);
+   const costs={};const times=[];for(let i=0;i<30;i++){const t=performance.now();await frames();times.push(performance.now()-t);let last;for(const [k,v]of Object.entries(window.__townFrameCosts||{})){if(last!==undefined)costs[k]=(costs[k]||0)+(v-last)/30;last=v;}}
+   if(process.env.TOWN_BENCH_IMAGES){fs.mkdirSync(process.env.TOWN_BENCH_IMAGES,{recursive:true});fs.writeFileSync(`${process.env.TOWN_BENCH_IMAGES}/scene-${x}-${y}.webp`,document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));}
+   times.sort((a,b)=>a-b);samples.push({x,y,medianMs:+times[15].toFixed(2),p95Ms:+times[28].toFixed(2),costs});
+  }
+  console.log('TOWN_BENCH',JSON.stringify(samples));process.exit(0);
+ }
  await frames(8);
  if(!d.runtime.journey.complete){window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'e'}));await frames(2);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'e'}));if(!d.runtime.journey.flags.has('briefing'))throw Error('Briefing did not complete through E input');}
  console.log('BRIEFING_REWARD',d.progression.insightTotal,'ENCOUNTERS',d.enemies.length);

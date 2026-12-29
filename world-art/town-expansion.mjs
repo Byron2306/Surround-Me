@@ -127,13 +127,13 @@ export function buildingFaceTransforms(asset,w,d) {
   b:(y-vertical*(source.y-points.contact.y))/(source.x-points.contact.x),c:0,d:vertical});
  return {contact:points.contact,left:face(points.left,-w*32,-w*16),right:face(points.right,d*32,-d*16)};
 }
-export function drawTownBuilding(ctx,sx,sy,s,image,event) {
+function paintTownBuilding(ctx,sx,sy,s,image,event) {
  if(!image)return;
  const {contact,left,right}=buildingFaceTransforms(s.asset,s.w,s.d);
  const roof=roofGeometryFor({...s,spriteContactY:contact.y});
  ctx.save();ctx.translate(sx,sy);
- if(event.polarity==='restraint')ctx.filter=`saturate(${1-event.intensity*.65})`;
- if(event.polarity==='compulsion')ctx.filter=`sepia(${event.intensity*.45})`;
+ if(event.intensity>.001&&event.polarity==='restraint')ctx.filter=`saturate(${1-event.intensity*.65})`;
+ if(event.intensity>.001&&event.polarity==='compulsion')ctx.filter=`sepia(${event.intensity*.45})`;
  for(const [side,m]of [['left',left],['right',right]]) {
   ctx.save();
   if(roof){polygon(ctx,roofWallPolygon(s,side,roof.wallHeight));ctx.clip();}
@@ -143,6 +143,28 @@ export function drawTownBuilding(ctx,sx,sy,s,image,event) {
  }
  if(roof)drawContinuousRoof(ctx,s,image,roof);
  ctx.restore();
+}
+// Neutral composites share across identical footprints; Greyline grading stays live.
+// A bounded LRU avoids retaining an unbounded set of texture-sized canvases.
+const buildingCache=new WeakMap();
+export function drawTownBuilding(ctx,sx,sy,s,image,event) {
+ if(!image)return;
+ if(typeof document==='undefined'){paintTownBuilding(ctx,sx,sy,s,image,event);return;}
+ let cache=buildingCache.get(image);if(!cache){cache=new Map();buildingCache.set(image,cache);}
+ const key=`${s.asset}:${s.w}:${s.d}`;let entry=cache.get(key);
+ if(!entry){
+  const left=Math.ceil(s.w*32+8),right=Math.ceil(s.d*32+8);
+  const top=Math.ceil((s.w+s.d)*64+32),bottom=16;
+  const canvas=document.createElement('canvas');canvas.width=left+right;canvas.height=top+bottom;
+  const c=canvas.getContext('2d');
+  paintTownBuilding(c,left,top,s,image,{polarity:'neutral',intensity:0});
+  entry={canvas,left,top};cache.set(key,entry);
+  if(cache.size>12)cache.delete(cache.keys().next().value);
+ }else{cache.delete(key);cache.set(key,entry);}
+ ctx.save();
+ if(event.intensity>.001&&event.polarity==='restraint')ctx.filter=`saturate(${1-event.intensity*.65})`;
+ if(event.intensity>.001&&event.polarity==='compulsion')ctx.filter=`sepia(${event.intensity*.45})`;
+ ctx.drawImage(entry.canvas,sx-entry.left,sy-entry.top);ctx.restore();
 }
 const HOLDFAST_LABELS=new Set(['The Holdfast','Dwelling','Storehouse','Archive','Workshop','Hut','Quarters','Armory']);
 const isHoldfastStructure=s=>HOLDFAST_LABELS.has(s.label)&&Math.hypot(s.x-50,s.y-50)<=12;

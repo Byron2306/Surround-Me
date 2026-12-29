@@ -1,3 +1,4 @@
+import {indexTownCollision} from './world-art/town-collision.mjs';
 import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=1';
 import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=1';
 import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs';
@@ -2994,8 +2995,11 @@ let fringeCraftArt = {};
 const FRINGE_CRAFT_ART = suburbQuery.get('fringecraft') !== '0';
 let drawSuburbGround = null;
 
+let townCollision=null;
+const townGroundCover=new Set();
 function isBlockedAt(wx, wy) {
     if (suburbReview?.blocked(wx,wy)) return true;
+    if(townCollision)return townCollision.blocked(wx,wy);
     // Structures (axis-aligned rectangles)
     if (world && world.structures) {
         for (const s of world.structures) {
@@ -9231,6 +9235,7 @@ function updateTileStep(perfQuality) {
 }
 
 function render() {
+    const frameProfile=suburbQuery.has('town-debug')?{start:performance.now()}:null;
     const W = canvas.width;
     const H = canvas.height;
     // timing for performance-sensitive effects
@@ -9266,11 +9271,13 @@ function render() {
     
     // Render world tiles
     renderTerrain(cam);
+    if(frameProfile)frameProfile.terrain=performance.now();
     if (SUBURB_REVIEW && fringeArtKit.enabled) fringeArtKit.drawGroundDecals(ctx, world, cam, player, worldToScreen, samsarraEvent.snapshot);
     const event = samsarraEvent.snapshot;
     if (suburbReview) drawSuburbGround(ctx, suburbReview, worldToScreen, cam, loadedImages, event);
     if (civicGround) drawCivicGround(ctx, civicGround, worldToScreen, cam, loadedImages, event,
         {width:W/camera.zoom,height:H/camera.zoom});
+    if(frameProfile)frameProfile.ground=performance.now();
     if(townRuntime) drawTownSignals(ctx,townRuntime,enemies,worldToScreen,cam);
     for (const dressing of civicDressing) {
         if (dressing.left+cam.x>W/camera.zoom || dressing.left+cam.x+600<0 ||
@@ -9289,6 +9296,7 @@ function render() {
     });
 
     
+    if(frameProfile)frameProfile.haze=performance.now();
     // Collect all renderables and sort by Y for depth
     const renderables = [];
     
@@ -9313,6 +9321,12 @@ function render() {
     if (civicGround) for (const sign of [...civicSigns.filter(sign=>!TOWN_REVIEW || !['HOSPITAL RD','SCHOOL RD','MEMORIAL RD','BRIDGE RD'].includes(sign.text)), ...(townPlan?.signs ?? []), ...(chapterPlan?.signs ?? [])]) {
         const pos=worldToScreen(sign.x,sign.y);
         renderables.push({type:'civic_sign',data:sign,y:pos.y,pos});
+    }
+    if(chapterPlan){
+        for(const lamp of chapterPlan.lamps){const pos=worldToScreen(lamp.x,lamp.y);renderables.push({type:'fringe_lamp',y:pos.y,pos});}
+        for(const box of [...townPlan.homes.map(s=>({x:s.x+.45,y:s.y+.65})),...chapterPlan.mailboxes]){
+            const pos=worldToScreen(box.x,box.y);renderables.push({type:'fringe_mailbox',y:pos.y,pos});
+        }
     }
     // Fence posts
     for (const f of world.fencePosts) {
@@ -9397,6 +9411,14 @@ function render() {
         renderables.push({ type: 'enemy', data: e, y: pos.y, pos });
     }
     
+    // Cull using generous sprite extents before sorting or executing any paint work.
+    // This only affects drawing: every enemy still receives its simulation update.
+    const viewW=W/camera.zoom,viewH=H/camera.zoom;
+    for(let i=renderables.length-1;i>=0;i--){
+        const r=renderables[i],x=r.pos.x+cam.x,y=r.pos.y+cam.y;
+        const building=r.type==='structure',size=building?Math.max(512,((r.data.w||4)+(r.data.d||r.data.h||4))*64+64):256;
+        if(x+size<0||x-size>viewW||y+size<0||y-size>viewH)renderables.splice(i,1);
+    }
     // Sort by depth
     renderables.sort((a, b) => a.y - b.y);
     
@@ -9408,7 +9430,7 @@ function render() {
         
         switch (r.type) {
             case 'civic_sign': drawCivicSign(ctx, sx, sy, r.data, event); break;
-            case 'fringe_lamp': drawFringeLamp(ctx, fringeCraftArt.streetlamp, sx, sy, event); break;
+            case 'fringe_lamp': if(fringeCraftArt.streetlamp)drawFringeLamp(ctx, fringeCraftArt.streetlamp, sx, sy, event); break;
             case 'structure': if (!(SUBURB_REVIEW && fringeArtKit.drawBuilding(ctx, sx, sy, r.data, event))) drawStructure(ctx, sx, sy, r.data); break;
             case 'fence': if (!(SUBURB_REVIEW && fringeArtKit.drawProp(ctx, 'fence', sx, sy, r.data))) drawFence(ctx, sx, sy, r.data); break;
             case 'fringe_mailbox': if (!fringeArtKit.drawProp(ctx, 'fringe_mailbox', sx, sy)) drawFringeMailbox(ctx, sx, sy, event); break;
@@ -9428,6 +9450,7 @@ function render() {
         ctx.restore();
     }
     
+    if(frameProfile){frameProfile.scenery=performance.now();window.__townFrameCosts=frameProfile;}
     // Particles
     for (const p of particles) {
         const pos = worldToScreen(p.x, p.y);
@@ -10790,23 +10813,27 @@ function render() {
     ctx.restore();
     
     // Vignette (screen-space, not zoomed)
+    if(frameProfile)frameProfile.effects=performance.now();
     renderVignette();
+    if(frameProfile)frameProfile.vignette=performance.now();
     // Full Restraint Samsarra: charcoal, nearly deaf in colour, narrowing vision.
     // Crucially: world only, never the HUD; Compulsion path remains untouched.
     drawRestraintSamsarraVeil(ctx, samsarraEvent.snapshot, W, H);
     
     // Canvas HUD — orbs, skill bar, greyline, XP bar, psych stats
     renderCanvasHUD();
+    if(frameProfile)frameProfile.hud=performance.now();
 
     // Greyline post FX (static/grain/tears) — tied to extremity.
     renderGreylinePostFX();
 
-    // Store frame for next-frame ghosting (screen-space)
+    // Store the previous screen for perceptual ghosting.
     ensurePostBuffers();
     lastFrameCtx.globalAlpha = 1.0;
     lastFrameCtx.setTransform(1,0,0,1,0,0);
     lastFrameCtx.clearRect(0,0,lastFrameCanvas.width,lastFrameCanvas.height);
     lastFrameCtx.drawImage(canvas, 0, 0);
+    if(frameProfile)frameProfile.finish=performance.now();
 }
 
 // ============================================================
@@ -11830,6 +11857,10 @@ function renderTerrain(cam) {
     for (let x = startX; x < endX; x += step) {
         for (let y = startY; y < endY; y += step) {
             if (!world.tiles[x] || !world.tiles[x][y]) continue;
+            // Authored opaque ground already paints these pixels. Require all four
+            // adjacent cells so the legacy diamond cannot peek through at an edge.
+            if(TOWN_REVIEW&&townGroundCover.has(`${x-1},${y-1}`)&&townGroundCover.has(`${x},${y-1}`)&&
+                townGroundCover.has(`${x-1},${y}`)&&townGroundCover.has(`${x},${y}`))continue;
             const tile = greylineV4VisualTile(x, y, world.tiles[x][y]);
             const pos = worldToScreen(x, y);
             const sx = pos.x + cam.x;
@@ -15058,7 +15089,11 @@ async function init() {
                     townPlan=prepareTownExpansion(world,structureBounds,buildTownPlan());
                     prepareHoldfastArt(world,structureBounds);
                     chapterPlan=prepareChapterWorld(world,structureBounds,buildChapterPlan());
+                    townCollision=indexTownCollision(world,structureBounds);
                     civicGround=[...buildTownGround(townPlan),...buildChapterGround(chapterPlan),...civicGround].sort((a,b)=>(a.stage??0)-(b.stage??0));
+                    for(const chunk of civicGround)if(chunk.stage===0)for(const slab of chunk.slabs){
+                        if(slab.x1-slab.x0===1&&slab.y1-slab.y0===1)townGroundCover.add(`${slab.x0},${slab.y0}`);
+                    }
                 }
                 if (FRINGE_CRAFT_ART) civicDressing = civicDressingSites.map(mailbox=>
                     buildFringeDressing({layout:{cells:civicStreetCells},mailbox},worldToScreen)).filter(Boolean);

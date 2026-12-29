@@ -3,7 +3,7 @@
   "date": "2026-12-29",
   "baseline": "f201eab1f645c0202fe8aaa98ead246ad48b6cd2",
   "unit_tests": {
-    "pass": 120,
+    "pass": 121,
     "fail": 0
   },
   "engine_smoke": true,
@@ -13,7 +13,7 @@
   "scope": "Native Canvas and lightweight DOM integration; scripted encounter clearing through real damage/death hooks; not a browser or balance playthrough",
   "normal_enemy_archetypes": 8,
   "encounter_placements": 27,
-  "town_homes": 30,
+  "town_homes": 47,
   "new_landmarks": [
     "Eastbank Clinic",
     "Municipal School",
@@ -22,5 +22,6 @@
     "Old Crossing"
   ],
   "interactive_browser": "NOT_VERIFIED",
-  "canonical_art_approval": "UNCHANGED"
+  "canonical_art_approval": "UNCHANGED",
+  "density_performance_report": "../density/qualification.json"
 }

@@ -228,8 +228,8 @@ export function drawCivicLandmark(ctx,sx,sy,s,image,event) {
     if (!image) return;
     const width=(s.w+s.d)*32,height=width*image.height/image.width,i=event.intensity;
     ctx.save();
-    if (event.polarity==='restraint') ctx.filter=`saturate(${1-.8*i}) brightness(${1-.26*i})`;
-    else if (event.polarity==='compulsion') {
+    if (i>.001&&event.polarity==='restraint') ctx.filter=`saturate(${1-.8*i}) brightness(${1-.26*i})`;
+    else if (i>.001&&event.polarity==='compulsion') {
         ctx.filter=`sepia(${.46*i}) hue-rotate(${-24*i}deg) saturate(${1+.5*i}) brightness(${1-.11*i})`;
     }
     ctx.drawImage(image,sx-width*s.anchor,sy-height,width,height);
