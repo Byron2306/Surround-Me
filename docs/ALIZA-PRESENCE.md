@@ -1,3 +1,5 @@
+Current voice coverage and listening limitations: [SCHOOL.md](SCHOOL.md). All five town NPCs now have recorded town lines; Aliza's additional conversational replies remain captioned after Sound blocked that recording.
+
 Current interior/recorded-voice update: see [INTERIORS.md](INTERIORS.md). This document records the earlier portrait pass.
 
 # Aliza and the modern town cast

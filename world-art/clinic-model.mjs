@@ -38,7 +38,7 @@ export function clinicFloor(n){
   [[5,6,0],[3,4,2],[21,6,2],[28,7,0],[4,20,1],[16,20,3],[28,17,5]],
   [[10,6,4],[16,4,5],[26,6,3],[5,20,0],[19,18,5],[28,22,2]]
  ][n];for(const [x,y,clinicProp]of dressing)furniture.push({x,y,clinicProp});
- return {n,title:plan.title,cells,rooms:plan.rooms,furniture,clues:[plan.clue],station:plan.station,secret:n===0?{id:'carbon',x:28,y:21,label:'Sealed carbon drawer'}:null,
+ return {n,stairRequires:CLINIC_STAGES[n],stairHint:n===0?'Emergency power has failed. Find the treatment-room crash sheet and restore the correct circuit.':'The night discharge board holds the service stair shut. Find the chart without a bed.',title:plan.title,cells,rooms:plan.rooms,furniture,clues:[plan.clue],station:plan.station,secret:n===0?{id:'carbon',x:28,y:21,label:'Sealed carbon drawer'}:null,
  stairsUp:n<2?{x:29,y:12}:null,stairsDown:n>0?{x:2,y:12}:null,exit:n===0?{x:2,y:12}:null,cabinet:n===2?{x:26,y:20}:null,
  enemies:[{id:`${n}-hall`,type:n===1?'deferred':'rehearsed',x:18,y:12,hp:36,timer:1,mode:'patrol',home:18},...(n>0?[{id:`${n}-ward`,type:'drifting',x:26,y:18,hp:28,timer:2,mode:'patrol',home:26}]:[])]};
 }

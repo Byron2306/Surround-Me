@@ -10865,6 +10865,7 @@ function render() {
 
     // Greyline post FX (static/grain/tears) — tied to extremity.
     renderGreylinePostFX();
+    if(frameProfile)frameProfile.static=performance.now();
 
     // Store the previous screen for perceptual ghosting.
     ensurePostBuffers();
@@ -14644,7 +14645,7 @@ function openDialogue(npc) {
     speaker.textContent = npc.name;
     speaker.style.color = npc.accent;
     text.textContent = exchange?.npc??npc.dialogues[npc.dialogueIndex % npc.dialogues.length];
-    if(TOWN_REVIEW&&npc.id==='keeper')townSound?.voice('keeper-'+(npc.dialogueIndex%2?'care':townRuntime?.journey.flags.has('return')?'silent':townRuntime?.journey.flags.has('first-return')?'return':'briefing'));
+    if(exchange?.audio)townSound?.voice(exchange.audio);
     npc.dialogueIndex++;
     
     box.classList.add('visible');

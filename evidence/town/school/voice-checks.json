@@ -1,0 +1,65 @@
+[
+  {
+    "key": "mender-main",
+    "duration": 15,
+    "sourcePeakDb": -25.53,
+    "gainDb": 22.53,
+    "bytes": 124340
+  },
+  {
+    "key": "mender-more",
+    "duration": 15,
+    "sourcePeakDb": -28.54,
+    "gainDb": 25.54,
+    "bytes": 128684
+  },
+  {
+    "key": "watcher-main",
+    "duration": 15,
+    "sourcePeakDb": -6.66,
+    "gainDb": 3.66,
+    "bytes": 100628
+  },
+  {
+    "key": "watcher-more",
+    "duration": 15,
+    "sourcePeakDb": -5.37,
+    "gainDb": 2.37,
+    "bytes": 93116
+  },
+  {
+    "key": "scholar-main",
+    "duration": 15,
+    "sourcePeakDb": -25.65,
+    "gainDb": 22.65,
+    "bytes": 110540
+  },
+  {
+    "key": "scholar-more",
+    "duration": 15,
+    "sourcePeakDb": -26.55,
+    "gainDb": 23.55,
+    "bytes": 106052
+  },
+  {
+    "key": "drifter-main",
+    "duration": 15,
+    "sourcePeakDb": -24.24,
+    "gainDb": 21.24,
+    "bytes": 115604
+  },
+  {
+    "key": "drifter-more",
+    "duration": 15,
+    "sourcePeakDb": -24.63,
+    "gainDb": 21.63,
+    "bytes": 106508
+  },
+  {
+    "key": "keeper-silent",
+    "duration": 8,
+    "sourcePeakDb": -12.21,
+    "gainDb": 9.21,
+    "bytes": 61340
+  }
+]

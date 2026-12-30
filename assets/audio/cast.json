@@ -5,8 +5,25 @@
   },
   "Keeper": {
     "voice_id": "voice_vc_e73ffe29789c_cf9eec4e23c3463b9564b1883260dc0b",
-    "clips": 3
+    "clips": 4
   },
   "audition_available": false,
-  "performance_listening_review": "pending"
+  "performance_listening_review": "pending; recordings decode and exports peak-normalised; no audition available",
+  "Sable": {
+    "voice_id": "voice_vc_e73ffe29789c_c69773a15a9c42f5813bfa496681390f",
+    "clips": 2
+  },
+  "Oren": {
+    "voice_id": "voice_vc_e73ffe29789c_0c6167d4f1454057b93c5264065481e3",
+    "clips": 2
+  },
+  "Harren": {
+    "voice_id": "voice_vc_e73ffe29789c_cf0b237b81f44943a0b76db3d36c5a17",
+    "clips": 2
+  },
+  "Mara": {
+    "voice_id": "voice_vc_e73ffe29789c_16c0d2b87dae45b9937ee1055cc6e3c6",
+    "clips": 2
+  },
+  "additional_aliza_replies": "not generated: Sound blocked the clip; captions retained"
 }

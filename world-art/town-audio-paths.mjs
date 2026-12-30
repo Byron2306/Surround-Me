@@ -1,4 +1,14 @@
 export const townAudioPaths={
+  "mender-main": "./assets/audio/mender-main.mp3",
+  "mender-more": "./assets/audio/mender-more.mp3",
+  "watcher-main": "./assets/audio/watcher-main.mp3",
+  "watcher-more": "./assets/audio/watcher-more.mp3",
+  "scholar-main": "./assets/audio/scholar-main.mp3",
+  "scholar-more": "./assets/audio/scholar-more.mp3",
+  "drifter-main": "./assets/audio/drifter-main.mp3",
+  "drifter-more": "./assets/audio/drifter-more.mp3",
+  "keeper-silent": "./assets/audio/keeper-silent.mp3",
+
   "aliza-briefing": "./assets/audio/aliza-briefing.mp3",
   "aliza-holdfast-gate": "./assets/audio/aliza-holdfast-gate.mp3",
   "aliza-chapel-road": "./assets/audio/aliza-chapel-road.mp3",

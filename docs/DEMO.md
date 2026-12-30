@@ -1,3 +1,5 @@
+Current school floors, secrets and town NPC voices: [SCHOOL.md](SCHOOL.md).
+
 Current clinic layouts, puzzles and secret: [CLINIC.md](CLINIC.md).
 
 # Surround Me — The Unfinished Circuit demo
