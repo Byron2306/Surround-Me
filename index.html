@@ -1008,7 +1008,14 @@ FOR <!DOCTYPE html>
         .setting-row input[type=range] { flex:2; }
         .setting-row button { flex:none; padding:4px 8px; font-size:12px; }
     </style>
-</head>
+<style>
+#dialogue-box{padding-left:145px;min-height:135px;background:#141d1df2;border-color:#6e776d;box-shadow:0 8px 40px #000b}
+#dialogue-portrait{position:absolute;left:18px;top:18px;width:108px;height:120px;border:1px solid #677267;background-repeat:no-repeat;background-size:100% auto;background-color:#27302d}
+#dialogue-portrait.aliza-face{background-size:300% 100%}
+#inventory-panel{background:linear-gradient(120deg,#182221f7,#101717fa);border-color:#6d7769;box-shadow:0 10px 50px #000a}
+.inv-header{border-bottom:1px solid #788271}.inv-item-img,.inv-equip-img,.shop-item-img{object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
+@media(max-width:600px){#dialogue-box{padding-left:105px}#dialogue-portrait{width:72px;height:86px;left:14px}}
+</style></head>
 <body>
     <!-- TITLE SCREEN -->
     <div id="title-screen">
@@ -1145,7 +1152,7 @@ FOR <!DOCTYPE html>
     <div id="inventory-panel">
         <div class="inv-header">
             <div class="inv-header-left">
-                <div id="inv-title">Burden</div>
+                <div id="inv-title">Aliza · Field Satchel</div>
                 <div id="inv-rank"></div>
             </div>
             <div id="inv-close" onclick="document.dispatchEvent(new CustomEvent('inv-close'))">close [I]</div>
@@ -1153,11 +1160,11 @@ FOR <!DOCTYPE html>
         <div class="inv-gold-display" id="inv-gold-display">0 gold</div>
         <div class="inv-section-label">Equipped</div>
         <div class="inv-equipped" id="inv-equipped"></div>
-        <div class="inv-section-label">Implements</div>
+        <div class="inv-section-label">Equipment</div>
         <div class="inv-items-list" id="inv-implements"><div class="inv-empty">nothing carried</div></div>
-        <div class="inv-section-label">Relics</div>
+        <div class="inv-section-label">Personal effects</div>
         <div class="inv-items-list" id="inv-relics"><div class="inv-empty">nothing carried</div></div>
-        <div class="inv-section-label">Remnants</div>
+        <div class="inv-section-label">Recovered evidence</div>
         <div class="inv-items-list" id="inv-remnants"><div class="inv-empty">nothing carried</div></div>
         <div class="inv-burden-section">
             <div class="inv-burden-label">CARRY BURDEN — <span id="inv-burden-text">0/20</span></div>
@@ -1195,6 +1202,7 @@ FOR <!DOCTYPE html>
     
     <!-- DIALOGUE -->
     <div id="dialogue-box" onclick="document.dispatchEvent(new CustomEvent('dialogue-dismiss'))">
+        <div id="dialogue-portrait" aria-hidden="true"></div>
         <div id="dialogue-speaker"></div>
         <div id="dialogue-text"></div>
         <div id="dialogue-dismiss">press E or click to continue</div>

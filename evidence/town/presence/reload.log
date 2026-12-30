@@ -1,0 +1,8 @@
+(node:288) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ENGINE_START {"structures":110,"enemies":3,"chapterFlags":["briefing","holdfast-gate","chapel-road","market-turn","delivery-bag","clinic-threshold","medicine","first-return","records","water","signal","warden","return","memorial"],"player":{"x":92.5,"y":80.5}}
+FIRST_WALK_FULL_WORLD_ROUTE_PASS
+BRIEFING_REWARD 568 ENCOUNTERS 3
+ENGINE_RELOAD_PASS
+ENGINE_ERRORS []
+ENGINE_SMOKE_PASS

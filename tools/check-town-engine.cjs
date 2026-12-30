@@ -82,6 +82,25 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  await frames(8);
  if(!d.runtime.journey.complete){window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'e'}));await frames(2);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'e'}));if(!d.runtime.journey.flags.has('briefing'))throw Error('Briefing did not complete through E input');}
  if(d.runtime.reading){if(document.getElementById('town-reading').style.display!=='flex')throw Error('Opening note not visible');const t=d.enemies[0]?.stateTimer;await frames(2);if(d.enemies[0]?.stateTimer!==t)throw Error('Reading did not pause simulation');document.getElementById('town-reading').querySelector('button').click();}
+
+ if(process.env.TOWN_PRESENTATION){
+  const {modernAssetPaths}=await import(root+'/world-art/modern-asset-paths.mjs');
+  for(const file of Object.values(modernAssetPaths))await loadImage(path.join(root,file));
+  const start={x:d.player.x,y:d.player.y};
+  for(const npc of d.world.npcs){
+   Object.assign(d.player,{x:npc.x,y:npc.y});await frames(2);
+   window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'e'}));await frames(2);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'e'}));
+   if(!document.getElementById('dialogue-box').classList.contains('visible'))throw Error('NPC dialogue unavailable: '+npc.id);
+   if(document.getElementById('dialogue-speaker').textContent!==npc.name)throw Error('Wrong NPC speaker');
+   const timer=d.enemies[0]?.stateTimer;await frames(2);if(d.enemies[0]?.stateTimer!==timer)throw Error('Dialogue simulation did not pause');
+   document.dispatchEvent(new window.CustomEvent('dialogue-dismiss'));
+   if(document.getElementById('dialogue-speaker').textContent!=='Aliza')throw Error('Aliza reply missing: '+npc.id);
+   document.dispatchEvent(new window.CustomEvent('dialogue-dismiss'));
+   if(document.getElementById('dialogue-box').classList.contains('visible'))throw Error('NPC conversation did not close');
+   if(npc.id==='mender'){if(!document.getElementById('shop-panel').classList.contains('visible'))throw Error('Sable trade lost');document.dispatchEvent(new window.CustomEvent('shop-close'));}
+  }
+  Object.assign(d.player,start);console.log('PRESENTATION_PASS',Object.keys(modernAssetPaths).length,'LOCAL_ASSETS 5_NPC_EXCHANGES SABLE_TRADE');
+ }
  console.log('BRIEFING_REWARD',d.progression.insightTotal,'ENCOUNTERS',d.enemies.length);
  for(let n=0;n<20;n++)d.tick(.05);
  if(!process.env.TOWN_SAVE_PATH){

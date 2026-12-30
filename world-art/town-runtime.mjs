@@ -14,7 +14,7 @@ export function createTownRuntime(ctx){
   save(){const p=captureProgress(ctx.progression,ctx.economy,ctx.inventory,ctx.player),json=JSON.stringify(journey.serialize(p));if(json===this.lastSave)return true;const ok=saveJourney(ctx.storage,journey,p);if(ok)this.lastSave=json;return ok;},
   inform(message){this.notice=message;this.noticeTime=8;},
   reward(result){
-   if(!result)return;this.inform(result.message);
+   if(!result)return;ctx.onNarrative?.(result);this.inform(result.message);
    if(result.reading){this.reading=result.reading;this.onRead?.(this.reading);}
    if(result.id==='first-return'){ctx.player.health=ctx.player.maxHealth;ctx.player.stamina=ctx.player.maxStamina;ctx.player.burden=Math.max(0,ctx.player.burden-12);journey.checkpointId=null;journey.checkpoint={x:50,y:60};}
    if(result.reward){ctx.progression.skillPoints+=result.reward.skillPoints??0;

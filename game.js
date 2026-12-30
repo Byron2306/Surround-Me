@@ -1,3 +1,5 @@
+import {modernAssetPaths} from './world-art/modern-asset-paths.mjs';
+import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs';
 import {buildCityPlan,prepareCityBlocks,buildCityGround,inCityArea} from './world-art/city-blocks.mjs';
 import {warmGroundChunks,prepareFringeGround,groundCacheStats} from './world-art/validation/fringe-street.mjs';
 import {buildTownScenes,buildSceneGround,drawTownDetail} from './world-art/town-scenes.mjs';
@@ -1748,7 +1750,7 @@ const inventory = {
             equippedContainer.innerHTML = slots.map(slotKey => {
                 const item = equippedItems.find(i => i.slot === slotKey);
                 if (item) {
-                    const imgUrl = item.imageKey && ASSETS[item.imageKey] ? ASSETS[item.imageKey] : '';
+                    const imgUrl = itemImageUrl(item);
                     return `<div class="inv-equip-slot">
                         ${imgUrl ? `<img class="inv-equip-img" src="${imgUrl}" alt="${item.name}">` : `<span class="inv-item-icon">${item.icon || '◆'}</span>`}
                         <div class="inv-equip-info">
@@ -1779,7 +1781,7 @@ const inventory = {
                 container.innerHTML = '<div class="inv-empty">nothing carried</div>';
             } else {
                 container.innerHTML = items.map((item) => {
-                    const imgUrl = item.imageKey && ASSETS[item.imageKey] ? ASSETS[item.imageKey] : '';
+                    const imgUrl = itemImageUrl(item);
                     return `<div class="inv-item" data-index="${this.items.indexOf(item)}">
                         ${imgUrl ? `<img class="inv-item-img" src="${imgUrl}" alt="${item.name}">` : `<span class="inv-item-icon">${item.icon || '◆'}</span>`}
                         <div class="inv-item-info">
@@ -1867,6 +1869,12 @@ function computeEquipBonuses() {
 }
 
 // Give the player starting items with proper image keys
+function itemImageUrl(item){
+    if(TOWN_REVIEW&&item.effect==='heal')return ASSETS.itemFirstAid;
+    if(TOWN_REVIEW&&item.name==='Faded Commission')return ASSETS.itemCommission;
+    return item.imageKey&&ASSETS[item.imageKey]?ASSETS[item.imageKey]:'';
+}
+
 function giveStartingItems() {
     inventory.add({
         type: 'implement',
@@ -1919,6 +1927,7 @@ function giveStartingItems() {
     inventory.add({
         type: 'remnant',
         name: 'Faded Commission',
+        imageKey:'itemCommission',
         desc: 'orders to clear the Verge — the ink is running',
         icon: '📜',
         weight: 1,
@@ -2328,7 +2337,7 @@ function updateShopUI() {
     const buyContainer = document.getElementById('shop-buy-items');
     if (buyContainer) {
         buyContainer.innerHTML = shopInventory.map((item, i) => {
-            const imgUrl = item.imageKey && ASSETS[item.imageKey] ? ASSETS[item.imageKey] : '';
+            const imgUrl = itemImageUrl(item);
             const canAfford = economy.gold >= (item.buyValue || 50);
             const rarityClass = item.rarity === 'rare' ? 'shop-rare' : item.rarity === 'uncommon' ? 'shop-uncommon' : '';
             const statText = item.stats ? Object.entries(item.stats).map(([k, v]) => `${k}: ${v > 0 ? '+' : ''}${typeof v === 'number' && v < 1 && v > -1 ? Math.round(v * 100) + '%' : v}`).join(', ') : '';
@@ -2352,7 +2361,7 @@ function updateShopUI() {
     if (sellContainer) {
         const sellable = inventory.items.filter(i => !i.equipped && i.sellValue);
         sellContainer.innerHTML = sellable.map(item => {
-            const imgUrl = item.imageKey && ASSETS[item.imageKey] ? ASSETS[item.imageKey] : '';
+            const imgUrl = itemImageUrl(item);
             const idx = inventory.items.indexOf(item);
             return `<div class="shop-item">
                 ${imgUrl ? `<img class="shop-item-img" src="${imgUrl}" alt="${item.name}">` : `<span class="shop-item-icon">${item.icon || '◆'}</span>`}
@@ -2966,6 +2975,8 @@ let chapterPlan = null;
 let townRuntime = null;
 let townHUD = null;
 let townJournalOpen = false;
+let alizaPresence=null;
+let dialogueReply=null;
 const SUBURB_REVIEW = CIVIC_REVIEW || suburbQuery.get('suburb') === '1';
 const FOUR_HOUSE_FRINGE = CIVIC_REVIEW || suburbQuery.get('fringe') === '4';
 const samsarraMode = suburbQuery.get('samsarra');
@@ -4272,6 +4283,7 @@ const world = {
             {
                 id: 'drifter',
                 name: 'Mara',
+                spriteKey: 'npcMara',
                 x: hubX + 4, y: hubY + 5.5,
                 facing: -1,
                 color: '#383028',
@@ -12492,11 +12504,10 @@ function drawNPC(ctx, sx, sy, npc) {
     const img = npc.spriteKey ? loadedImages[npc.spriteKey] : null;
     
     if (img) {
-        // Sprite-based NPC rendering with bottom 5% crop (green circle artifact removal)
+        // Modern sprites have clean feet; retain the legacy crop outside town.
         const spriteH = actorHeight('npc', npc.heightM) * ACTOR_SPRITE_SCALE;
         const spriteW = spriteH * (img.width / img.height);
-        const cropBottom = Math.floor(img.height * 0.05);
-        const srcH = img.height - cropBottom;
+        const srcH = img.height - (TOWN_REVIEW ? 0 : Math.floor(img.height * .05));
         
         ctx.save();
         ctx.translate(sx, sy + breathe);
@@ -14488,7 +14499,7 @@ function handleInput() {
     const interactPrompt = document.getElementById('interact-prompt');
     if (interactPrompt) {
         if (nearestNPC && !activeDialogue && !shopOpen) {
-            interactPrompt.textContent = nearestNPC.id === 'mender' ? `E — trade with ${nearestNPC.name}` : `E — speak to ${nearestNPC.name}`;
+            interactPrompt.textContent = nearestNPC.id === 'mender' ? `E — speak / trade with ${nearestNPC.name}` : `E — speak to ${nearestNPC.name}`;
             interactPrompt.classList.add('visible');
         } else if(townRuntime?.nearest() && !activeDialogue && !shopOpen) {
             interactPrompt.textContent='E — '+townRuntime.nearest().action;
@@ -14500,7 +14511,7 @@ function handleInput() {
     
     // ── DIALOGUE DISMISS — E or click when dialogue active ──
     if (activeDialogue) {
-        if (input.keys['e'] || input.mouse.clicked) {
+        if (input.keys['e']) {
             dismissDialogue();
             input.keys['e'] = false;
             input.mouse.clicked = false;
@@ -14527,7 +14538,7 @@ function handleInput() {
     if (input.keys['e']) {
         if(townRuntime?.interact()) { input.keys['e']=false;return; }
         if (nearestNPC) {
-            if (nearestNPC.id === 'mender') {
+            if (nearestNPC.id === 'mender'&&!TOWN_REVIEW) {
                 openShop();
             } else {
                 openDialogue(nearestNPC);
@@ -14601,19 +14612,27 @@ function openDialogue(npc) {
     const text = document.getElementById('dialogue-text');
     if (!box || !speaker || !text) return;
     
+    alizaPresence?.update(0,{visible:false});
+    const exchange=TOWN_REVIEW?npcExchange(npc.id,townRuntime?.journey.flags,npc.dialogueIndex):null;
+    dialogueReply=exchange?.aliza??null;
     activeDialogue = npc;
+    const portrait=document.getElementById('dialogue-portrait');
+    if(portrait){portrait.className='resident-portrait';portrait.style.backgroundImage=`url('${ASSETS[npc.spriteKey]||''}')`;portrait.style.backgroundPosition='50% 0%';}
     speaker.textContent = npc.name;
     speaker.style.color = npc.accent;
-    text.textContent = npc.dialogues[npc.dialogueIndex % npc.dialogues.length];
+    text.textContent = exchange?.npc??npc.dialogues[npc.dialogueIndex % npc.dialogues.length];
     npc.dialogueIndex++;
     
     box.classList.add('visible');
 }
 
-function dismissDialogue() {
+function dismissDialogue(cancel=false) {
+    if(dialogueReply&&!cancel){const text=document.getElementById('dialogue-text'),speaker=document.getElementById('dialogue-speaker'),portrait=document.getElementById('dialogue-portrait');speaker.textContent='Aliza';speaker.style.color='#d4c59e';text.textContent=dialogueReply;dialogueReply=null;if(portrait){portrait.className='aliza-face';portrait.style.backgroundImage='';portrait.style.backgroundPosition='0% 50%';}return;}
     const box = document.getElementById('dialogue-box');
     if (box) box.classList.remove('visible');
-    activeDialogue = null;
+    const trade=!cancel&&TOWN_REVIEW&&activeDialogue?.id==='mender';
+    dialogueReply=null;activeDialogue = null;
+    if(trade)openShop();
 }
 
 // ============================================================
@@ -14638,12 +14657,12 @@ function gameLoop(timestamp) {
     if (!gameStarted) return;
     if (gameState === GameState.TITLE || gameState === GameState.CONTROLS) return;
     if (inventoryOpen || upgradeOpen || shopOpen || settingsOpen || settingsOverlayOpen || townJournalOpen) {
+        alizaPresence?.update(0,{visible:false});
         lastTime = timestamp;
         input.clearFrame();
         return;
     }
     // Dialogue pauses gameplay but still renders
-    const dialogueActive = !!activeDialogue;
     
     const dt = Math.min(0.05, Math.max(0, (timestamp - lastTime) / 1000));
     lastTime = timestamp;
@@ -14651,6 +14670,7 @@ function gameLoop(timestamp) {
     gameTime = TIME.elapsed; // keep phase clock in sync
     
     handleInput();
+    const dialogueActive=!!activeDialogue;
     if(townRuntime?.reading){lastTime=timestamp;input.clearFrame();render();return;}
     
     // During dialogue, still render but pause simulation
@@ -14819,6 +14839,7 @@ function gameLoop(timestamp) {
     render();
     updateUI();
     townHUD?.update(dt,player,enemies,gameState===GameState.HUB || gameState===GameState.EXPLORING);
+    alizaPresence?.update(dt,{visible:gameState===GameState.HUB||gameState===GameState.EXPLORING,blocked:!!activeDialogue||townJournalOpen||inventoryOpen||upgradeOpen||shopOpen||settingsOpen||settingsOverlayOpen,g:greyline.g});
     input.clearFrame();
 }
 
@@ -15068,6 +15089,7 @@ async function init() {
         for (const id of civicAssetIds) ASSETS[id] = `./world-art/civic/${id}.webp`;
         totalImages = Object.keys(ASSETS).length;
     }
+    if(TOWN_REVIEW){Object.assign(ASSETS,modernAssetPaths);totalImages=Object.keys(ASSETS).length;}
     await Promise.all([loadImages(), animationReady, craftReady]);
     if (HOUSE_VARIANT_REVIEW) {
         try {
@@ -15181,10 +15203,11 @@ async function init() {
     // Give starting items
     giveStartingItems();
     if(TOWN_REVIEW) {
+        alizaPresence=mountAlizaPresence(document);
         townRuntime=createTownRuntime({player,inventory,progression,economy,greyline,psychStats,blocked:isBlockedAt,direction:angleToDir8,
             storage:{getItem:key=>localStorage.getItem(firstWalkSaveKey(key,suburbQuery.get('first-walk')==='1')),setItem:(key,value)=>localStorage.setItem(firstWalkSaveKey(key,suburbQuery.get('first-walk')==='1'),value)},
             enemies:()=>enemies,createEnemy:(type,x,y)=>new Enemy(type,x,y),projectile:p=>particles.push(p),
-            boss:actor=>{bossEntity=actor;bossSpawned=true;}});
+            boss:actor=>{bossEntity=actor;bossSpawned=true;},onNarrative:result=>alizaPresence?.cue(result)});
         computeEquipBonuses();
         const begin=document.getElementById('title-prompt');if(begin)begin.textContent=townRuntime.journey.flags.size?'Continue journey':'Begin journey';
         townHUD=mountTownJournal(townRuntime,document,open=>{townJournalOpen=open;if(open){input.keys={};input.mouse.down=input.mouse.rightDown=false;}input.clearFrame();},()=>gameState===GameState.HUB||gameState===GameState.EXPLORING);
@@ -15238,7 +15261,7 @@ async function init() {
             if (shopOpen) {
                 closeShop();
             } else if (activeDialogue) {
-                dismissDialogue();
+                dismissDialogue(true);
             } else if (upgradeOpen) {
                 upgradeOpen = false;
                 document.getElementById('upgrade-panel')?.classList.remove('visible');
@@ -15285,6 +15308,7 @@ async function init() {
     
     // Dialogue dismiss from HTML onclick
     document.addEventListener('dialogue-dismiss', () => {
+        input.mouse.clicked=false;input.mouse.rightClicked=false;input.keys['e']=false;
         if (activeDialogue) dismissDialogue();
     });
     
