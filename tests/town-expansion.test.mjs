@@ -3,9 +3,9 @@ import test from 'node:test';
 import {buildTownPlan,townBounds,prepareTownExpansion,buildTownGround,inTownArea} from '../world-art/town-expansion.mjs';
 import {structureBounds} from '../world-art/live-world-spatial.mjs';
 const inside=(p,b)=>p.x>b.minX&&p.x<b.maxX&&p.y>b.minY&&p.y<b.maxY;
-test('18 addressed homes and four commercial premises occupy separate parcels',()=>{
- const p=buildTownPlan();assert.equal(p.homes.length,18);assert.equal(p.shops.length,4);
- assert.equal(new Set(p.buildings.map(s=>s.label)).size,22);
+test('36 addressed homes and four commercial premises occupy separate parcels',()=>{
+ const p=buildTownPlan();assert.equal(p.homes.length,36);assert.equal(p.shops.length,4);
+ assert.equal(new Set(p.buildings.map(s=>s.label)).size,40);
  for(const s of p.buildings){ const b=townBounds(s);assert.ok(b.minX>2&&b.maxX<98&&b.minY>2&&b.maxY<98);
   assert.ok(inTownArea(s.x,s.y));
   for(const t of p.buildings.filter(t=>t!==s)){const c=townBounds(t);assert.ok(b.maxX<=c.minX||b.minX>=c.maxX||b.maxY<=c.minY||b.minY>=c.maxY);}
@@ -27,7 +27,7 @@ test('installation removes authored blockers while retaining unrelated structure
  const world={structures:[old,intruder],props:[{x:17,y:20},{x:90,y:20}],trees:[],fencePosts:[],wallSegments:[wall]};
  prepareTownExpansion(world,structureBounds);
  assert.ok(world.structures.includes(old));assert.ok(!world.structures.includes(intruder));assert.equal(world.props.length,1);assert.equal(world.wallSegments[0],wall);
- assert.equal(world.structures.filter(s=>s.type==='townBuilding').length,22);
+ assert.equal(world.structures.filter(s=>s.type==='townBuilding').length,40);
 });
 test('ground chunks contain yard and driveway surfaces and both altered forms',()=>{
  const chunks=buildTownGround();assert.ok(chunks.length>10);

@@ -15,7 +15,7 @@ export const townAssetPaths = {
     townDirt:'./world-art/fringe-art-kit-v1/art/ground/dirt.png',
 };
 export const townAreas = [
-    {minX:7,maxX:43,minY:8,maxY:61},
+    {minX:2,maxX:43,minY:8,maxY:61},
     {minX:26,maxX:32,minY:59,maxY:71},
     {minX:29,maxX:91,minY:59,maxY:64},
     {minX:62,maxX:89,minY:53,maxY:59},
@@ -44,9 +44,16 @@ export function buildTownPlan() {
             // South-side homes are approached along their east wall, then around the front.
             const door={x:x-1.8,y:y+.45};
             const path=row%2===0 ? [{x:door.x,y:roadY},{x:door.x,y:door.y}]
-                : [{x:x+.65,y:roadY},{x:x+.65,y:door.y},{x:door.x,y:door.y}];
+                : [{x:col===0?26.65:x+.65,y:roadY},{x:col===0?26.65:x+.65,y:door.y},{x:door.x,y:door.y}];
             homes.push({...s,door,path,parcel:{minX:x-4.5,maxX:x+1.2,minY:y-3.5,maxY:y+1.2}});
         }
+    }
+    for(const [row,y]of [14,26,30,42,46,58].entries())for(const [col,x,w]of [[0,6.25,3.25],[1,22.25,3.25],[2,35.25,2.75]]){
+        const roadY=[20,20,36,36,52,52][row],door={x:x-w*.5,y:y+.45},end=col===1?26.65:col===2?32:7;
+        const path=row%2===0?(col===0?[{x:10,y:roadY},{x:door.x,y:roadY},door]:[{x:door.x,y:roadY},door]):[...(col===0?[{x:10,y:roadY}]:[]),{x:end,y:roadY},{x:end,y:door.y},door];
+        homes.push({type:'townBuilding',id:'terrace-'+row+'-'+col,label:(row+1)+String.fromCharCode(65+col)+' '+['Ash','Ash','Birch','Birch','Cedar','Cedar'][row]+' Terrace',
+            x,y,w,d:3,asset:(row+col)%2?'townHouseBrick':'townHousePlaster',district:'residential',artStatus:'candidate',
+            collisionBounds:{minX:-w,maxX:0,minY:-3,maxY:0},door,path,parcel:{minX:x-w-.15,maxX:x+.15,minY:y-3.25,maxY:y+.9}});
     }
     const shops=[65,71,77,83].map((x,i)=>({
         type:'townBuilding',id:`shop-${i+1}`,label:['Corner Grocer','Pharmacy','Hardware','Laundrette'][i],

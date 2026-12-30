@@ -1,3 +1,4 @@
+import {validStoryIds,TOWN_STORIES,discoveredConnections} from './town-stories.mjs';
 import {FIRST_WALK_OBJECTIVES,openingAllows} from './first-walk.mjs';
 import {CHAPTER_START} from './town-chapter.mjs';
 export const JOURNEY_KEY='surround-me:unfinished-circuit:v1';
@@ -18,10 +19,11 @@ const objectiveMap=new Map(OBJECTIVES.map(o=>[o.id,o]));
 const finite=(v,min,max,fallback=min)=>Number.isFinite(v)?Math.min(max,Math.max(min,Math.floor(v))):fallback;
 export class TownJourney {
  constructor(saved=null){
-  this.firstWalk=!saved||saved.firstWalkVersion===1;this.flags=new Set();this.defeated=new Set();this.checkpoint={...CHAPTER_START};this.gameProgress=null;this.warning='';
+  this.firstWalk=!saved||saved.firstWalkVersion===1;this.flags=new Set();this.defeated=new Set();this.observations=new Set();this.checkpoint={...CHAPTER_START};this.gameProgress=null;this.warning='';
   if(saved){
    if(saved.version!==1||!Array.isArray(saved.flags)||!Array.isArray(saved.defeated))throw new Error('Unsupported or malformed journey');
    for(const o of OBJECTIVES)if(saved.flags.includes(o.id)&&o.requires.every(id=>this.flags.has(id)))this.flags.add(o.id);
+   if(Array.isArray(saved.observations))for(const id of saved.observations.slice(0,100))if(validStoryIds.has(id))this.observations.add(id);
    for(const id of saved.defeated)if(typeof id==='string'&&/^[a-z][a-z0-9-]{0,70}$/.test(id))this.defeated.add(id);
    if(!this.flags.has('warden'))this.defeated.delete('crossing-warden');
    const validCheckpoint=OBJECTIVES.find(o=>o.id===saved.checkpointId&&this.flags.has(o.id)&&['medicine','records'].includes(o.id));
@@ -43,8 +45,8 @@ export class TownJourney {
   if(!this.can(id))return{ok:false,message:'Another part of the circuit is still missing.'};
   if(o.kind==='boss')return{ok:false,message:'The Warden must be confronted before you can return.'};
   this.flags.add(id);
-  const pauseToRead=(o.opening&&!o.automatic)||(this.firstWalk&&['briefing','medicine'].includes(id));
-  return{ok:true,id,reward:this.firstWalk&&id==='medicine'?{}:o.reward,message:o.note,reading:pauseToRead?{title:o.title,text:id==='briefing'?'The Keeper sets an empty satchel on the desk. “Clinic first. Leave through the stone gate, follow Chapel Road around the south wall, then turn north onto Market Street. Follow it east to the avenue and the clinic entrance. Someone left a delivery out on Market Street. Look at it before you go in. Bring the supplies back here; we will talk about the school afterwards.”':o.note}:null};
+  const pauseToRead=id==='return'||(o.opening&&!o.automatic)||(this.firstWalk&&['briefing','medicine'].includes(id));
+  return{ok:true,id,reward:this.firstWalk&&id==='medicine'?{}:o.reward,message:o.note,reading:pauseToRead?{end:id==='return',title:id==='return'?'The Unfinished Circuit · Demo complete':o.title,text:id==='return'?o.note+'\n\nYou found '+this.observations.size+' of '+TOWN_STORIES.length+' town observations and connected '+discoveredConnections(this).length+' of 4 evidence threads. Your progress is saved. You can keep exploring and return to your notebook [J].':id==='briefing'?'The Keeper sets an empty satchel on the desk. “Clinic first. Leave through the stone gate, follow Chapel Road around the south wall, then turn north onto Market Street. Follow it east to the avenue and the clinic entrance. Someone left a delivery out on Market Street. Look at it before you go in. Bring the supplies back here; we will talk about the school afterwards.”':o.note}:null};
  }
  onDefeat(id){
   if(this.defeated.has(id))return null;this.defeated.add(id);
@@ -54,7 +56,7 @@ export class TownJourney {
   return null;
  }
  get complete(){return this.flags.has('return');}
- serialize(progress=null){return{version:1,firstWalkVersion:this.firstWalk?1:0,flags:[...this.flags],defeated:[...this.defeated],checkpointId:this.checkpointId??null,progress:progress??this.gameProgress};}
+ serialize(progress=null){return{version:1,firstWalkVersion:this.firstWalk?1:0,observations:[...this.observations],flags:[...this.flags],defeated:[...this.defeated],checkpointId:this.checkpointId??null,progress:progress??this.gameProgress};}
 }
 export function loadJourney(storage){
  let raw;

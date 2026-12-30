@@ -2,6 +2,7 @@ import {compileStreetLayout} from './street-layout.mjs';
 import {fringeStreetGround,alteredFringeGround} from './validation/fringe-street.mjs';
 export const CHAPTER_START={x:50,y:60};
 export const CHAPTER_AREAS=[
+ {minX:66,maxX:82,minY:44,maxY:54},
  {minX:44,maxX:98,minY:10,maxY:39},
  {minX:65,maxX:90,minY:39,maxY:44},
  {minX:90,maxX:98,minY:18,maxY:74},

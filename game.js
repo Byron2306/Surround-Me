@@ -1,3 +1,4 @@
+import {buildTownScenes,buildSceneGround,drawTownDetail} from './world-art/town-scenes.mjs';
 import {firstWalkSaveKey} from './world-art/first-walk.mjs';
 import {indexTownCollision} from './world-art/town-collision.mjs';
 import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=1';
@@ -2996,6 +2997,7 @@ let fringeCraftArt = {};
 const FRINGE_CRAFT_ART = suburbQuery.get('fringecraft') !== '0';
 let drawSuburbGround = null;
 
+let townScenes=null;
 let townCollision=null;
 const townGroundCover=new Set();
 function isBlockedAt(wx, wy) {
@@ -9329,6 +9331,11 @@ function render() {
             const pos=worldToScreen(box.x,box.y);renderables.push({type:'fringe_mailbox',y:pos.y,pos});
         }
     }
+    if(townScenes)for(const detail of townScenes.props){
+        const pos=worldToScreen(detail.x,detail.y),x=pos.x+cam.x,y=pos.y+cam.y;
+        if(x< -65||x>W/camera.zoom+65||y< -25||y>H/camera.zoom+100)continue;
+        renderables.push({type:'town_detail',data:detail,y:pos.y,pos});
+    }
     // Fence posts
     for (const f of world.fencePosts) {
         const pos = worldToScreen(f.x, f.y);
@@ -9430,6 +9437,7 @@ function render() {
         const sy = r.pos.y + cam.y;
         
         switch (r.type) {
+            case 'town_detail': drawTownDetail(ctx,sx,sy,r.data,townRuntime?.journey);break;
             case 'civic_sign': drawCivicSign(ctx, sx, sy, r.data, event); break;
             case 'fringe_lamp': if(fringeCraftArt.streetlamp)drawFringeLamp(ctx, fringeCraftArt.streetlamp, sx, sy, event); break;
             case 'structure': if (!(SUBURB_REVIEW && fringeArtKit.drawBuilding(ctx, sx, sy, r.data, event))) drawStructure(ctx, sx, sy, r.data); break;
@@ -15016,6 +15024,9 @@ async function init() {
     document.addEventListener('title-start', handleTitleStart);
     document.addEventListener('controls-dismiss', handleControlsDismiss);
     if (titleScreen) {
+        for(const id of ['fringe-playtest-link','civic-playtest-link','title-demo-buttons']){
+            const el=document.getElementById(id);if(el)el.style.display=suburbQuery.has('town-debug')?'':'none';
+        }
         const firstWalkLink=document.getElementById('first-walk-link');
         firstWalkLink?.addEventListener('click',event=>event.stopPropagation());
         const civicLink = document.getElementById('civic-playtest-link');
@@ -15093,8 +15104,9 @@ async function init() {
                     townPlan=prepareTownExpansion(world,structureBounds,buildTownPlan());
                     prepareHoldfastArt(world,structureBounds);
                     chapterPlan=prepareChapterWorld(world,structureBounds,buildChapterPlan());
-                    townCollision=indexTownCollision(world,structureBounds);
-                    civicGround=[...buildTownGround(townPlan),...buildChapterGround(chapterPlan),...civicGround].sort((a,b)=>(a.stage??0)-(b.stage??0));
+                    townScenes=buildTownScenes(townPlan,chapterPlan);
+                    townCollision=indexTownCollision(world,structureBounds,4,townScenes.solids);
+                    civicGround=[...buildTownGround(townPlan),...buildChapterGround(chapterPlan),...buildSceneGround(),...civicGround].sort((a,b)=>(a.stage??0)-(b.stage??0));
                     for(const chunk of civicGround)if(chunk.stage===0)for(const slab of chunk.slabs){
                         if(slab.x1-slab.x0===1&&slab.y1-slab.y0===1)townGroundCover.add(`${slab.x0},${slab.y0}`);
                     }
