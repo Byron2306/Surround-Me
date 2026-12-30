@@ -154,14 +154,18 @@ function paintTownBuilding(ctx,sx,sy,s,image,event) {
 // Neutral composites share across identical footprints; Greyline grading stays live.
 // A bounded LRU avoids retaining an unbounded set of texture-sized canvases.
 const buildingCache=new WeakMap();
+export function buildingCacheBounds(s){
+ const {contact}=buildingFaceTransforms(s.asset,s.w,s.d),roof=roofGeometryFor({...s,spriteContactY:contact.y});
+ const height=roof?Math.max(roof.wallHeight+Math.max(s.w,s.d)*16,...roof.slope.map(p=>-p.y),...(roof.gable??[]).map(p=>-p.y))+8:(s.w+s.d)*48+32;
+ return {left:Math.ceil(s.w*32+8),right:Math.ceil(s.d*32+8),top:Math.ceil(height),bottom:16};
+}
 export function drawTownBuilding(ctx,sx,sy,s,image,event) {
  if(!image)return;
  if(typeof document==='undefined'){paintTownBuilding(ctx,sx,sy,s,image,event);return;}
  let cache=buildingCache.get(image);if(!cache){cache=new Map();buildingCache.set(image,cache);}
  const key=`${s.asset}:${s.w}:${s.d}`;let entry=cache.get(key);
  if(!entry){
-  const left=Math.ceil(s.w*32+8),right=Math.ceil(s.d*32+8);
-  const top=Math.ceil((s.w+s.d)*64+32),bottom=16;
+  const {left,right,top,bottom}=buildingCacheBounds(s);
   const canvas=document.createElement('canvas');canvas.width=left+right;canvas.height=top+bottom;
   const c=canvas.getContext('2d');
   paintTownBuilding(c,left,top,s,image,{polarity:'neutral',intensity:0});

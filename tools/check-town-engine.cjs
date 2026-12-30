@@ -4,6 +4,7 @@ const {parseHTML}=require(process.env.TOWN_DOM_MODULE||'linkedom');
 const {createCanvas,loadImage,DOMMatrix}=require('@napi-rs/canvas');
 const {webcrypto}=require('node:crypto');
 const root=process.argv[2]||process.cwd();
+const artifactDir=process.env.TOWN_ARTIFACT_DIR||'/tmp';fs.mkdirSync(artifactDir,{recursive:true});
 const {window}=parseHTML(fs.readFileSync(root+'/index.html','utf8'));const {document}=window;
 const realTimeout=setTimeout,errors=[],raf=new Map();let rafId=0;let clock=performance.now();
 const imageSource=i=>i?._image??i?._nativeCanvas??i;
@@ -89,7 +90,7 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
   boss.takeDamage(1000000,80,95,'probe');if(!d.runtime.journey.flags.has('warden'))throw Error('Native boss death did not advance chapter');
   Object.assign(d.player,{x:50,y:60});d.interact();if(!d.runtime.journey.complete)throw Error('Return objective incomplete');if(d.runtime.reading){if(!document.getElementById('town-reading-title').textContent.includes('Demo complete'))throw Error('Demo ending missing');document.getElementById('town-reading').querySelector('button').click();}
   const points=d.progression.skillPoints;d.interact();if(points!==d.progression.skillPoints)throw Error('Duplicate return reward');
-  d.runtime.save();fs.writeFileSync('/tmp/surround-chapter-save.json',window.localStorage.getItem(saveKey));
+  d.runtime.save();fs.writeFileSync(path.join(artifactDir,'surround-chapter-save.json'),window.localStorage.getItem(saveKey));
   console.log('CHAPTER_COMPLETE',JSON.stringify({rank:d.progression.level,points,defeated:d.runtime.journey.defeated.size,patterns:[...patterns],checkpoint:d.runtime.journey.checkpointId}));
   // Exercise the actual game-loop death path outside the hub.
   Object.assign(d.player,{x:88,y:88,health:0,invulnTimer:0});await frames(3);
@@ -108,13 +109,20 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
     for(let attempt=0;attempt<2&&!d.runtime.journey.observations.has(story.id);attempt++){d.interact();if(d.runtime.reading){if(!document.getElementById('town-reading-text').textContent)throw Error('Empty story reading');document.getElementById('town-reading').querySelector('button').click();}}
     if(!d.runtime.journey.observations.has(story.id))throw Error('Story interaction missing: '+story.id);await frames();
    }
-   d.runtime.save();fs.writeFileSync('/tmp/surround-chapter-save.json',window.localStorage.getItem(saveKey));
+   d.runtime.save();fs.writeFileSync(path.join(artifactDir,'surround-chapter-save.json'),window.localStorage.getItem(saveKey));
   }
   if(d.runtime.journey.observations.size!==TOWN_STORIES.length||discoveredConnections(d.runtime.journey).length!==4)throw Error('Notebook or connections missing');
   console.log('TOWN_STORIES_PASS',d.runtime.journey.observations.size,'CONNECTIONS',discoveredConnections(d.runtime.journey).length);
  }
- const canvas=document.getElementById('game-canvas');fs.writeFileSync('/tmp/surround-chapter-engine.png',canvas._nativeCanvas.toBuffer('image/png'));
+ const canvas=document.getElementById('game-canvas');fs.writeFileSync(path.join(artifactDir,'surround-chapter-engine.png'),canvas._nativeCanvas.toBuffer('image/png'));
  if(process.env.TOWN_SEPARATE){if(local.get('surround-me:unfinished-circuit:v1')!=='Existing chapter sentinel')throw Error('Opening overwrote the existing chapter');console.log('SEPARATE_JOURNEY_SAVE_PASS');}
+ if(process.env.TOWN_RESTART_CHECK){
+  const main='surround-me:unfinished-circuit:v1',alt=main+':first-walk',before=local.get(alt),original=local.get(main);
+  window.confirm=()=>false;document.getElementById('new-demo-button').click();if(local.get(alt)!==before)throw Error('Cancelled restart changed the save');
+  window.confirm=()=>true;document.getElementById('new-demo-button').click();d.player.potions=0;d.runtime.save();
+  if(local.has(alt)||local.get(main)!==original)throw Error('Demo restart overwrote or resurrected a save');
+  console.log('DEMO_RESTART_ISOLATION_PASS');
+ }
  console.log('ENGINE_ERRORS',JSON.stringify(errors));if(errors.some(x=>!x.includes('asset')&&!x.includes('image')&&!x.includes('Audio')))throw Error('Unexpected engine error');
  console.log('ENGINE_SMOKE_PASS');
 })().catch(e=>{console.error(e.stack);process.exitCode=1;});

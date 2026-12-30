@@ -15027,6 +15027,13 @@ async function init() {
         for(const id of ['fringe-playtest-link','civic-playtest-link','title-demo-buttons']){
             const el=document.getElementById(id);if(el)el.style.display=suburbQuery.has('town-debug')?'':'none';
         }
+        document.getElementById('new-demo-button')?.addEventListener('click',event=>{
+            event.stopPropagation();
+            if(!window.confirm('Start a new demo journey? This replaces the demo save only. Your main chapter journey will be kept.'))return;
+            if(suburbQuery.get('first-walk')==='1'&&townRuntime)townRuntime.journey.preserveExisting=true;
+            localStorage.removeItem(firstWalkSaveKey('surround-me:unfinished-circuit:v1',true));
+            window.location.href='?district=town&first-walk=1';
+        });
         const firstWalkLink=document.getElementById('first-walk-link');
         firstWalkLink?.addEventListener('click',event=>event.stopPropagation());
         const civicLink = document.getElementById('civic-playtest-link');
@@ -15166,6 +15173,7 @@ async function init() {
             enemies:()=>enemies,createEnemy:(type,x,y)=>new Enemy(type,x,y),projectile:p=>particles.push(p),
             boss:actor=>{bossEntity=actor;bossSpawned=true;}});
         computeEquipBonuses();
+        const begin=document.getElementById('title-prompt');if(begin)begin.textContent=townRuntime.journey.flags.size?'Continue journey':'Begin journey';
         townHUD=mountTownJournal(townRuntime,document,open=>{townJournalOpen=open;if(open){input.keys={};input.mouse.down=input.mouse.rightDown=false;}input.clearFrame();},()=>gameState===GameState.HUB||gameState===GameState.EXPLORING);
         window.addEventListener('pagehide',()=>townRuntime.save());
         document.addEventListener('visibilitychange',()=>{if(document.hidden)townRuntime.save();});

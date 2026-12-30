@@ -3,7 +3,7 @@
 Use the title's **Play demo · The First Walk** link, or open
 http://127.0.0.1:8080/?district=town&first-walk=1 after serving this checkout.
 
-The first-walk link uses its own persistent save. Existing ordinary chapter saves keep their
+New demo asks before replacing the demo save; Continue demo resumes it. The main chapter slot is retained. The first-walk link uses its own persistent save. Existing ordinary chapter saves keep their
 progress and receive the town observations. No save is automatically erased.
 
 The journey begins at the Keeper's desk. Leave by the gate and follow Chapel Road to Market

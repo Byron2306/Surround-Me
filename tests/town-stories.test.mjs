@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {TownJourney} from '../world-art/town-journey.mjs';
 import {TOWN_STORIES,STORY_CONNECTIONS,examineStory,nearestStory,storyText,discoveredConnections} from '../world-art/town-stories.mjs';
-import {buildTownPlan} from '../world-art/town-expansion.mjs';
+import {buildTownPlan,buildingCacheBounds} from '../world-art/town-expansion.mjs';
 import {buildChapterPlan} from '../world-art/town-chapter.mjs';
 import {buildTownScenes,buildSceneGround} from '../world-art/town-scenes.mjs';
 import {structureBounds} from '../world-art/live-world-spatial.mjs';
@@ -46,4 +46,8 @@ test('observation points and every home approach have body clearance',()=>{
 test('parked vehicles are solid and demo completion remains a single reward',()=>{
  const scene=buildTownScenes(buildTownPlan(),buildChapterPlan()),idx=indexTownCollision({},structureBounds,4,scene.solids);for(const b of scene.solids)assert.ok(idx.blocked((b.minX+b.maxX)/2,(b.minY+b.maxY)/2));
  const j=new TownJourney({version:1,flags:['briefing','medicine','records','water','signal','warden'],defeated:[]});const r=j.interact('return');assert.equal(r.reading.end,true);assert.ok(r.reading.title.includes('Demo complete'));assert.equal(j.interact('return').reward,undefined);
+});
+
+test('building composites crop unused space while retaining roof contours',()=>{
+ for(const s of [...buildTownPlan().buildings,...buildChapterPlan().buildings]){const b=buildingCacheBounds(s);assert.ok(b.top<(s.w+s.d)*64+32);assert.ok(b.left>=s.w*32&&b.right>=s.d*32);assert.ok(b.top>60);}
 });
