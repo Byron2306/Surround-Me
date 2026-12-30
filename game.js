@@ -9437,7 +9437,7 @@ function render() {
         const sy = r.pos.y + cam.y;
         
         switch (r.type) {
-            case 'town_detail': drawTownDetail(ctx,sx,sy,r.data,townRuntime?.journey);break;
+            case 'town_detail': drawTownDetail(ctx,sx,sy,r.data,townRuntime?.journey,loadedImages.townStoryProps);break;
             case 'civic_sign': drawCivicSign(ctx, sx, sy, r.data, event); break;
             case 'fringe_lamp': if(fringeCraftArt.streetlamp)drawFringeLamp(ctx, fringeCraftArt.streetlamp, sx, sy, event); break;
             case 'structure': if (!(SUBURB_REVIEW && fringeArtKit.drawBuilding(ctx, sx, sy, r.data, event))) drawStructure(ctx, sx, sy, r.data); break;

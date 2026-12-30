@@ -4,6 +4,7 @@ import {compileStreetLayout} from './street-layout.mjs';
 import {fringeStreetGround, alteredFringeGround} from './validation/fringe-street.mjs';
 
 export const townAssetPaths = {
+    townStoryProps:'./assets/town/story-props-v1.webp',
     townHousePlaster:'./assets/town/house-plaster-v1.webp',
     townHouseBrick:'./assets/town/house-brick-v1.webp',
     townCornerShop:'./assets/town/corner-shop-v1.webp',

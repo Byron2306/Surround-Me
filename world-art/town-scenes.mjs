@@ -80,9 +80,11 @@ function paint(c,kind,variant){
  }
  c.fillStyle='rgba(25,33,26,.19)';for(let i=0;i<16;i++)c.fillRect((i*17%39)-20,-(i*13%29)-8,2,1);
 }
-export function drawTownDetail(ctx,x,y,p,journey){
- const v=p.after&&journey?.flags.has(p.after)?2:p.variant,key=p.kind+':'+v;
+export function drawTownDetail(ctx,x,y,p,journey,image=null){
+ const frames={bench:0,busstop:1,board:2,crates:3,pram:4,washing:5};
+ const art=image&&frames[p.kind]!==undefined;
+ const v=art?0:p.after&&journey?.flags.has(p.after)?2:p.variant,key=(art?'art:':'')+p.kind+':'+v;
  if(typeof document==='undefined'){ctx.save();ctx.translate(x,y);paint(ctx,p.kind,v);ctx.restore();return;}
- let sprite=cache.get(key);if(!sprite){sprite=document.createElement('canvas');sprite.width=116;sprite.height=110;const c=sprite.getContext('2d');c.translate(58,90);paint(c,p.kind,v);cache.set(key,sprite);if(cache.size>48)cache.delete(cache.keys().next().value);}
+ let sprite=cache.get(key);if(!sprite){sprite=document.createElement('canvas');sprite.width=116;sprite.height=110;const c=sprite.getContext('2d');c.translate(58,90);if(art){const n=frames[p.kind],size=({bench:48,busstop:78,board:54,crates:34,pram:38,washing:64})[p.kind];c.drawImage(image,(n%3)*512,Math.floor(n/3)*512,512,512,-size/2,-size*.95,size,size);}else paint(c,p.kind,v);cache.set(key,sprite);if(cache.size>48)cache.delete(cache.keys().next().value);}
  ctx.drawImage(sprite,x-58,y-90);
 }

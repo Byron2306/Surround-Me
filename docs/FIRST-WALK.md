@@ -28,7 +28,7 @@ The return guide follows the same collision-checked road in reverse. After death
 
 ## Verification and performance
 
-127 unit tests cover the new opening gates, legacy-save behavior, saved opening stages, one-local-threat budget, slower first encounter, reward timing, separate save keys, return guidance and existing map/gameplay rules.
+137 unit tests cover the new opening gates, legacy-save behavior, saved opening stages, one-local-threat budget, slower first encounter, reward timing, separate save keys, return guidance and existing map/gameplay rules.
 
 The actual-engine native Canvas smoke driver checks the full route against structures, props, trees, fences, wall segments and gate pillars with a five-point actor body. It opens a reading panel through E, verifies that simulation pauses, closes it, completes every opening beat and the later chapter, exercises all Warden patterns, checks death recovery, and reloads saved progression. Old chapter-save compatibility is also checked separately.
 

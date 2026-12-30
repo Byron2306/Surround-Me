@@ -1,6 +1,6 @@
 # Surround Me — The Unfinished Circuit demo
 
-Use the title's **Play demo · The First Walk** link, or open
+Use **New demo** or **Continue demo · The First Walk** on the title screen, or open
 http://127.0.0.1:8080/?district=town&first-walk=1 after serving this checkout.
 
 New demo asks before replacing the demo save; Continue demo resumes it. The main chapter slot is retained. The first-walk link uses its own persistent save. Existing ordinary chapter saves keep their
@@ -23,7 +23,7 @@ The Waterworks roster changes after the bypass is opened.
 
 Interiors, fully voiced dialogue, expanded ambient sound and a final browser balance pass
 remain future work. This is an exterior exploration/combat demo, not a finished game.
-The vehicle/scene silhouettes use cached original game geometry; the newly generated vehicle
+Vehicles and minor clutter use cached original game geometry; benches, shelters, notices, crates, prams and washing use a shared transparent art sheet. The newly generated vehicle
 atlas has not replaced them until its transparency/scale can be qualified.
 
 Run node --test tests/*.test.mjs for the unit suite.
@@ -31,3 +31,11 @@ The native Canvas driver tools/check-town-engine.cjs accepts TOWN_STORIES=1, TOW
 TOWN_SAVE_PATH, TOWN_BENCH=1, TOWN_BENCH_OPENING=1 and TOWN_BENCH_CITY=1.
 The driver scripts encounter clearing through normal damage hooks. It is not an autonomous
 player, browser/GPU FPS benchmark, audio check or human pacing playthrough.
+
+## Qualification
+
+137 unit tests pass. Native engine checks complete the opening and later chapter, all 25 investigations, four connections, all Warden patterns and death recovery. New, legacy and separate-slot reloads pass. Restart cancellation and main-save preservation are checked in the engine driver.
+
+The final six-scene native comparison measured mean scene-median cost of 56.25 ms before and 57.42 ms after (2.1% higher) while structures increased from 70 to 88 and 230 scene details were added. These timings include driver overhead and do not represent browser/GPU FPS. Shared-host variance is visible in the logs. Full results are in `evidence/town/demo/qualification.json`.
+
+The cloud browser could not reach the workspace local server, so browser layout, sound, emotional pacing and difficulty still need a human playtest.

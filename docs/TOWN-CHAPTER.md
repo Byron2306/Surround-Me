@@ -23,7 +23,7 @@ Threats nearby prevent a safe examination or rest. Objectives do not require cle
 
 ## Town and encounters
 
-The town now has 47 homes outside the Holdfast, including 17 infill houses added in the density pass. Seven street shops serve the suburb and market. East Birch Street joins the northern blocks to East Avenue, with 21 additional streetlights, mailboxes on the expansion homes and small garden strips. East Ash Street and East Avenue connect the clinic, school and workshop, memorial garden, Waterworks access and the old crossing. Existing Civic Loop landmarks remain.
+The town now has 65 homes outside the Holdfast, with 18 new terrace homes added in the exterior demo pass. Seven street shops serve the suburb and market. A waiting garden, bus stops, parked vehicles and household scenes support 25 optional notebook investigations. See DEMO.md for the playable build. East Birch Street joins the northern blocks to East Avenue, with 21 additional streetlights, mailboxes on the expansion homes and small garden strips. East Ash Street and East Avenue connect the clinic, school and workshop, memorial garden, Waterworks access and the old crossing. Existing Civic Loop landmarks remain.
 
 There are 27 unique encounter placements including the Warden. They are placed outside the safe hub and solid objects. Later groups enter as objectives are completed. Defeated encounter IDs are saved, so reloads do not farm the same encounter repeatedly.
 
@@ -39,7 +39,7 @@ Reload returns to the last rest point, not an arbitrary combat position. Uncolle
 
 ## Verification and limits
 
-127 Node tests pass. A native Canvas + lightweight DOM smoke driver loads the actual game modules and assets, presses E for the briefing, clears nearby encounters via the normal damage/death hooks, completes each objective, buys a skill upgrade, executes all three Warden patterns, checks death recovery, and reloads the saved chapter.
+137 Node tests pass. A native Canvas + lightweight DOM smoke driver loads the actual game modules and assets, presses E for the briefing, clears nearby encounters via the normal damage/death hooks, completes each objective, buys a skill upgrade, executes all three Warden patterns, checks death recovery, and reloads the saved chapter.
 
 The smoke driver is a controlled integration check, not an automated player or a difficulty/balance playthrough. External artwork and audio playback are disabled/stubbed in that driver. It does not validate browser layout, GPU behavior or audio. A real interactive browser playtest is still needed; the available Chromium could not launch in this environment.
 
@@ -47,7 +47,7 @@ Run the unit suite with `node --test tests/*.test.mjs`. The optional engine driv
 
 New landmark exteriors reuse the current candidate art family. This chapter does not add building interiors or confer canonical Phase A art approval.
 
-## Density and performance pass
+## Earlier density and performance pass (29 December)
 
 The renderer culls scenery before sorting/painting and shares cached facade/roof composites across matching building footprints. Greyline grading still applies to the composite. It also skips legacy terrain diamonds wholly covered by opaque authored ground. The town uses an exact static spatial index for structures, props, trees, fences and gate pillars, built after map authoring. Rebuild that index if future features mutate physical town geometry. All enemies continue receiving simulation updates, regardless of draw culling.
 

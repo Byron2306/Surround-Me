@@ -1,0 +1,18 @@
+{
+  "kind": "original-generated-game-prop-atlas",
+  "width": 1536,
+  "height": 1024,
+  "columns": 3,
+  "rows": 2,
+  "cell": 512,
+  "frames": [
+    "bench",
+    "busstop",
+    "board",
+    "crates",
+    "pram",
+    "washing"
+  ],
+  "sha256": "529bf5719021e2dc3689b8b75d1ef29608291298d08ef287d6f9d23fa890c3a0",
+  "rendering": "Individual frames are resampled into bounded shared sprite caches; no per-frame full-sheet filtering."
+}

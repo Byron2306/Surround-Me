@@ -6,7 +6,7 @@ Implemented first playable pass: gate-to-clinic-to-Holdfast opening, quiet encou
 
 ## Phase 2 — The town tells a story
 
-Give streets distinct histories and physical evidence: interrupted routines, notices, barricades and short inspectable descriptions. Build on the delivery mystery without answering it immediately. Keep the scene legible and reuse static batches/caches.
+Implemented the exterior demo pass: 65 homes, seven street shops, a waiting garden, bus stops, 15 parked vehicles and 230 street/yard details. Twenty-five optional investigations persist in a notebook and form four evidence connections. World observations respond to restored Waterworks progress. A clear New demo/Continue entry and a Warden-to-Keeper completion screen frame the playable chapter. Native-engine and unit checks pass; human browser pacing and difficulty feedback remain pending.
 
 ## Phase 3 — Interiors and exploration loops
 
