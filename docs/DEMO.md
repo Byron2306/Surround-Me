@@ -1,3 +1,5 @@
+Current clinic layouts, puzzles and secret: [CLINIC.md](CLINIC.md).
+
 # Surround Me — The Unfinished Circuit demo
 
 Use **New demo** or **Continue demo · The First Walk** on the title screen, or open

@@ -1,4 +1,4 @@
-The current architecture update is documented in [WALL-POLISH.md](WALL-POLISH.md); the sections below record the first interior pass.
+The bespoke clinic update is documented in [CLINIC.md](CLINIC.md). The shared architecture update is in [WALL-POLISH.md](WALL-POLISH.md); the sections below record the first interior pass.
 
 # Buildings with a way inside
 

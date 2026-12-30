@@ -117,8 +117,22 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
   for(let n=0;n<8;n++){
    const f=d.interior.floorData;
    if(process.env.TOWN_INTERIORS){for(const room of f.rooms){Object.assign(d.interior.active.pos,{x:room.x+4,y:room.y+3});await frames();}if(d.interior.floorCacheSize>2||d.interior.shellStats.bytes>64*1024*1024)throw Error('Interior shell cache budget exceeded');}
+   if(name==='clinic'){
+    // Exercise actual interlocks and both wrong/right responses, without changing saved flags directly.
+    if(f.stairsUp&&!d.interior.active.stages.includes(f.station.id)){Object.assign(d.interior.active.pos,f.stairsUp);d.interior.interact();if(d.interior.active.floor!==f.n)throw Error('Clinic stair lock bypassed');[...panel.querySelectorAll('button')].find(b=>b.textContent.includes('Put away')).click();}
+    if(f.station){Object.assign(d.interior.active.pos,f.station);d.interior.interact();let opts=[...panel.querySelectorAll('button')].filter(b=>!['Set the entries','Put away [Escape]'].includes(b.textContent));opts[0].click();if(d.interior.active.stages.includes(f.station.id))throw Error('Wrong clinic answer accepted');opts[1].click();if(!d.interior.active.stages.includes(f.station.id))throw Error('Clinic puzzle did not persist');[...panel.querySelectorAll('button')].find(b=>b.textContent.includes('Put away')).click();}
+    Object.assign(d.interior.active.pos,{x:8,y:12});await frames(4);
+    const moving=[];for(let step=0;step<24;step++){const t=performance.now();d.interior.update(.08,{keys:{d:true,s:true},mouse:{}});await frames();moving.push(performance.now()-t);}if(d.interior.active.pos.x<13)throw Error('Clinic moving sample did not traverse the corridor');moving.sort((a,b)=>a-b);console.log('CLINIC_MOVING_BENCH',JSON.stringify({floor:f.n,medianMs:+moving[12].toFixed(2),p95Ms:+moving[22].toFixed(2),maxMs:+moving.at(-1).toFixed(2),shell:d.interior.shellStats}));
+    Object.assign(d.interior.active.pos,{x:15,y:12});await frames(2);fs.writeFileSync(artifactDir+'/clinic-floor-'+f.n+'.webp',document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));
+   }
    for(const clue of f.clues){Object.assign(d.interior.active.pos,clue);d.interior.interact();[...panel.querySelectorAll('button')].find(b=>b.textContent.includes('Put away')).click();}
    if(f.stairsUp){Object.assign(d.interior.active.pos,f.stairsUp);d.interior.interact();if(process.env.TOWN_INTERIORS)await frames(2);}else break;
+  }
+  if(name==='clinic'){
+   for(let i=0;i<2;i++){Object.assign(d.interior.active.pos,d.interior.floorData.stairsDown);d.interior.interact();}
+   Object.assign(d.interior.active.pos,d.interior.floorData.secret);d.interior.interact();if(!d.interior.active.secrets.includes('carbon'))throw Error('Clinic secret missing');[...panel.querySelectorAll('button')].find(b=>b.textContent.includes('Put away')).click();
+   d.interior.leave();d.interior.enter('clinic');if(d.interior.active.stages.length!==2||d.interior.active.secrets.length!==1)throw Error('Clinic reentry lost progress');
+   for(let i=0;i<2;i++){Object.assign(d.interior.active.pos,d.interior.floorData.stairsUp);d.interior.interact();}
   }
   const f=d.interior.floorData;Object.assign(d.interior.active.pos,f.cabinet);d.interior.interact();
   const buttons=[...panel.querySelectorAll('button')],entries=buttons.filter(b=>!['Set the entries','Put away [Escape]'].includes(b.textContent)),submit=buttons.find(b=>b.textContent==='Set the entries');
@@ -151,7 +165,7 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
   Object.assign(d.player,{x:88,y:88,health:0,invulnTimer:0});await frames(3);
   if(Math.hypot(d.player.x-d.runtime.journey.checkpoint.x,d.player.y-d.runtime.journey.checkpoint.y)>.1)throw Error('Death did not restore field checkpoint');
   console.log('DEATH_RECOVERY_PASS');
- }else{if(!d.runtime.journey.complete||d.runtime.journey.checkpointId!=='records'||d.progression.skillUpgrades.snare.level!==1)throw Error('Reload lost journey, checkpoint or purchased skill');if(process.env.TOWN_EXPECT_INTERIORS)for(const id of ['clinic','school','police','firehouse','cbd'])if(!d.runtime.journey.interiors[id]?.complete||d.runtime.journey.interiors[id].clues.length!==3)throw Error('Reload lost interior: '+id);console.log('ENGINE_RELOAD_PASS');}
+ }else{if(!d.runtime.journey.complete||d.runtime.journey.checkpointId!=='records'||d.progression.skillUpgrades.snare.level!==1)throw Error('Reload lost journey, checkpoint or purchased skill');if(process.env.TOWN_EXPECT_INTERIORS)for(const id of ['clinic','school','police','firehouse','cbd'])if(!d.runtime.journey.interiors[id]?.complete||d.runtime.journey.interiors[id].clues.length!==3)throw Error('Reload lost interior: '+id);if(process.env.TOWN_EXPECT_CLINIC){const clinic=d.runtime.journey.interiors.clinic;if(clinic.stages?.length!==2||!clinic.secrets?.includes('carbon'))throw Error('Reload lost clinic mechanisms or secret');}console.log('ENGINE_RELOAD_PASS');}
  await frames(3);
 
  if(process.env.TOWN_INTERIORS){for(const id of ['police','firehouse','cbd']){d.interior.enter(id);await completeInterior();}console.log('ALL_INTERIORS_PASS');}

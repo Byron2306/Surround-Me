@@ -18,5 +18,5 @@ test('only foreground walls around the occupied room lower; distant rooms stay c
  const f=interiorFloor(INTERIORS.clinic,0),runs=interiorWallRuns(f),p={x:5,y:5};
  assert.ok(runs.some(r=>r.side==='south'&&wallCutaway(r,p,f.rooms)));
  for(const r of runs.filter(r=>['north','west'].includes(r.side)))assert.equal(wallCutaway(r,p,f.rooms),false);
- const far=runs.find(r=>r.side==='south'&&r.owners.includes(5));assert.ok(far);assert.equal(wallCutaway(far,p,f.rooms),false);
+ const far=runs.find(r=>r.side==='south'&&r.owners.includes(f.rooms.length-1));assert.ok(far);assert.equal(wallCutaway(far,p,f.rooms),false);
 });

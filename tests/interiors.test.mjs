@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {INTERIORS,ROOMS,interiorFloor,interiorClear,puzzleSolved,sanitizeInteriors} from '../world-art/interior-model.mjs';
+import {INTERIORS,interiorFloor,interiorClear,puzzleSolved,sanitizeInteriors} from '../world-art/interior-model.mjs';
 import {TownJourney} from '../world-art/town-journey.mjs';
 import {URBAN_BUILDINGS,prepareUrbanDistrict,buildUrbanGround} from '../world-art/urban-district.mjs';
 import {buildChapterPlan} from '../world-art/town-chapter.mjs';
@@ -11,7 +11,7 @@ import {existsSync} from 'node:fs';
 test('every interior floor connects all rooms, clues, stairs and cabinet through traversable doors',()=>{
  for(const c of Object.values(INTERIORS))for(let n=0;n<c.floors;n++){
   const f=interiorFloor(c,n),queue=[[3,12]],seen=new Set(['3,12']);for(let i=0;i<queue.length;i++){const [x,y]=queue[i];for(const [dx,dy]of [[0,1],[0,-1],[1,0],[-1,0]]){const a=x+dx,b=y+dy,key=a+','+b;if(!seen.has(key)&&interiorClear(f,a+.5,b+.5)){seen.add(key);queue.push([a,b]);}}}
-  for(const p of [...ROOMS.map(r=>({x:r.x+3,y:r.y+3})),...f.clues,f.stairsUp,f.stairsDown,f.exit,f.cabinet].filter(Boolean))assert.ok(seen.has(Math.floor(p.x)+','+Math.floor(p.y)),`${c.id} floor ${n} ${p.x},${p.y}`);
+  for(const p of [...f.rooms.map(r=>({x:r.x+3,y:r.y+3})),...f.clues,f.station,f.secret,f.stairsUp,f.stairsDown,f.exit,f.cabinet].filter(Boolean))assert.ok(seen.has(Math.floor(p.x)+','+Math.floor(p.y)),`${c.id} floor ${n} ${p.x},${p.y}`);
   assert.equal(interiorClear(f,0,0),false);assert.equal(interiorClear(f,-1,12),false);
  }
 });

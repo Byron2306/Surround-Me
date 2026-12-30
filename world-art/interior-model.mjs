@@ -1,3 +1,4 @@
+import {clinicFloor,clinicState} from './clinic-model.mjs';
 const def=(id,title,floors,entrance,props,words,riddle,reward=null)=>({id,title,floors,entrance,props,words,riddle,reward});
 export const INTERIORS=Object.freeze({
  clinic:def('clinic','Eastbank Clinic',3,{x:86.25,y:50},[0,1,2,3,10,11],['DAWN','ROUND','REST'],'The ward wakes with dawn. The round follows waking. Rest comes after the last round. Arrange the cards as the ward once lived.','medicine'),
@@ -19,6 +20,7 @@ export const ROOM_TEXT={
  cbd:['The invoice charges the clinic for a delivery made to this office.','A staff list has a blank line between every name. The blanks have been promoted.','The meeting minutes approve a return route before approving the building.','All folders are addressed to the floor below. The ground floor uses the same address.','The lift inspection says the missing floor passed inspection.','Dispatch asked for a collector, not a courier. Your slip uses both words.'],
 };
 export function interiorFloor(config,n){
+ if(config.id==='clinic')return clinicFloor(n);
  const cells=new Uint8Array(32*25);const carve=(x,y,w,h)=>{for(let a=x;a<x+w;a++)for(let b=y;b<y+h;b++)cells[b*32+a]=1;};carve(1,10,30,4);
  for(const r of ROOMS){carve(r.x,r.y,r.w,r.h);carve(r.door.x,r.door.y,2,1);}
  const clue=n===0?{x:5,y:5,index:0}:n===1?{x:25,y:5,index:1}:null;
@@ -31,4 +33,4 @@ export function interiorFloor(config,n){
 }
 export function interiorClear(floor,x,y){return [[0,0],[.2,0],[-.2,0],[0,.2],[0,-.2]].every(([dx,dy])=>{const a=Math.floor(x+dx),b=Math.floor(y+dy);return a>=0&&a<32&&b>=0&&b<25&&floor.cells[b*32+a]===1&&!floor.furniture?.some(p=>Math.abs(x+dx-p.x)<.65&&Math.abs(y+dy-p.y)<.65);});}
 export function puzzleSolved(order){return Array.isArray(order)&&order.length===3&&order.every((x,i)=>x===i);}
-export function sanitizeInteriors(saved){const out={};for(const [id,c]of Object.entries(INTERIORS)){const v=saved?.[id];if(!v||typeof v!=='object')continue;out[id]={clues:[...new Set(Array.isArray(v.clues)?v.clues.filter(i=>Number.isInteger(i)&&i>=0&&i<3):[])],complete:v.complete===true,floor:Number.isInteger(v.floor)?Math.max(0,Math.min(c.floors-1,v.floor)):0};}return out;}
+export function sanitizeInteriors(saved){const out={};for(const [id,c]of Object.entries(INTERIORS)){const v=saved?.[id];if(!v||typeof v!=='object')continue;out[id]={clues:[...new Set(Array.isArray(v.clues)?v.clues.filter(i=>Number.isInteger(i)&&i>=0&&i<3):[])],complete:v.complete===true,...(id==='clinic'&&(v.stages||v.secrets)?clinicState(v):{}),floor:Number.isInteger(v.floor)?Math.max(0,Math.min(c.floors-1,v.floor)):0};}return out;}

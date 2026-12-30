@@ -1,0 +1,43 @@
+(node:6) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ENGINE_START {"structures":109,"enemies":11,"chapterFlags":[],"player":{"x":50,"y":60}}
+INTERIOR_ENTRANCES_PASS
+FIRST_WALK_FULL_WORLD_ROUTE_PASS
+PRESENTATION_PASS 54 LOCAL_ASSETS 5_NPC_EXCHANGES SABLE_TRADE
+BRIEFING_REWARD 10 ENCOUNTERS 11
+OBJECTIVE_PASS holdfast-gate
+OBJECTIVE_PASS chapel-road
+OBJECTIVE_PASS market-turn
+OBJECTIVE_PASS delivery-bag
+OBJECTIVE_PASS clinic-threshold
+INTERIOR_BENCH {"name":"clinic","medianMs":56.63,"p95Ms":60.7,"maxMs":63.29,"floorCache":1,"shell":{"floors":1,"wallBitmaps":41,"propSprites":9,"bytes":16006640}}
+INTERIOR_CONTROLS_PASS clinic
+CLINIC_MOVING_BENCH {"floor":0,"medianMs":58.8,"p95Ms":61.79,"maxMs":62.19,"shell":{"floors":1,"wallBitmaps":61,"propSprites":9,"bytes":19774960}}
+CLINIC_MOVING_BENCH {"floor":1,"medianMs":18.83,"p95Ms":23.67,"maxMs":31.89,"shell":{"floors":2,"wallBitmaps":145,"propSprites":11,"bytes":38432880}}
+CLINIC_MOVING_BENCH {"floor":2,"medianMs":17.95,"p95Ms":19.53,"maxMs":19.67,"shell":{"floors":2,"wallBitmaps":133,"propSprites":12,"bytes":38828368}}
+INTERIOR_PASS clinic
+OBJECTIVE_PASS medicine
+OBJECTIVE_PASS first-return
+INTERIOR_BENCH {"name":"school","medianMs":16.3,"p95Ms":18.41,"maxMs":19.4,"floorCache":2,"shell":{"floors":2,"wallBitmaps":100,"propSprites":14,"bytes":35533312}}
+INTERIOR_CONTROLS_PASS school
+INTERIOR_PASS school
+OBJECTIVE_PASS records
+OBJECTIVE_PASS water
+OBJECTIVE_PASS signal
+CHAPTER_COMPLETE {"rank":5,"points":7,"defeated":15,"patterns":["slam","charge","void"],"checkpoint":"records"}
+DEATH_RECOVERY_PASS
+INTERIOR_BENCH {"name":"police","medianMs":15.75,"p95Ms":16.86,"maxMs":17.21,"floorCache":2,"shell":{"floors":2,"wallBitmaps":119,"propSprites":16,"bytes":34223408}}
+INTERIOR_CONTROLS_PASS police
+INTERIOR_PASS police
+INTERIOR_BENCH {"name":"firehouse","medianMs":16.09,"p95Ms":16.78,"maxMs":19.6,"floorCache":2,"shell":{"floors":2,"wallBitmaps":119,"propSprites":17,"bytes":34273584}}
+INTERIOR_CONTROLS_PASS firehouse
+INTERIOR_PASS firehouse
+INTERIOR_BENCH {"name":"cbd","medianMs":16.99,"p95Ms":22.41,"maxMs":26.34,"floorCache":2,"shell":{"floors":2,"wallBitmaps":119,"propSprites":17,"bytes":34273584}}
+INTERIOR_CONTROLS_PASS cbd
+INTERIOR_PASS cbd
+ALL_INTERIORS_PASS
+TOWN_STORIES_PASS 25 CONNECTIONS 4
+SEPARATE_JOURNEY_SAVE_PASS
+DEMO_RESTART_ISOLATION_PASS
+ENGINE_ERRORS []
+ENGINE_SMOKE_PASS
