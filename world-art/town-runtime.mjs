@@ -3,9 +3,9 @@ import {openingActive,openingEncounterAllows,openingTactics,drawFirstWalkProps,r
 import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs';
 import {TOWN_ENCOUNTERS,findTownSpawn,attachTownEncounter,stepTownEnemy,advanceTownHazards,hubSafe,lineClear} from './town-encounters.mjs';
 export function createTownRuntime(ctx){
- const staticCollision=new Map();
- const cachedBlocked=(x,y)=>{const key=`${x},${y}`;if(staticCollision.has(key))return staticCollision.get(key);
-  const value=ctx.blocked(x,y);if(staticCollision.size>40000)staticCollision.clear();staticCollision.set(key,value);return value;};
+ // The world already uses exact spatial buckets. Retaining arbitrary floating
+ // coordinates duplicates that index and creates large short-lived string maps.
+ const blockedAt=(x,y)=>ctx.blocked(x,y);
  const journey=loadJourney(ctx.storage);restoreProgress(journey.gameProgress,ctx.progression,ctx.economy,ctx.inventory,ctx.player);
  const runtime={journey,hazards:[],snapshot:null,journalOpen:false,notice:journey.warning||'Read the Keeper’s field note at the Holdfast gate. E examines; J opens your journal.',noticeTime:10,
   saveTimer:0,syncTimer:0,restTimer:0,lastSave:null,reading:null,onRead:null,returnRouteIndex:null,
@@ -41,14 +41,14 @@ export function createTownRuntime(ctx){
    if(this.saveTimer<=0){this.saveTimer=6;this.save();}
   },
   enemyStep(e,dt){
-   stepTownEnemy(e,dt,{allies:ctx.enemies(),snapshot:openingTactics(journey,e,this.snapshot??{...ctx.player,g:ctx.greyline.g??0,rank:ctx.progression.level}),blocked:cachedBlocked,
+   stepTownEnemy(e,dt,{allies:ctx.enemies(),snapshot:openingTactics(journey,e,this.snapshot??{...ctx.player,g:ctx.greyline.g??0,rank:ctx.progression.level}),blocked:blockedAt,
     damage:n=>{if(!hubSafe(ctx.player))ctx.player.takeDamage(n);},direction:ctx.direction,
     hazard:h=>{if(!hubSafe(h)&&!ctx.blocked(h.x,h.y))this.hazards.push(h);},
     projectile:(from,to,damage,speed)=>{const d=Math.hypot(to.x-from.x,to.y-from.y)||1;
      ctx.projectile({type:'watchful_bolt',townShot:true,x:from.x,y:from.y,vx:(to.x-from.x)/d*speed,vy:(to.y-from.y)/d*speed,damage,timer:3,size:3,hitRadius:.5});}});
   },
   onKill(e){const result=journey.onDefeat(e.encounterId);if(result)this.reward(result);else this.save();},
-  nearest(){return nearestStation(journey,ctx.player)??nearestStory(journey,ctx.player,1.8,(a,b)=>lineClear(a,b,cachedBlocked));},
+  nearest(){return nearestStation(journey,ctx.player)??nearestStory(journey,ctx.player,1.8,(a,b)=>lineClear(a,b,blockedAt));},
   interact(){
    const station=this.nearest();if(!station)return false;
    const danger=ctx.enemies().some(e=>!e.dead&&Math.hypot(e.x-ctx.player.x,e.y-ctx.player.y)<7);

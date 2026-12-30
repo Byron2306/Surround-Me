@@ -9,7 +9,7 @@ export function buildTownScenes(town,chapter){
  for(const [i,s]of [...town.homes,...chapter.homes].entries()){
   add(i%3?'bin':'crates',s.x-s.w+.35,s.y+.7,i%3);
   add(i%4?'planter':'chair',s.x-.3,s.y+.75,i%3);
-  if(i%5===0)add('washing',s.x-s.w*.45,s.y-3.45,i%3);
+  if(i%5===0)add('washing',s.x-s.w*.45,s.y-s.d-.45,i%3);
  }
  for(const [i,s]of [...town.shops,...chapter.shops].entries()){
   add('crates',s.x-s.w+.35,s.y+.65,i%3);add('barrier',s.x-.3,s.y+.65,i%3);add('board',s.x+.5,s.y-1,i%3);

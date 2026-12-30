@@ -30,14 +30,14 @@ const saveKey='surround-me:unfinished-circuit:v1'+(process.env.TOWN_SEPARATE?':f
 const requestAnimationFrame=f=>{raf.set(++rafId,f);return rafId;};
 const fetchLocal=async input=>{let p=String(input);if(/^https?:/.test(p))return new Response('',{status:404});if(p.startsWith('file:'))p=new URL(p).pathname;if(!path.isAbsolute(p))p=path.join(root,p.split('?')[0]);try{return new Response(fs.readFileSync(p));}catch{return new Response('',{status:404});}};
 const logger={log(){},info(){},warn(){},error(...a){errors.push(a.map(String).join(' '));}};
-let benchSeed=2306;const engineMath=Object.create(Math);if(process.env.TOWN_BENCH)engineMath.random=()=>{benchSeed=(Math.imul(benchSeed,1664525)+1013904223)>>>0;return benchSeed/4294967296;};
+let benchSeed=2306;const engineMath=Object.create(Math);if(process.env.TOWN_BENCH||process.env.TOWN_TRAVERSE)engineMath.random=()=>{benchSeed=(Math.imul(benchSeed,1664525)+1013904223)>>>0;return benchSeed/4294967296;};
 const context=vm.createContext({window,document,console:logger,Image:TestImage,DOMMatrix,URL,URLSearchParams,Blob,Response,crypto:webcrypto,performance,Math:engineMath,Date,JSON,Float32Array,Uint8Array,Uint32Array,Uint8ClampedArray,ArrayBuffer,Map,Set,Promise,location:window.location,localStorage:window.localStorage,
  requestAnimationFrame,cancelAnimationFrame:id=>raf.delete(id),setTimeout:(f,t,...a)=>{const h=realTimeout(f,t,...a);h.unref();return h;},clearTimeout,
  fetch:fetchLocal,createImageBitmap:async blob=>loadImage(Buffer.from(await blob.arrayBuffer())),getComputedStyle:()=>({fontSize:'28px'}),CustomEvent:window.CustomEvent,Event:window.Event,
  Audio:class{play(){return Promise.resolve();}pause(){}addEventListener(){}removeEventListener(){}load(){}}});
 Object.assign(window,{requestAnimationFrame,cancelAnimationFrame:id=>raf.delete(id),fetch:fetchLocal});
 const modules=new Map();
-function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modules.get(file);const promise=(async()=>{const m=new vm.SourceTextModule(fs.readFileSync(file,'utf8'),{context,identifier:file,initializeImportMeta:meta=>{meta.url='file://'+file;},importModuleDynamically:async(spec,from)=>{const d=await moduleAt(path.resolve(path.dirname(from.identifier),spec.split('?')[0]));if(d.status==='linked')await d.evaluate();return d;}});await m.link((spec,from)=>moduleAt(path.resolve(path.dirname(from.identifier),spec.split('?')[0])));return m;})();modules.set(file,promise);return promise;}
+function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modules.get(file);const promise=(async()=>{const m=new vm.SourceTextModule((process.env.TOWN_TRAVERSE&&file.endsWith('/validation/fringe-street.mjs')?fs.readFileSync(file,'utf8').replace('function bakeGround(slabs,project,images) {','function bakeGround(slabs,project,images) { window.__traverseBakes=(window.__traverseBakes??0)+1;'):fs.readFileSync(file,'utf8')),{context,identifier:file,initializeImportMeta:meta=>{meta.url='file://'+file;},importModuleDynamically:async(spec,from)=>{const d=await moduleAt(path.resolve(path.dirname(from.identifier),spec.split('?')[0]));if(d.status==='linked')await d.evaluate();return d;}});await m.link((spec,from)=>moduleAt(path.resolve(path.dirname(from.identifier),spec.split('?')[0])));return m;})();modules.set(file,promise);return promise;}
 (async()=>{
  const game=await moduleAt(root+'/game.js');await game.evaluate();
  for(let i=0;i<400&&!window.__townDebug;i++)await new Promise(r=>realTimeout(r,25));
@@ -57,10 +57,21 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  document.dispatchEvent(new window.CustomEvent('title-start'));document.dispatchEvent(new window.CustomEvent('controls-dismiss'));
  clock=performance.now();
  async function frames(count=1){for(let n=0;n<count;n++){clock+=16;const callbacks=[...raf.values()];raf.clear();for(const f of callbacks)f(clock);document.getElementById('game-canvas')._nativeCanvas?.getContext('2d').getImageData(0,0,1,1);await new Promise(r=>realTimeout(r,1));}}
+ if(process.env.TOWN_TRAVERSE){
+  for(const id of ['briefing','holdfast-gate','chapel-road','market-turn','delivery-bag','clinic-threshold','medicine','first-return'])d.runtime.journey.flags.add(id);d.runtime.sync(true);
+  const route=[[50,60],[39,61],[41,63],[44,67],[50,67],[58,67],[64,67],[72,67],[72,71],[66,71],[60,71],[54,71],[48,71],[44,71],[38,71],[30,71],[20,71],[14,76],[14,83],[24,83],[34,83],[44,83],[54,83],[54,76],[54,71]];
+  await frames(12);
+  const initial=window.__traverseBakes??0,samples=[],legs=[],slowFrames=[];let previous=route[0];
+  for(const target of route.slice(1)){const n=Math.max(1,Math.ceil(Math.hypot(target[0]-previous[0],target[1]-previous[1])/.8)),times=[];
+   for(let i=1;i<=n;i++){Object.assign(d.player,{x:previous[0]+(target[0]-previous[0])*i/n,y:previous[1]+(target[1]-previous[1])*i/n,invulnTimer:999});const t=performance.now();await frames();const elapsed=performance.now()-t;times.push(elapsed);if(elapsed>130){const stages={};let last=t;for(const [k,v]of Object.entries(window.__townFrameCosts??{})){stages[k]=+(v-last).toFixed(2);last=v;}slowFrames.push({x:d.player.x,y:d.player.y,elapsed:+elapsed.toFixed(2),stages});}}
+   legs.push({to:target,maxMs:+Math.max(...times).toFixed(2),firstFrameMs:+times[0].toFixed(2)});samples.push(...times);previous=target;
+  }
+  samples.sort((a,b)=>a-b);console.log('TOWN_TRAVERSE',JSON.stringify({frames:samples.length,medianMs:+samples[Math.floor(samples.length*.5)].toFixed(2),p95Ms:+samples[Math.floor(samples.length*.95)].toFixed(2),maxMs:+samples.at(-1).toFixed(2),coldGroundBakes:(window.__traverseBakes??0)-initial,preparedGroundBytes:d.groundStats?.bytes,legs,slowFrames}));process.exit(0);
+ }
  if(process.env.TOWN_BENCH){
   if(process.env.TOWN_BENCH_OPENING){for(const id of ['briefing','holdfast-gate','chapel-road','market-turn','delivery-bag','clinic-threshold'])d.runtime.journey.flags.add(id);d.runtime.sync(true);}
   const samples=[];
-  for(const [x,y]of (process.env.TOWN_BENCH_CITY?[[50,60],[23,36],[72,20],[80,36],[74,49],[74,61]]:[[50,60],[72,20],[80,36],[74,61]])){
+  for(const [x,y]of (process.env.TOWN_BENCH_BLOCKS?[[44,71],[62,71],[68,67],[31,83]]:process.env.TOWN_BENCH_CITY?[[50,60],[23,36],[72,20],[80,36],[74,49],[74,61]]:[[50,60],[72,20],[80,36],[74,61]])){
    Object.assign(d.player,{x,y,invulnTimer:999});await frames(12);
    const costs={};const times=[];for(let i=0;i<30;i++){const t=performance.now();await frames();times.push(performance.now()-t);let last;for(const [k,v]of Object.entries(window.__townFrameCosts||{})){if(last!==undefined)costs[k]=(costs[k]||0)+(v-last)/30;last=v;}}
    if(process.env.TOWN_BENCH_IMAGES){fs.mkdirSync(process.env.TOWN_BENCH_IMAGES,{recursive:true});fs.writeFileSync(`${process.env.TOWN_BENCH_IMAGES}/scene-${x}-${y}.webp`,document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));}

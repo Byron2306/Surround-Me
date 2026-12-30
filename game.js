@@ -1,3 +1,5 @@
+import {buildCityPlan,prepareCityBlocks,buildCityGround,inCityArea} from './world-art/city-blocks.mjs';
+import {warmGroundChunks,prepareFringeGround,groundCacheStats} from './world-art/validation/fringe-street.mjs';
 import {buildTownScenes,buildSceneGround,drawTownDetail} from './world-art/town-scenes.mjs';
 import {firstWalkSaveKey} from './world-art/first-walk.mjs';
 import {indexTownCollision} from './world-art/town-collision.mjs';
@@ -2998,6 +3000,8 @@ const FRINGE_CRAFT_ART = suburbQuery.get('fringecraft') !== '0';
 let drawSuburbGround = null;
 
 let townScenes=null;
+let cityPlan=null;
+let townPreparing=TOWN_REVIEW;
 let townCollision=null;
 const townGroundCover=new Set();
 function isBlockedAt(wx, wy) {
@@ -9321,12 +9325,12 @@ function render() {
         renderables.push({ type: 'fringe_lamp', y: pos.y, pos });
     }
 
-    if (civicGround) for (const sign of [...civicSigns.filter(sign=>!TOWN_REVIEW || !['HOSPITAL RD','SCHOOL RD','MEMORIAL RD','BRIDGE RD'].includes(sign.text)), ...(townPlan?.signs ?? []), ...(chapterPlan?.signs ?? [])]) {
+    if (civicGround) for (const sign of [...civicSigns.filter(sign=>!TOWN_REVIEW || !['HOSPITAL RD','SCHOOL RD','MEMORIAL RD','BRIDGE RD'].includes(sign.text)), ...(townPlan?.signs ?? []), ...(chapterPlan?.signs ?? []),...(cityPlan?.signs??[])]) {
         const pos=worldToScreen(sign.x,sign.y);
         renderables.push({type:'civic_sign',data:sign,y:pos.y,pos});
     }
     if(chapterPlan){
-        for(const lamp of chapterPlan.lamps){const pos=worldToScreen(lamp.x,lamp.y);renderables.push({type:'fringe_lamp',y:pos.y,pos});}
+        for(const lamp of [...chapterPlan.lamps,...(cityPlan?.lamps??[])]){const pos=worldToScreen(lamp.x,lamp.y);renderables.push({type:'fringe_lamp',y:pos.y,pos});}
         for(const box of [...townPlan.homes.map(s=>({x:s.x+.45,y:s.y+.65})),...chapterPlan.mailboxes]){
             const pos=worldToScreen(box.x,box.y);renderables.push({type:'fringe_mailbox',y:pos.y,pos});
         }
@@ -14876,6 +14880,7 @@ async function init() {
     
     // Start title screen immediately
     gameState = GameState.TITLE;
+    if(TOWN_REVIEW){const p=document.getElementById('title-prompt');if(p)p.textContent='Preparing town…';}
     initTitleScreen();
 
     // === TITLE SCREEN — click or keypress to proceed (register early so 'begin' works while assets load) ===
@@ -14897,7 +14902,7 @@ async function init() {
     });
 
     function handleTitleStart() {
-        if (gameState !== GameState.TITLE || titleTransitioning) return;
+        if (gameState !== GameState.TITLE || titleTransitioning || townPreparing) return;
         titleTransitioning = true;
         gameState = GameState.CONTROLS;
         stopTitleMusic();
@@ -15111,9 +15116,17 @@ async function init() {
                     townPlan=prepareTownExpansion(world,structureBounds,buildTownPlan());
                     prepareHoldfastArt(world,structureBounds);
                     chapterPlan=prepareChapterWorld(world,structureBounds,buildChapterPlan());
-                    townScenes=buildTownScenes(townPlan,chapterPlan);
+                    cityPlan=prepareCityBlocks(world,structureBounds,buildCityPlan());
+                    fringeHazePools.push(...cityPlan.hazePools);
+                    townScenes=buildTownScenes(townPlan,{...chapterPlan,homes:[...chapterPlan.homes,...cityPlan.homes],shops:[...chapterPlan.shops,...cityPlan.shops]});
                     townCollision=indexTownCollision(world,structureBounds,4,townScenes.solids);
-                    civicGround=[...buildTownGround(townPlan),...buildChapterGround(chapterPlan),...buildSceneGround(),...civicGround].sort((a,b)=>(a.stage??0)-(b.stage??0));
+                    civicGround=[...buildTownGround(townPlan),...buildChapterGround(chapterPlan),...buildSceneGround(),...buildCityGround(cityPlan),...civicGround].sort((a,b)=>(a.stage??0)-(b.stage??0));
+                    const prompt=document.getElementById('title-prompt');
+                    await warmGroundChunks(civicGround,worldToScreen,loadedImages,(n,total)=>{if(prompt&&n%12===0)prompt.textContent=`Preparing streets ${Math.round(n/total*100)}%`;});
+                    if(suburbReview?.ground)prepareFringeGround(suburbReview.ground,worldToScreen,loadedImages);
+                    const warmCanvas=document.createElement('canvas');warmCanvas.width=1;warmCanvas.height=1;const warmCtx=warmCanvas.getContext('2d');
+                    for(const s of world.structures)if(s.type==='townBuilding')drawTownBuilding(warmCtx,0,0,s,loadedImages[s.asset],{intensity:0});
+                    townPreparing=false;if(prompt)prompt.textContent='Begin journey';
                     for(const chunk of civicGround)if(chunk.stage===0)for(const slab of chunk.slabs){
                         if(slab.x1-slab.x0===1&&slab.y1-slab.y0===1)townGroundCover.add(`${slab.x0},${slab.y0}`);
                     }
@@ -15288,7 +15301,7 @@ async function init() {
     });
     
     if(TOWN_REVIEW && suburbQuery.has('town-debug'))window.__townDebug={
-        get runtime(){return townRuntime;},get player(){return player;},get enemies(){return enemies;},get world(){return world;},
+        get groundStats(){return {...groundCacheStats};},get runtime(){return townRuntime;},get player(){return player;},get enemies(){return enemies;},get world(){return world;},
         get progression(){return progression;},get gameState(){return gameState;},blocked:isBlockedAt,
         interact:()=>townRuntime.interact(),tick:dt=>{townRuntime.update(dt);for(const e of enemies)e.update(dt);},
     };

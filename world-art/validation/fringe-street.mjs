@@ -186,6 +186,7 @@ function paintSlabs(ctx,slabs,project,cam,images){
 
 
 // Static ground is rasterized once per scene, not once per camera frame.
+export const groundCacheStats={bakes:0,bytes:0};
 const groundCaches = new WeakMap();
 function bakeGround(slabs,project,images) {
   let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;
@@ -199,6 +200,7 @@ function bakeGround(slabs,project,images) {
   left=Math.floor(left)-1;top=Math.floor(top)-1;
   const width=Math.ceil(right)-left+1,height=Math.ceil(bottom)-top+1;
   if (!(width>0 && height>0 && width*height<=4_000_000)) return null;
+  groundCacheStats.bakes++;groundCacheStats.bytes+=width*height*4;
   const surface=document.createElement('canvas');
   surface.width=width;surface.height=height;
   const layer=surface.getContext('2d');
@@ -216,4 +218,12 @@ export function drawFringeGround(ctx,slabs,project,cam,images={}){
   const layer=cached.layer;
   if (layer) ctx.drawImage(layer.surface,layer.left+cam.x,layer.top+cam.y);
   else paintSlabs(ctx,slabs,project,cam,images);
+}
+
+export function prepareFringeGround(slabs,project,images={}){
+ const cached=groundCaches.get(slabs);if(cached?.project===project)return cached.layer;
+ const layer=bakeGround(slabs,project,images);groundCaches.set(slabs,{project,layer});return layer;
+}
+export async function warmGroundChunks(chunks,project,images,onProgress=()=>{}){
+ for(let i=0;i<chunks.length;i++){prepareFringeGround(chunks[i].slabs,project,images);onProgress(i+1,chunks.length);if(i%4===3)await new Promise(resolve=>setTimeout(resolve,0));}
 }
