@@ -1,3 +1,4 @@
+import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs';
 import {createInteriorRuntime} from './world-art/interior-runtime.mjs';
 import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs';
 import {createTownAudio} from './world-art/town-audio.mjs';
@@ -4188,10 +4189,11 @@ const world = {
             const wx = hubX + Math.cos(angle) * wallR;
             const wy = hubY + Math.sin(angle) * wallR;
             
+            const originalWallHeight=1.8+Math.random()*.4;
             this.wallSegments.push({
                 x: wx, y: wy,
                 angle: angle,
-                height: 1.8 + Math.random() * 0.4,
+                height: TOWN_REVIEW ? 2.25 + Math.sin(angle*3)*.045 : originalWallHeight,
                 damage: Math.random() * 0.3, // visual wear
                 hasTorch: Math.random() < 0.08 // occasional torches
             });
@@ -12381,6 +12383,8 @@ function drawWall(ctx, sx, sy, w) {
     const wallW = 12;
     const dmg = w.damage;
     
+    const modern=TOWN_REVIEW&&drawPerimeterMasonry(ctx,sx,sy,w,worldToScreen,loadedImages.architectureMaterials);
+    if(!modern){
     // Shadow
     ctx.fillStyle = 'rgba(0,0,0,0.2)';
     ctx.beginPath();
@@ -12425,6 +12429,7 @@ function drawWall(ctx, sx, sy, w) {
         ctx.stroke();
     }
     
+    }
     // Torch
     if (w.hasTorch) {
         const flickerH = 5 + Math.sin(TIME.elapsed * 8 + w.angle) * 2;
@@ -12459,13 +12464,15 @@ function drawGate(ctx, sx, sy, gate) {
     const rx = rPos.x + cam.x, ry = rPos.y + cam.y;
     
     // Taller pillars flanking the gate
-    const pH = 42;
+    const pH = TOWN_REVIEW ? 72 : 42;
     for (const [px, py] of [[lx, ly], [rx, ry]]) {
+        if(TOWN_REVIEW&&loadedImages.architectureMaterials)drawMasonryPier(ctx,px,py,pH,loadedImages.architectureMaterials);else{
         ctx.fillStyle = '#1e1a16';
         ctx.fillRect(px - 7, py - pH, 14, pH);
         // Cap
         ctx.fillStyle = '#252018';
         ctx.fillRect(px - 8, py - pH - 4, 16, 5);
+        }
         // Torch on each pillar
         const fh = 6 + Math.sin(TIME.elapsed * 7) * 2;
         const fa = 0.6 + Math.sin(TIME.elapsed * 5) * 0.2;
@@ -15116,7 +15123,7 @@ async function init() {
         for (const id of civicAssetIds) ASSETS[id] = `./world-art/civic/${id}.webp`;
         totalImages = Object.keys(ASSETS).length;
     }
-    if(TOWN_REVIEW){Object.assign(ASSETS,modernAssetPaths,urbanAssetPaths);totalImages=Object.keys(ASSETS).length;}
+    if(TOWN_REVIEW){Object.assign(ASSETS,modernAssetPaths,urbanAssetPaths,{architectureMaterials:'./assets/dungeons/architecture-materials.webp'});totalImages=Object.keys(ASSETS).length;}
     await Promise.all([loadImages(), animationReady, craftReady]);
     if (HOUSE_VARIANT_REVIEW) {
         try {
@@ -15176,6 +15183,7 @@ async function init() {
                     if(suburbReview?.ground)prepareFringeGround(suburbReview.ground,worldToScreen,loadedImages);
                     const warmCanvas=document.createElement('canvas');warmCanvas.width=1;warmCanvas.height=1;const warmCtx=warmCanvas.getContext('2d');
                     for(const s of world.structures)if(s.type==='townBuilding')drawTownBuilding(warmCtx,0,0,s,loadedImages[s.asset],{intensity:0});
+                    for(const w of world.wallSegments)drawPerimeterMasonry(warmCtx,0,0,w,worldToScreen,loadedImages.architectureMaterials);
                     townPreparing=false;if(prompt)prompt.textContent='Begin journey';
                     for(const chunk of civicGround)if(chunk.stage===0)for(const slab of chunk.slabs){
                         if(slab.x1-slab.x0===1&&slab.y1-slab.y0===1)townGroundCover.add(`${slab.x0},${slab.y0}`);

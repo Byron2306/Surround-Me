@@ -1,3 +1,5 @@
+The current architecture update is documented in [WALL-POLISH.md](WALL-POLISH.md); the sections below record the first interior pass.
+
 # Buildings with a way inside
 
 The clinic supplies and school register now live inside their buildings. Press E at their existing quest points to enter. Old completed quests remain completed, and their new interiors can still be explored. Shift+E retains field rest at clinic/school once both supplies and records have been recovered. The optional police, firehouse and office investigations each award 25 insight once through the existing progression/reward code.

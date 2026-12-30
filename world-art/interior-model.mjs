@@ -6,7 +6,7 @@ export const INTERIORS=Object.freeze({
  firehouse:def('firehouse','South Row Firehouse',2,{x:8,y:93.7},[9,3,10,1,9,11],['CALL','WATER','SILENCE'],'The call breaks the silence. Water answers the call. Only after the water may silence return.'),
  cbd:def('cbd','Meridian House',4,{x:53.5,y:16},[1,3,6,7,10,11],['IDENTITY','FLOOR','EXIT'],'The clerk asks who before where. The lift needs where before it can take you to the exit.'),
 });
-export const ROOMS=[{x:2,y:2,w:8,h:7,door:{x:5,y:9}},{x:12,y:2,w:8,h:7,door:{x:15,y:9}},{x:22,y:2,w:8,h:7,door:{x:25,y:9}},{x:2,y:15,w:8,h:8,door:{x:5,y:14}},{x:12,y:15,w:8,h:8,door:{x:15,y:14}},{x:22,y:15,w:8,h:8,door:{x:25,y:14}}];
+export const ROOMS=[{x:1,y:1,w:9,h:8,door:{x:5,y:9}},{x:11,y:1,w:10,h:8,door:{x:15,y:9}},{x:22,y:1,w:9,h:8,door:{x:25,y:9}},{x:1,y:15,w:9,h:9,door:{x:5,y:14}},{x:11,y:15,w:10,h:9,door:{x:15,y:14}},{x:22,y:15,w:9,h:9,door:{x:25,y:14}}];
 const furnishings={
  clinic:[[1,3],[1,2],[0,2,3],[3,1],[0,0,0],[2,2,10]],school:[[4,4,4,5],[1,3],[6,4],[4,4,5],[4,4,4],[6,1]],
  police:[[7,3],[7,8],[6,6,6],[8,8],[3,7],[7,6]],firehouse:[[1,3],[9,9],[10,9],[4,4],[3,3,3],[1,6]],cbd:[[1,1],[1,1,3],[7,7],[6,6,6],[10,3],[1,6]],
