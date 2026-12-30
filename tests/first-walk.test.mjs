@@ -23,11 +23,11 @@ test('first walk stages survive reload without replaying rewards; old saves reta
  assert.equal(old.firstWalk,false);assert.equal(old.flags.has('records'),true);assert.equal(old.can('medicine'),true);assert.equal(old.can('delivery-bag'),false);
  assert.equal(new TownJourney(old.serialize()).firstWalk,false);
 });
-test('only one local opening threat unlocks and its attacks leave longer response and recovery windows',()=>{
+test('neighbourhood threats remain active while the clinic threat is discovery gated',()=>{
  const j=new TownJourney();go(j,'briefing');go(j,'delivery-bag');
- assert.deepEqual(TOWN_ENCOUNTERS.filter(e=>openingEncounterAllows(j,e.id)&&e.requires.every(r=>j.flags.has(r))).map(e=>e.id),['ash-lingering-west']);
+ const early=TOWN_ENCOUNTERS.filter(e=>openingEncounterAllows(j,e.id)&&e.requires.every(r=>j.flags.has(r))).map(e=>e.id);assert.ok(early.length>=10);assert.ok(early.includes('roxy-lingering'));assert.ok(!early.includes('clinic-lingering'));assert.ok(early.includes('market-watchful'));
  go(j,'clinic-threshold');const local=TOWN_ENCOUNTERS.filter(e=>openingEncounterAllows(j,e.id)&&e.requires.every(r=>j.flags.has(r)));
- assert.deepEqual(local.map(e=>e.id),['ash-lingering-west','clinic-lingering']);
+ assert.ok(local.some(e=>e.id==='clinic-lingering'));assert.ok(local.length>early.length);
  const normal=townTactics('lingering',{g:0}),slow=townTactics('lingering',{g:0,firstWalk:true});
  assert.ok(slow.tell>normal.tell);assert.ok(slow.recover>normal.recover);assert.ok(slow.pace<normal.pace);
  go(j,'medicine');go(j,'first-return');assert.equal(TOWN_ENCOUNTERS.every(e=>openingEncounterAllows(j,e.id)),true);

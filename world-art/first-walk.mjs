@@ -26,8 +26,9 @@ export function openingAllows(j,id){
 }
 export function openingEncounterAllows(j,id){
  if(!openingActive(j))return true;
- // One distant presence leaves the opening streets inhabited without crowding the route.
- if(id==='ash-lingering-west')return true;
+ // The gate stays quiet; other neighbourhoods retain their authored population.
+ if(['ash-lingering-west','ash-watchful','birch-rehearsed','birch-huddled-one','birch-huddled-two','cedar-lingering','east-ash-drifting','east-ash-deferred','south-row-lingering','south-row-deferred','roxy-lingering'].includes(id))return true;
+ if(['market-watchful','market-drifting'].includes(id))return j.flags.has('market-turn');
  return id==='clinic-lingering'&&j.flags.has('clinic-threshold');
 }
 export function openingTactics(j,e,snapshot){

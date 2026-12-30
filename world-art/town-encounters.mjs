@@ -2,6 +2,9 @@ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 export const hubSafe=p=>Math.hypot(p.x-50,p.y-50)<16.5;
 const spawn=(id,type,x,y,requires=[],route=null)=>({id,type,x,y,requires,route:route??[{x,y}],leash:type==='hollow_warden'?12:11});
 export const TOWN_ENCOUNTERS=[
+ spawn('south-row-lingering','lingering',26,83,[],[{x:26,y:83},{x:36,y:83}]),
+ spawn('south-row-deferred','deferred',46,83),
+ spawn('roxy-lingering','lingering',58,71,[],[{x:54,y:71},{x:62,y:71}]),
  spawn('ash-lingering-west','lingering',14,20,[],[{x:14,y:20},{x:22,y:20}]),
  spawn('ash-watchful','watchful',35,20),
  spawn('birch-rehearsed','rehearsed',29,36,[],[{x:29,y:36},{x:37,y:36}]),

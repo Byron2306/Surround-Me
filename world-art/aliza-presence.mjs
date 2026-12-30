@@ -40,15 +40,15 @@ export function npcExchange(id,flags,index=0){
  const more={keeper:['Do not bring me proof that you were brave. Bring yourself back.','I am trying to learn the difference.'],mender:['I can make it hold together. I cannot make it new.','Holding together will do.'],watcher:['Something out there waits for me to blink.','I will watch while you rest your eyes.'],scholar:['I still leave a margin for corrections.','Leave room for people to answer, too.'],drifter:['I thought coming back meant I had failed.','You came back. That is something I can use.']};
  const pair=index%2?more[id]:lines[id];return pair?{npc:pair[0],aliza:pair[1]}:null;
 }
-export function mountAlizaPresence(document){
+export function mountAlizaPresence(document,options={}){
  const style=document.createElement('style');style.textContent=`#aliza-presence{position:fixed;bottom:155px;left:24px;z-index:48;width:min(480px,calc(100vw - 48px));display:flex;gap:14px;align-items:center;background:#121b1bec;border:1px solid #727565;padding:12px;color:#e5dfd1;pointer-events:none;font:15px/1.5 Georgia,serif;box-shadow:0 5px 24px #0008}#aliza-presence[hidden]{display:none} .aliza-face{flex:none;width:96px;height:108px;background-image:url('./assets/narrative/aliza-portraits.webp');background-size:300% 100%;background-position:0% 50%;border:1px solid #676f67;animation:aliza-breathe 5s ease-in-out infinite}#aliza-presence strong{font:11px system-ui;letter-spacing:3px;color:#c6b88f}#aliza-presence p{margin:6px 0}#aliza-presence button{pointer-events:auto;background:none;border:0;color:#a6afa6;cursor:pointer;font:11px system-ui}@keyframes aliza-breathe{50%{filter:brightness(1.06)}}@media(prefers-reduced-motion:reduce){.aliza-face{animation:none}}@media(max-width:650px){#aliza-presence{bottom:140px;left:12px;width:calc(100vw - 48px);font-size:13px}.aliza-face{width:68px;height:80px}}`;
  document.head.appendChild(style);const box=document.createElement('aside');box.id='aliza-presence';box.hidden=true;box.setAttribute('aria-label','Aliza');
  const face=document.createElement('div');face.className='aliza-face';face.setAttribute('aria-hidden','true');const body=document.createElement('div'),name=document.createElement('strong'),text=document.createElement('p'),skip=document.createElement('button');name.textContent='ALIZA';skip.textContent='Dismiss';body.append(name,text,skip);box.append(face,body);document.body.appendChild(box);
  let pending=null,current=null,time=0;const seen=new Set();
- skip.addEventListener('click',()=>{current=null;box.hidden=true;});
- return{cue(result){const line=reactionFor(result);const key=result.storyId?'story:'+result.storyId:result.id;if(!line||seen.has(key))return;seen.add(key);pending=line;},update(dt,{visible,blocked=false,g=0}={}){
+ skip.addEventListener('click',()=>{current=null;options.stop?.();box.hidden=true;});
+ return{say(text,audioKey,mood=1){pending={text,audioKey,mood};},cue(result){const line=reactionFor(result);const key=result.storyId?'story:'+result.storyId:result.id;if(!line||seen.has(key))return;seen.add(key);pending={...line,audioKey:"aliza-"+result.id};},update(dt,{visible,blocked=false,g=0}={}){
   if(!visible||blocked){box.hidden=true;return;}
-  if(pending){current=pending;pending=null;time=Math.max(7,current.text.length*.075);text.textContent=current.text;face.style.backgroundPosition=`${(Math.abs(g)>.65?(g>0?2:0):current.mood)*50}% 50%`;}
+  if(pending){current=pending;pending=null;options.speak?.(current.audioKey);time=Math.max(7,current.text.length*.075);text.textContent=current.text;face.style.backgroundPosition=`${(Math.abs(g)>.65?(g>0?2:0):current.mood)*50}% 50%`;}
   if(current){time-=dt;if(time<=0)current=null;}box.hidden=!current;
- },clear(){pending=current=null;box.hidden=true;}};
+ },clear(){pending=current=null;options.stop?.();box.hidden=true;}};
 }

@@ -1,11 +1,12 @@
+import {sanitizeInteriors} from './interior-model.mjs';
 import {validStoryIds,TOWN_STORIES,discoveredConnections} from './town-stories.mjs';
 import {FIRST_WALK_OBJECTIVES,openingAllows} from './first-walk.mjs';
 import {CHAPTER_START} from './town-chapter.mjs';
 export const JOURNEY_KEY='surround-me:unfinished-circuit:v1';
 export const OBJECTIVES=[
  {id:'briefing',title:'The unfinished circuit',x:50,y:60,requires:[],action:'Read the Keeper’s field note',note:'The clinic kept supplies. The school kept names. Bring back something that was not counted as a victory.',reward:{insight:10}},
- {id:'medicine',title:'What was left for someone',x:86.25,y:50,requires:['briefing'],action:'Recover the clinic supplies',note:'The shelves were not empty. Someone kept leaving enough for the next person.',reward:{insight:20,skillPoints:1}},
- {id:'records',title:'A name without a number',x:92.5,y:80.5,requires:['briefing'],action:'Read the school register',note:'Attendance stopped. The names continued. You copy them rather than correcting them.',reward:{insight:20,skillPoints:1}},
+ {id:'medicine',title:'What was left for someone',x:86.25,y:50,requires:['briefing'],action:'Enter the clinic and search the upper dispensary',note:'The shelves were not empty. Someone kept leaving enough for the next person.',reward:{insight:20,skillPoints:1}},
+ {id:'records',title:'A name without a number',x:92.5,y:80.5,requires:['briefing'],action:'Enter the school and find the register upstairs',note:'Attendance stopped. The names continued. You copy them rather than correcting them.',reward:{insight:20,skillPoints:1}},
  {id:'water',title:'Pressure is not purpose',x:88,y:88,requires:['medicine','records'],action:'Open the Waterworks bypass',note:'A valve releases. The town does not become clean; it becomes possible to move through.',reward:{insight:25,skillPoints:1}},
  {id:'signal',title:'Make room for a return',x:64,y:89.5,requires:['water'],action:'Restore the rail signal',note:'The signal changes. Across the old crossing, something answers the habit of never stopping.',reward:{insight:25}},
  {id:'warden',title:'The Hollow Warden',x:78,y:95,requires:['signal'],kind:'boss',action:'Confront the Warden at the crossing',note:'It was not guarding the way forward. It was guarding the need to keep going.',reward:{insight:35,skillPoints:1}},
@@ -19,7 +20,7 @@ const objectiveMap=new Map(OBJECTIVES.map(o=>[o.id,o]));
 const finite=(v,min,max,fallback=min)=>Number.isFinite(v)?Math.min(max,Math.max(min,Math.floor(v))):fallback;
 export class TownJourney {
  constructor(saved=null){
-  this.firstWalk=!saved||saved.firstWalkVersion===1;this.flags=new Set();this.defeated=new Set();this.observations=new Set();this.checkpoint={...CHAPTER_START};this.gameProgress=null;this.warning='';
+  this.interiors=sanitizeInteriors(saved?.interiors);this.firstWalk=!saved||saved.firstWalkVersion===1;this.flags=new Set();this.defeated=new Set();this.observations=new Set();this.checkpoint={...CHAPTER_START};this.gameProgress=null;this.warning='';
   if(saved){
    if(saved.version!==1||!Array.isArray(saved.flags)||!Array.isArray(saved.defeated))throw new Error('Unsupported or malformed journey');
    for(const o of OBJECTIVES)if(saved.flags.includes(o.id)&&o.requires.every(id=>this.flags.has(id)))this.flags.add(o.id);
@@ -56,7 +57,7 @@ export class TownJourney {
   return null;
  }
  get complete(){return this.flags.has('return');}
- serialize(progress=null){return{version:1,firstWalkVersion:this.firstWalk?1:0,observations:[...this.observations],flags:[...this.flags],defeated:[...this.defeated],checkpointId:this.checkpointId??null,progress:progress??this.gameProgress};}
+ serialize(progress=null){return{version:1,interiors:sanitizeInteriors(this.interiors),firstWalkVersion:this.firstWalk?1:0,observations:[...this.observations],flags:[...this.flags],defeated:[...this.defeated],checkpointId:this.checkpointId??null,progress:progress??this.gameProgress};}
 }
 export function loadJourney(storage){
  let raw;

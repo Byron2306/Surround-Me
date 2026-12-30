@@ -19,7 +19,7 @@ test('every modern resident, item and remaining enemy form resolves to local art
  assert.ok(Object.keys(modernAssetPaths).length>=50);
  for(const path of Object.values(modernAssetPaths))assert.ok(existsSync(new URL('../'+path,import.meta.url)),path);
  const game=readFileSync(new URL('../game.js',import.meta.url),'utf8');
- assert.ok(game.indexOf('Object.assign(ASSETS,modernAssetPaths)')>game.indexOf('for (const id of civicAssetIds)'));
+ assert.ok(game.indexOf('Object.assign(ASSETS,modernAssetPaths')>game.indexOf('for (const id of civicAssetIds)'));
 });
 test('reactions wait behind notes, dismiss, expire and do not replay during the session',()=>{
  class Element {constructor(){this.children=[];this.style={};}append(...c){this.children.push(...c);}appendChild(c){this.append(c);}setAttribute(){}addEventListener(k,f){this[k]=f;}}

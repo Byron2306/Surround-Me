@@ -1,8 +1,10 @@
+Current interior/recorded-voice update: see [INTERIORS.md](INTERIORS.md). This document records the earlier portrait pass.
+
 # Aliza and the modern town cast
 
 Aliza now answers people, recognises the delivery mystery and responds to the evidence she chooses to investigate. Thirteen chapter reactions and eleven first-discovery observation responses appear in a portrait card after reading, without adding a forced stop in combat. The card waits behind notes, conversations and panels, can be dismissed and does not repeat in the current session. Existing observations do not replay when a saved game resumes.
 
-Three portrait expressions preserve the supplied character identity: brown hair, rectangular glasses, grey shirt. Portraits use a single local atlas and a slow brightness animation, disabled by reduced-motion preference. There is no lip sync and no recorded speech in this build. Voice casting was not completed because the catalogue response could not be fully reviewed. No browser speech substitute or new music was added.
+Three portrait expressions preserve the supplied character identity: brown hair, rectangular glasses, grey shirt. Portraits use a single local atlas and a slow brightness animation, disabled by reduced-motion preference. That portrait pass had no recorded speech. The current interior update adds Aliza and Keeper recordings; listening review and lip sync remain outstanding. No browser speech substitute or new music was added.
 
 The Keeper, Sable, Oren, Harren and Mara have local modern civilian sprites. Each has two short exchanges with Aliza; the Keeper also changes his first exchange after the clinic return and demo ending. Sable opens trade after the exchange. Escape leaves a conversation directly. Mouse continuation belongs to the dialogue panel to avoid dismissing both lines on one click. Dialogue pauses simulation on its opening frame.
 

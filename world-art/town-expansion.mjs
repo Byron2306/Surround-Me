@@ -130,7 +130,9 @@ const CONTACTS={
 export function buildingFaceTransforms(asset,w,d) {
  const points=CONTACTS[asset];
  if(!points)throw new Error('Uncalibrated building asset: '+asset);
- const vertical=(w+d)*32;
+ const eave={townHouseBrick:.570,townHousePlaster:.600,townCornerShop:.375,townPharmacy:.290,townHardware:.295,townLaundrette:.320}[asset];
+ const minimum=['townHouseBrick','townHousePlaster'].includes(asset)?96:eave?128:0;
+ const vertical=Math.max((w+d)*32,eave?minimum/(points.contact.y-eave):0);
  const face=(source,x,y)=>({source,a:x/(source.x-points.contact.x),
   b:(y-vertical*(source.y-points.contact.y))/(source.x-points.contact.x),c:0,d:vertical});
  return {contact:points.contact,left:face(points.left,-w*32,-w*16),right:face(points.right,d*32,-d*16)};

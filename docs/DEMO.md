@@ -39,3 +39,7 @@ player, browser/GPU FPS benchmark, audio check or human pacing playthrough.
 The final six-scene native comparison measured mean scene-median cost of 56.25 ms before and 57.42 ms after (2.1% higher) while structures increased from 70 to 88 and 230 scene details were added. These timings include driver overhead and do not represent browser/GPU FPS. Shared-host variance is visible in the logs. Full results are in `evidence/town/demo/qualification.json`.
 
 The cloud browser could not reach the workspace local server, so browser layout, sound, emotional pacing and difficulty still need a human playtest.
+
+## Entering buildings
+
+E at the clinic and school enters their multi-floor investigations. Police, firehouse and Meridian House have optional interior cases. Find three cards across the floors, read the riddle and arrange them at the final cabinet. E uses stairs and the ground-floor exit. Space/left click uses the knife; right click fires; R reloads; C heals. I and P pause for inventory/upgrades. Shift+E at clinic/school keeps field rest after both main recoveries. See [INTERIORS.md](INTERIORS.md) for scope, audio review and performance limits.

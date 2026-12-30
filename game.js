@@ -1,3 +1,6 @@
+import {createInteriorRuntime} from './world-art/interior-runtime.mjs';
+import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs';
+import {createTownAudio} from './world-art/town-audio.mjs';
 import {modernAssetPaths} from './world-art/modern-asset-paths.mjs';
 import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs';
 import {buildCityPlan,prepareCityBlocks,buildCityGround,inCityArea} from './world-art/city-blocks.mjs';
@@ -8,7 +11,7 @@ import {indexTownCollision} from './world-art/town-collision.mjs';
 import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=1';
 import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=1';
 import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs';
-import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=3';
+import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, buildingCacheBounds, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=3';
 import { createGroundAtlas } from './verge-ground.mjs';
 import { civicStart, civicAssetIds, civicLocation, civicExposure, civicHazePools, civicDressingSites,
     civicSigns, civicStreetCells, huddledPositions, prepareCivicTown, buildCivicGround, drawCivicGround,
@@ -24,7 +27,7 @@ import { clearLingeringStrike, drawEnemyCraftForm, drawEnemyCraftFrame, enemyCra
 import { basicHitDamage, dashDuration, dashFrame, walkVelocity } from './world-art/combat-motion.mjs?v=93';
 import { variantStructure, loadVariant, reviewLayout } from './world-art/house-variant-runtime.mjs?v=97';
 import { prepareHouseRuntime } from './world-art/house-runtime-alpha.mjs?v=2';
-import { structureAnchor, structureBounds, actorHeight, viewportSize, placementClear, wallFace } from './world-art/live-world-spatial.mjs';
+import { structureAnchor, structureBounds, actorHeight, viewportSize, placementClear, wallFace, buildingOccludesPlayer } from './world-art/live-world-spatial.mjs';
 // SURROUND ME — The Verge (Area 1)
 // An isometric dark fantasy action RPG that asks whether the player can remain present
 // ============================================================
@@ -1034,13 +1037,14 @@ function initAudio() {
                 this._subPulseAmplitude = 0;
                 this._smoothedPulseBpm = 96;
             },
+            quietRoom(inside) { musicBus.gain.setTargetAtTime((audioSettings.music??1)*(inside ? .025 : .16),ctx.currentTime,.7); },
             applySettings() {
                 master.gain.value = audioSettings.master;
                 // Boost SFX bus heavily so attacks, gunshots etc. punch
                 sfxBus.gain.value = (audioSettings.sfx || 1.0) * 2.5;
                 // Make music bus louder to let layers breathe; scale further under compulsion
                 // raised from 1.5 to 2.0 for generally louder melodies
-                let musicMul = (audioSettings.music || 1.0) * 2.0;
+                let musicMul = (audioSettings.music ?? 1.0) * 2.0 * (TOWN_REVIEW ? .16 : 1);
                 try {
                     if (greyline && greyline.getSide() === 'compulsion') {
                         // muddy compulsion: make the music more chaotic but louder
@@ -1635,7 +1639,7 @@ update(dt, preview = null, event = null) {
                 const gainSmooth = Math.max(0.02, smoothRate);
                 const targetSfxGain = (audioSettings.sfx || 1.0) * sfxMuteFactor;
                 sfxBus.gain.value += (targetSfxGain - sfxBus.gain.value) * gainSmooth;
-                const targetMusicGain = (audioSettings.music || 1.0) * musicMuteFactor;
+                const targetMusicGain = (audioSettings.music ?? 1.0) * musicMuteFactor * (TOWN_REVIEW ? (interiorSystem?.active ? .025 : .16) : 1);
                 musicBus.gain.value += (targetMusicGain - musicBus.gain.value) * gainSmooth;
                 master.gain.value += (((audioSettings.master || 1.0) * (1 - audMute * 0.45)) - master.gain.value) * gainSmooth;
             }
@@ -2976,6 +2980,7 @@ let townRuntime = null;
 let townHUD = null;
 let townJournalOpen = false;
 let alizaPresence=null;
+let interiorSystem=null,townSound=null;
 let dialogueReply=null;
 const SUBURB_REVIEW = CIVIC_REVIEW || suburbQuery.get('suburb') === '1';
 const FOUR_HOUSE_FRINGE = CIVIC_REVIEW || suburbQuery.get('fringe') === '4';
@@ -5090,7 +5095,7 @@ const player = {
         const block=suburbReview?.area;
         const onFringe=block && this.x>=block.minX && this.x<=block.maxX &&
             this.y>=block.minY && this.y<=block.maxY;
-        if (!onFringe && !(CIVIC_REVIEW && civicExposure(this.x,this.y)<=0) && !(TOWN_REVIEW && (inTownArea(this.x,this.y) || inChapterArea(this.x,this.y))) && distSqC > hazeThreshold * hazeThreshold) {
+        if (!onFringe && !(CIVIC_REVIEW && civicExposure(this.x,this.y)<=0) && !(TOWN_REVIEW && (inTownArea(this.x,this.y) || inChapterArea(this.x,this.y) || inCityArea(this.x,this.y) || inUrbanArea(this.x,this.y))) && distSqC > hazeThreshold * hazeThreshold) {
             const distFromCenter = Math.sqrt(distSqC);
             const hazeDmg = (distFromCenter - hazeThreshold) * 2 * dt;
             this.health -= hazeDmg;
@@ -9456,7 +9461,14 @@ function render() {
             case 'town_detail': drawTownDetail(ctx,sx,sy,r.data,townRuntime?.journey,loadedImages.townStoryProps);break;
             case 'civic_sign': drawCivicSign(ctx, sx, sy, r.data, event); break;
             case 'fringe_lamp': if(fringeCraftArt.streetlamp)drawFringeLamp(ctx, fringeCraftArt.streetlamp, sx, sy, event); break;
-            case 'structure': if (!(SUBURB_REVIEW && fringeArtKit.drawBuilding(ctx, sx, sy, r.data, event))) drawStructure(ctx, sx, sy, r.data); break;
+            case 'structure': {
+                if(TOWN_REVIEW&&['townBuilding','civicLandmark'].includes(r.data.type)){
+                    const b=r.data;let extent;
+                    if(b.type==='townBuilding')extent=buildingCacheBounds(b);else{const image=loadedImages[b.id],width=(b.w+b.d)*32;extent={left:width*b.anchor,right:width*(1-b.anchor),top:image?width*image.height/image.width:512};}
+                    if(buildingOccludesPlayer(r.pos,playerPos,extent,Math.hypot(b.x-player.x,b.y-player.y)))ctx.globalAlpha*=.42;
+                }
+                if (!(SUBURB_REVIEW && fringeArtKit.drawBuilding(ctx,sx,sy,r.data,event)))drawStructure(ctx,sx,sy,r.data);break;
+            }
             case 'fence': if (!(SUBURB_REVIEW && fringeArtKit.drawProp(ctx, 'fence', sx, sy, r.data))) drawFence(ctx, sx, sy, r.data); break;
             case 'fringe_mailbox': if (!fringeArtKit.drawProp(ctx, 'fringe_mailbox', sx, sy)) drawFringeMailbox(ctx, sx, sy, event); break;
             case 'tree': if (!(SUBURB_REVIEW && r.data.bare && fringeArtKit.drawProp(ctx, 'bare_tree', sx, sy, r.data))) drawTree(ctx, sx, sy, r.data); break;
@@ -14498,7 +14510,9 @@ function handleInput() {
     // Show/hide interact prompt
     const interactPrompt = document.getElementById('interact-prompt');
     if (interactPrompt) {
-        if (nearestNPC && !activeDialogue && !shopOpen) {
+        const entrance=interiorSystem?.nearest(player);
+        if(entrance&&!activeDialogue&&!shopOpen){interactPrompt.textContent='E — enter '+entrance.title+(['clinic','school'].includes(entrance.id)&&townRuntime?.journey.flags.has('medicine')&&townRuntime?.journey.flags.has('records')?' · Shift+E — field rest':'');interactPrompt.classList.add('visible');}
+        else if (nearestNPC && !activeDialogue && !shopOpen) {
             interactPrompt.textContent = nearestNPC.id === 'mender' ? `E — speak / trade with ${nearestNPC.name}` : `E — speak to ${nearestNPC.name}`;
             interactPrompt.classList.add('visible');
         } else if(townRuntime?.nearest() && !activeDialogue && !shopOpen) {
@@ -14536,6 +14550,7 @@ function handleInput() {
     // ── E KEY — context sensitive ──
     // Near NPC in hub: talk (or trade with Sable). Otherwise: Adaptive Snare.
     if (input.keys['e']) {
+        const entrance=interiorSystem?.nearest(player);if(entrance&&!input.keys.shift){interiorSystem.enter(entrance.id);input.keys['e']=false;return;}
         if(townRuntime?.interact()) { input.keys['e']=false;return; }
         if (nearestNPC) {
             if (nearestNPC.id === 'mender'&&!TOWN_REVIEW) {
@@ -14607,6 +14622,7 @@ function handleInput() {
 
 // ── NPC DIALOGUE SYSTEM ──
 function openDialogue(npc) {
+    townSound?.stopVoice();
     const box = document.getElementById('dialogue-box');
     const speaker = document.getElementById('dialogue-speaker');
     const text = document.getElementById('dialogue-text');
@@ -14621,12 +14637,14 @@ function openDialogue(npc) {
     speaker.textContent = npc.name;
     speaker.style.color = npc.accent;
     text.textContent = exchange?.npc??npc.dialogues[npc.dialogueIndex % npc.dialogues.length];
+    if(TOWN_REVIEW&&npc.id==='keeper')townSound?.voice('keeper-'+(npc.dialogueIndex%2?'care':townRuntime?.journey.flags.has('return')?'silent':townRuntime?.journey.flags.has('first-return')?'return':'briefing'));
     npc.dialogueIndex++;
     
     box.classList.add('visible');
 }
 
 function dismissDialogue(cancel=false) {
+    townSound?.stopVoice();
     if(dialogueReply&&!cancel){const text=document.getElementById('dialogue-text'),speaker=document.getElementById('dialogue-speaker'),portrait=document.getElementById('dialogue-portrait');speaker.textContent='Aliza';speaker.style.color='#d4c59e';text.textContent=dialogueReply;dialogueReply=null;if(portrait){portrait.className='aliza-face';portrait.style.backgroundImage='';portrait.style.backgroundPosition='0% 50%';}return;}
     const box = document.getElementById('dialogue-box');
     if (box) box.classList.remove('visible');
@@ -14656,8 +14674,15 @@ function gameLoop(timestamp) {
     
     if (!gameStarted) return;
     if (gameState === GameState.TITLE || gameState === GameState.CONTROLS) return;
+    if(interiorSystem?.active){
+        const dt=Math.min(.05,Math.max(0,(timestamp-lastTime)/1000));lastTime=timestamp;TIME.elapsed+=dt;
+        if(inventoryOpen||upgradeOpen||settingsOpen||settingsOverlayOpen){townSound?.stopVoice();alizaPresence?.update(0,{visible:false});input.clearFrame();return;}
+        interiorSystem.update(dt,input);townSound?.update(dt,{inside:true,playing:true,paused:interiorSystem.panelOpen,moving:player.state==='moving'});
+        if(interiorSystem.active)interiorSystem.draw(ctx,canvas.width,canvas.height);else render();
+        alizaPresence?.update(dt,{visible:!!interiorSystem.active,blocked:interiorSystem.panelOpen,g:greyline.g});input.clearFrame();return;
+    }
     if (inventoryOpen || upgradeOpen || shopOpen || settingsOpen || settingsOverlayOpen || townJournalOpen) {
-        alizaPresence?.update(0,{visible:false});
+        alizaPresence?.update(0,{visible:false});townSound?.stopVoice();
         lastTime = timestamp;
         input.clearFrame();
         return;
@@ -14670,6 +14695,7 @@ function gameLoop(timestamp) {
     gameTime = TIME.elapsed; // keep phase clock in sync
     
     handleInput();
+    if(interiorSystem?.active){interiorSystem.draw(ctx,canvas.width,canvas.height);input.clearFrame();return;}
     const dialogueActive=!!activeDialogue;
     if(townRuntime?.reading){lastTime=timestamp;input.clearFrame();render();return;}
     
@@ -14840,6 +14866,7 @@ function gameLoop(timestamp) {
     updateUI();
     townHUD?.update(dt,player,enemies,gameState===GameState.HUB || gameState===GameState.EXPLORING);
     alizaPresence?.update(dt,{visible:gameState===GameState.HUB||gameState===GameState.EXPLORING,blocked:!!activeDialogue||townJournalOpen||inventoryOpen||upgradeOpen||shopOpen||settingsOpen||settingsOverlayOpen,g:greyline.g});
+    townSound?.update(dt,{playing:gameState===GameState.HUB||gameState===GameState.EXPLORING,paused:!!activeDialogue});
     input.clearFrame();
 }
 
@@ -15039,7 +15066,7 @@ async function init() {
     }
 
     document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && (gameState === GameState.HUB || gameState === GameState.EXPLORING)) {
+        if (e.key === 'Escape' && !interiorSystem?.panelOpen && !inventoryOpen && !upgradeOpen && (gameState === GameState.HUB || gameState === GameState.EXPLORING)) {
             const ov = document.getElementById('settings-overlay');
             if (ov && ov.style.display === 'flex') hideSettings();
             else showSettings();
@@ -15089,7 +15116,7 @@ async function init() {
         for (const id of civicAssetIds) ASSETS[id] = `./world-art/civic/${id}.webp`;
         totalImages = Object.keys(ASSETS).length;
     }
-    if(TOWN_REVIEW){Object.assign(ASSETS,modernAssetPaths);totalImages=Object.keys(ASSETS).length;}
+    if(TOWN_REVIEW){Object.assign(ASSETS,modernAssetPaths,urbanAssetPaths);totalImages=Object.keys(ASSETS).length;}
     await Promise.all([loadImages(), animationReady, craftReady]);
     if (HOUSE_VARIANT_REVIEW) {
         try {
@@ -15139,10 +15166,11 @@ async function init() {
                     prepareHoldfastArt(world,structureBounds);
                     chapterPlan=prepareChapterWorld(world,structureBounds,buildChapterPlan());
                     cityPlan=prepareCityBlocks(world,structureBounds,buildCityPlan());
+                    const urban=prepareUrbanDistrict(world,structureBounds,chapterPlan);cityPlan.signs.push(...urban.signs);
                     fringeHazePools.push(...cityPlan.hazePools);
                     townScenes=buildTownScenes(townPlan,{...chapterPlan,homes:[...chapterPlan.homes,...cityPlan.homes],shops:[...chapterPlan.shops,...cityPlan.shops]});
                     townCollision=indexTownCollision(world,structureBounds,4,townScenes.solids);
-                    civicGround=[...buildTownGround(townPlan),...buildChapterGround(chapterPlan),...buildSceneGround(),...buildCityGround(cityPlan),...civicGround].sort((a,b)=>(a.stage??0)-(b.stage??0));
+                    civicGround=[...buildTownGround(townPlan),...buildChapterGround(chapterPlan),...buildSceneGround(),...buildCityGround(cityPlan),...buildUrbanGround(),...civicGround].sort((a,b)=>(a.stage??0)-(b.stage??0));
                     const prompt=document.getElementById('title-prompt');
                     await warmGroundChunks(civicGround,worldToScreen,loadedImages,(n,total)=>{if(prompt&&n%12===0)prompt.textContent=`Preparing streets ${Math.round(n/total*100)}%`;});
                     if(suburbReview?.ground)prepareFringeGround(suburbReview.ground,worldToScreen,loadedImages);
@@ -15203,14 +15231,22 @@ async function init() {
     // Give starting items
     giveStartingItems();
     if(TOWN_REVIEW) {
-        alizaPresence=mountAlizaPresence(document);
+        townSound=createTownAudio(document,audioSettings,{footstep:()=>audioEngine?.playFootstep?.()});
+        alizaPresence=mountAlizaPresence(document,{speak:key=>townSound.voice(key),stop:()=>townSound.stopVoice()});
         townRuntime=createTownRuntime({player,inventory,progression,economy,greyline,psychStats,blocked:isBlockedAt,direction:angleToDir8,
             storage:{getItem:key=>localStorage.getItem(firstWalkSaveKey(key,suburbQuery.get('first-walk')==='1')),setItem:(key,value)=>localStorage.setItem(firstWalkSaveKey(key,suburbQuery.get('first-walk')==='1'),value)},
             enemies:()=>enemies,createEnemy:(type,x,y)=>new Enemy(type,x,y),projectile:p=>particles.push(p),
-            boss:actor=>{bossEntity=actor;bossSpawned=true;},onNarrative:result=>alizaPresence?.cue(result)});
+            boss:actor=>{bossEntity=actor;bossSpawned=true;},onNarrative:result=>alizaPresence?.cue(result),enterInterior:id=>interiorSystem?.enter(id),wantsRest:()=>!!input.keys.shift});
+        interiorSystem=createInteriorRuntime({document,journey:townRuntime.journey,player,images:loadedImages,sound:townSound,direction:angleToDir8,drawPlayer,
+            damage:()=>equipBonuses.damage,defense:()=>equipBonuses.defense,
+            onAttack:(fire,hit)=>{if(fire)audioEngine?.playGunShot?.();else audioEngine?.playAttack?.();if(hit)audioEngine?.playHit?.();},
+            save:()=>townRuntime.save(),inform:text=>townRuntime.inform(text),recover:()=>{player.health=player.maxHealth;townRuntime.recover();},
+            say:(key,index)=>alizaPresence.say(['Reception. Somebody left the light on for me.','The clock has no hands. The ward cards have times. They want me to put them in order.','That is the second floor. I can hear someone walking above it.','The parcel is sealed. There is breathing inside the cupboard.','I opened the way back. I am not staying to find out who closed it.'][index-13], 'aliza-'+key),
+            onEnter:()=>{document.body.classList.add('building-active');audioEngine?.quietRoom?.(true);input.keys={};input.mouse.down=input.mouse.rightDown=false;input.clearFrame();townSound.stopVoice();alizaPresence.clear();},onLeave:()=>{document.body.classList.remove('building-active');audioEngine?.quietRoom?.(false);input.keys={};input.clearFrame();alizaPresence.clear();},
+            onComplete:(id,building)=>{if(id)townRuntime.reward(townRuntime.journey.interact(id));else townRuntime.reward({ok:true,id:'interior-'+building,message:'Recovered the '+building+' return entry.',reward:{insight:25}});}});
         computeEquipBonuses();
         const begin=document.getElementById('title-prompt');if(begin)begin.textContent=townRuntime.journey.flags.size?'Continue journey':'Begin journey';
-        townHUD=mountTownJournal(townRuntime,document,open=>{townJournalOpen=open;if(open){input.keys={};input.mouse.down=input.mouse.rightDown=false;}input.clearFrame();},()=>gameState===GameState.HUB||gameState===GameState.EXPLORING);
+        townHUD=mountTownJournal(townRuntime,document,open=>{townJournalOpen=open;if(open){input.keys={};input.mouse.down=input.mouse.rightDown=false;}input.clearFrame();},()=>!interiorSystem?.active&&(gameState===GameState.HUB||gameState===GameState.EXPLORING));
         window.addEventListener('pagehide',()=>townRuntime.save());
         document.addEventListener('visibilitychange',()=>{if(document.hidden)townRuntime.save();});
     }
@@ -15225,7 +15261,7 @@ async function init() {
     
     // Inventory toggle
     window.addEventListener('keydown', (e) => {
-        if (gameState !== GameState.HUB && gameState !== GameState.EXPLORING) return;
+        if (gameState !== GameState.HUB && gameState !== GameState.EXPLORING || interiorSystem?.panelOpen) return;
         
         if (e.key === 'i' || e.key === 'I' || e.key === 'Tab') {
             e.preventDefault();
@@ -15275,7 +15311,7 @@ async function init() {
     // Allow player to explicitly hide when in haze: press Shift to enter hide state
     window.addEventListener('keydown', (e) => {
         try {
-            if (gameState !== GameState.HUB && gameState !== GameState.EXPLORING) return;
+            if (gameState !== GameState.HUB && gameState !== GameState.EXPLORING || interiorSystem?.active) return;
             if (e.key === 'Shift' && !e.repeat) {
                 if (isPlayerInHaze() && player) {
                     // set to a moderate hide timer so draw logic triggers without maxing restraint
@@ -15326,7 +15362,7 @@ async function init() {
     
     if(TOWN_REVIEW && suburbQuery.has('town-debug'))window.__townDebug={
         get groundStats(){return {...groundCacheStats};},get runtime(){return townRuntime;},get player(){return player;},get enemies(){return enemies;},get world(){return world;},
-        get progression(){return progression;},get gameState(){return gameState;},blocked:isBlockedAt,
+        get interior(){return interiorSystem;},get progression(){return progression;},get gameState(){return gameState;},blocked:isBlockedAt,
         interact:()=>townRuntime.interact(),tick:dt=>{townRuntime.update(dt);for(const e of enemies)e.update(dt);},
     };
     // Start the loop — it won't actually update until gameStarted

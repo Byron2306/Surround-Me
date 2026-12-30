@@ -46,6 +46,7 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  if(document.getElementById('town-journey').style.display!=='none'||document.getElementById('town-boss').style.display!=='none')throw Error('Town HUD leaked onto title screen');
  if(d.blocked(d.player.x,d.player.y))throw Error('Player checkpoint is blocked');
  for(const e of d.enemies)if(d.blocked(e.x,e.y))throw Error('Enemy blocked at '+e.encounterId);
+ if(d.interior){const {urbanAssetPaths}=await import(root+'/world-art/urban-district.mjs');for(const file of Object.values(urbanAssetPaths))await loadImage(path.join(root,file));const {INTERIORS}=await import(root+'/world-art/interior-model.mjs');for(const c of Object.values(INTERIORS))for(const [dx,dy]of [[0,0],[.24,0],[-.24,0],[0,.24],[0,-.24]])if(d.blocked(c.entrance.x+dx,c.entrance.y+dy))throw Error('Interior entrance blocked: '+c.id);console.log('INTERIOR_ENTRANCES_PASS');}
  if(!process.env.TOWN_BENCH){
   const {FIRST_WALK_ROUTE}=await import(root+'/world-art/first-walk.mjs');
   for(let i=1;i<FIRST_WALK_ROUTE.length;i++){const a=FIRST_WALK_ROUTE[i-1],b=FIRST_WALK_ROUTE[i];for(let n=0;n<=200;n++){
@@ -61,17 +62,17 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
   for(const id of ['briefing','holdfast-gate','chapel-road','market-turn','delivery-bag','clinic-threshold','medicine','first-return'])d.runtime.journey.flags.add(id);d.runtime.sync(true);
   const route=[[50,60],[39,61],[41,63],[44,67],[50,67],[58,67],[64,67],[72,67],[72,71],[66,71],[60,71],[54,71],[48,71],[44,71],[38,71],[30,71],[20,71],[14,76],[14,83],[24,83],[34,83],[44,83],[54,83],[54,76],[54,71]];
   await frames(12);
-  const initial=window.__traverseBakes??0,samples=[],legs=[],slowFrames=[];let previous=route[0];
+  const initial=window.__traverseBakes??0,samples=[],legs=[],slowFrames=[];let previous=route[0],peakRss=process.memoryUsage().rss;
   for(const target of route.slice(1)){const n=Math.max(1,Math.ceil(Math.hypot(target[0]-previous[0],target[1]-previous[1])/.8)),times=[];
-   for(let i=1;i<=n;i++){Object.assign(d.player,{x:previous[0]+(target[0]-previous[0])*i/n,y:previous[1]+(target[1]-previous[1])*i/n,invulnTimer:999});const t=performance.now();await frames();const elapsed=performance.now()-t;times.push(elapsed);if(elapsed>130){const stages={};let last=t;for(const [k,v]of Object.entries(window.__townFrameCosts??{})){stages[k]=+(v-last).toFixed(2);last=v;}slowFrames.push({x:d.player.x,y:d.player.y,elapsed:+elapsed.toFixed(2),stages});}}
+   for(let i=1;i<=n;i++){Object.assign(d.player,{x:previous[0]+(target[0]-previous[0])*i/n,y:previous[1]+(target[1]-previous[1])*i/n,invulnTimer:999});const t=performance.now();await frames();const elapsed=performance.now()-t;peakRss=Math.max(peakRss,process.memoryUsage().rss);times.push(elapsed);if(elapsed>130){const stages={};let last=t;for(const [k,v]of Object.entries(window.__townFrameCosts??{})){stages[k]=+(v-last).toFixed(2);last=v;}slowFrames.push({x:d.player.x,y:d.player.y,elapsed:+elapsed.toFixed(2),stages});}}
    legs.push({to:target,maxMs:+Math.max(...times).toFixed(2),firstFrameMs:+times[0].toFixed(2)});samples.push(...times);previous=target;
   }
-  samples.sort((a,b)=>a-b);console.log('TOWN_TRAVERSE',JSON.stringify({frames:samples.length,medianMs:+samples[Math.floor(samples.length*.5)].toFixed(2),p95Ms:+samples[Math.floor(samples.length*.95)].toFixed(2),maxMs:+samples.at(-1).toFixed(2),coldGroundBakes:(window.__traverseBakes??0)-initial,preparedGroundBytes:d.groundStats?.bytes,legs,slowFrames}));process.exit(0);
+  samples.sort((a,b)=>a-b);console.log('TOWN_TRAVERSE',JSON.stringify({frames:samples.length,peakRssBytes:peakRss,medianMs:+samples[Math.floor(samples.length*.5)].toFixed(2),p95Ms:+samples[Math.floor(samples.length*.95)].toFixed(2),maxMs:+samples.at(-1).toFixed(2),coldGroundBakes:(window.__traverseBakes??0)-initial,preparedGroundBytes:d.groundStats?.bytes,legs,slowFrames}));process.exit(0);
  }
  if(process.env.TOWN_BENCH){
   if(process.env.TOWN_BENCH_OPENING){for(const id of ['briefing','holdfast-gate','chapel-road','market-turn','delivery-bag','clinic-threshold'])d.runtime.journey.flags.add(id);d.runtime.sync(true);}
   const samples=[];
-  for(const [x,y]of (process.env.TOWN_BENCH_BLOCKS?[[44,71],[62,71],[68,67],[31,83]]:process.env.TOWN_BENCH_CITY?[[50,60],[23,36],[72,20],[80,36],[74,49],[74,61]]:[[50,60],[72,20],[80,36],[74,61]])){
+  for(const [x,y]of (process.env.TOWN_BENCH_URBAN?[[14,77],[14,92],[54,20],[94,79]]:process.env.TOWN_BENCH_BLOCKS?[[44,71],[62,71],[68,67],[31,83]]:process.env.TOWN_BENCH_CITY?[[50,60],[23,36],[72,20],[80,36],[74,49],[74,61]]:[[50,60],[72,20],[80,36],[74,61]])){
    Object.assign(d.player,{x,y,invulnTimer:999});await frames(12);
    const costs={};const times=[];for(let i=0;i<30;i++){const t=performance.now();await frames();times.push(performance.now()-t);let last;for(const [k,v]of Object.entries(window.__townFrameCosts||{})){if(last!==undefined)costs[k]=(costs[k]||0)+(v-last)/30;last=v;}}
    if(process.env.TOWN_BENCH_IMAGES){fs.mkdirSync(process.env.TOWN_BENCH_IMAGES,{recursive:true});fs.writeFileSync(`${process.env.TOWN_BENCH_IMAGES}/scene-${x}-${y}.webp`,document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));}
@@ -101,6 +102,29 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
   }
   Object.assign(d.player,start);console.log('PRESENTATION_PASS',Object.keys(modernAssetPaths).length,'LOCAL_ASSETS 5_NPC_EXCHANGES SABLE_TRADE');
  }
+
+ async function completeInterior(){
+  if(!d.interior?.active)return;
+  const name=d.interior.active.id,firstTimers=d.enemies.map(e=>e.stateTimer);await frames(3);
+  if(d.enemies.some((e,i)=>e.stateTimer!==firstTimers[i]))throw Error('Exterior simulated during interior');
+  if(process.env.TOWN_INTERIORS){Object.assign(d.interior.active.pos,{x:10,y:11});await frames(2);fs.writeFileSync(artifactDir+'/interior-'+name+'.webp',document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));const times=[];for(let i=0;i<30;i++){const t=performance.now();await frames();times.push(performance.now()-t);}times.sort((a,b)=>a-b);console.log('INTERIOR_BENCH',JSON.stringify({name,medianMs:+times[15].toFixed(2),p95Ms:+times[28].toFixed(2),maxMs:+times.at(-1).toFixed(2),floorCache:d.interior.floorCacheSize}));}
+  if(process.env.TOWN_INTERIORS){
+   const original={...d.interior.active.pos};window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'d'}));await frames(6);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'d'}));if(Math.hypot(d.interior.active.pos.x-original.x,d.interior.active.pos.y-original.y)<.01)throw Error('Interior movement input lost');
+   window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'i'}));const stopped={...d.interior.active.pos},timer=d.interior.floorData.enemies[0].timer;await frames(3);if(d.interior.floorData.enemies[0].timer!==timer)throw Error('Interior inventory did not pause');document.dispatchEvent(new window.CustomEvent('inv-close'));
+   const foe=d.interior.floorData.enemies[0],ammo=d.player.ammo;Object.assign(d.interior.active.pos,{x:foe.x-1,y:foe.y});d.interior.update(.05,{keys:{},mouse:{rightClicked:true}});if(d.player.ammo!==ammo-1||foe.hp>=36)throw Error('Interior gun lost ammo or damage');d.interior.update(.7,{keys:{},mouse:{}});d.interior.update(.05,{keys:{' ':true},mouse:{}});if(foe.hp>0)throw Error('Interior melee did not finish the enemy');Object.assign(d.interior.active.pos,original);console.log('INTERIOR_CONTROLS_PASS',name);
+  }
+  const panel=[...document.querySelectorAll('section')].find(e=>e.getAttribute('aria-label')==='Recovered records');
+  for(let n=0;n<8;n++){
+   const f=d.interior.floorData;
+   for(const clue of f.clues){Object.assign(d.interior.active.pos,clue);d.interior.interact();[...panel.querySelectorAll('button')].find(b=>b.textContent.includes('Put away')).click();}
+   if(f.stairsUp){Object.assign(d.interior.active.pos,f.stairsUp);d.interior.interact();}else break;
+  }
+  const f=d.interior.floorData;Object.assign(d.interior.active.pos,f.cabinet);d.interior.interact();
+  const buttons=[...panel.querySelectorAll('button')],entries=buttons.filter(b=>!['Set the entries','Put away [Escape]'].includes(b.textContent)),submit=buttons.find(b=>b.textContent==='Set the entries');
+  entries[0].click();entries[0].click();entries[0].click();submit.click();if(!d.interior.active)throw Error('Wrong riddle accepted');
+  for(const i of [1,2,0])entries[i].click();submit.click();if(d.interior.active||!d.runtime.journey.interiors[name]?.complete)throw Error('Interior did not complete: '+name);
+  console.log('INTERIOR_PASS',name);
+ }
  console.log('BRIEFING_REWARD',d.progression.insightTotal,'ENCOUNTERS',d.enemies.length);
  for(let n=0;n<20;n++)d.tick(.05);
  if(!process.env.TOWN_SAVE_PATH){
@@ -108,7 +132,7 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
    Object.assign(d.player,{x,y,invulnTimer:999});if(d.blocked(x,y))throw Error(id+' interaction point blocked');
    d.runtime.update(.1);
    for(const e of [...d.enemies])if(!e.dead&&Math.hypot(e.x-x,e.y-y)<12)e.takeDamage(1000000,x,y,'probe');
-   d.interact();if(!d.runtime.journey.flags.has(id))throw Error('Objective did not complete: '+id);
+   d.interact();await completeInterior();if(!d.runtime.journey.flags.has(id))throw Error('Objective did not complete: '+id);
    if(id==='records'){d.interact();if(d.runtime.journey.checkpointId!=='records')throw Error('Field rest checkpoint missing');window.handleSkillUpgrade('snare');if(d.progression.skillUpgrades.snare.level!==1)throw Error('Skill upgrade not wired');}
    if(d.runtime.reading){if(document.getElementById('town-reading').style.display!=='flex')throw Error('Reading panel not open at '+id);document.getElementById('town-reading').querySelector('button').click();}
    await frames(2);console.log('OBJECTIVE_PASS',id);
@@ -126,9 +150,10 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
   Object.assign(d.player,{x:88,y:88,health:0,invulnTimer:0});await frames(3);
   if(Math.hypot(d.player.x-d.runtime.journey.checkpoint.x,d.player.y-d.runtime.journey.checkpoint.y)>.1)throw Error('Death did not restore field checkpoint');
   console.log('DEATH_RECOVERY_PASS');
- }else{if(!d.runtime.journey.complete||d.runtime.journey.checkpointId!=='records'||d.progression.skillUpgrades.snare.level!==1)throw Error('Reload lost journey, checkpoint or purchased skill');console.log('ENGINE_RELOAD_PASS');}
+ }else{if(!d.runtime.journey.complete||d.runtime.journey.checkpointId!=='records'||d.progression.skillUpgrades.snare.level!==1)throw Error('Reload lost journey, checkpoint or purchased skill');if(process.env.TOWN_EXPECT_INTERIORS)for(const id of ['clinic','school','police','firehouse','cbd'])if(!d.runtime.journey.interiors[id]?.complete||d.runtime.journey.interiors[id].clues.length!==3)throw Error('Reload lost interior: '+id);console.log('ENGINE_RELOAD_PASS');}
  await frames(3);
 
+ if(process.env.TOWN_INTERIORS){for(const id of ['police','firehouse','cbd']){d.interior.enter(id);await completeInterior();}console.log('ALL_INTERIORS_PASS');}
  if(process.env.TOWN_STORIES){
   const {TOWN_STORIES,discoveredConnections}=await import(root+'/world-art/town-stories.mjs');
   if(!process.env.TOWN_SAVE_PATH){

@@ -1,3 +1,4 @@
+import {INTERIORS} from './interior-model.mjs';
 import {TOWN_STORIES,nearestStory,examineStory,discoveredConnections,storyText} from './town-stories.mjs';
 import {openingActive,openingEncounterAllows,openingTactics,drawFirstWalkProps,returnGuide} from './first-walk.mjs';
 import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs';
@@ -53,6 +54,7 @@ export function createTownRuntime(ctx){
    const station=this.nearest();if(!station)return false;
    const danger=ctx.enemies().some(e=>!e.dead&&Math.hypot(e.x-ctx.player.x,e.y-ctx.player.y)<7);
    if(journey.flags.has(station.id)&&['medicine','records'].includes(station.id)&&this.restTimer>0){this.inform('Rest is available again shortly.');return true;}
+   if(!station.storyId&&['medicine','records'].includes(station.id)&&!ctx.wantsRest?.()&&!journey.interiors[station.id==='medicine'?'clinic':'school']?.complete&&ctx.enterInterior){ctx.enterInterior(station.id==='medicine'?'clinic':'school');return true;}
    const result=station.storyId?examineStory(journey,station.storyId,{danger}):journey.interact(station.id,{danger});
    if(result.rest){ctx.player.health=ctx.player.maxHealth;ctx.player.stamina=ctx.player.maxStamina;ctx.player.burden=Math.max(0,ctx.player.burden-12);this.restTimer=20;}
    this.reward(result);return true;
@@ -106,9 +108,10 @@ export function mountTownJournal(runtime,document,onToggle,canOpen){
   const direction=nearest?['E','SE','S','SW','W','NW','N','NE'][(Math.round(Math.atan2(nearest.x-player.x+nearest.y-player.y,2*(nearest.x-player.x-nearest.y+player.y))/(Math.PI/4))+8)%8]:'';
   objective.textContent=runtime.journey.complete?'The unfinished circuit · Chapter complete':nearest?`${nearest.title} · ${Math.round(Math.hypot(nearest.x-player.x,nearest.y-player.y)*2)} m ${direction}`:'Find a way back to the Holdfast';
   notice.hidden=runtime.noticeTime<=0;notice.textContent=runtime.notice;warning.textContent=runtime.journey.warning;
-  const text=JSON.stringify([[...runtime.journey.flags],[...runtime.journey.observations]]);if(text!==lastText){lastText=text;tasks.replaceChildren();
+  const text=JSON.stringify([[...runtime.journey.flags],[...runtime.journey.observations],runtime.journey.interiors]);if(text!==lastText){lastText=text;tasks.replaceChildren();
    for(const o of OBJECTIVES){if(o.opening&&!runtime.journey.firstWalk)continue;const done=runtime.journey.flags.has(o.id),available=runtime.journey.can(o.id);const entry=document.createElement('div');entry.className='task'+(!available?' muted':'');
     const title=document.createElement('strong');title.textContent=`${done?'✓':available?'◇':'○'} ${o.title}${o.optional?' (optional)':''}`;const desc=document.createElement('div');desc.textContent=done?o.note:available?o.action:'Follow the earlier field notes.';entry.append(title,desc);tasks.appendChild(entry);}
+   for(const c of Object.values(INTERIORS)){const progress=runtime.journey.interiors[c.id],entry=document.createElement('div');entry.className='task';entry.textContent=`${progress?.complete?'✓':'◇'} ${c.title} · ${c.floors} floors · cards ${progress?.clues.length??0}/3 · ${({clinic:'East Avenue',school:'School Road',police:'West Gate Road',firehouse:'South Row, west end',cbd:'East Ash Street, north side'})[c.id]}`;tasks.appendChild(entry);}
    evidence.replaceChildren();const heading=document.createElement('h3');heading.textContent='Town notebook · '+runtime.journey.observations.size+'/'+TOWN_STORIES.length+' observations';evidence.appendChild(heading);
    const read=(title,text)=>{runtime.reading={title,text};runtime.onRead?.(runtime.reading);};
    for(const story of TOWN_STORIES)if(runtime.journey.observations.has(story.id)){
