@@ -9460,7 +9460,7 @@ function render() {
         const sy = r.pos.y + cam.y;
         
         switch (r.type) {
-            case 'town_detail': drawTownDetail(ctx,sx,sy,r.data,townRuntime?.journey,loadedImages.townStoryProps);break;
+            case 'town_detail': drawTownDetail(ctx,sx,sy,r.data,townRuntime?.journey,loadedImages.townStoryProps,loadedImages.townVehicles);break;
             case 'civic_sign': drawCivicSign(ctx, sx, sy, r.data, event); break;
             case 'fringe_lamp': if(fringeCraftArt.streetlamp)drawFringeLamp(ctx, fringeCraftArt.streetlamp, sx, sy, event); break;
             case 'structure': {
@@ -14685,7 +14685,7 @@ function gameLoop(timestamp) {
     if(interiorSystem?.active){
         const dt=Math.min(.05,Math.max(0,(timestamp-lastTime)/1000));lastTime=timestamp;TIME.elapsed+=dt;
         if(inventoryOpen||upgradeOpen||settingsOpen||settingsOverlayOpen){townSound?.stopVoice();alizaPresence?.update(0,{visible:false});input.clearFrame();return;}
-        interiorSystem.update(dt,input);townSound?.update(dt,{inside:true,playing:true,paused:interiorSystem.panelOpen,moving:player.state==='moving'});
+        interiorSystem.update(dt,input);townSound?.update(dt,{inside:true,playing:true,paused:interiorSystem.panelOpen,building:interiorSystem.active?.id,floor:interiorSystem.active?.floor??0,moving:player.state==='moving'});
         if(interiorSystem.active)interiorSystem.draw(ctx,canvas.width,canvas.height);else render();
         alizaPresence?.update(dt,{visible:!!interiorSystem.active,blocked:interiorSystem.panelOpen,g:greyline.g});input.clearFrame();return;
     }

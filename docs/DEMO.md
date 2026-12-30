@@ -1,3 +1,5 @@
+Current camera, vehicle/ground art and ambient mix: [PRESENTATION-POLISH.md](PRESENTATION-POLISH.md).
+
 Current school floors, secrets and town NPC voices: [SCHOOL.md](SCHOOL.md).
 
 Current clinic layouts, puzzles and secret: [CLINIC.md](CLINIC.md).

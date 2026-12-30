@@ -72,7 +72,7 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  if(process.env.TOWN_BENCH){
   if(process.env.TOWN_BENCH_OPENING){for(const id of ['briefing','holdfast-gate','chapel-road','market-turn','delivery-bag','clinic-threshold'])d.runtime.journey.flags.add(id);d.runtime.sync(true);}
   const samples=[];
-  for(const [x,y]of (process.env.TOWN_BENCH_WALLS?[[50,60],[40,63],[50,65],[64,52]]:process.env.TOWN_BENCH_URBAN?[[14,77],[14,92],[54,20],[94,79]]:process.env.TOWN_BENCH_BLOCKS?[[44,71],[62,71],[68,67],[31,83]]:process.env.TOWN_BENCH_CITY?[[50,60],[23,36],[72,20],[80,36],[74,49],[74,61]]:[[50,60],[72,20],[80,36],[74,61]])){
+  for(const [x,y]of (process.env.TOWN_BENCH_CARS?[[57,20],[92,42],[89,61]]:process.env.TOWN_BENCH_WALLS?[[50,60],[40,63],[50,65],[64,52]]:process.env.TOWN_BENCH_URBAN?[[14,77],[14,92],[54,20],[94,79]]:process.env.TOWN_BENCH_BLOCKS?[[44,71],[62,71],[68,67],[31,83]]:process.env.TOWN_BENCH_CITY?[[50,60],[23,36],[72,20],[80,36],[74,49],[74,61]]:[[50,60],[72,20],[80,36],[74,61]])){
    Object.assign(d.player,{x,y,invulnTimer:999});await frames(12);
    const costs={};const times=[];for(let i=0;i<30;i++){const t=performance.now();await frames();times.push(performance.now()-t);let last;for(const [k,v]of Object.entries(window.__townFrameCosts||{})){if(last!==undefined)costs[k]=(costs[k]||0)+(v-last)/30;last=v;}}
    if(process.env.TOWN_BENCH_IMAGES){fs.mkdirSync(process.env.TOWN_BENCH_IMAGES,{recursive:true});fs.writeFileSync(`${process.env.TOWN_BENCH_IMAGES}/scene-${x}-${y}.webp`,document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));}
@@ -105,7 +105,9 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
 
  async function completeInterior(){
   if(!d.interior?.active)return;
+  if(d.interior.zoom!==1.85)throw Error('Interior default framing changed');d.interior.setZoom(99);if(d.interior.zoom!==2.4)throw Error('Interior zoom upper bound lost');d.interior.setZoom(.2);if(d.interior.zoom!==1.4)throw Error('Interior zoom lower bound lost');d.interior.setZoom(1.85);
   const name=d.interior.active.id,firstTimers=d.enemies.map(e=>e.stateTimer);await frames(3);
+  if(d.player.invulnTimer>1)throw Error('Exterior invulnerability blink leaked indoors');
   if(d.enemies.some((e,i)=>e.stateTimer!==firstTimers[i]))throw Error('Exterior simulated during interior');
   if(process.env.TOWN_INTERIORS){Object.assign(d.interior.active.pos,{x:10,y:11});await frames(2);fs.writeFileSync(artifactDir+'/interior-'+name+'.webp',document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));const times=[];for(let i=0;i<30;i++){const t=performance.now();await frames();times.push(performance.now()-t);}times.sort((a,b)=>a-b);console.log('INTERIOR_BENCH',JSON.stringify({name,medianMs:+times[15].toFixed(2),p95Ms:+times[28].toFixed(2),maxMs:+times.at(-1).toFixed(2),floorCache:d.interior.floorCacheSize,shell:d.interior.shellStats}));}
   if(process.env.TOWN_INTERIORS){

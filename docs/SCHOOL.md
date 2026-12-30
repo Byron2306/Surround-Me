@@ -1,3 +1,5 @@
+For current camera, cache resolution and ambience, see [PRESENTATION-POLISH.md](PRESENTATION-POLISH.md). The guide below records the authored building slice.
+
 # Municipal School: the uncollected class
 
 Three bespoke school floors replace the repeated six-room template. Their 15 rooms connect the timetable, roll and final collection; clinical geometry and school geometry remain separate authored models.

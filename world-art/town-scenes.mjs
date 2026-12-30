@@ -80,11 +80,12 @@ function paint(c,kind,variant){
  }
  c.fillStyle='rgba(25,33,26,.19)';for(let i=0;i<16;i++)c.fillRect((i*17%39)-20,-(i*13%29)-8,2,1);
 }
-export function drawTownDetail(ctx,x,y,p,journey,image=null){
+export function drawTownDetail(ctx,x,y,p,journey,image=null,vehicles=null){
  const frames={bench:0,busstop:1,board:2,crates:3,pram:4,washing:5};
+ const car=vehicles&&p.kind.startsWith('vehicle-');
  const art=image&&frames[p.kind]!==undefined;
- const v=art?0:p.after&&journey?.flags.has(p.after)?2:p.variant,key=(art?'art:':'')+p.kind+':'+v;
+ const v=art?0:p.after&&journey?.flags.has(p.after)?2:p.variant,key=(car?'vehicle-art:':art?'art:':'')+p.kind+':'+v;
  if(typeof document==='undefined'){ctx.save();ctx.translate(x,y);paint(ctx,p.kind,v);ctx.restore();return;}
- let sprite=cache.get(key);if(!sprite){sprite=document.createElement('canvas');sprite.width=116;sprite.height=110;const c=sprite.getContext('2d');c.translate(58,90);if(art){const n=frames[p.kind],size=({bench:48,busstop:78,board:54,crates:34,pram:38,washing:64})[p.kind];c.drawImage(image,(n%3)*512,Math.floor(n/3)*512,512,512,-size/2,-size*.95,size,size);}else paint(c,p.kind,v);cache.set(key,sprite);if(cache.size>48)cache.delete(cache.keys().next().value);}
- ctx.drawImage(sprite,x-58,y-90);
+ let sprite=cache.get(key);if(!sprite){sprite=document.createElement('canvas');sprite.width=car?348:116;sprite.height=car?330:110;const c=sprite.getContext('2d');if(car)c.scale(3,3);c.translate(58,90);if(car){const frame=(p.kind==='vehicle-ns'?3:0)+p.variant,sw=vehicles.width/3,sh=vehicles.height/2,offset=p.kind==='vehicle-ns'?14:-14;c.drawImage(vehicles,frame%3*sw,Math.floor(frame/3)*sh,sw,sh,offset-38,-60,76,64);}else if(art){const n=frames[p.kind],size=({bench:48,busstop:78,board:54,crates:34,pram:38,washing:64})[p.kind];c.drawImage(image,(n%3)*512,Math.floor(n/3)*512,512,512,-size/2,-size*.95,size,size);}else paint(c,p.kind,v);cache.set(key,sprite);if(cache.size>48)cache.delete(cache.keys().next().value);}
+ ctx.drawImage(sprite,x-58,y-90,116,110);
 }

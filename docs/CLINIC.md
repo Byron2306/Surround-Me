@@ -1,3 +1,5 @@
+For current camera, cache resolution and ambience, see [PRESENTATION-POLISH.md](PRESENTATION-POLISH.md). The guide below records the authored building slice.
+
 # Eastbank: the night discharge
 
 The clinic has three bespoke plans inside the existing bounded shell. This replaces its earlier repeated six-room layout; the other four destinations retain their original plans.

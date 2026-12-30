@@ -1,3 +1,5 @@
+Current indoor framing and sound: [PRESENTATION-POLISH.md](PRESENTATION-POLISH.md).
+
 Current bespoke interiors: [school](SCHOOL.md) and [clinic](CLINIC.md). Shared architecture: [WALL-POLISH.md](WALL-POLISH.md). The sections below record the first interior pass.
 
 # Buildings with a way inside

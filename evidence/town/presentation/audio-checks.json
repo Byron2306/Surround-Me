@@ -1,0 +1,85 @@
+[
+  {
+    "key": "street",
+    "seconds": 30,
+    "bytes": 369404,
+    "edit": "two-second circular crossfade; loudness normalisation"
+  },
+  {
+    "key": "clinic",
+    "seconds": 30,
+    "bytes": 363116,
+    "edit": "two-second circular crossfade; loudness normalisation"
+  },
+  {
+    "key": "school",
+    "seconds": 30,
+    "bytes": 365852,
+    "edit": "two-second circular crossfade; loudness normalisation"
+  },
+  {
+    "key": "pipe",
+    "seconds": 6,
+    "sourcePeakDb": -33.76,
+    "sourceRmsDb": -56.21,
+    "gainDb": 21.76,
+    "bytes": 67316
+  },
+  {
+    "key": "fluorescent",
+    "seconds": 6,
+    "sourcePeakDb": -45.65,
+    "sourceRmsDb": -76.23,
+    "gainDb": 33.65,
+    "bytes": 57284
+  },
+  {
+    "key": "trolley",
+    "seconds": 6,
+    "sourcePeakDb": -50.48,
+    "sourceRmsDb": -68.25,
+    "gainDb": 38.48,
+    "bytes": 86084
+  },
+  {
+    "key": "bell",
+    "seconds": 6,
+    "sourcePeakDb": -40.77,
+    "sourceRmsDb": -61.54,
+    "gainDb": 28.77,
+    "bytes": 75356
+  },
+  {
+    "key": "drip",
+    "seconds": 6,
+    "sourcePeakDb": -31.88,
+    "sourceRmsDb": -67.23,
+    "gainDb": 19.88,
+    "bytes": 55508
+  },
+  {
+    "key": "latch",
+    "seconds": 6,
+    "sourcePeakDb": -56.16,
+    "sourceRmsDb": -75.57,
+    "gainDb": 44.16,
+    "bytes": 66452
+  },
+  {
+    "key": "gust",
+    "seconds": 6,
+    "sourcePeakDb": -37.66,
+    "sourceRmsDb": -55.0,
+    "gainDb": 25.66,
+    "bytes": 85532
+  },
+  {
+    "key": "chair",
+    "seconds": 8,
+    "sourcePeakDb": -16.75,
+    "sourceRmsDb": -40.43,
+    "gainDb": 4.75,
+    "bytes": 101996,
+    "replacement": "one targeted replacement for near-silent original slot; original not shipped"
+  }
+]
