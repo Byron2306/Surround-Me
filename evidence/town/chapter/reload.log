@@ -1,0 +1,5 @@
+ENGINE_START {"structures":50,"enemies":11,"chapterFlags":["briefing","medicine","records","water","signal","warden","return"],"player":{"x":92.5,"y":80.5}}
+BRIEFING_REWARD 473 ENCOUNTERS 11
+ENGINE_RELOAD_PASS
+ENGINE_ERRORS []
+ENGINE_SMOKE_PASS

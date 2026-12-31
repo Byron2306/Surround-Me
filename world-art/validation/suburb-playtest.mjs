@@ -1,5 +1,5 @@
 import {compileStreetLayout} from '../street-layout.mjs';
-import {fringeStreetGround,alteredFringeGround,drawFringeGround} from './fringe-street.mjs?v=samsarra-1';
+import {fringeStreetGround,alteredFringeGround,drawFringeGround} from './fringe-street.mjs';
 import {residentialCrossroadSpec,streetReviewLayout,reviewHousePlacements} from '../street-layout-review.mjs';
 import {buildAccessReview} from './residential-access-v9.mjs?v=91';
 import {checkStructure,structureFootprint,nominalParcelBounds} from './residential-admission-v7.mjs';

@@ -1,5 +1,5 @@
 import { compileStreetLayout } from './street-layout.mjs';
-import { alteredFringeGround, drawFringeGround, fringeStreetGround } from './validation/fringe-street.mjs?v=civic-1';
+import { alteredFringeGround, drawFringeGround, fringeStreetGround } from './validation/fringe-street.mjs';
 
 export const civicAssetIds = ['roxy','hall','rail','pump','huddled-ordinary','huddled-restraint','huddled-compulsion'];
 export const civicStart = {x:44,y:71};
@@ -138,9 +138,9 @@ function grit(x,y,i) {
 
 export function buildCivicGround() {
     const chunks=new Map();
-    const chunkAt=(x,y)=>{
-        const cx=Math.floor(x/CHUNK)*CHUNK,cy=Math.floor(y/CHUNK)*CHUNK,k=key(cx,cy);
-        if (!chunks.has(k)) chunks.set(k,{x:cx,y:cy,slabs:[],cells:[]});
+    const chunkAt=(x,y,stage=1)=>{
+        const cx=Math.floor(x/CHUNK)*CHUNK,cy=Math.floor(y/CHUNK)*CHUNK,k=`${stage}:${key(cx,cy)}`;
+        if (!chunks.has(k)) chunks.set(k,{x:cx,y:cy,stage,slabs:[],cells:[]});
         return chunks.get(k);
     };
     const rect=(slabs,x0,y0,x1,y1,fill,material)=>slabs.push({x0,y0,x1,y1,fill,material});
@@ -154,7 +154,7 @@ export function buildCivicGround() {
         }
     }
     for (const {x,y,distance} of verges.values()) {
-        const {slabs}=chunkAt(x,y),inner=distance<=1.5;
+        const {slabs}=chunkAt(x,y,0),inner=distance<=1.5;
         const color=grit(x,y,2)>.5?'61,61,50':'71,65,51';
         rect(slabs,x-.5,y-.5,x+.5,y+.5,`rgba(${color},${inner?.56:.25})`);
         for (let i=0;i<(inner?23:9);i++) {
@@ -202,7 +202,7 @@ export function buildCivicGround() {
         const {slabs}=chunkAt(x,y);
         for (let i=-2;i<=2;i++) rect(slabs,x+i*.15-.06,y-.31,x+i*.15+.06,y+.31,'#aa9876');
     }
-    return [...chunks.values()].map(chunk=>({
+    return [...chunks.values()].sort((a,b)=>a.stage-b.stage).map(chunk=>({
         ...chunk,altered:Object.fromEntries(['restraint','compulsion'].map(side=>
             [side,alteredFringeGround(chunk.slabs,chunk,side)])),
     }));
@@ -228,8 +228,8 @@ export function drawCivicLandmark(ctx,sx,sy,s,image,event) {
     if (!image) return;
     const width=(s.w+s.d)*32,height=width*image.height/image.width,i=event.intensity;
     ctx.save();
-    if (event.polarity==='restraint') ctx.filter=`saturate(${1-.8*i}) brightness(${1-.26*i})`;
-    else if (event.polarity==='compulsion') {
+    if (i>.001&&event.polarity==='restraint') ctx.filter=`saturate(${1-.8*i}) brightness(${1-.26*i})`;
+    else if (i>.001&&event.polarity==='compulsion') {
         ctx.filter=`sepia(${.46*i}) hue-rotate(${-24*i}deg) saturate(${1+.5*i}) brightness(${1-.11*i})`;
     }
     ctx.drawImage(image,sx-width*s.anchor,sy-height,width,height);

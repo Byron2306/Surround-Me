@@ -1,0 +1,235 @@
+{
+  "date": "2026-12-30",
+  "build": "The Unfinished Circuit exterior demo",
+  "baseline_commit": "123b1d139cdb478729689d0d616442c3556bcfeb",
+  "base_candidate_commit": "eadb225295380b926f03ffd2844b37fa169c7f63",
+  "town_homes": 65,
+  "street_shops": 7,
+  "structures": 88,
+  "scene_details": 230,
+  "parked_vehicles": 15,
+  "observations": 25,
+  "evidence_connections": 4,
+  "unit_tests": {
+    "pass": 137,
+    "fail": 0
+  },
+  "engine_complete_journey": true,
+  "all_observation_interactions": true,
+  "new_and_legacy_saves": true,
+  "restart_preserves_main_save": true,
+  "full_world_route_clearance": true,
+  "engine_errors": [],
+  "browser_playthrough": "NOT_VERIFIED: cloud browser could not reach workspace localhost",
+  "human_pacing_and_balance": "PENDING",
+  "audio_verification": "NOT_VERIFIED: native driver stubs playback",
+  "performance": {
+    "method": "Seed 2306, 1440x900 CSS viewport, 12 warmup + 30 measured frames per scene, fixed 16ms simulated step. Native Canvas + lightweight DOM, including the 1ms driver yield; not browser GPU FPS. Same opening flags, no dropped enemy simulation.",
+    "baseline_mean_scene_median_ms": 56.25,
+    "demo_mean_scene_median_ms": 57.417,
+    "change_percent": 2.1,
+    "before": [
+      {
+        "x": 50,
+        "y": 60,
+        "medianMs": 55.71,
+        "p95Ms": 77.52,
+        "costs": {
+          "terrain": 1.6438912333333973,
+          "ground": 1.2453173666666622,
+          "haze": 1.023764600000004,
+          "scenery": 2.00018333333328,
+          "effects": 0.10615970000001956,
+          "vignette": 0.4741333333333388,
+          "hud": 0.7149479999999737,
+          "finish": 46.24623253333335
+        }
+      },
+      {
+        "x": 23,
+        "y": 36,
+        "medianMs": 58.47,
+        "p95Ms": 83.79,
+        "costs": {
+          "terrain": 0.49238306666669207,
+          "ground": 2.266965066666641,
+          "haze": 1.1592557000000248,
+          "scenery": 1.9082083666666227,
+          "effects": 0.16764640000001238,
+          "vignette": 0.5178091999999804,
+          "hud": 0.8642370000000481,
+          "finish": 49.178885266666626
+        }
+      },
+      {
+        "x": 72,
+        "y": 20,
+        "medianMs": 60.15,
+        "p95Ms": 71.74,
+        "costs": {
+          "terrain": 0.6077791999998226,
+          "ground": 1.5747793333332694,
+          "haze": 1.2694783666668323,
+          "scenery": 1.4433973000001665,
+          "effects": 0.06888863333315384,
+          "vignette": 0.5140329666666731,
+          "hud": 0.8383801333334608,
+          "finish": 51.27989139999983
+        }
+      },
+      {
+        "x": 80,
+        "y": 36,
+        "medianMs": 53.43,
+        "p95Ms": 65.98,
+        "costs": {
+          "terrain": 0.5646916666668402,
+          "ground": 1.4603686666664233,
+          "haze": 1.2642985999998926,
+          "scenery": 1.4404404333335454,
+          "effects": 0.07369829999970534,
+          "vignette": 0.459303400000196,
+          "hud": 0.7772870333333534,
+          "finish": 45.42691100000006
+        }
+      },
+      {
+        "x": 74,
+        "y": 49,
+        "medianMs": 53.56,
+        "p95Ms": 58.27,
+        "costs": {
+          "terrain": 2.270624066666764,
+          "ground": 1.4342964333331716,
+          "haze": 1.2196405666668093,
+          "scenery": 1.9559691666666674,
+          "effects": 0.057002066666548966,
+          "vignette": 0.5848383666667359,
+          "hud": 0.7392341999999189,
+          "finish": 40.878096733333344
+        }
+      },
+      {
+        "x": 74,
+        "y": 61,
+        "medianMs": 56.18,
+        "p95Ms": 82.03,
+        "costs": {
+          "terrain": 1.8547287666663275,
+          "ground": 1.3562772666668024,
+          "haze": 1.7876867333331274,
+          "scenery": 1.5995931333334739,
+          "effects": 0.06034729999992123,
+          "vignette": 0.4694954333332136,
+          "hud": 0.8020024333338369,
+          "finish": 47.549579199999904
+        }
+      }
+    ],
+    "after": [
+      {
+        "x": 50,
+        "y": 60,
+        "medianMs": 52.19,
+        "p95Ms": 64.54,
+        "costs": {
+          "terrain": 1.941903066666646,
+          "ground": 1.276356266666638,
+          "haze": 1.260783933333323,
+          "scenery": 2.704077333333407,
+          "effects": 0.09337536666659316,
+          "vignette": 0.6921755333333599,
+          "hud": 0.7213512666667007,
+          "finish": 39.83255006666665
+        }
+      },
+      {
+        "x": 23,
+        "y": 36,
+        "medianMs": 56.75,
+        "p95Ms": 68.36,
+        "costs": {
+          "terrain": 0.42345266666670794,
+          "ground": 2.301772999999866,
+          "haze": 1.0715119666667003,
+          "scenery": 1.7425620666666872,
+          "effects": 0.14262023333337007,
+          "vignette": 0.4594311999999869,
+          "hud": 0.7334529666667245,
+          "finish": 46.80871976666654
+        }
+      },
+      {
+        "x": 72,
+        "y": 20,
+        "medianMs": 63.31,
+        "p95Ms": 94.75,
+        "costs": {
+          "terrain": 0.5205771666664077,
+          "ground": 1.3115925000003095,
+          "haze": 1.3110485333331479,
+          "scenery": 1.1091119000000613,
+          "effects": 0.06893393333339191,
+          "vignette": 0.47323729999983094,
+          "hud": 0.8364271000001584,
+          "finish": 55.271451766666424
+        }
+      },
+      {
+        "x": 80,
+        "y": 36,
+        "medianMs": 56.11,
+        "p95Ms": 71.07,
+        "costs": {
+          "terrain": 0.38135529999987444,
+          "ground": 1.3276234000000235,
+          "haze": 1.2543382666667335,
+          "scenery": 1.1390138666666343,
+          "effects": 0.0653701000000486,
+          "vignette": 0.5917236666668032,
+          "hud": 0.7825544666666852,
+          "finish": 48.495292599999814
+        }
+      },
+      {
+        "x": 74,
+        "y": 49,
+        "medianMs": 58.04,
+        "p95Ms": 89.07,
+        "costs": {
+          "terrain": 0.727427466666571,
+          "ground": 1.4763589666667638,
+          "haze": 1.283966399999918,
+          "scenery": 1.6558753333335217,
+          "effects": 0.05262216666663639,
+          "vignette": 0.47632393333327255,
+          "hud": 0.7148180333334799,
+          "finish": 52.684075800000016
+        }
+      },
+      {
+        "x": 74,
+        "y": 61,
+        "medianMs": 58.1,
+        "p95Ms": 67.77,
+        "costs": {
+          "terrain": 1.4772389999998266,
+          "ground": 1.3905197999996743,
+          "haze": 1.1820060333335274,
+          "scenery": 1.4186159000001988,
+          "effects": 0.051570966666743816,
+          "vignette": 0.4636768666664769,
+          "hud": 0.7441224666668858,
+          "finish": 47.43427536666678
+        }
+      }
+    ],
+    "variance_note": "Host timing varies. An earlier sample before the final prop sheet measured about 6% higher mean scene-median cost. This final sample is about 2% higher; neither proves equal browser performance."
+  },
+  "art": {
+    "shared_prop_atlas_bytes": 449904,
+    "props": "six original generated textured sprites plus cached native game geometry",
+    "vehicles": "cached original geometry; generated vehicle sheet remains an unintegrated art candidate"
+  },
+  "qualification_scope": "Unit tests and scripted native engine integration, not an autonomous or human playthrough."
+}

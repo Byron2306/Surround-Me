@@ -1,0 +1,296 @@
+{
+  "listening_performed": false,
+  "recordings": [
+    {
+      "file": "aliza-briefing.mp3",
+      "bytes": 45908,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-chapel-road.mp3",
+      "bytes": 45692,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-clinic-entry.mp3",
+      "bytes": 44804,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-clinic-exit.mp3",
+      "bytes": 42236,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-clinic-parcel.mp3",
+      "bytes": 39692,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-clinic-riddle.mp3",
+      "bytes": 43556,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-clinic-threshold.mp3",
+      "bytes": 44540,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-clinic-upstairs.mp3",
+      "bytes": 35852,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-delivery-bag.mp3",
+      "bytes": 48644,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-first-return.mp3",
+      "bytes": 42620,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-holdfast-gate.mp3",
+      "bytes": 47948,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-market-turn.mp3",
+      "bytes": 44324,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-medicine.mp3",
+      "bytes": 46628,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-records.mp3",
+      "bytes": 43724,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-return.mp3",
+      "bytes": 39452,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-signal.mp3",
+      "bytes": 42284,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-warden.mp3",
+      "bytes": 34124,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "aliza-water.mp3",
+      "bytes": 43076,
+      "duration_seconds": 6.552,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "door.mp3",
+      "bytes": 26012,
+      "duration_seconds": 4.056,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "interior.mp3",
+      "bytes": 85004,
+      "duration_seconds": 14.064,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "keeper-briefing.mp3",
+      "bytes": 66860,
+      "duration_seconds": 10.056,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "keeper-care.mp3",
+      "bytes": 48356,
+      "duration_seconds": 10.056,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "keeper-return.mp3",
+      "bytes": 51188,
+      "duration_seconds": 10.056,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "knock.mp3",
+      "bytes": 24716,
+      "duration_seconds": 4.056,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "step.mp3",
+      "bytes": 8252,
+      "duration_seconds": 1.248,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    },
+    {
+      "file": "street.mp3",
+      "bytes": 110444,
+      "duration_seconds": 18.048,
+      "stream": {
+        "codec_name": "mp3",
+        "sample_rate": "24000",
+        "channels": 1
+      },
+      "decoded": true
+    }
+  ],
+  "notes": [
+    "All runtime MP3s decode. Duration includes MP3 encoder padding.",
+    "Performance, exact words, edits and foley remain unverified by listening.",
+    "The source effect take has a long quiet tail; footstep playback uses the existing game effect."
+  ]
+}

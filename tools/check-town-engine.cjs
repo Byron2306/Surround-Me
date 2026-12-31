@@ -1,0 +1,202 @@
+// Native engine smoke driver: requires linkedom and @napi-rs/canvas; run with --experimental-vm-modules.
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const {parseHTML}=require(process.env.TOWN_DOM_MODULE||'linkedom');
+const {createCanvas,loadImage,DOMMatrix}=require('@napi-rs/canvas');
+const {webcrypto}=require('node:crypto');
+const root=process.argv[2]||process.cwd();
+const artifactDir=process.env.TOWN_ARTIFACT_DIR||'/tmp';fs.mkdirSync(artifactDir,{recursive:true});
+const {window}=parseHTML(fs.readFileSync(root+'/index.html','utf8'));const {document}=window;
+const realTimeout=setTimeout,errors=[],raf=new Map();let rafId=0;let clock=performance.now();
+const imageSource=i=>i?._image??i?._nativeCanvas??i;
+const proto=Object.getPrototypeOf(document.createElement('canvas'));
+for(const [name,def]of [['width',300],['height',150]])Object.defineProperty(proto,name,{configurable:true,get(){return this._nativeCanvas?.[name]??def;},set(v){this._nativeCanvas??=createCanvas(300,150);this._nativeCanvas[name]=v;}});
+proto.getContext=function(){this._nativeCanvas??=createCanvas(300,150);this._proxyContext??=new Proxy(this._nativeCanvas.getContext('2d'),{get:(obj,key)=>{
+ if(key==='drawImage')return(i,...a)=>obj.drawImage(imageSource(i),...a);
+ if(key==='createPattern')return(i,...a)=>obj.createPattern(imageSource(i),...a);
+ const v=obj[key];return typeof v==='function'?v.bind(obj):v;},set:(obj,k,v)=>{obj[k]=v;return true;}});return this._proxyContext;};
+proto.getBoundingClientRect=()=>({x:0,y:0,left:0,top:0,width:1440,height:900});
+class TestImage{
+ set src(v){this._src=String(v);this._promise=(async()=>{let p=this._src;if(p.startsWith('file:'))p=new URL(p).pathname;
+ if(/^https?:/.test(p))throw Error('External art disabled in smoke harness');if(!path.isAbsolute(p))p=path.join(root,p.split('?')[0]);
+ this._image=await loadImage(p);this.onload?.();return this;})();this._promise.catch(e=>this.onerror?.(e));}
+ get src(){return this._src;}get width(){return this._image?.width??0;}get height(){return this._image?.height??0;}
+ get naturalWidth(){return this.width;}get naturalHeight(){return this.height;}decode(){return this._promise;}close(){}
+}
+const param=()=>new Proxy({value:0},{get:(o,k)=>k in o?o[k]:()=>{}});
+const audioNode=()=>new Proxy({gain:param(),frequency:param(),Q:param(),detune:param(),playbackRate:param(),pan:param()},{get:(o,k)=>k in o?o[k]:()=>audioNode()});
+class SilentContext{constructor(){this.state='running';this.sampleRate=44100;this.currentTime=0;this.destination=audioNode();}resume(){return Promise.resolve();}suspend(){return Promise.resolve();}createBuffer(c,l,s){return{duration:l/s,getChannelData:()=>new Float32Array(l)};}decodeAudioData(){return Promise.resolve({duration:1});}}
+for(const k of ['createGain','createOscillator','createBufferSource','createBiquadFilter','createStereoPanner','createConvolver','createDynamicsCompressor','createWaveShaper','createDelay'])SilentContext.prototype[k]=audioNode;
+const saveKey='surround-me:unfinished-circuit:v1'+(process.env.TOWN_SEPARATE?':first-walk':'');const local=new Map();if(process.env.TOWN_SEPARATE)local.set('surround-me:unfinished-circuit:v1','Existing chapter sentinel');if(process.env.TOWN_SAVE_PATH)local.set(saveKey,fs.readFileSync(process.env.TOWN_SAVE_PATH,'utf8'));Object.assign(window,{innerWidth:1440,innerHeight:900,devicePixelRatio:1,location:{search:'?district=town&town-debug=1'+(process.env.TOWN_SEPARATE?'&first-walk=1':''),href:'http://localhost/?district=town&town-debug=1'+(process.env.TOWN_SEPARATE?'&first-walk=1':''),reload(){}},localStorage:{getItem:k=>local.get(k)??null,setItem:(k,v)=>local.set(k,v),removeItem:k=>local.delete(k)},AudioContext:SilentContext,webkitAudioContext:SilentContext,Image:TestImage,matchMedia:()=>({matches:false,addEventListener(){}})});
+const requestAnimationFrame=f=>{raf.set(++rafId,f);return rafId;};
+const fetchLocal=async input=>{let p=String(input);if(/^https?:/.test(p))return new Response('',{status:404});if(p.startsWith('file:'))p=new URL(p).pathname;if(!path.isAbsolute(p))p=path.join(root,p.split('?')[0]);try{return new Response(fs.readFileSync(p));}catch{return new Response('',{status:404});}};
+const logger={log(){},info(){},warn(){},error(...a){errors.push(a.map(String).join(' '));}};
+let benchSeed=2306;const engineMath=Object.create(Math);if(process.env.TOWN_BENCH||process.env.TOWN_TRAVERSE)engineMath.random=()=>{benchSeed=(Math.imul(benchSeed,1664525)+1013904223)>>>0;return benchSeed/4294967296;};
+const context=vm.createContext({window,document,console:logger,Image:TestImage,DOMMatrix,URL,URLSearchParams,Blob,Response,crypto:webcrypto,performance,Math:engineMath,Date,JSON,Float32Array,Uint8Array,Uint32Array,Uint8ClampedArray,ArrayBuffer,Map,Set,Promise,location:window.location,localStorage:window.localStorage,
+ requestAnimationFrame,cancelAnimationFrame:id=>raf.delete(id),setTimeout:(f,t,...a)=>{const h=realTimeout(f,t,...a);h.unref();return h;},clearTimeout,
+ fetch:fetchLocal,createImageBitmap:async blob=>loadImage(Buffer.from(await blob.arrayBuffer())),getComputedStyle:()=>({fontSize:'28px'}),CustomEvent:window.CustomEvent,Event:window.Event,
+ Audio:class{play(){return Promise.resolve();}pause(){}addEventListener(){}removeEventListener(){}load(){}}});
+Object.assign(window,{requestAnimationFrame,cancelAnimationFrame:id=>raf.delete(id),fetch:fetchLocal});
+const modules=new Map();
+function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modules.get(file);const promise=(async()=>{const m=new vm.SourceTextModule((process.env.TOWN_TRAVERSE&&file.endsWith('/validation/fringe-street.mjs')?fs.readFileSync(file,'utf8').replace('function bakeGround(slabs,project,images) {','function bakeGround(slabs,project,images) { window.__traverseBakes=(window.__traverseBakes??0)+1;'):fs.readFileSync(file,'utf8')),{context,identifier:file,initializeImportMeta:meta=>{meta.url='file://'+file;},importModuleDynamically:async(spec,from)=>{const d=await moduleAt(path.resolve(path.dirname(from.identifier),spec.split('?')[0]));if(d.status==='linked')await d.evaluate();return d;}});await m.link((spec,from)=>moduleAt(path.resolve(path.dirname(from.identifier),spec.split('?')[0])));return m;})();modules.set(file,promise);return promise;}
+(async()=>{
+ const game=await moduleAt(root+'/game.js');await game.evaluate();
+ for(let i=0;i<400&&!window.__townDebug;i++)await new Promise(r=>realTimeout(r,25));
+ const d=window.__townDebug;if(!d)throw Error('Engine startup did not reach the town debug surface: '+errors.join('\n'));
+ console.log('ENGINE_START',JSON.stringify({structures:d.world.structures.length,enemies:d.enemies.length,chapterFlags:[...d.runtime.journey.flags],player:{x:d.player.x,y:d.player.y}}));
+ if(document.getElementById('town-journey').style.display!=='none'||document.getElementById('town-boss').style.display!=='none')throw Error('Town HUD leaked onto title screen');
+ if(d.blocked(d.player.x,d.player.y))throw Error('Player checkpoint is blocked');
+ for(const e of d.enemies)if(d.blocked(e.x,e.y))throw Error('Enemy blocked at '+e.encounterId);
+ if(d.interior){const {urbanAssetPaths}=await import(root+'/world-art/urban-district.mjs');for(const file of Object.values(urbanAssetPaths))await loadImage(path.join(root,file));const {INTERIORS}=await import(root+'/world-art/interior-model.mjs');for(const c of Object.values(INTERIORS))for(const [dx,dy]of [[0,0],[.24,0],[-.24,0],[0,.24],[0,-.24]])if(d.blocked(c.entrance.x+dx,c.entrance.y+dy))throw Error('Interior entrance blocked: '+c.id);console.log('INTERIOR_ENTRANCES_PASS');}
+ if(!process.env.TOWN_BENCH){
+  const {FIRST_WALK_ROUTE}=await import(root+'/world-art/first-walk.mjs');
+  for(let i=1;i<FIRST_WALK_ROUTE.length;i++){const a=FIRST_WALK_ROUTE[i-1],b=FIRST_WALK_ROUTE[i];for(let n=0;n<=200;n++){
+   const x=a.x+(b.x-a.x)*n/200,y=a.y+(b.y-a.y)*n/200;
+   for(const [dx,dy]of [[0,0],[.24,0],[-.24,0],[0,.24],[0,-.24]])if(d.blocked(x+dx,y+dy))throw Error('Full world opening route blocked at '+x+','+y);
+  }}console.log('FIRST_WALK_FULL_WORLD_ROUTE_PASS');
+ }
+ // Exercise actual engine E-interaction path and reward integration.
+ document.dispatchEvent(new window.CustomEvent('title-start'));document.dispatchEvent(new window.CustomEvent('controls-dismiss'));
+ clock=performance.now();
+ async function frames(count=1){for(let n=0;n<count;n++){clock+=16;const callbacks=[...raf.values()];raf.clear();for(const f of callbacks)f(clock);document.getElementById('game-canvas')._nativeCanvas?.getContext('2d').getImageData(0,0,1,1);await new Promise(r=>realTimeout(r,1));}}
+ if(process.env.TOWN_TRAVERSE){
+  for(const id of ['briefing','holdfast-gate','chapel-road','market-turn','delivery-bag','clinic-threshold','medicine','first-return'])d.runtime.journey.flags.add(id);d.runtime.sync(true);
+  const route=[[50,60],[39,61],[41,63],[44,67],[50,67],[58,67],[64,67],[72,67],[72,71],[66,71],[60,71],[54,71],[48,71],[44,71],[38,71],[30,71],[20,71],[14,76],[14,83],[24,83],[34,83],[44,83],[54,83],[54,76],[54,71]];
+  await frames(12);
+  const initial=window.__traverseBakes??0,samples=[],legs=[],slowFrames=[],stageSamples={};let previous=route[0],peakRss=process.memoryUsage().rss;
+  for(const target of route.slice(1)){const n=Math.max(1,Math.ceil(Math.hypot(target[0]-previous[0],target[1]-previous[1])/.8)),times=[];
+   for(let i=1;i<=n;i++){Object.assign(d.player,{x:previous[0]+(target[0]-previous[0])*i/n,y:previous[1]+(target[1]-previous[1])*i/n,invulnTimer:999});const t=performance.now();await frames();const elapsed=performance.now()-t;peakRss=Math.max(peakRss,process.memoryUsage().rss);times.push(elapsed);const stages={};let last=t;for(const [k,v]of Object.entries(window.__townFrameCosts??{})){const ms=v-last;stages[k]=+ms.toFixed(2);(stageSamples[k]??=[]).push(ms);last=v;}if(elapsed>130)slowFrames.push({x:d.player.x,y:d.player.y,elapsed:+elapsed.toFixed(2),stages});}
+   legs.push({to:target,maxMs:+Math.max(...times).toFixed(2),firstFrameMs:+times[0].toFixed(2)});samples.push(...times);previous=target;
+  }
+  samples.sort((a,b)=>a-b);console.log('TOWN_TRAVERSE',JSON.stringify({frames:samples.length,peakRssBytes:peakRss,medianMs:+samples[Math.floor(samples.length*.5)].toFixed(2),p95Ms:+samples[Math.floor(samples.length*.95)].toFixed(2),maxMs:+samples.at(-1).toFixed(2),coldGroundBakes:(window.__traverseBakes??0)-initial,preparedGroundBytes:d.groundStats?.bytes,legs,slowFrames,stageTimes:Object.fromEntries(Object.entries(stageSamples).map(([key,a])=>{a.sort((a,b)=>a-b);return[key,{medianMs:+a[Math.floor(a.length*.5)].toFixed(2),p95Ms:+a[Math.floor(a.length*.95)].toFixed(2)}];}))}));process.exit(0);
+ }
+ if(process.env.TOWN_BENCH){
+  if(process.env.TOWN_BENCH_OPENING){for(const id of ['briefing','holdfast-gate','chapel-road','market-turn','delivery-bag','clinic-threshold'])d.runtime.journey.flags.add(id);d.runtime.sync(true);}
+  const samples=[];
+  for(const [x,y]of (process.env.TOWN_BENCH_CARS?[[57,20],[92,42],[89,61]]:process.env.TOWN_BENCH_WALLS?[[50,60],[40,63],[50,65],[64,52]]:process.env.TOWN_BENCH_URBAN?[[14,77],[14,92],[54,20],[94,79]]:process.env.TOWN_BENCH_BLOCKS?[[44,71],[62,71],[68,67],[31,83]]:process.env.TOWN_BENCH_CITY?[[50,60],[23,36],[72,20],[80,36],[74,49],[74,61]]:[[50,60],[72,20],[80,36],[74,61]])){
+   Object.assign(d.player,{x,y,invulnTimer:999});await frames(12);
+   const costs={};const times=[];for(let i=0;i<30;i++){const t=performance.now();await frames();times.push(performance.now()-t);let last;for(const [k,v]of Object.entries(window.__townFrameCosts||{})){if(last!==undefined)costs[k]=(costs[k]||0)+(v-last)/30;last=v;}}
+   if(process.env.TOWN_BENCH_IMAGES){fs.mkdirSync(process.env.TOWN_BENCH_IMAGES,{recursive:true});fs.writeFileSync(`${process.env.TOWN_BENCH_IMAGES}/scene-${x}-${y}.webp`,document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));}
+   times.sort((a,b)=>a-b);samples.push({x,y,medianMs:+times[15].toFixed(2),p95Ms:+times[28].toFixed(2),costs});
+  }
+  console.log('TOWN_BENCH',JSON.stringify(samples));process.exit(0);
+ }
+ await frames(8);
+ if(!d.runtime.journey.complete){window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'e'}));await frames(2);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'e'}));if(!d.runtime.journey.flags.has('briefing'))throw Error('Briefing did not complete through E input');}
+ if(d.runtime.reading){if(document.getElementById('town-reading').style.display!=='flex')throw Error('Opening note not visible');const t=d.enemies[0]?.stateTimer;await frames(2);if(d.enemies[0]?.stateTimer!==t)throw Error('Reading did not pause simulation');document.getElementById('town-reading').querySelector('button').click();}
+
+ if(process.env.TOWN_PRESENTATION){
+  const {modernAssetPaths}=await import(root+'/world-art/modern-asset-paths.mjs');
+  for(const file of Object.values(modernAssetPaths))await loadImage(path.join(root,file));
+  const start={x:d.player.x,y:d.player.y};
+  for(const npc of d.world.npcs){
+   Object.assign(d.player,{x:npc.x,y:npc.y});await frames(2);
+   window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'e'}));await frames(2);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'e'}));
+   if(!document.getElementById('dialogue-box').classList.contains('visible'))throw Error('NPC dialogue unavailable: '+npc.id);
+   if(document.getElementById('dialogue-speaker').textContent!==npc.name)throw Error('Wrong NPC speaker');
+   const timer=d.enemies[0]?.stateTimer;await frames(2);if(d.enemies[0]?.stateTimer!==timer)throw Error('Dialogue simulation did not pause');
+   document.dispatchEvent(new window.CustomEvent('dialogue-dismiss'));
+   if(document.getElementById('dialogue-speaker').textContent!=='Aliza')throw Error('Aliza reply missing: '+npc.id);
+   document.dispatchEvent(new window.CustomEvent('dialogue-dismiss'));
+   if(document.getElementById('dialogue-box').classList.contains('visible'))throw Error('NPC conversation did not close');
+   if(npc.id==='mender'){if(!document.getElementById('shop-panel').classList.contains('visible'))throw Error('Sable trade lost');document.dispatchEvent(new window.CustomEvent('shop-close'));}
+  }
+  Object.assign(d.player,start);console.log('PRESENTATION_PASS',Object.keys(modernAssetPaths).length,'LOCAL_ASSETS 5_NPC_EXCHANGES SABLE_TRADE');
+ }
+
+ async function completeInterior(){
+  if(!d.interior?.active)return;
+  if(d.interior.zoom!==1.85)throw Error('Interior default framing changed');d.interior.setZoom(99);if(d.interior.zoom!==2.4)throw Error('Interior zoom upper bound lost');d.interior.setZoom(.2);if(d.interior.zoom!==1.4)throw Error('Interior zoom lower bound lost');d.interior.setZoom(1.85);
+  const name=d.interior.active.id,firstTimers=d.enemies.map(e=>e.stateTimer);await frames(3);
+  if(d.player.invulnTimer>1)throw Error('Exterior invulnerability blink leaked indoors');
+  if(d.enemies.some((e,i)=>e.stateTimer!==firstTimers[i]))throw Error('Exterior simulated during interior');
+  if(process.env.TOWN_INTERIORS){Object.assign(d.interior.active.pos,{x:10,y:11});await frames(2);fs.writeFileSync(artifactDir+'/interior-'+name+'.webp',document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));const times=[];for(let i=0;i<30;i++){const t=performance.now();await frames();times.push(performance.now()-t);}times.sort((a,b)=>a-b);console.log('INTERIOR_BENCH',JSON.stringify({name,medianMs:+times[15].toFixed(2),p95Ms:+times[28].toFixed(2),maxMs:+times.at(-1).toFixed(2),floorCache:d.interior.floorCacheSize,shell:d.interior.shellStats}));}
+  if(process.env.TOWN_INTERIORS){
+   const original={...d.interior.active.pos};window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'d'}));await frames(6);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'d'}));if(Math.hypot(d.interior.active.pos.x-original.x,d.interior.active.pos.y-original.y)<.01)throw Error('Interior movement input lost');
+   window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'i'}));const stopped={...d.interior.active.pos},timer=d.interior.floorData.enemies[0].timer;await frames(3);if(d.interior.floorData.enemies[0].timer!==timer)throw Error('Interior inventory did not pause');document.dispatchEvent(new window.CustomEvent('inv-close'));
+   const foe=d.interior.floorData.enemies[0],ammo=d.player.ammo;Object.assign(d.interior.active.pos,{x:foe.x-1,y:foe.y});d.interior.update(.05,{keys:{},mouse:{rightClicked:true}});if(d.player.ammo!==ammo-1||foe.hp>=36)throw Error('Interior gun lost ammo or damage');d.interior.update(.7,{keys:{},mouse:{}});d.interior.update(.05,{keys:{' ':true},mouse:{}});if(foe.hp>0)throw Error('Interior melee did not finish the enemy');Object.assign(d.interior.active.pos,original);console.log('INTERIOR_CONTROLS_PASS',name);
+  }
+  const panel=[...document.querySelectorAll('section')].find(e=>e.getAttribute('aria-label')==='Recovered records');
+  for(let n=0;n<8;n++){
+   const f=d.interior.floorData;
+   if(process.env.TOWN_INTERIORS){for(const room of f.rooms){Object.assign(d.interior.active.pos,{x:room.x+4,y:room.y+3});await frames();}if(d.interior.floorCacheSize>2||d.interior.shellStats.bytes>64*1024*1024)throw Error('Interior shell cache budget exceeded');}
+   if(name==='clinic'||name==='school'){
+    // Exercise actual interlocks and both wrong/right responses, without changing saved flags directly.
+    if(name==='school'&&f.n===0){Object.assign(d.interior.active.pos,f.secret);d.interior.interact();if(d.interior.active.secrets.length)throw Error('School secret unlocked before seating correction');[...panel.querySelectorAll('button')].find(b=>b.textContent.includes('Put away')).click();}
+    if(f.stairsUp&&!d.interior.active.stages.includes(f.station.id)){Object.assign(d.interior.active.pos,f.stairsUp);d.interior.interact();if(d.interior.active.floor!==f.n)throw Error('Clinic stair lock bypassed');[...panel.querySelectorAll('button')].find(b=>b.textContent.includes('Put away')).click();}
+    if(f.station){Object.assign(d.interior.active.pos,f.station);d.interior.interact();let opts=[...panel.querySelectorAll('button')].filter(b=>!['Set the entries','Put away [Escape]'].includes(b.textContent));opts[(f.station.answer+1)%3].click();if(d.interior.active.stages.includes(f.station.id))throw Error('Wrong clinic answer accepted');opts[f.station.answer].click();if(!d.interior.active.stages.includes(f.station.id))throw Error('Clinic puzzle did not persist');[...panel.querySelectorAll('button')].find(b=>b.textContent.includes('Put away')).click();}
+    Object.assign(d.interior.active.pos,{x:8,y:12});await frames(4);
+    const moving=[];for(let step=0;step<24;step++){const t=performance.now();d.interior.update(.08,{keys:{d:true,s:true},mouse:{}});await frames();moving.push(performance.now()-t);}if(d.interior.active.pos.x<13)throw Error('Clinic moving sample did not traverse the corridor');moving.sort((a,b)=>a-b);console.log(name.toUpperCase()+'_MOVING_BENCH',JSON.stringify({floor:f.n,medianMs:+moving[12].toFixed(2),p95Ms:+moving[22].toFixed(2),maxMs:+moving.at(-1).toFixed(2),shell:d.interior.shellStats}));
+    Object.assign(d.interior.active.pos,{x:15,y:12});await frames(2);fs.writeFileSync(artifactDir+'/'+name+'-floor-'+f.n+'.webp',document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));
+   }
+   for(const clue of f.clues){Object.assign(d.interior.active.pos,clue);d.interior.interact();[...panel.querySelectorAll('button')].find(b=>b.textContent.includes('Put away')).click();}
+   if(name==='school'&&f.secret&&f.n===2){Object.assign(d.interior.active.pos,f.secret);d.interior.interact();if(!d.interior.active.secrets.includes('letter'))throw Error('School letter missing');[...panel.querySelectorAll('button')].find(b=>b.textContent.includes('Put away')).click();}
+   if(f.stairsUp){Object.assign(d.interior.active.pos,f.stairsUp);d.interior.interact();if(process.env.TOWN_INTERIORS)await frames(2);}else break;
+  }
+  if(name==='clinic'||name==='school'){
+   for(let i=0;i<2;i++){Object.assign(d.interior.active.pos,d.interior.floorData.stairsDown);d.interior.interact();}
+   Object.assign(d.interior.active.pos,d.interior.floorData.secret);d.interior.interact();if(!d.interior.active.secrets.includes(name==='clinic'?'carbon':'ribbon'))throw Error('Return-route secret missing');[...panel.querySelectorAll('button')].find(b=>b.textContent.includes('Put away')).click();
+   d.interior.leave();d.interior.enter(name);if(d.interior.active.stages.length!==2||d.interior.active.secrets.length!==(name==='school'?2:1))throw Error('Clinic reentry lost progress');
+   for(let i=0;i<2;i++){Object.assign(d.interior.active.pos,d.interior.floorData.stairsUp);d.interior.interact();}
+  }
+  const f=d.interior.floorData;Object.assign(d.interior.active.pos,f.cabinet);d.interior.interact();
+  const buttons=[...panel.querySelectorAll('button')],entries=buttons.filter(b=>!['Set the entries','Put away [Escape]'].includes(b.textContent)),submit=buttons.find(b=>b.textContent==='Set the entries');
+  entries[0].click();entries[0].click();entries[0].click();submit.click();if(!d.interior.active)throw Error('Wrong riddle accepted');
+  for(const i of [1,2,0])entries[i].click();submit.click();if(d.interior.active||!d.runtime.journey.interiors[name]?.complete)throw Error('Interior did not complete: '+name);
+  console.log('INTERIOR_PASS',name);
+ }
+ console.log('BRIEFING_REWARD',d.progression.insightTotal,'ENCOUNTERS',d.enemies.length);
+ for(let n=0;n<20;n++)d.tick(.05);
+ if(!process.env.TOWN_SAVE_PATH){
+  for(const [id,x,y]of [['holdfast-gate',41,63],['chapel-road',44,67],['market-turn',72,67],['delivery-bag',74,61],['clinic-threshold',90,52],['medicine',86.25,50],['first-return',50,60],['records',92.5,80.5],['water',88,88],['signal',64,89.5]]){
+   Object.assign(d.player,{x,y,invulnTimer:999});if(d.blocked(x,y))throw Error(id+' interaction point blocked');
+   d.runtime.update(.1);
+   for(const e of [...d.enemies])if(!e.dead&&Math.hypot(e.x-x,e.y-y)<12)e.takeDamage(1000000,x,y,'probe');
+   d.interact();await completeInterior();if(!d.runtime.journey.flags.has(id))throw Error('Objective did not complete: '+id);
+   if(id==='records'){d.interact();if(d.runtime.journey.checkpointId!=='records')throw Error('Field rest checkpoint missing');window.handleSkillUpgrade('snare');if(d.progression.skillUpgrades.snare.level!==1)throw Error('Skill upgrade not wired');}
+   if(d.runtime.reading){if(document.getElementById('town-reading').style.display!=='flex')throw Error('Reading panel not open at '+id);document.getElementById('town-reading').querySelector('button').click();}
+   await frames(2);console.log('OBJECTIVE_PASS',id);
+  }
+  const boss=d.enemies.find(e=>e.encounterId==='crossing-warden');if(!boss)throw Error('Warden did not spawn');
+  Object.assign(d.player,{x:80,y:95,invulnTimer:999});window.frameLag=60;window.perfQuality=.2;const oldBossTime=boss.stateTimer;await frames(2);if(boss.stateTimer<=oldBossTime)throw Error('Low rendering quality froze the Warden');const patterns=new Set();
+  for(let n=0;n<360;n++){d.tick(.05);if(boss.town.mode==='windup')patterns.add(boss.town.pattern);}
+  if(patterns.size!==3)throw Error('Boss did not execute three patterns: '+[...patterns]);
+  boss.takeDamage(1000000,80,95,'probe');if(!d.runtime.journey.flags.has('warden'))throw Error('Native boss death did not advance chapter');
+  Object.assign(d.player,{x:50,y:60});d.interact();if(!d.runtime.journey.complete)throw Error('Return objective incomplete');if(d.runtime.reading){if(!document.getElementById('town-reading-title').textContent.includes('Demo complete'))throw Error('Demo ending missing');document.getElementById('town-reading').querySelector('button').click();}
+  const points=d.progression.skillPoints;d.interact();if(points!==d.progression.skillPoints)throw Error('Duplicate return reward');
+  d.runtime.save();fs.writeFileSync(path.join(artifactDir,'surround-chapter-save.json'),window.localStorage.getItem(saveKey));
+  console.log('CHAPTER_COMPLETE',JSON.stringify({rank:d.progression.level,points,defeated:d.runtime.journey.defeated.size,patterns:[...patterns],checkpoint:d.runtime.journey.checkpointId}));
+  // Exercise the actual game-loop death path outside the hub.
+  Object.assign(d.player,{x:88,y:88,health:0,invulnTimer:0});await frames(3);
+  if(Math.hypot(d.player.x-d.runtime.journey.checkpoint.x,d.player.y-d.runtime.journey.checkpoint.y)>.1)throw Error('Death did not restore field checkpoint');
+  console.log('DEATH_RECOVERY_PASS');
+ }else{if(!d.runtime.journey.complete||d.runtime.journey.checkpointId!=='records'||d.progression.skillUpgrades.snare.level!==1)throw Error('Reload lost journey, checkpoint or purchased skill');if(process.env.TOWN_EXPECT_INTERIORS)for(const id of ['clinic','school','police','firehouse','cbd'])if(!d.runtime.journey.interiors[id]?.complete||d.runtime.journey.interiors[id].clues.length!==3)throw Error('Reload lost interior: '+id);if(process.env.TOWN_EXPECT_CLINIC){const clinic=d.runtime.journey.interiors.clinic;if(clinic.stages?.length!==2||!clinic.secrets?.includes('carbon'))throw Error('Reload lost clinic mechanisms or secret');}if(process.env.TOWN_EXPECT_SCHOOL){const school=d.runtime.journey.interiors.school;if(school.stages?.length!==2||school.secrets?.length!==2)throw Error('Reload lost school puzzles or secrets');}console.log('ENGINE_RELOAD_PASS');}
+ await frames(3);
+
+ if(process.env.TOWN_INTERIORS){for(const id of ['police','firehouse','cbd']){d.interior.enter(id);await completeInterior();}console.log('ALL_INTERIORS_PASS');}
+ if(process.env.TOWN_STORIES){
+  const {TOWN_STORIES,discoveredConnections}=await import(root+'/world-art/town-stories.mjs');
+  if(!process.env.TOWN_SAVE_PATH){
+   for(const story of TOWN_STORIES){
+    for(const [dx,dy]of [[0,0],[.24,0],[-.24,0],[0,.24],[0,-.24]])if(d.blocked(story.x+dx,story.y+dy))throw Error('Story body blocked: '+story.id);
+    Object.assign(d.player,{x:story.x,y:story.y,invulnTimer:999});d.runtime.update(.1);
+    for(const e of [...d.enemies])if(!e.dead&&Math.hypot(e.x-story.x,e.y-story.y)<8)e.takeDamage(1000000,story.x,story.y,'probe');
+    for(let attempt=0;attempt<2&&!d.runtime.journey.observations.has(story.id);attempt++){d.interact();if(d.runtime.reading){if(!document.getElementById('town-reading-text').textContent)throw Error('Empty story reading');document.getElementById('town-reading').querySelector('button').click();}}
+    if(!d.runtime.journey.observations.has(story.id))throw Error('Story interaction missing: '+story.id);await frames();
+   }
+   d.runtime.save();fs.writeFileSync(path.join(artifactDir,'surround-chapter-save.json'),window.localStorage.getItem(saveKey));
+  }
+  if(d.runtime.journey.observations.size!==TOWN_STORIES.length||discoveredConnections(d.runtime.journey).length!==4)throw Error('Notebook or connections missing');
+  console.log('TOWN_STORIES_PASS',d.runtime.journey.observations.size,'CONNECTIONS',discoveredConnections(d.runtime.journey).length);
+ }
+ const canvas=document.getElementById('game-canvas');fs.writeFileSync(path.join(artifactDir,'surround-chapter-engine.png'),canvas._nativeCanvas.toBuffer('image/png'));
+ if(process.env.TOWN_SEPARATE){if(local.get('surround-me:unfinished-circuit:v1')!=='Existing chapter sentinel')throw Error('Opening overwrote the existing chapter');console.log('SEPARATE_JOURNEY_SAVE_PASS');}
+ if(process.env.TOWN_RESTART_CHECK){
+  const main='surround-me:unfinished-circuit:v1',alt=main+':first-walk',before=local.get(alt),original=local.get(main);
+  window.confirm=()=>false;document.getElementById('new-demo-button').click();if(local.get(alt)!==before)throw Error('Cancelled restart changed the save');
+  window.confirm=()=>true;document.getElementById('new-demo-button').click();d.player.potions=0;d.runtime.save();
+  if(local.has(alt)||local.get(main)!==original)throw Error('Demo restart overwrote or resurrected a save');
+  console.log('DEMO_RESTART_ISOLATION_PASS');
+ }
+ console.log('ENGINE_ERRORS',JSON.stringify(errors));if(errors.some(x=>!x.includes('asset')&&!x.includes('image')&&!x.includes('Audio')))throw Error('Unexpected engine error');
+ console.log('ENGINE_SMOKE_PASS');
+})().catch(e=>{console.error(e.stack);process.exitCode=1;});

@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-29",
+  "baseline_remote_commit": "16666b0cef08a4cdf727d9fdbd250409d985933e",
+  "baseline_local_commit": "c3a041e",
+  "seed": 2306,
+  "viewport_css": [
+    1440,
+    900
+  ],
+  "warmup_frames_per_scene": 12,
+  "sample_frames_per_scene": 30,
+  "simulated_frame_step_ms": 16,
+  "includes_harness_yield_ms": 1,
+  "baseline_structures": 50,
+  "current_structures": 70,
+  "baseline_homes": 30,
+  "current_homes": 47,
+  "street_shops": 7,
+  "streetlamps_added": 21,
+  "mailboxes_on_expansion_homes": 43,
+  "before": [
+    {
+      "x": 50,
+      "y": 60,
+      "medianMs": 69.42,
+      "p95Ms": 100.78,
+      "costs": {}
+    },
+    {
+      "x": 72,
+      "y": 20,
+      "medianMs": 71.4,
+      "p95Ms": 82.36,
+      "costs": {}
+    },
+    {
+      "x": 80,
+      "y": 36,
+      "medianMs": 58.95,
+      "p95Ms": 71.22,
+      "costs": {}
+    },
+    {
+      "x": 74,
+      "y": 61,
+      "medianMs": 72.66,
+      "p95Ms": 80.96,
+      "costs": {}
+    }
+  ],
+  "after": [
+    {
+      "x": 50,
+      "y": 60,
+      "medianMs": 47.82,
+      "p95Ms": 52.03,
+      "costs": {
+        "terrain": 1.5372892000000928,
+        "ground": 1.1269287333332765,
+        "haze": 0.955705433333348,
+        "scenery": 1.8271372666666592,
+        "effects": 0.09655523333335624,
+        "vignette": 0.46691130000006825,
+        "hud": 0.6763220666665957,
+        "finish": 36.86372716666666
+      }
+    },
+    {
+      "x": 72,
+      "y": 20,
+      "medianMs": 54.02,
+      "p95Ms": 58.59,
+      "costs": {
+        "terrain": 0.48489910000016606,
+        "ground": 1.2111237666666665,
+        "haze": 0.9275956999998926,
+        "scenery": 1.2331078333334213,
+        "effects": 0.07921783333331406,
+        "vignette": 0.4519328666666903,
+        "hud": 0.735754700000022,
+        "finish": 44.75774016666658
+      }
+    },
+    {
+      "x": 80,
+      "y": 36,
+      "medianMs": 50.06,
+      "p95Ms": 55.41,
+      "costs": {
+        "terrain": 0.48715886666674735,
+        "ground": 1.1724221333333236,
+        "haze": 1.2217126333333,
+        "scenery": 1.2818088000001198,
+        "effects": 0.06981396666663689,
+        "vignette": 0.43890943333329535,
+        "hud": 0.7093900333332084,
+        "finish": 40.6312580666668
+      }
+    },
+    {
+      "x": 74,
+      "y": 61,
+      "medianMs": 52.3,
+      "p95Ms": 63.82,
+      "costs": {
+        "terrain": 1.8734186333331913,
+        "ground": 1.2914043333335332,
+        "haze": 1.1298326666665162,
+        "scenery": 1.5073708333331526,
+        "effects": 0.062148566666716455,
+        "vignette": 0.49951489999997045,
+        "hud": 0.747158866666723,
+        "finish": 42.52520253333344
+      }
+    }
+  ],
+  "mean_of_scene_medians_ms": {
+    "before": 68.1075,
+    "after": 51.05,
+    "reduction_percent": 25.0
+  },
+  "unit_tests_pass": 121,
+  "engine_smoke": true,
+  "saved_chapter_reload": true,
+  "browser_gpu_test": false,
+  "limits": "Native Canvas with lightweight DOM, local artwork and stubbed audio. Seeded stationary scenes on a scripted route, not a browser GPU FPS measurement or a balance playthrough. Canvas raster work can be deferred until the final frame copy, so stage timings are diagnostic rather than full raster cost attribution."
+}

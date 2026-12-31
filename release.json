@@ -1,0 +1,8 @@
+{
+  "release": "town-demo-2026-12-31",
+  "content_base_commit": "b234e40f31179b2bb125b2db44002b137aca7253",
+  "development_branch": "codex/occupied-suburb-market-street",
+  "entry": "?district=town&first-walk=1",
+  "includes": ["bespoke clinic and school", "closer indoor camera", "rendered vehicles", "new street materials", "town voices", "location ambience"],
+  "known_limits": ["town frame drops remain under investigation", "audio listening review pending"]
+}

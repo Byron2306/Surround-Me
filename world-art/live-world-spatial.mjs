@@ -36,3 +36,8 @@ export function wallFace(w, project) {
  const dx=point.x-origin.x,dy=point.y-origin.y;
  return [{x:0,y:0},{x:dx,y:dy},{x:dx,y:dy-28*end.height},{x:0,y:-28*w.height}];
 }
+
+// Fade only near foreground architecture that would cover the player's position.
+export function buildingOccludesPlayer(anchor,player,extent,worldDistance){
+ return worldDistance<9&&player.y<anchor.y&&player.y>anchor.y-extent.top&&player.x>anchor.x-extent.left&&player.x<anchor.x+extent.right;
+}

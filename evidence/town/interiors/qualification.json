@@ -1,0 +1,251 @@
+{
+  "unit_tests": 154,
+  "opening_enemy_count": 11,
+  "interior_floors": {
+    "clinic": 3,
+    "school": 3,
+    "police": 2,
+    "firehouse": 2,
+    "cbd": 4
+  },
+  "native_traversal": {
+    "frames": 221,
+    "peakRssBytes": 1942110208,
+    "medianMs": 64.95,
+    "p95Ms": 95.54,
+    "maxMs": 138.07,
+    "coldGroundBakes": 0,
+    "preparedGroundBytes": 139101412,
+    "legs": [
+      {
+        "to": [
+          39,
+          61
+        ],
+        "maxMs": 76.24,
+        "firstFrameMs": 56.08
+      },
+      {
+        "to": [
+          41,
+          63
+        ],
+        "maxMs": 75.17,
+        "firstFrameMs": 50.87
+      },
+      {
+        "to": [
+          44,
+          67
+        ],
+        "maxMs": 82.35,
+        "firstFrameMs": 72.34
+      },
+      {
+        "to": [
+          50,
+          67
+        ],
+        "maxMs": 98.6,
+        "firstFrameMs": 98.6
+      },
+      {
+        "to": [
+          58,
+          67
+        ],
+        "maxMs": 94.99,
+        "firstFrameMs": 67.65
+      },
+      {
+        "to": [
+          64,
+          67
+        ],
+        "maxMs": 106.43,
+        "firstFrameMs": 69.65
+      },
+      {
+        "to": [
+          72,
+          67
+        ],
+        "maxMs": 98.96,
+        "firstFrameMs": 73.02
+      },
+      {
+        "to": [
+          72,
+          71
+        ],
+        "maxMs": 103.57,
+        "firstFrameMs": 66.92
+      },
+      {
+        "to": [
+          66,
+          71
+        ],
+        "maxMs": 138.07,
+        "firstFrameMs": 73.9
+      },
+      {
+        "to": [
+          60,
+          71
+        ],
+        "maxMs": 89.79,
+        "firstFrameMs": 70.95
+      },
+      {
+        "to": [
+          54,
+          71
+        ],
+        "maxMs": 81.84,
+        "firstFrameMs": 60.68
+      },
+      {
+        "to": [
+          48,
+          71
+        ],
+        "maxMs": 75.46,
+        "firstFrameMs": 75.46
+      },
+      {
+        "to": [
+          44,
+          71
+        ],
+        "maxMs": 123.07,
+        "firstFrameMs": 123.07
+      },
+      {
+        "to": [
+          38,
+          71
+        ],
+        "maxMs": 95.54,
+        "firstFrameMs": 95.54
+      },
+      {
+        "to": [
+          30,
+          71
+        ],
+        "maxMs": 84.67,
+        "firstFrameMs": 65.03
+      },
+      {
+        "to": [
+          20,
+          71
+        ],
+        "maxMs": 91.29,
+        "firstFrameMs": 71.68
+      },
+      {
+        "to": [
+          14,
+          76
+        ],
+        "maxMs": 77.5,
+        "firstFrameMs": 70.37
+      },
+      {
+        "to": [
+          14,
+          83
+        ],
+        "maxMs": 77.23,
+        "firstFrameMs": 55.42
+      },
+      {
+        "to": [
+          24,
+          83
+        ],
+        "maxMs": 118.59,
+        "firstFrameMs": 66.65
+      },
+      {
+        "to": [
+          34,
+          83
+        ],
+        "maxMs": 73.28,
+        "firstFrameMs": 59.77
+      },
+      {
+        "to": [
+          44,
+          83
+        ],
+        "maxMs": 65.75,
+        "firstFrameMs": 55.73
+      },
+      {
+        "to": [
+          54,
+          83
+        ],
+        "maxMs": 104.88,
+        "firstFrameMs": 45.91
+      },
+      {
+        "to": [
+          54,
+          76
+        ],
+        "maxMs": 62.96,
+        "firstFrameMs": 62.68
+      },
+      {
+        "to": [
+          54,
+          71
+        ],
+        "maxMs": 76.13,
+        "firstFrameMs": 55.12
+      }
+    ],
+    "slowFrames": [
+      {
+        "x": 66.75,
+        "y": 71,
+        "elapsed": 138.07,
+        "stages": {
+          "start": 0.92,
+          "terrain": 3.72,
+          "ground": 1.4,
+          "haze": 4.9,
+          "scenery": 1.93,
+          "effects": 0.07,
+          "vignette": 0.51,
+          "hud": 0.69,
+          "finish": 99.62
+        }
+      }
+    ]
+  },
+  "browser_fps_verified": false,
+  "audio": {
+    "provider": "Sound",
+    "roles": [
+      "Aliza",
+      "Keeper"
+    ],
+    "aliza_clips": 18,
+    "keeper_clips": 3,
+    "listening_performed": false,
+    "review_status": "Provisional: decoding and levels checked; words, performance and foley require listening review."
+  },
+  "limitations": [
+    "Shared six-room floor layout; distinct building materials, notes, furniture and ordering riddles.",
+    "Exterior native process reached about 1.81 GiB RSS; this is not a browser memory measurement.",
+    "An experimental afterimage optimisation was reverted after its native traversal process was killed.",
+    "Map ground footprint remains 100 by 100 world units.",
+    "The highrise exterior depicts more storeys than its four authored interior floors."
+  ]
+}
