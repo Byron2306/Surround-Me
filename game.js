@@ -5305,11 +5305,11 @@ const player = {
         if (side === 'restraint') {
             // Slow, safe spread
             maxRadius = 3.5 * sizeM;
-            duration = 12;
+            duration = 12 * durM;
         } else if (side === 'compulsion') {
             // Violent but unstable growth
-            maxRadius = 5;
-            duration = 6; // Burns out faster
+            maxRadius = 5 * sizeM;
+            duration = 6 * durM; // Burns out faster
         } else {
             // Persistent, controllable
             maxRadius = 4 * sizeM;
@@ -5501,7 +5501,7 @@ const player = {
                 const dx = enemy.x - this.x;
                 const dy = enemy.y - this.y;
                 const distSq = dx * dx + dy * dy;
-                if (distSq < 16) { // 4^2
+                if (distSq < 16 * sizeM * sizeM) { // 4^2
                     enemy.takeDamage(amount * 0.9, this.x, this.y);
                     enemy.stunTimer = 0.5;
                 }
@@ -5531,7 +5531,7 @@ const player = {
                 const dx = enemy.x - this.x;
                 const dy = enemy.y - this.y;
                 const distSq = dx * dx + dy * dy;
-                if (distSq < 9) { // 3^2
+                if (distSq < 9 * sizeM * sizeM) { // 3^2
                     enemy.takeDamage(amount * 0.6, this.x, this.y);
                     enemy.stunTimer = 0.8;
                 }
@@ -5662,7 +5662,8 @@ const player = {
             this.shadowTimer = 2; // Reluctant emergence
         }
         
-        this.cooldowns.shadow = 18;
+        this.shadowTimer *= durM;
+        this.cooldowns.shadow = 18 / cdEff;
         this.skillUsage.shadow += 1;
         
         // SFX
