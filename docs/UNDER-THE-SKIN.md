@@ -24,13 +24,13 @@ Nine separately generated five-second family recordings replace the shared Foley
 
 ## Hospital and doors
 
-Full walls rise from 84 to **140 projected pixels**; foreground cutaways rise from 26 to **62** to preserve visibility while giving the rooms more enclosure. Solid framed, numbered doors are openable/closable and can be locked or stuck. The clinic has sixteen playable room doors, six stuck service entries and a three-key optional chain. Other existing interiors also gain room doors.
+Full walls rise from 84 to **140 projected pixels**; foreground cutaways rise from 26 to **62** to preserve visibility while giving the rooms more enclosure. An additional projected-occlusion check lowers foreground walls and door panels that overlap Aliza, including north/west room faces seen from the corridor. Solid framed, numbered doors are openable/closable and can be locked or stuck. The clinic has sixteen playable room doors, six stuck service entries and a three-key optional chain. Other existing interiors also gain room doors.
 
 Closed doors stop bodies, pursuit rays and torch rays. Opening/closing invalidates the cached light geometry. An occupied doorway cannot close. Locked rooms unlatch from inside, protecting old saves. Collected keys, unlocked doors and tested states persist; nearby prompts identify the room number and door state. The key chain adds optional exploration without replacing the clinic's existing power/discharge/card puzzles.
 
 ## Validation and limits
 
-- 230 automated tests pass, including the complete clinic key route, body/light-grid blocking, saved door states, all frame sequences, adaptive score targets, active abilities, passive effects, assignment persistence and the expanded prerequisite graph.
+- 231 automated tests pass, including the complete clinic key route, body/light-grid blocking, saved door states, all frame sequences, adaptive score targets, active abilities, passive effects, assignment persistence and the expanded prerequisite graph.
 - Native engine casebook fixture passes: thirty illustrated nodes, actual purchase/assignment, a newly bound action outdoors and indoors, healing, opening/closing/saving doors and bounded lighting effects. The measured combined indoor surfaces plus new decoded source art were approximately 43 MiB in this fixture, within a 96 MiB accounted ceiling.
 - Scripted native campaign completes the clinic and school across all six floors, existing wrong/right puzzle answers, return-route secrets, the Warden’s three patterns, saved chapter progress and death recovery, with no engine errors. This uses staged positioning and probe defeats; it is not an uninterrupted manual playthrough.
 - Native clinic encounter simulation passes: normal gun damage is 28 against a 100-HP actor, a warned dynamic encounter appears with its emergence grace and saved budget, and its AI investigates the noise. The route fixture opens a room through the real interaction before expecting a hidden reachable spawn.

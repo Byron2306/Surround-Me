@@ -1,18 +1,18 @@
-import {expandProgression,loadoutFor,bindTechnique,createSpecialistTechniques,BASE_TECHNIQUES,weaponSkillMultiplier,careMultiplier} from './world-art/specialist-skills.mjs?v=20270101-under-skin-1';
-import {ANIMATION_ASSETS,drawAnimatedEnemy} from './world-art/enemy-animation.mjs?v=20270101-under-skin-1';
-import {mountCasebook,paintCaseHUD} from './world-art/casebook-ui.mjs?v=20270101-under-skin-1';
-import {improvedKnobs,canImproveSkill,mountInsightTree} from './world-art/insight-tree.mjs?v=20270101-under-skin-1';
-import {drawEnemyPresence} from './world-art/enemy-presence.mjs?v=20270101-under-skin-1';
+import {expandProgression,loadoutFor,bindTechnique,createSpecialistTechniques,BASE_TECHNIQUES,weaponSkillMultiplier,careMultiplier} from './world-art/specialist-skills.mjs?v=20270101-under-skin-2';
+import {ANIMATION_ASSETS,drawAnimatedEnemy} from './world-art/enemy-animation.mjs?v=20270101-under-skin-2';
+import {mountCasebook,paintCaseHUD} from './world-art/casebook-ui.mjs?v=20270101-under-skin-2';
+import {improvedKnobs,canImproveSkill,mountInsightTree} from './world-art/insight-tree.mjs?v=20270101-under-skin-2';
+import {drawEnemyPresence} from './world-art/enemy-presence.mjs?v=20270101-under-skin-2';
 import {finishTown,finishGround,outsideTown,drawBoundaryTerrain,drawEdgeScenery} from './world-art/town-finish.mjs';
 import {createTownFog} from './world-art/town-fog.mjs';
 import {mapAimPointer} from './world-art/pointer-aim.mjs';
 import {opaqueTerrainCoverage,compactVisible} from './world-art/town-render-budget.mjs';
 import {canvasGrade} from './world-art/canvas-grade.mjs';
 import {FIELD_FINDS,drawEvidence} from './world-art/field-evidence.mjs';
-import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs?v=20270101-under-skin-1';
-import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270101-under-skin-1';
+import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs?v=20270101-under-skin-2';
+import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270101-under-skin-2';
 import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs?v=20270101-fog-city';
-import {createTownAudio} from './world-art/town-audio.mjs?v=20270101-under-skin-1';
+import {createTownAudio} from './world-art/town-audio.mjs?v=20270101-under-skin-2';
 import {modernAssetPaths} from './world-art/modern-asset-paths.mjs';
 import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs';
 import {buildCityPlan,prepareCityBlocks,buildCityGround,inCityArea} from './world-art/city-blocks.mjs';
@@ -21,8 +21,8 @@ import {buildTownScenes,buildSceneGround,drawTownDetail} from './world-art/town-
 import {firstWalkSaveKey} from './world-art/first-walk.mjs';
 import {indexTownCollision} from './world-art/town-collision.mjs';
 import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=20270101-fog-city';
-import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270101-under-skin-1';
-import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270101-under-skin-1';
+import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270101-under-skin-2';
+import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270101-under-skin-2';
 import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, buildingCacheBounds, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=3';
 import { createGroundAtlas } from './verge-ground.mjs';
 import { civicStart, civicAssetIds, civicLocation, civicExposure, civicHazePools, civicDressingSites,

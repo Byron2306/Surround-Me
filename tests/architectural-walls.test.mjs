@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {interiorWallRuns,wallCutaway} from '../world-art/architectural-walls.mjs';
+import {interiorWallRuns,wallCutaway,wallOccludes} from '../world-art/architectural-walls.mjs';
 import {INTERIORS,interiorFloor,interiorClear} from '../world-art/interior-model.mjs';
 test('continuous runs cover every solid boundary exactly once, on all four sides',()=>{
  const f=interiorFloor(INTERIORS.clinic,0),runs=interiorWallRuns(f),edges=new Set();
@@ -20,3 +20,5 @@ test('only foreground walls around the occupied room lower; distant rooms stay c
  for(const r of runs.filter(r=>['north','west'].includes(r.side)))assert.equal(wallCutaway(r,p,f.rooms),false);
  const far=runs.find(r=>r.side==='south'&&r.owners.includes(f.rooms.length-1));assert.ok(far);assert.equal(wallCutaway(far,p,f.rooms),false);
 });
+
+test('taller north/west room faces cut away when they overlap Aliza in the corridor',()=>{const f=interiorFloor(INTERIORS.clinic,0),p={x:10,y:12},runs=interiorWallRuns(f),blocking=runs.filter(r=>wallOccludes(r,p));assert.ok(blocking.some(r=>r.side==='north'));for(const r of blocking)assert.ok(wallCutaway(r,p,f.rooms));assert.equal(wallOccludes({a:{x:1,y:1},b:{x:10,y:1}},p),false);});

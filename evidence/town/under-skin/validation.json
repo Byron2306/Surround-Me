@@ -1,6 +1,6 @@
 {
   "automatedTests": {
-    "passed": 230,
+    "passed": 231,
     "failed": 0
   },
   "nativeCasebook": "passed: purchase, bind, outdoor/indoor specialist, healing, saved door interaction",
@@ -13,5 +13,6 @@
   "individualEnemyRecordings": 9,
   "disciplines": 18,
   "treeNodes": 30,
-  "sourceArtAndSurfaceBudgetMiB": 96
+  "sourceArtAndSurfaceBudgetMiB": 96,
+  "foregroundOcclusion": "passed: corridor wall and door cutaways, native screenshot reviewed"
 }

@@ -13,7 +13,14 @@ export function interiorWallRuns(floor){
  }
  return runs.map((r,id)=>({...r,id,a:r.axis==='x'?{x:r.from,y:r.fixed}:{x:r.fixed,y:r.from},b:r.axis==='x'?{x:r.to,y:r.fixed}:{x:r.fixed,y:r.to}}));
 }
+export function wallOccludes(run,player,height=140){
+ const ax=(run.a.x-run.a.y)*32,bx=(run.b.x-run.b.y)*32,px=(player.x-player.y)*32;
+ if(px<Math.min(ax,bx)-12||px>Math.max(ax,bx)+12||Math.abs(bx-ax)<.001)return false;
+ const t=Math.max(0,Math.min(1,(px-ax)/(bx-ax))),depth=(run.a.x+run.a.y+(run.b.x+run.b.y-run.a.x-run.a.y)*t-player.x-player.y)*16;
+ return depth>=0&&depth<height+3;
+}
 export function wallCutaway(run,player,rooms){
+ if(wallOccludes(run,player))return true;
  if(!['south','east'].includes(run.side))return false;
  const owner=rooms.findIndex(r=>player.x>=r.x&&player.x<r.x+r.w&&player.y>=r.y&&player.y<r.y+r.h);
  if(owner>=0&&run.owners.includes(owner))return true;
@@ -44,7 +51,7 @@ export function paintInteriorWall(g,run,project,height,image,kind){
  g.strokeStyle='#26332b88';g.lineWidth=1;g.beginPath();g.moveTo(a.x,a.y-height);g.lineTo(b.x,b.y-height);g.stroke();
 }
 export function paintDoorFrame(g,door,project,cut=false){
- const y=door.y+.5,a=project(door.x,y),b=project(door.x+2,y),h=cut?94:132,open=door.state===undefined||door.state==='open';
+ const y=door.y+.5,a=project(door.x,y),b=project(door.x+2,y),h=cut?62:132,open=door.state===undefined||door.state==='open';
  g.save();g.lineCap='butt';g.strokeStyle='#26342f';g.lineWidth=8;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(a.x,a.y-h);g.lineTo(b.x,b.y-h);g.lineTo(b.x,b.y);g.stroke();g.strokeStyle='#8c9b8a';g.lineWidth=2;g.stroke();
  const topA={x:a.x,y:a.y-h+5},topB={x:b.x,y:b.y-h+5};
  if(!open){polygon(g,[a,b,topB,topA]);g.fillStyle=door.jammed?'#343e39':'#53665d';g.fill();g.strokeStyle='#1a3027';g.lineWidth=1;g.stroke();
