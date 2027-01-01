@@ -19,3 +19,5 @@ The automatic repeated-knock timer is removed. Location palettes exclude knocks,
 One chair slot was near digital silence (about -81 dBFS peak) and was discarded. A single focused replacement was generated; the exported replacement has a meaningful signal at about -17 dBFS source peak. Some other quiet cue sources required substantial gain. All exports decode, but listening is unavailable here: intended source identity, perceived noise, loop seams and the final mix remain provisional. Gain and duration checks do not establish audible quality. Original WAV/continuation pairs remain private. No new music or speech was generated in this pass, and no protected game's audio was fetched or reconstructed.
 
 Current evidence and measurements: `evidence/town/presentation/qualification.md`. Previous school/clinic qualification remains historical evidence, not a claim about this camera's frame rate.
+
+January follow-up: see `NIGHT-WALK.md` for darkness, the flashlight, new evidence and Foley, and the current performance qualification limits.

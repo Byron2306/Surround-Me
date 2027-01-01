@@ -1,3 +1,4 @@
+import {fieldState} from './field-evidence.mjs';
 import {sanitizeInteriors} from './interior-model.mjs';
 import {validStoryIds,TOWN_STORIES,discoveredConnections} from './town-stories.mjs';
 import {FIRST_WALK_OBJECTIVES,openingAllows} from './first-walk.mjs';
@@ -20,7 +21,7 @@ const objectiveMap=new Map(OBJECTIVES.map(o=>[o.id,o]));
 const finite=(v,min,max,fallback=min)=>Number.isFinite(v)?Math.min(max,Math.max(min,Math.floor(v))):fallback;
 export class TownJourney {
  constructor(saved=null){
-  this.interiors=sanitizeInteriors(saved?.interiors);this.firstWalk=!saved||saved.firstWalkVersion===1;this.flags=new Set();this.defeated=new Set();this.observations=new Set();this.checkpoint={...CHAPTER_START};this.gameProgress=null;this.warning='';
+  this.field=fieldState(saved?.field);this.interiors=sanitizeInteriors(saved?.interiors);this.firstWalk=!saved||saved.firstWalkVersion===1;this.flags=new Set();this.defeated=new Set();this.observations=new Set();this.checkpoint={...CHAPTER_START};this.gameProgress=null;this.warning='';
   if(saved){
    if(saved.version!==1||!Array.isArray(saved.flags)||!Array.isArray(saved.defeated))throw new Error('Unsupported or malformed journey');
    for(const o of OBJECTIVES)if(saved.flags.includes(o.id)&&o.requires.every(id=>this.flags.has(id)))this.flags.add(o.id);
@@ -57,7 +58,7 @@ export class TownJourney {
   return null;
  }
  get complete(){return this.flags.has('return');}
- serialize(progress=null){return{version:1,interiors:sanitizeInteriors(this.interiors),firstWalkVersion:this.firstWalk?1:0,observations:[...this.observations],flags:[...this.flags],defeated:[...this.defeated],checkpointId:this.checkpointId??null,progress:progress??this.gameProgress};}
+ serialize(progress=null){return{version:1,field:fieldState(this.field),interiors:sanitizeInteriors(this.interiors),firstWalkVersion:this.firstWalk?1:0,observations:[...this.observations],flags:[...this.flags],defeated:[...this.defeated],checkpointId:this.checkpointId??null,progress:progress??this.gameProgress};}
 }
 export function loadJourney(storage){
  let raw;

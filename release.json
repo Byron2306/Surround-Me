@@ -1,8 +1,20 @@
 {
-  "release": "town-demo-2026-12-31",
-  "content_base_commit": "b234e40f31179b2bb125b2db44002b137aca7253",
-  "development_branch": "codex/occupied-suburb-market-street",
+  "release": "town-night-walk-2027-01-01",
+  "content_base_commit": "3b0ea4b4f0cbbad450eaffb32ce3b6b544f71c08",
+  "development_branch": "main",
   "entry": "?district=town&first-walk=1",
-  "includes": ["bespoke clinic and school", "closer indoor camera", "rendered vehicles", "new street materials", "town voices", "location ambience"],
-  "known_limits": ["town frame drops remain under investigation", "audio listening review pending"]
+  "includes": [
+    "bespoke clinic and school",
+    "closer indoor camera",
+    "rendered vehicles and street materials",
+    "town voices",
+    "expanded environmental Foley",
+    "dark interiors with wall-occluded flashlight",
+    "six collectable evidence props and optional Keeper case",
+    "compiled ground coverage and stable visibility compaction"
+  ],
+  "known_limits": [
+    "native route timings do not establish browser/GPU frame rates; town stutter is not yet proven eliminated",
+    "audio listening review pending"
+  ]
 }

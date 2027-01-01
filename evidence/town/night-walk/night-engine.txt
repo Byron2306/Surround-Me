@@ -1,0 +1,8 @@
+(node:8) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ENGINE_START {"structures":109,"enemies":11,"chapterFlags":[],"player":{"x":50,"y":60}}
+INTERIOR_ENTRANCES_PASS
+FIRST_WALK_FULL_WORLD_ROUTE_PASS
+NIGHT_LIGHT {"id":"clinic","light":{"on":true,"angle":0.5235987755982988,"maskBytes":829440},"shell":{"floors":1,"wallBitmaps":25,"propSprites":6,"bytes":14527056}}
+NIGHT_LIGHT {"id":"school","light":{"on":true,"angle":0.5235987755982988,"maskBytes":829440},"shell":{"floors":2,"wallBitmaps":56,"propSprites":11,"bytes":28131104}}
+NIGHT_WALK_PASS {"found":["loan-note","courier-key","roxy-tape","school-map","dead-radio","garden-letter"],"complete":true,"lampOn":true}

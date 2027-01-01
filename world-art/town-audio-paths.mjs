@@ -1,4 +1,8 @@
 export const townAudioPaths={
+  footsteps:'./assets/audio/environment-footsteps.mp3',
+  power:'./assets/audio/environment-power.mp3',
+  paper:'./assets/audio/evidence-paper.mp3',
+  torch:'./assets/audio/flashlight-switch.mp3',
   "clinic": "./assets/audio/atmosphere-clinic.mp3",
   "school": "./assets/audio/atmosphere-school.mp3",
   "pipe": "./assets/audio/environment-pipe.mp3",

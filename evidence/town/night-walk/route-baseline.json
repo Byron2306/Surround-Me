@@ -1,0 +1,2916 @@
+{
+  "frames": 221,
+  "peakRssBytes": 1964183552,
+  "medianMs": 153.59,
+  "p95Ms": 312.55,
+  "maxMs": 497.07,
+  "coldGroundBakes": 0,
+  "preparedGroundBytes": 139101412,
+  "legs": [
+    {
+      "to": [
+        39,
+        61
+      ],
+      "maxMs": 251.16,
+      "firstFrameMs": 189.28
+    },
+    {
+      "to": [
+        41,
+        63
+      ],
+      "maxMs": 169.66,
+      "firstFrameMs": 128.76
+    },
+    {
+      "to": [
+        44,
+        67
+      ],
+      "maxMs": 195.54,
+      "firstFrameMs": 120.51
+    },
+    {
+      "to": [
+        50,
+        67
+      ],
+      "maxMs": 267.75,
+      "firstFrameMs": 267.75
+    },
+    {
+      "to": [
+        58,
+        67
+      ],
+      "maxMs": 231.94,
+      "firstFrameMs": 126.25
+    },
+    {
+      "to": [
+        64,
+        67
+      ],
+      "maxMs": 217.2,
+      "firstFrameMs": 193.33
+    },
+    {
+      "to": [
+        72,
+        67
+      ],
+      "maxMs": 219.83,
+      "firstFrameMs": 133.09
+    },
+    {
+      "to": [
+        72,
+        71
+      ],
+      "maxMs": 295.57,
+      "firstFrameMs": 268.98
+    },
+    {
+      "to": [
+        66,
+        71
+      ],
+      "maxMs": 338.94,
+      "firstFrameMs": 247.68
+    },
+    {
+      "to": [
+        60,
+        71
+      ],
+      "maxMs": 497.07,
+      "firstFrameMs": 314.32
+    },
+    {
+      "to": [
+        54,
+        71
+      ],
+      "maxMs": 312.55,
+      "firstFrameMs": 312.55
+    },
+    {
+      "to": [
+        48,
+        71
+      ],
+      "maxMs": 375.56,
+      "firstFrameMs": 208.12
+    },
+    {
+      "to": [
+        44,
+        71
+      ],
+      "maxMs": 220.13,
+      "firstFrameMs": 151.26
+    },
+    {
+      "to": [
+        38,
+        71
+      ],
+      "maxMs": 281.69,
+      "firstFrameMs": 177.62
+    },
+    {
+      "to": [
+        30,
+        71
+      ],
+      "maxMs": 293.79,
+      "firstFrameMs": 166.33
+    },
+    {
+      "to": [
+        20,
+        71
+      ],
+      "maxMs": 230.28,
+      "firstFrameMs": 130.92
+    },
+    {
+      "to": [
+        14,
+        76
+      ],
+      "maxMs": 245.17,
+      "firstFrameMs": 190.58
+    },
+    {
+      "to": [
+        14,
+        83
+      ],
+      "maxMs": 351.47,
+      "firstFrameMs": 150.41
+    },
+    {
+      "to": [
+        24,
+        83
+      ],
+      "maxMs": 248.85,
+      "firstFrameMs": 134.93
+    },
+    {
+      "to": [
+        34,
+        83
+      ],
+      "maxMs": 448.71,
+      "firstFrameMs": 160.01
+    },
+    {
+      "to": [
+        44,
+        83
+      ],
+      "maxMs": 255.74,
+      "firstFrameMs": 145.6
+    },
+    {
+      "to": [
+        54,
+        83
+      ],
+      "maxMs": 343.43,
+      "firstFrameMs": 133.9
+    },
+    {
+      "to": [
+        54,
+        76
+      ],
+      "maxMs": 214.9,
+      "firstFrameMs": 214.9
+    },
+    {
+      "to": [
+        54,
+        71
+      ],
+      "maxMs": 210.29,
+      "firstFrameMs": 119.02
+    }
+  ],
+  "slowFrames": [
+    {
+      "x": 49.214285714285715,
+      "y": 60.07142857142857,
+      "elapsed": 189.28,
+      "stages": {
+        "start": 2.73,
+        "terrain": 14.69,
+        "ground": 8.55,
+        "haze": 5.95,
+        "scenery": 14.77,
+        "effects": 0.14,
+        "vignette": 1.76,
+        "hud": 1.88,
+        "static": 0.58,
+        "finish": 72.97
+      }
+    },
+    {
+      "x": 48.42857142857143,
+      "y": 60.142857142857146,
+      "elapsed": 181.59,
+      "stages": {
+        "start": 2.13,
+        "terrain": 14.19,
+        "ground": 8.01,
+        "haze": 0.68,
+        "scenery": 11.45,
+        "effects": 0.13,
+        "vignette": 1.67,
+        "hud": 4.75,
+        "static": 1.37,
+        "finish": 102.01
+      }
+    },
+    {
+      "x": 47.642857142857146,
+      "y": 60.214285714285715,
+      "elapsed": 130.64,
+      "stages": {
+        "start": 1.31,
+        "terrain": 5.12,
+        "ground": 6.25,
+        "haze": 0.71,
+        "scenery": 8.66,
+        "effects": 0.71,
+        "vignette": 1.47,
+        "hud": 1.98,
+        "static": 1.4,
+        "finish": 77.21
+      }
+    },
+    {
+      "x": 45.285714285714285,
+      "y": 60.42857142857143,
+      "elapsed": 157.87,
+      "stages": {
+        "start": 2.23,
+        "terrain": 4.36,
+        "ground": 34.21,
+        "haze": 0.95,
+        "scenery": 9.58,
+        "effects": 0.31,
+        "vignette": 0.83,
+        "hud": 1.11,
+        "static": 0.48,
+        "finish": 88.41
+      }
+    },
+    {
+      "x": 43.714285714285715,
+      "y": 60.57142857142857,
+      "elapsed": 251.16,
+      "stages": {
+        "start": 2.84,
+        "terrain": 7.95,
+        "ground": 70.62,
+        "haze": 0.62,
+        "scenery": 34.34,
+        "effects": 0.2,
+        "vignette": 0.46,
+        "hud": 2.71,
+        "static": 0.45,
+        "finish": 121.04
+      }
+    },
+    {
+      "x": 42.92857142857143,
+      "y": 60.642857142857146,
+      "elapsed": 145.56,
+      "stages": {
+        "start": 1.75,
+        "terrain": 12.54,
+        "ground": 8.82,
+        "haze": 1.48,
+        "scenery": 21.36,
+        "effects": 1.93,
+        "vignette": 2.08,
+        "hud": 3.52,
+        "static": 0.66,
+        "finish": 84.12
+      }
+    },
+    {
+      "x": 42.142857142857146,
+      "y": 60.714285714285715,
+      "elapsed": 138.5,
+      "stages": {
+        "start": 1.15,
+        "terrain": 5.8,
+        "ground": 6.55,
+        "haze": 5.88,
+        "scenery": 16.05,
+        "effects": 0.18,
+        "vignette": 1.21,
+        "hud": 2.61,
+        "static": 0.47,
+        "finish": 91.9
+      }
+    },
+    {
+      "x": 41.35714285714286,
+      "y": 60.785714285714285,
+      "elapsed": 137.69,
+      "stages": {
+        "start": 0.81,
+        "terrain": 5.44,
+        "ground": 6.71,
+        "haze": 0.54,
+        "scenery": 9.52,
+        "effects": 0.17,
+        "vignette": 1.07,
+        "hud": 1.08,
+        "static": 0.44,
+        "finish": 98.14
+      }
+    },
+    {
+      "x": 40.57142857142857,
+      "y": 60.857142857142854,
+      "elapsed": 229.52,
+      "stages": {
+        "start": 3.32,
+        "terrain": 35.23,
+        "ground": 8.4,
+        "haze": 1.89,
+        "scenery": 18.38,
+        "effects": 0.22,
+        "vignette": 1.19,
+        "hud": 4.9,
+        "static": 0.83,
+        "finish": 145.49
+      }
+    },
+    {
+      "x": 40,
+      "y": 62,
+      "elapsed": 169.66,
+      "stages": {
+        "start": 3.28,
+        "terrain": 18.13,
+        "ground": 7.24,
+        "haze": 7.57,
+        "scenery": 15.85,
+        "effects": 0.21,
+        "vignette": 0.72,
+        "hud": 2.43,
+        "static": 2.09,
+        "finish": 100.2
+      }
+    },
+    {
+      "x": 42.285714285714285,
+      "y": 64.71428571428571,
+      "elapsed": 154.23,
+      "stages": {
+        "start": 2.55,
+        "terrain": 8.92,
+        "ground": 4.73,
+        "haze": 0.55,
+        "scenery": 18.57,
+        "effects": 1.29,
+        "vignette": 2.93,
+        "hud": 2.63,
+        "static": 1.16,
+        "finish": 96.82
+      }
+    },
+    {
+      "x": 43.57142857142857,
+      "y": 66.42857142857143,
+      "elapsed": 150.9,
+      "stages": {
+        "start": 0.93,
+        "terrain": 10.97,
+        "ground": 4.53,
+        "haze": 1.18,
+        "scenery": 8.22,
+        "effects": 0.5,
+        "vignette": 0.6,
+        "hud": 1.78,
+        "static": 0.92,
+        "finish": 111.93
+      }
+    },
+    {
+      "x": 44,
+      "y": 67,
+      "elapsed": 195.54,
+      "stages": {
+        "start": 2.87,
+        "terrain": 17.79,
+        "ground": 22.58,
+        "haze": 0.61,
+        "scenery": 13.76,
+        "effects": 0.22,
+        "vignette": 9.18,
+        "hud": 8.13,
+        "static": 0.79,
+        "finish": 110.44
+      }
+    },
+    {
+      "x": 44.75,
+      "y": 67,
+      "elapsed": 267.75,
+      "stages": {
+        "start": 2.43,
+        "terrain": 11.17,
+        "ground": 50.53,
+        "haze": 12.25,
+        "scenery": 20.04,
+        "effects": 0.3,
+        "vignette": 6.41,
+        "hud": 1.86,
+        "static": 0.96,
+        "finish": 151.11
+      }
+    },
+    {
+      "x": 45.5,
+      "y": 67,
+      "elapsed": 134.31,
+      "stages": {
+        "start": 1.71,
+        "terrain": 8.92,
+        "ground": 5.42,
+        "haze": 0.45,
+        "scenery": 7.78,
+        "effects": 0.12,
+        "vignette": 0.97,
+        "hud": 2.54,
+        "static": 0.44,
+        "finish": 99.09
+      }
+    },
+    {
+      "x": 46.25,
+      "y": 67,
+      "elapsed": 177.26,
+      "stages": {
+        "start": 2.01,
+        "terrain": 12.78,
+        "ground": 5.19,
+        "haze": 26.68,
+        "scenery": 8.99,
+        "effects": 0.14,
+        "vignette": 0.56,
+        "hud": 1.37,
+        "static": 0.54,
+        "finish": 113.01
+      }
+    },
+    {
+      "x": 47.75,
+      "y": 67,
+      "elapsed": 197.7,
+      "stages": {
+        "start": 2.65,
+        "terrain": 12.03,
+        "ground": 6.45,
+        "haze": 1.1,
+        "scenery": 10.48,
+        "effects": 0.18,
+        "vignette": 3.79,
+        "hud": 1.38,
+        "static": 1.54,
+        "finish": 147.03
+      }
+    },
+    {
+      "x": 48.5,
+      "y": 67,
+      "elapsed": 138.63,
+      "stages": {
+        "start": 1.39,
+        "terrain": 12.71,
+        "ground": 3.64,
+        "haze": 0.76,
+        "scenery": 5.82,
+        "effects": 0.19,
+        "vignette": 1.17,
+        "hud": 1.22,
+        "static": 0.49,
+        "finish": 103.66
+      }
+    },
+    {
+      "x": 49.25,
+      "y": 67,
+      "elapsed": 156.05,
+      "stages": {
+        "start": 1.16,
+        "terrain": 16.94,
+        "ground": 4.46,
+        "haze": 3.98,
+        "scenery": 8.67,
+        "effects": 0.38,
+        "vignette": 0.52,
+        "hud": 2.62,
+        "static": 0.83,
+        "finish": 110.56
+      }
+    },
+    {
+      "x": 50,
+      "y": 67,
+      "elapsed": 141.64,
+      "stages": {
+        "start": 1.34,
+        "terrain": 12.96,
+        "ground": 5.11,
+        "haze": 0.87,
+        "scenery": 6.52,
+        "effects": 0.14,
+        "vignette": 0.73,
+        "hud": 1.63,
+        "static": 0.95,
+        "finish": 105.62
+      }
+    },
+    {
+      "x": 51.6,
+      "y": 67,
+      "elapsed": 164.21,
+      "stages": {
+        "start": 2.12,
+        "terrain": 11.71,
+        "ground": 4.9,
+        "haze": 9.18,
+        "scenery": 7.71,
+        "effects": 0.14,
+        "vignette": 2.44,
+        "hud": 1.06,
+        "static": 1.8,
+        "finish": 105.35
+      }
+    },
+    {
+      "x": 52.4,
+      "y": 67,
+      "elapsed": 162.59,
+      "stages": {
+        "start": 1.46,
+        "terrain": 10.34,
+        "ground": 38.57,
+        "haze": 0.87,
+        "scenery": 8.12,
+        "effects": 0.15,
+        "vignette": 0.48,
+        "hud": 1.46,
+        "static": 0.62,
+        "finish": 86.8
+      }
+    },
+    {
+      "x": 53.2,
+      "y": 67,
+      "elapsed": 231.94,
+      "stages": {
+        "start": 1,
+        "terrain": 10.18,
+        "ground": 5.79,
+        "haze": 1.19,
+        "scenery": 16.97,
+        "effects": 0.24,
+        "vignette": 2.31,
+        "hud": 1.61,
+        "static": 0.77,
+        "finish": 97.09
+      }
+    },
+    {
+      "x": 54,
+      "y": 67,
+      "elapsed": 162.99,
+      "stages": {
+        "start": 2.32,
+        "terrain": 12.16,
+        "ground": 6.54,
+        "haze": 9.07,
+        "scenery": 13.13,
+        "effects": 0.12,
+        "vignette": 0.62,
+        "hud": 0.97,
+        "static": 0.5,
+        "finish": 108.78
+      }
+    },
+    {
+      "x": 55.6,
+      "y": 67,
+      "elapsed": 182.76,
+      "stages": {
+        "start": 1.49,
+        "terrain": 13.45,
+        "ground": 5.04,
+        "haze": 0.74,
+        "scenery": 9.73,
+        "effects": 0.24,
+        "vignette": 0.96,
+        "hud": 3.02,
+        "static": 0.94,
+        "finish": 126.6
+      }
+    },
+    {
+      "x": 56.4,
+      "y": 67,
+      "elapsed": 153.59,
+      "stages": {
+        "start": 1.88,
+        "terrain": 15.1,
+        "ground": 7.81,
+        "haze": 8.15,
+        "scenery": 13.57,
+        "effects": 0.3,
+        "vignette": 1.65,
+        "hud": 1.12,
+        "static": 2.15,
+        "finish": 90.4
+      }
+    },
+    {
+      "x": 58.75,
+      "y": 67,
+      "elapsed": 193.33,
+      "stages": {
+        "start": 1.38,
+        "terrain": 9.14,
+        "ground": 3.96,
+        "haze": 0.64,
+        "scenery": 8.46,
+        "effects": 0.12,
+        "vignette": 1.82,
+        "hud": 1.16,
+        "static": 0.46,
+        "finish": 142.54
+      }
+    },
+    {
+      "x": 59.5,
+      "y": 67,
+      "elapsed": 165.47,
+      "stages": {
+        "start": 1.72,
+        "terrain": 10.45,
+        "ground": 46,
+        "haze": 5.79,
+        "scenery": 7.63,
+        "effects": 0.17,
+        "vignette": 1.05,
+        "hud": 1.35,
+        "static": 1.46,
+        "finish": 75.25
+      }
+    },
+    {
+      "x": 60.25,
+      "y": 67,
+      "elapsed": 217.2,
+      "stages": {
+        "start": 3.41,
+        "terrain": 15.31,
+        "ground": 43.87,
+        "haze": 0.84,
+        "scenery": 25.06,
+        "effects": 0.62,
+        "vignette": 0.6,
+        "hud": 1.57,
+        "static": 0.44,
+        "finish": 117.89
+      }
+    },
+    {
+      "x": 61,
+      "y": 67,
+      "elapsed": 136.11,
+      "stages": {
+        "start": 1.44,
+        "terrain": 12.57,
+        "ground": 5.91,
+        "haze": 0.99,
+        "scenery": 12.08,
+        "effects": 0.14,
+        "vignette": 2,
+        "hud": 1.51,
+        "static": 0.44,
+        "finish": 93.13
+      }
+    },
+    {
+      "x": 61.75,
+      "y": 67,
+      "elapsed": 183.96,
+      "stages": {
+        "start": 1.23,
+        "terrain": 24.19,
+        "ground": 5.53,
+        "haze": 28.38,
+        "scenery": 7.56,
+        "effects": 0.2,
+        "vignette": 1.5,
+        "hud": 3.84,
+        "static": 1.05,
+        "finish": 96.45
+      }
+    },
+    {
+      "x": 63.25,
+      "y": 67,
+      "elapsed": 154.32,
+      "stages": {
+        "start": 1.37,
+        "terrain": 13.22,
+        "ground": 4.81,
+        "haze": 0.78,
+        "scenery": 6.68,
+        "effects": 0.14,
+        "vignette": 1.84,
+        "hud": 1.19,
+        "static": 1.24,
+        "finish": 90.55
+      }
+    },
+    {
+      "x": 64,
+      "y": 67,
+      "elapsed": 138.45,
+      "stages": {
+        "start": 1.66,
+        "terrain": 12.74,
+        "ground": 8.15,
+        "haze": 7.54,
+        "scenery": 20.3,
+        "effects": 0.2,
+        "vignette": 0.76,
+        "hud": 1.6,
+        "static": 0.87,
+        "finish": 79.7
+      }
+    },
+    {
+      "x": 64.8,
+      "y": 67,
+      "elapsed": 133.09,
+      "stages": {
+        "start": 0.94,
+        "terrain": 11.24,
+        "ground": 5.18,
+        "haze": 9.07,
+        "scenery": 4.74,
+        "effects": 0.12,
+        "vignette": 0.47,
+        "hud": 1.05,
+        "static": 0.53,
+        "finish": 90
+      }
+    },
+    {
+      "x": 66.4,
+      "y": 67,
+      "elapsed": 154.04,
+      "stages": {
+        "start": 1.48,
+        "terrain": 9.6,
+        "ground": 4.18,
+        "haze": 5.89,
+        "scenery": 5.6,
+        "effects": 0.28,
+        "vignette": 0.65,
+        "hud": 1.8,
+        "static": 1.2,
+        "finish": 104.56
+      }
+    },
+    {
+      "x": 67.2,
+      "y": 67,
+      "elapsed": 130.75,
+      "stages": {
+        "start": 1.28,
+        "terrain": 10.82,
+        "ground": 4.27,
+        "haze": 1.14,
+        "scenery": 8.84,
+        "effects": 0.14,
+        "vignette": 0.78,
+        "hud": 2.72,
+        "static": 0.51,
+        "finish": 91.54
+      }
+    },
+    {
+      "x": 68,
+      "y": 67,
+      "elapsed": 219.83,
+      "stages": {
+        "start": 2.17,
+        "terrain": 10.78,
+        "ground": 69.73,
+        "haze": 0.75,
+        "scenery": 8.24,
+        "effects": 0.3,
+        "vignette": 0.77,
+        "hud": 2.93,
+        "static": 0.57,
+        "finish": 115.82
+      }
+    },
+    {
+      "x": 69.6,
+      "y": 67,
+      "elapsed": 150.17,
+      "stages": {
+        "start": 1.78,
+        "terrain": 11.83,
+        "ground": 6.02,
+        "haze": 0.81,
+        "scenery": 7.17,
+        "effects": 0.11,
+        "vignette": 1.37,
+        "hud": 2.08,
+        "static": 0.58,
+        "finish": 101.58
+      }
+    },
+    {
+      "x": 70.4,
+      "y": 67,
+      "elapsed": 196.35,
+      "stages": {
+        "start": 1.37,
+        "terrain": 10.72,
+        "ground": 13.7,
+        "haze": 0.97,
+        "scenery": 6.73,
+        "effects": 0.2,
+        "vignette": 1.08,
+        "hud": 3.6,
+        "static": 0.86,
+        "finish": 113.17
+      }
+    },
+    {
+      "x": 71.2,
+      "y": 67,
+      "elapsed": 149.97,
+      "stages": {
+        "start": 1.86,
+        "terrain": 20.32,
+        "ground": 7.44,
+        "haze": 8.77,
+        "scenery": 6.52,
+        "effects": 0.13,
+        "vignette": 0.46,
+        "hud": 1.08,
+        "static": 0.86,
+        "finish": 92.3
+      }
+    },
+    {
+      "x": 72,
+      "y": 67.8,
+      "elapsed": 268.98,
+      "stages": {
+        "start": 1.5,
+        "terrain": 12.2,
+        "ground": 5.04,
+        "haze": 0.77,
+        "scenery": 9.04,
+        "effects": 0.31,
+        "vignette": 0.46,
+        "hud": 33.19,
+        "static": 3.51,
+        "finish": 166.18
+      }
+    },
+    {
+      "x": 72,
+      "y": 68.6,
+      "elapsed": 284.29,
+      "stages": {
+        "start": 25.61,
+        "terrain": 34.62,
+        "ground": 17.58,
+        "haze": 20.56,
+        "scenery": 17.44,
+        "effects": 0.14,
+        "vignette": 2.06,
+        "hud": 12.77,
+        "static": 0.56,
+        "finish": 111.95
+      }
+    },
+    {
+      "x": 72,
+      "y": 69.4,
+      "elapsed": 295.57,
+      "stages": {
+        "start": 6.94,
+        "terrain": 39.31,
+        "ground": 18.89,
+        "haze": 1.53,
+        "scenery": 23.6,
+        "effects": 0.12,
+        "vignette": 12.67,
+        "hud": 4.17,
+        "static": 4.96,
+        "finish": 135.06
+      }
+    },
+    {
+      "x": 72,
+      "y": 70.2,
+      "elapsed": 179.88,
+      "stages": {
+        "start": 1.09,
+        "terrain": 15.87,
+        "ground": 3.81,
+        "haze": 1.87,
+        "scenery": 4.48,
+        "effects": 0.21,
+        "vignette": 0.71,
+        "hud": 2.93,
+        "static": 0.43,
+        "finish": 136.99
+      }
+    },
+    {
+      "x": 72,
+      "y": 71,
+      "elapsed": 291.94,
+      "stages": {
+        "start": 1.42,
+        "terrain": 19.02,
+        "ground": 91.62,
+        "haze": 2.25,
+        "scenery": 34.03,
+        "effects": 0.14,
+        "vignette": 0.49,
+        "hud": 1.92,
+        "static": 0.98,
+        "finish": 121.66
+      }
+    },
+    {
+      "x": 71.25,
+      "y": 71,
+      "elapsed": 247.68,
+      "stages": {
+        "start": 4.19,
+        "terrain": 25.94,
+        "ground": 11.58,
+        "haze": 14.57,
+        "scenery": 11.79,
+        "effects": 0.91,
+        "vignette": 3.43,
+        "hud": 1.91,
+        "static": 2.4,
+        "finish": 154.4
+      }
+    },
+    {
+      "x": 70.5,
+      "y": 71,
+      "elapsed": 275.23,
+      "stages": {
+        "start": 3.01,
+        "terrain": 17.87,
+        "ground": 9.12,
+        "haze": 2.64,
+        "scenery": 26.94,
+        "effects": 0.16,
+        "vignette": 16.91,
+        "hud": 7.94,
+        "static": 3.03,
+        "finish": 167.46
+      }
+    },
+    {
+      "x": 69.75,
+      "y": 71,
+      "elapsed": 159.67,
+      "stages": {
+        "start": 1.12,
+        "terrain": 13.71,
+        "ground": 7.39,
+        "haze": 1.45,
+        "scenery": 12.47,
+        "effects": 0.13,
+        "vignette": 1.83,
+        "hud": 2.25,
+        "static": 0.6,
+        "finish": 109.8
+      }
+    },
+    {
+      "x": 69,
+      "y": 71,
+      "elapsed": 338.94,
+      "stages": {
+        "start": 2.74,
+        "terrain": 26.65,
+        "ground": 46.47,
+        "haze": 31.05,
+        "scenery": 28.28,
+        "effects": 0.14,
+        "vignette": 0.59,
+        "hud": 10.79,
+        "static": 0.44,
+        "finish": 175.98
+      }
+    },
+    {
+      "x": 68.25,
+      "y": 71,
+      "elapsed": 257.04,
+      "stages": {
+        "start": 3.31,
+        "terrain": 15.35,
+        "ground": 10.52,
+        "haze": 1.69,
+        "scenery": 14.37,
+        "effects": 1.16,
+        "vignette": 7.26,
+        "hud": 2.25,
+        "static": 2.85,
+        "finish": 169.83
+      }
+    },
+    {
+      "x": 67.5,
+      "y": 71,
+      "elapsed": 300.73,
+      "stages": {
+        "start": 1.76,
+        "terrain": 32.88,
+        "ground": 7.6,
+        "haze": 0.99,
+        "scenery": 11.99,
+        "effects": 0.15,
+        "vignette": 2.41,
+        "hud": 3.13,
+        "static": 2.44,
+        "finish": 207.89
+      }
+    },
+    {
+      "x": 66.75,
+      "y": 71,
+      "elapsed": 212.11,
+      "stages": {
+        "start": 1.4,
+        "terrain": 17.09,
+        "ground": 7.28,
+        "haze": 6.53,
+        "scenery": 5.19,
+        "effects": 0.1,
+        "vignette": 0.61,
+        "hud": 1.8,
+        "static": 0.6,
+        "finish": 147.28
+      }
+    },
+    {
+      "x": 66,
+      "y": 71,
+      "elapsed": 298.23,
+      "stages": {
+        "start": 9,
+        "terrain": 54.41,
+        "ground": 18.13,
+        "haze": 2.3,
+        "scenery": 32.14,
+        "effects": 0.16,
+        "vignette": 3.54,
+        "hud": 6.1,
+        "static": 0.48,
+        "finish": 150.6
+      }
+    },
+    {
+      "x": 65.25,
+      "y": 71,
+      "elapsed": 314.32,
+      "stages": {
+        "start": 2.31,
+        "terrain": 19.14,
+        "ground": 5.68,
+        "haze": 4.1,
+        "scenery": 7.99,
+        "effects": 0.1,
+        "vignette": 1.19,
+        "hud": 3.05,
+        "static": 0.52,
+        "finish": 246.98
+      }
+    },
+    {
+      "x": 64.5,
+      "y": 71,
+      "elapsed": 497.07,
+      "stages": {
+        "start": 2.79,
+        "terrain": 32.05,
+        "ground": 102.67,
+        "haze": 75.64,
+        "scenery": 28.45,
+        "effects": 0.15,
+        "vignette": 0.47,
+        "hud": 9.45,
+        "static": 7,
+        "finish": 205.22
+      }
+    },
+    {
+      "x": 63.75,
+      "y": 71,
+      "elapsed": 267.98,
+      "stages": {
+        "start": 1.08,
+        "terrain": 22.81,
+        "ground": 12.95,
+        "haze": 2.75,
+        "scenery": 14.01,
+        "effects": 0.15,
+        "vignette": 3.94,
+        "hud": 1.8,
+        "static": 5.4,
+        "finish": 164.93
+      }
+    },
+    {
+      "x": 63,
+      "y": 71,
+      "elapsed": 190.53,
+      "stages": {
+        "start": 1.92,
+        "terrain": 19.48,
+        "ground": 6.96,
+        "haze": 0.84,
+        "scenery": 5.26,
+        "effects": 0.11,
+        "vignette": 2.07,
+        "hud": 0.97,
+        "static": 0.51,
+        "finish": 136.5
+      }
+    },
+    {
+      "x": 62.25,
+      "y": 71,
+      "elapsed": 293.02,
+      "stages": {
+        "start": 5.47,
+        "terrain": 32.85,
+        "ground": 8.62,
+        "haze": 14.05,
+        "scenery": 11.76,
+        "effects": 0.44,
+        "vignette": 1.22,
+        "hud": 3.52,
+        "static": 4.41,
+        "finish": 179.25
+      }
+    },
+    {
+      "x": 61.5,
+      "y": 71,
+      "elapsed": 353.1,
+      "stages": {
+        "start": 5.1,
+        "terrain": 35.65,
+        "ground": 13.34,
+        "haze": 3.7,
+        "scenery": 28.37,
+        "effects": 0.18,
+        "vignette": 2.85,
+        "hud": 4.67,
+        "static": 0.79,
+        "finish": 194.28
+      }
+    },
+    {
+      "x": 60.75,
+      "y": 71,
+      "elapsed": 298.39,
+      "stages": {
+        "start": 3.01,
+        "terrain": 24.23,
+        "ground": 10.4,
+        "haze": 4.9,
+        "scenery": 6.04,
+        "effects": 0.14,
+        "vignette": 4.63,
+        "hud": 6.54,
+        "static": 3.53,
+        "finish": 199.02
+      }
+    },
+    {
+      "x": 60,
+      "y": 71,
+      "elapsed": 397.29,
+      "stages": {
+        "start": 3.23,
+        "terrain": 33.45,
+        "ground": 33.54,
+        "haze": 29.64,
+        "scenery": 18.15,
+        "effects": 1.82,
+        "vignette": 1.18,
+        "hud": 7.25,
+        "static": 2,
+        "finish": 244.89
+      }
+    },
+    {
+      "x": 59.25,
+      "y": 71,
+      "elapsed": 312.55,
+      "stages": {
+        "start": 1.68,
+        "terrain": 37.46,
+        "ground": 13.59,
+        "haze": 1.01,
+        "scenery": 14.9,
+        "effects": 0.19,
+        "vignette": 1.5,
+        "hud": 5.14,
+        "static": 3.68,
+        "finish": 201.96
+      }
+    },
+    {
+      "x": 58.5,
+      "y": 71,
+      "elapsed": 248.34,
+      "stages": {
+        "start": 2.8,
+        "terrain": 25.63,
+        "ground": 7.45,
+        "haze": 7.02,
+        "scenery": 14.38,
+        "effects": 0.14,
+        "vignette": 0.91,
+        "hud": 6.14,
+        "static": 1.79,
+        "finish": 148.93
+      }
+    },
+    {
+      "x": 57.75,
+      "y": 71,
+      "elapsed": 176.47,
+      "stages": {
+        "start": 1.16,
+        "terrain": 18.63,
+        "ground": 4.36,
+        "haze": 5.93,
+        "scenery": 18.62,
+        "effects": 0.16,
+        "vignette": 3.56,
+        "hud": 2.42,
+        "static": 1.64,
+        "finish": 110.92
+      }
+    },
+    {
+      "x": 57,
+      "y": 71,
+      "elapsed": 198.81,
+      "stages": {
+        "start": 2.87,
+        "terrain": 15.93,
+        "ground": 5.86,
+        "haze": 2.62,
+        "scenery": 4.81,
+        "effects": 0.13,
+        "vignette": 0.45,
+        "hud": 2.05,
+        "static": 2.68,
+        "finish": 147.87
+      }
+    },
+    {
+      "x": 56.25,
+      "y": 71,
+      "elapsed": 161.7,
+      "stages": {
+        "start": 1.06,
+        "terrain": 17.9,
+        "ground": 12.21,
+        "haze": 0.62,
+        "scenery": 7.41,
+        "effects": 0.12,
+        "vignette": 0.57,
+        "hud": 2.65,
+        "static": 0.5,
+        "finish": 109.76
+      }
+    },
+    {
+      "x": 55.5,
+      "y": 71,
+      "elapsed": 312.12,
+      "stages": {
+        "start": 2.39,
+        "terrain": 19.22,
+        "ground": 9.24,
+        "haze": 20.33,
+        "scenery": 41.92,
+        "effects": 0.17,
+        "vignette": 0.64,
+        "hud": 9.08,
+        "static": 0.5,
+        "finish": 171.43
+      }
+    },
+    {
+      "x": 54.75,
+      "y": 71,
+      "elapsed": 178.01,
+      "stages": {
+        "start": 3.63,
+        "terrain": 16.14,
+        "ground": 5.62,
+        "haze": 3.68,
+        "scenery": 5.3,
+        "effects": 0.12,
+        "vignette": 3.06,
+        "hud": 1.73,
+        "static": 1.66,
+        "finish": 118.46
+      }
+    },
+    {
+      "x": 54,
+      "y": 71,
+      "elapsed": 222.41,
+      "stages": {
+        "start": 1.44,
+        "terrain": 16.31,
+        "ground": 8.74,
+        "haze": 3.74,
+        "scenery": 5.34,
+        "effects": 0.18,
+        "vignette": 1.07,
+        "hud": 4.96,
+        "static": 0.43,
+        "finish": 167.95
+      }
+    },
+    {
+      "x": 53.25,
+      "y": 71,
+      "elapsed": 208.12,
+      "stages": {
+        "start": 1.4,
+        "terrain": 20.45,
+        "ground": 12.6,
+        "haze": 8.28,
+        "scenery": 15.24,
+        "effects": 0.16,
+        "vignette": 2.29,
+        "hud": 1.41,
+        "static": 1.19,
+        "finish": 138.29
+      }
+    },
+    {
+      "x": 52.5,
+      "y": 71,
+      "elapsed": 375.56,
+      "stages": {
+        "start": 1.43,
+        "terrain": 27.98,
+        "ground": 12.71,
+        "haze": 47.06,
+        "scenery": 20.93,
+        "effects": 0.21,
+        "vignette": 2.02,
+        "hud": 9.72,
+        "static": 2.23,
+        "finish": 235.24
+      }
+    },
+    {
+      "x": 51.75,
+      "y": 71,
+      "elapsed": 164,
+      "stages": {
+        "start": 9.14,
+        "terrain": 19.41,
+        "ground": 16.44,
+        "haze": 1.09,
+        "scenery": 13.86,
+        "effects": 0.13,
+        "vignette": 1.05,
+        "hud": 2.7,
+        "static": 1.26,
+        "finish": 90.84
+      }
+    },
+    {
+      "x": 51,
+      "y": 71,
+      "elapsed": 144.32,
+      "stages": {
+        "start": 1.29,
+        "terrain": 12.95,
+        "ground": 5.26,
+        "haze": 0.78,
+        "scenery": 9.23,
+        "effects": 0.23,
+        "vignette": 0.4,
+        "hud": 2.33,
+        "static": 0.48,
+        "finish": 103.65
+      }
+    },
+    {
+      "x": 50.25,
+      "y": 71,
+      "elapsed": 179.61,
+      "stages": {
+        "start": 1.06,
+        "terrain": 15.6,
+        "ground": 5.38,
+        "haze": 5.91,
+        "scenery": 18.81,
+        "effects": 0.61,
+        "vignette": 2.26,
+        "hud": 1.34,
+        "static": 1.25,
+        "finish": 114.92
+      }
+    },
+    {
+      "x": 49.5,
+      "y": 71,
+      "elapsed": 225.34,
+      "stages": {
+        "start": 3.29,
+        "terrain": 20.58,
+        "ground": 9.63,
+        "haze": 1.15,
+        "scenery": 11.29,
+        "effects": 0.2,
+        "vignette": 0.89,
+        "hud": 1.6,
+        "static": 1.16,
+        "finish": 138.47
+      }
+    },
+    {
+      "x": 48.75,
+      "y": 71,
+      "elapsed": 153.74,
+      "stages": {
+        "start": 1.2,
+        "terrain": 14.95,
+        "ground": 6.63,
+        "haze": 1.17,
+        "scenery": 9.36,
+        "effects": 0.14,
+        "vignette": 0.54,
+        "hud": 1.18,
+        "static": 0.49,
+        "finish": 86.49
+      }
+    },
+    {
+      "x": 48,
+      "y": 71,
+      "elapsed": 153.08,
+      "stages": {
+        "start": 0.96,
+        "terrain": 11.21,
+        "ground": 4.93,
+        "haze": 4.66,
+        "scenery": 10.31,
+        "effects": 0.13,
+        "vignette": 0.46,
+        "hud": 1.41,
+        "static": 0.66,
+        "finish": 109.73
+      }
+    },
+    {
+      "x": 47.2,
+      "y": 71,
+      "elapsed": 151.26,
+      "stages": {
+        "start": 0.95,
+        "terrain": 11.81,
+        "ground": 6.95,
+        "haze": 1.65,
+        "scenery": 8.75,
+        "effects": 0.6,
+        "vignette": 1.1,
+        "hud": 2.7,
+        "static": 0.83,
+        "finish": 99.29
+      }
+    },
+    {
+      "x": 46.4,
+      "y": 71,
+      "elapsed": 198.23,
+      "stages": {
+        "start": 2.58,
+        "terrain": 10.76,
+        "ground": 6.07,
+        "haze": 1.24,
+        "scenery": 9.16,
+        "effects": 0.16,
+        "vignette": 0.54,
+        "hud": 1.72,
+        "static": 0.91,
+        "finish": 134.83
+      }
+    },
+    {
+      "x": 45.6,
+      "y": 71,
+      "elapsed": 140.24,
+      "stages": {
+        "start": 0.88,
+        "terrain": 11.77,
+        "ground": 5.48,
+        "haze": 3.64,
+        "scenery": 7.84,
+        "effects": 0.14,
+        "vignette": 0.77,
+        "hud": 1.38,
+        "static": 1.19,
+        "finish": 95.04
+      }
+    },
+    {
+      "x": 44.8,
+      "y": 71,
+      "elapsed": 174.15,
+      "stages": {
+        "start": 3.45,
+        "terrain": 9.63,
+        "ground": 4.53,
+        "haze": 0.58,
+        "scenery": 7.68,
+        "effects": 0.18,
+        "vignette": 0.61,
+        "hud": 1.2,
+        "static": 1.32,
+        "finish": 125.49
+      }
+    },
+    {
+      "x": 44,
+      "y": 71,
+      "elapsed": 220.13,
+      "stages": {
+        "start": 0.91,
+        "terrain": 12.04,
+        "ground": 5.44,
+        "haze": 0.98,
+        "scenery": 7.67,
+        "effects": 0.13,
+        "vignette": 1.71,
+        "hud": 1.94,
+        "static": 0.46,
+        "finish": 93.85
+      }
+    },
+    {
+      "x": 43.25,
+      "y": 71,
+      "elapsed": 177.62,
+      "stages": {
+        "start": 9.24,
+        "terrain": 16.18,
+        "ground": 4.62,
+        "haze": 7.01,
+        "scenery": 12.05,
+        "effects": 0.32,
+        "vignette": 0.67,
+        "hud": 1.92,
+        "static": 0.85,
+        "finish": 114.85
+      }
+    },
+    {
+      "x": 42.5,
+      "y": 71,
+      "elapsed": 130.82,
+      "stages": {
+        "start": 0.79,
+        "terrain": 11.45,
+        "ground": 6.46,
+        "haze": 0.65,
+        "scenery": 7.51,
+        "effects": 0.14,
+        "vignette": 1.13,
+        "hud": 2.15,
+        "static": 1.01,
+        "finish": 91.94
+      }
+    },
+    {
+      "x": 41.75,
+      "y": 71,
+      "elapsed": 158.47,
+      "stages": {
+        "start": 1.52,
+        "terrain": 12.04,
+        "ground": 5.62,
+        "haze": 0.53,
+        "scenery": 4.99,
+        "effects": 0.14,
+        "vignette": 0.59,
+        "hud": 0.97,
+        "static": 0.89,
+        "finish": 124.85
+      }
+    },
+    {
+      "x": 41,
+      "y": 71,
+      "elapsed": 166.09,
+      "stages": {
+        "start": 0.9,
+        "terrain": 12.37,
+        "ground": 12.42,
+        "haze": 10.14,
+        "scenery": 14.03,
+        "effects": 0.23,
+        "vignette": 2.58,
+        "hud": 1.27,
+        "static": 0.97,
+        "finish": 102.31
+      }
+    },
+    {
+      "x": 40.25,
+      "y": 71,
+      "elapsed": 281.69,
+      "stages": {
+        "start": 1.87,
+        "terrain": 15.02,
+        "ground": 5.43,
+        "haze": 2.18,
+        "scenery": 14.17,
+        "effects": 0.56,
+        "vignette": 0.69,
+        "hud": 4.06,
+        "static": 0.78,
+        "finish": 229.78
+      }
+    },
+    {
+      "x": 39.5,
+      "y": 71,
+      "elapsed": 138.64,
+      "stages": {
+        "start": 2.44,
+        "terrain": 19.21,
+        "ground": 5.43,
+        "haze": 2.03,
+        "scenery": 8.11,
+        "effects": 0.14,
+        "vignette": 0.68,
+        "hud": 4.2,
+        "static": 1.34,
+        "finish": 86.65
+      }
+    },
+    {
+      "x": 38.75,
+      "y": 71,
+      "elapsed": 136.92,
+      "stages": {
+        "start": 1.62,
+        "terrain": 12.22,
+        "ground": 5.29,
+        "haze": 5.11,
+        "scenery": 6.68,
+        "effects": 0.19,
+        "vignette": 0.44,
+        "hud": 1.2,
+        "static": 0.69,
+        "finish": 98.27
+      }
+    },
+    {
+      "x": 38,
+      "y": 71,
+      "elapsed": 175.74,
+      "stages": {
+        "start": 1.39,
+        "terrain": 10,
+        "ground": 51.85,
+        "haze": 0.47,
+        "scenery": 7.72,
+        "effects": 0.11,
+        "vignette": 0.88,
+        "hud": 1.08,
+        "static": 0.58,
+        "finish": 93.19
+      }
+    },
+    {
+      "x": 37.2,
+      "y": 71,
+      "elapsed": 166.33,
+      "stages": {
+        "start": 1.6,
+        "terrain": 11.69,
+        "ground": 6.52,
+        "haze": 0.94,
+        "scenery": 10.22,
+        "effects": 0.18,
+        "vignette": 0.64,
+        "hud": 2.56,
+        "static": 1.57,
+        "finish": 124.11
+      }
+    },
+    {
+      "x": 36.4,
+      "y": 71,
+      "elapsed": 141.36,
+      "stages": {
+        "start": 0.93,
+        "terrain": 24.18,
+        "ground": 5.77,
+        "haze": 4.82,
+        "scenery": 7.64,
+        "effects": 0.09,
+        "vignette": 0.95,
+        "hud": 1.74,
+        "static": 0.43,
+        "finish": 84.3
+      }
+    },
+    {
+      "x": 35.6,
+      "y": 71,
+      "elapsed": 175.88,
+      "stages": {
+        "start": 1.95,
+        "terrain": 18.18,
+        "ground": 10.15,
+        "haze": 2.38,
+        "scenery": 6,
+        "effects": 0.09,
+        "vignette": 0.45,
+        "hud": 1.12,
+        "static": 0.81,
+        "finish": 127.59
+      }
+    },
+    {
+      "x": 34.8,
+      "y": 71,
+      "elapsed": 293.79,
+      "stages": {
+        "start": 2.11,
+        "terrain": 16.89,
+        "ground": 4.38,
+        "haze": 0.73,
+        "scenery": 12.24,
+        "effects": 0.1,
+        "vignette": 0.94,
+        "hud": 2.35,
+        "static": 1.01,
+        "finish": 206.22
+      }
+    },
+    {
+      "x": 34,
+      "y": 71,
+      "elapsed": 281.28,
+      "stages": {
+        "start": 3.78,
+        "terrain": 24.68,
+        "ground": 27.07,
+        "haze": 18.04,
+        "scenery": 30.83,
+        "effects": 10.27,
+        "vignette": 1.58,
+        "hud": 7.82,
+        "static": 0.78,
+        "finish": 147.63
+      }
+    },
+    {
+      "x": 33.2,
+      "y": 71,
+      "elapsed": 141.07,
+      "stages": {
+        "start": 1.48,
+        "terrain": 15.14,
+        "ground": 4.46,
+        "haze": 7.87,
+        "scenery": 7.04,
+        "effects": 0.11,
+        "vignette": 0.7,
+        "hud": 3.27,
+        "static": 1.02,
+        "finish": 91.93
+      }
+    },
+    {
+      "x": 32.4,
+      "y": 71,
+      "elapsed": 162.55,
+      "stages": {
+        "start": 1.49,
+        "terrain": 11.41,
+        "ground": 6.41,
+        "haze": 0.52,
+        "scenery": 6.4,
+        "effects": 0.1,
+        "vignette": 1.11,
+        "hud": 1.77,
+        "static": 0.54,
+        "finish": 124.68
+      }
+    },
+    {
+      "x": 31.6,
+      "y": 71,
+      "elapsed": 132.29,
+      "stages": {
+        "start": 2.03,
+        "terrain": 10.26,
+        "ground": 5.17,
+        "haze": 0.41,
+        "scenery": 6.98,
+        "effects": 0.16,
+        "vignette": 0.63,
+        "hud": 2.11,
+        "static": 0.48,
+        "finish": 93.7
+      }
+    },
+    {
+      "x": 30.8,
+      "y": 71,
+      "elapsed": 256.29,
+      "stages": {
+        "start": 2.59,
+        "terrain": 21.04,
+        "ground": 8.48,
+        "haze": 18.78,
+        "scenery": 9.85,
+        "effects": 0.11,
+        "vignette": 0.84,
+        "hud": 3.02,
+        "static": 5.3,
+        "finish": 173.57
+      }
+    },
+    {
+      "x": 30,
+      "y": 71,
+      "elapsed": 139.62,
+      "stages": {
+        "start": 0.82,
+        "terrain": 10.27,
+        "ground": 34.17,
+        "haze": 2.64,
+        "scenery": 2.45,
+        "effects": 0.07,
+        "vignette": 0.63,
+        "hud": 1.03,
+        "static": 0.62,
+        "finish": 80.86
+      }
+    },
+    {
+      "x": 29.23076923076923,
+      "y": 71,
+      "elapsed": 130.92,
+      "stages": {
+        "start": 0.84,
+        "terrain": 9.6,
+        "ground": 6.77,
+        "haze": 0.46,
+        "scenery": 2.73,
+        "effects": 0.08,
+        "vignette": 0.46,
+        "hud": 0.96,
+        "static": 1.39,
+        "finish": 95.77
+      }
+    },
+    {
+      "x": 27.692307692307693,
+      "y": 71,
+      "elapsed": 230.28,
+      "stages": {
+        "start": 2.66,
+        "terrain": 13.86,
+        "ground": 6.38,
+        "haze": 1.84,
+        "scenery": 4.74,
+        "effects": 0.1,
+        "vignette": 2,
+        "hud": 1.44,
+        "static": 3.78,
+        "finish": 183.06
+      }
+    },
+    {
+      "x": 26.153846153846153,
+      "y": 71,
+      "elapsed": 166.37,
+      "stages": {
+        "start": 1.57,
+        "terrain": 16.98,
+        "ground": 17.29,
+        "haze": 6.74,
+        "scenery": 3.19,
+        "effects": 0.32,
+        "vignette": 0.42,
+        "hud": 1.27,
+        "static": 0.47,
+        "finish": 110.56
+      }
+    },
+    {
+      "x": 24.615384615384613,
+      "y": 71,
+      "elapsed": 225.96,
+      "stages": {
+        "start": 1.37,
+        "terrain": 18.68,
+        "ground": 5.4,
+        "haze": 0.59,
+        "scenery": 7.42,
+        "effects": 0.16,
+        "vignette": 2.83,
+        "hud": 4.33,
+        "static": 3.87,
+        "finish": 170.58
+      }
+    },
+    {
+      "x": 23.076923076923077,
+      "y": 71,
+      "elapsed": 141.4,
+      "stages": {
+        "start": 0.91,
+        "terrain": 13.44,
+        "ground": 6.51,
+        "haze": 2.13,
+        "scenery": 5.12,
+        "effects": 0.17,
+        "vignette": 0.97,
+        "hud": 2.75,
+        "static": 1.34,
+        "finish": 101.28
+      }
+    },
+    {
+      "x": 22.307692307692307,
+      "y": 71,
+      "elapsed": 160.51,
+      "stages": {
+        "start": 1.04,
+        "terrain": 15.5,
+        "ground": 41.49,
+        "haze": 1.03,
+        "scenery": 4.24,
+        "effects": 0.16,
+        "vignette": 0.59,
+        "hud": 1.3,
+        "static": 0.65,
+        "finish": 87.75
+      }
+    },
+    {
+      "x": 21.53846153846154,
+      "y": 71,
+      "elapsed": 206.7,
+      "stages": {
+        "start": 1.57,
+        "terrain": 20.87,
+        "ground": 9.81,
+        "haze": 15.48,
+        "scenery": 19.21,
+        "effects": 0.15,
+        "vignette": 10.54,
+        "hud": 1.61,
+        "static": 0.77,
+        "finish": 117.73
+      }
+    },
+    {
+      "x": 20,
+      "y": 71,
+      "elapsed": 148.05,
+      "stages": {
+        "start": 0.87,
+        "terrain": 13.81,
+        "ground": 4.98,
+        "haze": 0.46,
+        "scenery": 3.67,
+        "effects": 0.23,
+        "vignette": 0.83,
+        "hud": 1.33,
+        "static": 0.52,
+        "finish": 109.25
+      }
+    },
+    {
+      "x": 19.4,
+      "y": 71.5,
+      "elapsed": 190.58,
+      "stages": {
+        "start": 0.99,
+        "terrain": 12.34,
+        "ground": 4.82,
+        "haze": 9.36,
+        "scenery": 3.35,
+        "effects": 0.12,
+        "vignette": 1.11,
+        "hud": 2.99,
+        "static": 0.53,
+        "finish": 117.64
+      }
+    },
+    {
+      "x": 18.8,
+      "y": 72,
+      "elapsed": 200.87,
+      "stages": {
+        "start": 4.96,
+        "terrain": 20.13,
+        "ground": 9.8,
+        "haze": 1.37,
+        "scenery": 9.66,
+        "effects": 1.53,
+        "vignette": 0.65,
+        "hud": 4.43,
+        "static": 1.98,
+        "finish": 140.29
+      }
+    },
+    {
+      "x": 17.6,
+      "y": 73,
+      "elapsed": 139.09,
+      "stages": {
+        "start": 0.96,
+        "terrain": 12.58,
+        "ground": 7.05,
+        "haze": 4.28,
+        "scenery": 3.96,
+        "effects": 0.82,
+        "vignette": 0.49,
+        "hud": 1.23,
+        "static": 1.18,
+        "finish": 98.22
+      }
+    },
+    {
+      "x": 17,
+      "y": 73.5,
+      "elapsed": 154.95,
+      "stages": {
+        "start": 0.96,
+        "terrain": 7.58,
+        "ground": 3.97,
+        "haze": 0.79,
+        "scenery": 6.4,
+        "effects": 0.16,
+        "vignette": 0.6,
+        "hud": 4.61,
+        "static": 0.43,
+        "finish": 102.2
+      }
+    },
+    {
+      "x": 16.4,
+      "y": 74,
+      "elapsed": 222.73,
+      "stages": {
+        "start": 3.74,
+        "terrain": 16.68,
+        "ground": 58.22,
+        "haze": 17.36,
+        "scenery": 8.45,
+        "effects": 0.14,
+        "vignette": 0.47,
+        "hud": 1.97,
+        "static": 2,
+        "finish": 106.58
+      }
+    },
+    {
+      "x": 15.2,
+      "y": 75,
+      "elapsed": 131.44,
+      "stages": {
+        "start": 0.88,
+        "terrain": 7.78,
+        "ground": 5.65,
+        "haze": 2.63,
+        "scenery": 3.62,
+        "effects": 0.28,
+        "vignette": 0.5,
+        "hud": 1.25,
+        "static": 0.76,
+        "finish": 102.9
+      }
+    },
+    {
+      "x": 14,
+      "y": 76,
+      "elapsed": 245.17,
+      "stages": {
+        "start": 1.21,
+        "terrain": 9.87,
+        "ground": 6.47,
+        "haze": 8.48,
+        "scenery": 6.65,
+        "effects": 0.19,
+        "vignette": 2.05,
+        "hud": 4.87,
+        "static": 0.77,
+        "finish": 195.22
+      }
+    },
+    {
+      "x": 14,
+      "y": 76.77777777777777,
+      "elapsed": 150.41,
+      "stages": {
+        "start": 10.85,
+        "terrain": 10.99,
+        "ground": 4.89,
+        "haze": 4.99,
+        "scenery": 2.5,
+        "effects": 0.16,
+        "vignette": 0.75,
+        "hud": 2.83,
+        "static": 0.45,
+        "finish": 104.14
+      }
+    },
+    {
+      "x": 14,
+      "y": 77.55555555555556,
+      "elapsed": 143.64,
+      "stages": {
+        "start": 0.96,
+        "terrain": 9.37,
+        "ground": 5.51,
+        "haze": 0.44,
+        "scenery": 1.91,
+        "effects": 0.14,
+        "vignette": 0.45,
+        "hud": 4.01,
+        "static": 1.76,
+        "finish": 111.02
+      }
+    },
+    {
+      "x": 14,
+      "y": 78.33333333333333,
+      "elapsed": 242.47,
+      "stages": {
+        "start": 0.98,
+        "terrain": 11.05,
+        "ground": 7.03,
+        "haze": 10.59,
+        "scenery": 4.61,
+        "effects": 0.21,
+        "vignette": 1.76,
+        "hud": 3.6,
+        "static": 1.61,
+        "finish": 177.34
+      }
+    },
+    {
+      "x": 14,
+      "y": 79.11111111111111,
+      "elapsed": 351.47,
+      "stages": {
+        "start": 1.3,
+        "terrain": 12.69,
+        "ground": 86.51,
+        "haze": 37.83,
+        "scenery": 4.74,
+        "effects": 3.9,
+        "vignette": 3.25,
+        "hud": 2.38,
+        "static": 2.13,
+        "finish": 188.12
+      }
+    },
+    {
+      "x": 14,
+      "y": 79.88888888888889,
+      "elapsed": 157.81,
+      "stages": {
+        "start": 2.46,
+        "terrain": 7.86,
+        "ground": 6.35,
+        "haze": 1.07,
+        "scenery": 3.72,
+        "effects": 0.14,
+        "vignette": 0.65,
+        "hud": 1.21,
+        "static": 1.52,
+        "finish": 118.71
+      }
+    },
+    {
+      "x": 14,
+      "y": 80.66666666666667,
+      "elapsed": 180.04,
+      "stages": {
+        "start": 5.04,
+        "terrain": 8.76,
+        "ground": 26.19,
+        "haze": 0.53,
+        "scenery": 11.8,
+        "effects": 0.99,
+        "vignette": 1.05,
+        "hud": 1.7,
+        "static": 0.46,
+        "finish": 117.3
+      }
+    },
+    {
+      "x": 14,
+      "y": 81.44444444444444,
+      "elapsed": 173.33,
+      "stages": {
+        "start": 1.09,
+        "terrain": 4.61,
+        "ground": 3.91,
+        "haze": 3.83,
+        "scenery": 1.86,
+        "effects": 0.18,
+        "vignette": 1.04,
+        "hud": 1.95,
+        "static": 1.21,
+        "finish": 141.74
+      }
+    },
+    {
+      "x": 14.76923076923077,
+      "y": 83,
+      "elapsed": 134.93,
+      "stages": {
+        "start": 2,
+        "terrain": 4.58,
+        "ground": 4.05,
+        "haze": 3.71,
+        "scenery": 3.69,
+        "effects": 0.23,
+        "vignette": 1.74,
+        "hud": 1.77,
+        "static": 0.77,
+        "finish": 105.58
+      }
+    },
+    {
+      "x": 15.538461538461538,
+      "y": 83,
+      "elapsed": 166.51,
+      "stages": {
+        "start": 1.48,
+        "terrain": 3.28,
+        "ground": 4.62,
+        "haze": 0.53,
+        "scenery": 3.02,
+        "effects": 0.19,
+        "vignette": 1.08,
+        "hud": 1.47,
+        "static": 0.77,
+        "finish": 140.3
+      }
+    },
+    {
+      "x": 19.384615384615387,
+      "y": 83,
+      "elapsed": 133.11,
+      "stages": {
+        "start": 2.11,
+        "terrain": 3.42,
+        "ground": 5.34,
+        "haze": 4.96,
+        "scenery": 2.37,
+        "effects": 0.18,
+        "vignette": 0.58,
+        "hud": 1.21,
+        "static": 0.65,
+        "finish": 103.63
+      }
+    },
+    {
+      "x": 20.153846153846153,
+      "y": 83,
+      "elapsed": 134.38,
+      "stages": {
+        "start": 2.13,
+        "terrain": 4.65,
+        "ground": 19.03,
+        "haze": 0.67,
+        "scenery": 3.06,
+        "effects": 0.37,
+        "vignette": 0.94,
+        "hud": 2.42,
+        "static": 0.87,
+        "finish": 88.31
+      }
+    },
+    {
+      "x": 20.923076923076923,
+      "y": 83,
+      "elapsed": 137.26,
+      "stages": {
+        "start": 1.37,
+        "terrain": 3.03,
+        "ground": 6.36,
+        "haze": 0.68,
+        "scenery": 2.14,
+        "effects": 0.15,
+        "vignette": 0.46,
+        "hud": 1.13,
+        "static": 0.49,
+        "finish": 91.27
+      }
+    },
+    {
+      "x": 21.692307692307693,
+      "y": 83,
+      "elapsed": 161.9,
+      "stages": {
+        "start": 1.68,
+        "terrain": 2.87,
+        "ground": 8.88,
+        "haze": 6.53,
+        "scenery": 3.86,
+        "effects": 0.32,
+        "vignette": 1.72,
+        "hud": 3.72,
+        "static": 1.07,
+        "finish": 121.82
+      }
+    },
+    {
+      "x": 24,
+      "y": 83,
+      "elapsed": 248.85,
+      "stages": {
+        "start": 0.98,
+        "terrain": 1.98,
+        "ground": 6.47,
+        "haze": 15.46,
+        "scenery": 3.57,
+        "effects": 0.15,
+        "vignette": 0.71,
+        "hud": 1.14,
+        "static": 1.17,
+        "finish": 81.62
+      }
+    },
+    {
+      "x": 24.76923076923077,
+      "y": 83,
+      "elapsed": 160.01,
+      "stages": {
+        "start": 2.64,
+        "terrain": 4.54,
+        "ground": 7.86,
+        "haze": 7.35,
+        "scenery": 3.31,
+        "effects": 0.15,
+        "vignette": 0.82,
+        "hud": 1.49,
+        "static": 3.95,
+        "finish": 105.51
+      }
+    },
+    {
+      "x": 29.384615384615387,
+      "y": 83,
+      "elapsed": 147.64,
+      "stages": {
+        "start": 1.33,
+        "terrain": 2.04,
+        "ground": 6.67,
+        "haze": 6.37,
+        "scenery": 2.4,
+        "effects": 0.12,
+        "vignette": 1.1,
+        "hud": 2.3,
+        "static": 1.79,
+        "finish": 110.88
+      }
+    },
+    {
+      "x": 30.153846153846153,
+      "y": 83,
+      "elapsed": 248.22,
+      "stages": {
+        "start": 2.25,
+        "terrain": 5.25,
+        "ground": 12.21,
+        "haze": 2.01,
+        "scenery": 7.09,
+        "effects": 0.16,
+        "vignette": 0.73,
+        "hud": 3.84,
+        "static": 0.84,
+        "finish": 154.76
+      }
+    },
+    {
+      "x": 30.923076923076923,
+      "y": 83,
+      "elapsed": 259.06,
+      "stages": {
+        "start": 1.36,
+        "terrain": 5.11,
+        "ground": 6.23,
+        "haze": 2.32,
+        "scenery": 2.97,
+        "effects": 0.18,
+        "vignette": 2.12,
+        "hud": 4.12,
+        "static": 1.78,
+        "finish": 177.12
+      }
+    },
+    {
+      "x": 31.692307692307693,
+      "y": 83,
+      "elapsed": 320.85,
+      "stages": {
+        "start": 3.24,
+        "terrain": 3.43,
+        "ground": 8.64,
+        "haze": 8.64,
+        "scenery": 3.99,
+        "effects": 0.14,
+        "vignette": 1.09,
+        "hud": 2.61,
+        "static": 0.52,
+        "finish": 236.36
+      }
+    },
+    {
+      "x": 32.46153846153846,
+      "y": 83,
+      "elapsed": 448.71,
+      "stages": {
+        "start": 2.88,
+        "terrain": 6.11,
+        "ground": 9.38,
+        "haze": 0.4,
+        "scenery": 9.65,
+        "effects": 1.66,
+        "vignette": 4.89,
+        "hud": 5.77,
+        "static": 8.06,
+        "finish": 279.98
+      }
+    },
+    {
+      "x": 33.230769230769226,
+      "y": 83,
+      "elapsed": 345.59,
+      "stages": {
+        "start": 7.93,
+        "terrain": 8.26,
+        "ground": 24.13,
+        "haze": 3.48,
+        "scenery": 14.73,
+        "effects": 0.18,
+        "vignette": 0.72,
+        "hud": 8.1,
+        "static": 13.16,
+        "finish": 253.3
+      }
+    },
+    {
+      "x": 34,
+      "y": 83,
+      "elapsed": 164.99,
+      "stages": {
+        "start": 3.03,
+        "terrain": 2.2,
+        "ground": 9.92,
+        "haze": 11.13,
+        "scenery": 7.26,
+        "effects": 1.65,
+        "vignette": 1,
+        "hud": 5.76,
+        "static": 0.77,
+        "finish": 106.6
+      }
+    },
+    {
+      "x": 34.76923076923077,
+      "y": 83,
+      "elapsed": 145.6,
+      "stages": {
+        "start": 7.05,
+        "terrain": 3.67,
+        "ground": 11.03,
+        "haze": 1.06,
+        "scenery": 5.72,
+        "effects": 0.28,
+        "vignette": 1.22,
+        "hud": 4.7,
+        "static": 0.85,
+        "finish": 102.02
+      }
+    },
+    {
+      "x": 35.53846153846154,
+      "y": 83,
+      "elapsed": 211.3,
+      "stages": {
+        "start": 3.03,
+        "terrain": 6,
+        "ground": 5.78,
+        "haze": 0.89,
+        "scenery": 6.27,
+        "effects": 0.19,
+        "vignette": 1.51,
+        "hud": 1.48,
+        "static": 0.51,
+        "finish": 160.73
+      }
+    },
+    {
+      "x": 36.30769230769231,
+      "y": 83,
+      "elapsed": 255.74,
+      "stages": {
+        "start": 1.72,
+        "terrain": 7.17,
+        "ground": 31.65,
+        "haze": 8.06,
+        "scenery": 4.6,
+        "effects": 0.13,
+        "vignette": 0.53,
+        "hud": 1.85,
+        "static": 1.79,
+        "finish": 156.25
+      }
+    },
+    {
+      "x": 37.07692307692308,
+      "y": 83,
+      "elapsed": 142.07,
+      "stages": {
+        "start": 2.38,
+        "terrain": 3.78,
+        "ground": 9.88,
+        "haze": 0.58,
+        "scenery": 6.53,
+        "effects": 0.17,
+        "vignette": 1.49,
+        "hud": 1.87,
+        "static": 0.71,
+        "finish": 108.18
+      }
+    },
+    {
+      "x": 37.84615384615385,
+      "y": 83,
+      "elapsed": 138.13,
+      "stages": {
+        "start": 1.64,
+        "terrain": 2.09,
+        "ground": 9,
+        "haze": 0.79,
+        "scenery": 5.05,
+        "effects": 0.13,
+        "vignette": 1.93,
+        "hud": 10.43,
+        "static": 0.58,
+        "finish": 98.91
+      }
+    },
+    {
+      "x": 40.15384615384615,
+      "y": 83,
+      "elapsed": 223.79,
+      "stages": {
+        "start": 2.16,
+        "terrain": 2.96,
+        "ground": 5.45,
+        "haze": 0.46,
+        "scenery": 3.88,
+        "effects": 0.12,
+        "vignette": 0.73,
+        "hud": 1.74,
+        "static": 1.75,
+        "finish": 191.48
+      }
+    },
+    {
+      "x": 44,
+      "y": 83,
+      "elapsed": 156.26,
+      "stages": {
+        "start": 1.42,
+        "terrain": 1.62,
+        "ground": 18.04,
+        "haze": 8.54,
+        "scenery": 5.56,
+        "effects": 0.15,
+        "vignette": 0.95,
+        "hud": 1.65,
+        "static": 1.26,
+        "finish": 110.27
+      }
+    },
+    {
+      "x": 44.76923076923077,
+      "y": 83,
+      "elapsed": 133.9,
+      "stages": {
+        "start": 16.51,
+        "terrain": 1.89,
+        "ground": 9.08,
+        "haze": 0.83,
+        "scenery": 4.28,
+        "effects": 1.95,
+        "vignette": 1.51,
+        "hud": 3.08,
+        "static": 1.69,
+        "finish": 82.96
+      }
+    },
+    {
+      "x": 50.92307692307692,
+      "y": 83,
+      "elapsed": 153.4,
+      "stages": {
+        "start": 1.67,
+        "terrain": 3.72,
+        "ground": 7.16,
+        "haze": 9.61,
+        "scenery": 3.04,
+        "effects": 0.12,
+        "vignette": 0.64,
+        "hud": 1.62,
+        "static": 0.59,
+        "finish": 82.71
+      }
+    },
+    {
+      "x": 51.69230769230769,
+      "y": 83,
+      "elapsed": 343.43,
+      "stages": {
+        "start": 1.71,
+        "terrain": 5.24,
+        "ground": 29.75,
+        "haze": 0.84,
+        "scenery": 3.64,
+        "effects": 0.12,
+        "vignette": 0.56,
+        "hud": 1.63,
+        "static": 0.79,
+        "finish": 256.19
+      }
+    },
+    {
+      "x": 52.46153846153846,
+      "y": 83,
+      "elapsed": 142.55,
+      "stages": {
+        "start": 1.26,
+        "terrain": 5.55,
+        "ground": 4.92,
+        "haze": 0.91,
+        "scenery": 3.26,
+        "effects": 0.18,
+        "vignette": 1.18,
+        "hud": 3.02,
+        "static": 1.3,
+        "finish": 109.41
+      }
+    },
+    {
+      "x": 53.230769230769226,
+      "y": 83,
+      "elapsed": 177.62,
+      "stages": {
+        "start": 2.45,
+        "terrain": 6.4,
+        "ground": 5.16,
+        "haze": 4.24,
+        "scenery": 2.54,
+        "effects": 0.12,
+        "vignette": 0.41,
+        "hud": 1.31,
+        "static": 0.88,
+        "finish": 123.76
+      }
+    },
+    {
+      "x": 54,
+      "y": 83,
+      "elapsed": 204.72,
+      "stages": {
+        "start": 1.1,
+        "terrain": 11.89,
+        "ground": 8.15,
+        "haze": 0.89,
+        "scenery": 3.56,
+        "effects": 0.12,
+        "vignette": 0.66,
+        "hud": 3.37,
+        "static": 3.58,
+        "finish": 99.01
+      }
+    },
+    {
+      "x": 54,
+      "y": 82.22222222222223,
+      "elapsed": 214.9,
+      "stages": {
+        "start": 5.17,
+        "terrain": 23.07,
+        "ground": 18.24,
+        "haze": 1.13,
+        "scenery": 51.75,
+        "effects": 0.15,
+        "vignette": 1.76,
+        "hud": 4.11,
+        "static": 0.92,
+        "finish": 86.15
+      }
+    },
+    {
+      "x": 54,
+      "y": 78.33333333333333,
+      "elapsed": 160.37,
+      "stages": {
+        "start": 1.21,
+        "terrain": 7.93,
+        "ground": 3.5,
+        "haze": 0.68,
+        "scenery": 7.41,
+        "effects": 0.2,
+        "vignette": 2.88,
+        "hud": 1.47,
+        "static": 2.54,
+        "finish": 112.95
+      }
+    },
+    {
+      "x": 54,
+      "y": 77.55555555555556,
+      "elapsed": 149.38,
+      "stages": {
+        "start": 1.35,
+        "terrain": 7.61,
+        "ground": 8.16,
+        "haze": 3.06,
+        "scenery": 8.77,
+        "effects": 0.23,
+        "vignette": 8.16,
+        "hud": 3.56,
+        "static": 0.77,
+        "finish": 91.9
+      }
+    },
+    {
+      "x": 54,
+      "y": 74.57142857142857,
+      "elapsed": 180.79,
+      "stages": {
+        "start": 1.49,
+        "terrain": 10.37,
+        "ground": 7.2,
+        "haze": 8,
+        "scenery": 5.51,
+        "effects": 0.19,
+        "vignette": 0.73,
+        "hud": 2.25,
+        "static": 0.94,
+        "finish": 102.31
+      }
+    },
+    {
+      "x": 54,
+      "y": 73.85714285714286,
+      "elapsed": 132.35,
+      "stages": {
+        "start": 1.65,
+        "terrain": 15.94,
+        "ground": 6.28,
+        "haze": 5.1,
+        "scenery": 3.2,
+        "effects": 0.18,
+        "vignette": 0.56,
+        "hud": 1.06,
+        "static": 0.61,
+        "finish": 84.8
+      }
+    },
+    {
+      "x": 54,
+      "y": 72.42857142857143,
+      "elapsed": 139.66,
+      "stages": {
+        "start": 1.44,
+        "terrain": 11.67,
+        "ground": 5.68,
+        "haze": 0.97,
+        "scenery": 4.05,
+        "effects": 0.18,
+        "vignette": 1.27,
+        "hud": 1.7,
+        "static": 0.45,
+        "finish": 94.46
+      }
+    },
+    {
+      "x": 54,
+      "y": 71.71428571428571,
+      "elapsed": 210.29,
+      "stages": {
+        "start": 1.63,
+        "terrain": 14.04,
+        "ground": 4.03,
+        "haze": 9.28,
+        "scenery": 6.22,
+        "effects": 0.4,
+        "vignette": 0.87,
+        "hud": 4.87,
+        "static": 1.14,
+        "finish": 121.22
+      }
+    }
+  ],
+  "stageTimes": {
+    "start": {
+      "medianMs": 1.48,
+      "p95Ms": 5.17
+    },
+    "terrain": {
+      "medianMs": 10.82,
+      "p95Ms": 26.65
+    },
+    "ground": {
+      "medianMs": 6.36,
+      "p95Ms": 41.49
+    },
+    "haze": {
+      "medianMs": 1.69,
+      "p95Ms": 17.36
+    },
+    "scenery": {
+      "medianMs": 6.98,
+      "p95Ms": 23.6
+    },
+    "effects": {
+      "medianMs": 0.16,
+      "p95Ms": 1.16
+    },
+    "vignette": {
+      "medianMs": 0.89,
+      "p95Ms": 3.56
+    },
+    "hud": {
+      "medianMs": 1.85,
+      "p95Ms": 7.25
+    },
+    "static": {
+      "medianMs": 0.78,
+      "p95Ms": 3.58
+    },
+    "finish": {
+      "medianMs": 101.28,
+      "p95Ms": 201.96
+    }
+  }
+}

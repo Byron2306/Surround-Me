@@ -1028,9 +1028,9 @@
             <div id="title-prompt" onclick="document.dispatchEvent(new CustomEvent('title-start'))">begin</div>
             <a id="first-walk-link" href="?district=town&amp;first-walk=1" style="color:#ddd1bb;font-size:15px">Continue demo · The First Walk</a>
             <button id="new-demo-button" type="button" style="padding:10px 22px;background:#303b32;color:#eee4cb;border:1px solid #89907a;cursor:pointer">New demo</button>
-            <div style="font-size:12px;color:#bab7a7">WASD · Mouse · E investigate · J notebook</div>
+            <div style="font-size:12px;color:#bab7a7">WASD · Mouse · E investigate · J notebook · F torch indoors</div>
         </div>
-        <div id="title-version">Latest demo · The First Walk · 2026.12.31</div>
+        <div id="title-version">Latest demo · The First Walk · 2027.01.01</div>
         <div id="title-credit">rosebud</div>
         <button id="sound-button" aria-label="Enable sound">Click for sound</button>
     </div>
@@ -1073,11 +1073,12 @@
         <div class="control-row"><span class="control-key">1 / Space / Q</span><span class="control-desc">Predatory Motion — dash through enemies</span></div>
         <div class="control-row"><span class="control-key">2 / E</span><span class="control-desc">Adaptive Snare — traps weaken with repetition</span></div>
         <div class="control-row"><span class="control-key">3 / R</span><span class="control-desc">Reclamation — slow growth, not domination</span></div>
-        <div class="control-row"><span class="control-key">4 / F</span><span class="control-desc">Attunement — stillness as perception, not escape</span></div>
+        <div class="control-row"><span class="control-key">4 / F outside</span><span class="control-desc">Attunement — stillness as perception, not escape</span></div>
         <div class="control-row"><span class="control-key">5</span><span class="control-desc">Burden Shift — pain doesn't vanish, it moves</span></div>
         <div class="control-row"><span class="control-key">6</span><span class="control-desc">Shadow Acknowledgement — integration, not indulgence</span></div>
         <div class="control-row"><span class="control-key">E</span><span class="control-desc">Interact — speak to the inhabitants</span></div>
         <div class="control-row"><span class="control-key">I / Tab</span><span class="control-desc">Inventory — what you carry weighs on you</span></div>
+        <div class="control-row"><span class="control-key">F indoors</span><span class="control-desc">Flashlight on/off — aim with the mouse</span></div>
         <div class="control-row"><span class="control-key">F11</span><span class="control-desc">Fullscreen — no browser, no escape</span></div>
         <div class="control-row"><span class="control-key">Esc</span><span class="control-desc">Close menus</span></div>
         <div id="controls-dismiss" onclick="document.dispatchEvent(new CustomEvent('controls-dismiss'))">press any key to continue</div>
@@ -1207,6 +1208,6 @@
     <canvas id="game-canvas"></canvas>
     
     <!-- cache‑bust to avoid stale script causing syntax errors -->
-    <script type="module" src="./pages-entry.mjs?v=published-town-20261231"></script>
+    <script type="module" src="./pages-entry.mjs?v=published-town-20270101-night-walk"></script>
 </body>
 </html>

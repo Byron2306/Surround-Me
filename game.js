@@ -1,3 +1,6 @@
+import {opaqueTerrainCoverage,compactVisible} from './world-art/town-render-budget.mjs';
+import {canvasGrade} from './world-art/canvas-grade.mjs';
+import {FIELD_FINDS,drawEvidence} from './world-art/field-evidence.mjs';
 import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs';
 import {createInteriorRuntime} from './world-art/interior-runtime.mjs';
 import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs';
@@ -2601,6 +2604,8 @@ const xpSystem = progression;
 // CANVAS & CONTEXT
 // ============================================================
 const canvas = document.getElementById('game-canvas');
+let lastCanvasGrade='';
+let townTerrainCover=null;
 const ctx = canvas.getContext('2d');
 // Developer VFX debug toggle (press F2 to show grain thumbnail & knobs)
 let DEV_VFX_DEBUG = false;
@@ -9286,7 +9291,7 @@ function render() {
     const over = greyline.knobs?.vfx?.overdrive ?? 1.0;
     const finalSat = baseSat * over;
     const finalContrast = greyline.knobs?.vfx?.contrast ?? 1.0;
-    canvas.style.filter = `saturate(${finalSat}) contrast(${finalContrast})`;
+    const grade=canvasGrade(finalSat,finalContrast);if(grade!==lastCanvasGrade){canvas.style.filter=grade;lastCanvasGrade=grade;}
     // ensure no per-draw filter is set
     ctx.filter = 'none';
     ctx.save();
@@ -9304,7 +9309,7 @@ function render() {
     if (civicGround) drawCivicGround(ctx, civicGround, worldToScreen, cam, loadedImages, event,
         {width:W/camera.zoom,height:H/camera.zoom});
     if(frameProfile)frameProfile.ground=performance.now();
-    if(townRuntime) drawTownSignals(ctx,townRuntime,enemies,worldToScreen,cam);
+    if(townRuntime) drawTownSignals(ctx,townRuntime,enemies,worldToScreen,cam,loadedImages);
     for (const dressing of civicDressing) {
         if (dressing.left+cam.x>W/camera.zoom || dressing.left+cam.x+600<0 ||
             dressing.top+cam.y>H/camera.zoom || dressing.top+cam.y+340<0) continue;
@@ -9359,6 +9364,7 @@ function render() {
         if(x< -65||x>W/camera.zoom+65||y< -25||y>H/camera.zoom+100)continue;
         renderables.push({type:'town_detail',data:detail,y:pos.y,pos});
     }
+    if(townRuntime)for(const find of FIELD_FINDS){if(townRuntime.journey.field.found.includes(find.id))continue;const pos=worldToScreen(find.x,find.y);if(pos.x+cam.x< -80||pos.x+cam.x>W/camera.zoom+80||pos.y+cam.y< -80||pos.y+cam.y>H/camera.zoom+80)continue;renderables.push({type:'field_evidence',data:find,pos,y:pos.y+.1});}
     // Fence posts
     for (const f of world.fencePosts) {
         const pos = worldToScreen(f.x, f.y);
@@ -9445,11 +9451,7 @@ function render() {
     // Cull using generous sprite extents before sorting or executing any paint work.
     // This only affects drawing: every enemy still receives its simulation update.
     const viewW=W/camera.zoom,viewH=H/camera.zoom;
-    for(let i=renderables.length-1;i>=0;i--){
-        const r=renderables[i],x=r.pos.x+cam.x,y=r.pos.y+cam.y;
-        const building=r.type==='structure',size=building?Math.max(512,((r.data.w||4)+(r.data.d||r.data.h||4))*64+64):256;
-        if(x+size<0||x-size>viewW||y+size<0||y-size>viewH)renderables.splice(i,1);
-    }
+    compactVisible(renderables,cam,viewW,viewH);
     // Sort by depth
     renderables.sort((a, b) => a.y - b.y);
     
@@ -9460,6 +9462,7 @@ function render() {
         const sy = r.pos.y + cam.y;
         
         switch (r.type) {
+            case 'field_evidence': drawEvidence(ctx,loadedImages.fieldEvidence,r.data.art,sx,sy,r.data.size);break;
             case 'town_detail': drawTownDetail(ctx,sx,sy,r.data,townRuntime?.journey,loadedImages.townStoryProps,loadedImages.townVehicles);break;
             case 'civic_sign': drawCivicSign(ctx, sx, sy, r.data, event); break;
             case 'fringe_lamp': if(fringeCraftArt.streetlamp)drawFringeLamp(ctx, fringeCraftArt.streetlamp, sx, sy, event); break;
@@ -11899,8 +11902,7 @@ function renderTerrain(cam) {
             if (!world.tiles[x] || !world.tiles[x][y]) continue;
             // Authored opaque ground already paints these pixels. Require all four
             // adjacent cells so the legacy diamond cannot peek through at an edge.
-            if(TOWN_REVIEW&&townGroundCover.has(`${x-1},${y-1}`)&&townGroundCover.has(`${x},${y-1}`)&&
-                townGroundCover.has(`${x-1},${y}`)&&townGroundCover.has(`${x},${y}`))continue;
+            if(TOWN_REVIEW&&townTerrainCover?.[x*WORLD_SIZE+y])continue;
             const tile = greylineV4VisualTile(x, y, world.tiles[x][y]);
             const pos = worldToScreen(x, y);
             const sx = pos.x + cam.x;
@@ -15189,6 +15191,7 @@ async function init() {
                     for(const chunk of civicGround)if(chunk.stage===0)for(const slab of chunk.slabs){
                         if(slab.x1-slab.x0===1&&slab.y1-slab.y0===1)townGroundCover.add(`${slab.x0},${slab.y0}`);
                     }
+                    townTerrainCover=opaqueTerrainCoverage(townGroundCover,WORLD_SIZE);
                 }
                 if (FRINGE_CRAFT_ART) civicDressing = civicDressingSites.map(mailbox=>
                     buildFringeDressing({layout:{cells:civicStreetCells},mailbox},worldToScreen)).filter(Boolean);
@@ -15245,7 +15248,7 @@ async function init() {
         townRuntime=createTownRuntime({player,inventory,progression,economy,greyline,psychStats,blocked:isBlockedAt,direction:angleToDir8,
             storage:{getItem:key=>localStorage.getItem(firstWalkSaveKey(key,suburbQuery.get('first-walk')==='1')),setItem:(key,value)=>localStorage.setItem(firstWalkSaveKey(key,suburbQuery.get('first-walk')==='1'),value)},
             enemies:()=>enemies,createEnemy:(type,x,y)=>new Enemy(type,x,y),projectile:p=>particles.push(p),
-            boss:actor=>{bossEntity=actor;bossSpawned=true;},onNarrative:result=>alizaPresence?.cue(result),enterInterior:id=>interiorSystem?.enter(id),wantsRest:()=>!!input.keys.shift});
+            onField:()=>townSound.effect('paper',.65),boss:actor=>{bossEntity=actor;bossSpawned=true;},onNarrative:result=>alizaPresence?.cue(result),enterInterior:id=>interiorSystem?.enter(id),wantsRest:()=>!!input.keys.shift});
         interiorSystem=createInteriorRuntime({document,journey:townRuntime.journey,player,images:loadedImages,sound:townSound,direction:angleToDir8,drawPlayer,
             damage:()=>equipBonuses.damage,defense:()=>equipBonuses.defense,
             onAttack:(fire,hit)=>{if(fire)audioEngine?.playGunShot?.();else audioEngine?.playAttack?.();if(hit)audioEngine?.playHit?.();},

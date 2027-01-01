@@ -1,3 +1,4 @@
+import {FIELD_FINDS,fieldCaseReady,nearestField,collectField} from './field-evidence.mjs';
 import {INTERIORS} from './interior-model.mjs';
 import {TOWN_STORIES,nearestStory,examineStory,discoveredConnections,storyText} from './town-stories.mjs';
 import {openingActive,openingEncounterAllows,openingTactics,drawFirstWalkProps,returnGuide} from './first-walk.mjs';
@@ -49,15 +50,22 @@ export function createTownRuntime(ctx){
      ctx.projectile({type:'watchful_bolt',townShot:true,x:from.x,y:from.y,vx:(to.x-from.x)/d*speed,vy:(to.y-from.y)/d*speed,damage,timer:3,size:3,hitRadius:.5});}});
   },
   onKill(e){const result=journey.onDefeat(e.encounterId);if(result)this.reward(result);else this.save();},
-  nearest(){return nearestStation(journey,ctx.player)??nearestStory(journey,ctx.player,1.8,(a,b)=>lineClear(a,b,blockedAt));},
+  nearest(){
+   const station=nearestStation(journey,ctx.player);if(station&&!journey.flags.has(station.id))return station;
+   const visible=(a,b)=>lineClear(a,b,blockedAt),story=nearestStory(journey,ctx.player,1.8,visible);
+   // Read an existing site before taking the loose object on it. Once copied,
+   // offer the collectible before a repeat reading or completed rest station.
+   if(story&&!journey.observations.has(story.storyId))return story;
+   return nearestField(journey,ctx.player,visible)??station??story;
+  },
   interact(){
    const station=this.nearest();if(!station)return false;
    const danger=ctx.enemies().some(e=>!e.dead&&Math.hypot(e.x-ctx.player.x,e.y-ctx.player.y)<7);
    if(journey.flags.has(station.id)&&['medicine','records'].includes(station.id)&&this.restTimer>0){this.inform('Rest is available again shortly.');return true;}
    if(!station.storyId&&['medicine','records'].includes(station.id)&&!ctx.wantsRest?.()&&!journey.interiors[station.id==='medicine'?'clinic':'school']?.complete&&ctx.enterInterior){ctx.enterInterior(station.id==='medicine'?'clinic':'school');return true;}
-   const result=station.storyId?examineStory(journey,station.storyId,{danger}):journey.interact(station.id,{danger});
+   const result=station.fieldId?collectField(journey,station.fieldId,{danger}):station.storyId?examineStory(journey,station.storyId,{danger}):journey.interact(station.id,{danger});
    if(result.rest){ctx.player.health=ctx.player.maxHealth;ctx.player.stamina=ctx.player.maxStamina;ctx.player.burden=Math.max(0,ctx.player.burden-12);this.restTimer=20;}
-   this.reward(result);return true;
+   if(result.ok&&station.fieldId)ctx.onField?.();this.reward(result);return true;
   },
   recover(){this.returnRouteIndex=null;this.hazards=[];Object.assign(ctx.player,journey.checkpoint);ctx.player.invulnTimer=3;
    for(const e of ctx.enemies())if(e.town&&!e.dead){e.x=e.town.home.x;e.y=e.town.home.y;e.town.mode='patrol';e.town.aim=null;e.town.timer=0;e.town.memory=0;e.town.navPoint=null;}
@@ -67,9 +75,9 @@ export function createTownRuntime(ctx){
  const cp=journey.checkpoint;if(!ctx.blocked(cp.x,cp.y))Object.assign(ctx.player,cp);
  runtime.sync(true);return runtime;
 }
-export function drawTownSignals(ctx,runtime,enemies,project,cam){
- drawFirstWalkProps(ctx,runtime.journey,project,cam);
- const nearby=runtime.nearest();if(nearby?.storyId){const p=project(nearby.x,nearby.y);ctx.save();ctx.strokeStyle=runtime.journey.observations.has(nearby.storyId)?'#8b9987':'#d5c69b';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(p.x+cam.x,p.y+cam.y,13,6.5,0,0,Math.PI*2);ctx.stroke();ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillStyle='#e7dfca';ctx.fillText('E',p.x+cam.x,p.y+cam.y-26);ctx.restore();}
+export function drawTownSignals(ctx,runtime,enemies,project,cam,images={}){
+ drawFirstWalkProps(ctx,runtime.journey,project,cam,images.fieldEvidence);
+ const nearby=runtime.nearest();if(nearby?.storyId||nearby?.fieldId){const p=project(nearby.x,nearby.y);ctx.save();ctx.strokeStyle=runtime.journey.observations.has(nearby.storyId)?'#8b9987':'#d5c69b';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(p.x+cam.x,p.y+cam.y,13,6.5,0,0,Math.PI*2);ctx.stroke();ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillStyle='#e7dfca';ctx.fillText('E',p.x+cam.x,p.y+cam.y-26);ctx.restore();}
  const circle=(p,r,fill,stroke)=>{const q=project(p.x,p.y);ctx.beginPath();ctx.ellipse(q.x+cam.x,q.y+cam.y,r*45.255,r*22.627,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=1.6;ctx.stroke();};
  for(const e of enemies)if(!e.dead&&e.town?.mode==='windup'&&e.town.aim){
   const t=e.town,f=1-t.timer/t.windup;circle(t.aim,t.radius,'rgba(153,112,67,.13)',f>.7?'#e8c28a':'#b49b79');
@@ -108,7 +116,7 @@ export function mountTownJournal(runtime,document,onToggle,canOpen){
   const direction=nearest?['E','SE','S','SW','W','NW','N','NE'][(Math.round(Math.atan2(nearest.x-player.x+nearest.y-player.y,2*(nearest.x-player.x-nearest.y+player.y))/(Math.PI/4))+8)%8]:'';
   objective.textContent=runtime.journey.complete?'The unfinished circuit · Chapter complete':nearest?`${nearest.title} · ${Math.round(Math.hypot(nearest.x-player.x,nearest.y-player.y)*2)} m ${direction}`:'Find a way back to the Holdfast';
   notice.hidden=runtime.noticeTime<=0;notice.textContent=runtime.notice;warning.textContent=runtime.journey.warning;
-  const text=JSON.stringify([[...runtime.journey.flags],[...runtime.journey.observations],runtime.journey.interiors]);if(text!==lastText){lastText=text;tasks.replaceChildren();
+  const text=JSON.stringify([[...runtime.journey.flags],[...runtime.journey.observations],runtime.journey.interiors,runtime.journey.field]);if(text!==lastText){lastText=text;tasks.replaceChildren();
    for(const o of OBJECTIVES){if(o.opening&&!runtime.journey.firstWalk)continue;const done=runtime.journey.flags.has(o.id),available=runtime.journey.can(o.id);const entry=document.createElement('div');entry.className='task'+(!available?' muted':'');
     const title=document.createElement('strong');title.textContent=`${done?'✓':available?'◇':'○'} ${o.title}${o.optional?' (optional)':''}`;const desc=document.createElement('div');desc.textContent=done?o.note:available?o.action:'Follow the earlier field notes.';entry.append(title,desc);tasks.appendChild(entry);}
    for(const c of Object.values(INTERIORS)){const progress=runtime.journey.interiors[c.id],entry=document.createElement('div');entry.className='task';entry.textContent=`${progress?.complete?'✓':'◇'} ${c.title} · ${c.floors} floors · cards ${progress?.clues.length??0}/3 · ${({clinic:'East Avenue',school:'School Road',police:'West Gate Road',firehouse:'South Row, west end',cbd:'East Ash Street, north side'})[c.id]}`;tasks.appendChild(entry);}
@@ -118,6 +126,7 @@ export function mountTownJournal(runtime,document,onToggle,canOpen){
     const button=document.createElement('button');button.textContent=story.district+' · '+story.title;button.style.cssText='display:block;margin:6px 0;padding:7px;background:#303b32;color:#ded5c4;border:1px solid #68715f;text-align:left;cursor:pointer';button.addEventListener('click',()=>read(story.title,storyText(story,runtime.journey)));evidence.appendChild(button);
    }
    for(const link of discoveredConnections(runtime.journey)){const button=document.createElement('button');button.textContent='Connection · '+link.title;button.style.cssText='display:block;padding:8px;margin:8px 0;color:#f0db9c;background:#3a4030;border:1px solid #9b9468;cursor:pointer';button.addEventListener('click',()=>read(link.title,link.text));evidence.appendChild(button);}
+   const fieldHeading=document.createElement('h3');fieldHeading.textContent='Collected field evidence · '+runtime.journey.field.found.length+'/'+FIELD_FINDS.length;evidence.appendChild(fieldHeading);for(const f of FIELD_FINDS)if(runtime.journey.field.found.includes(f.id)){const button=document.createElement('button');button.textContent=f.title;button.style.cssText='display:block;margin:6px 0;padding:7px;color:#ded5c4;background:#303b32;border:1px solid #68715f';button.addEventListener('click',()=>read(f.title,f.text));evidence.appendChild(button);}const fieldTask=document.createElement('p');fieldTask.textContent=runtime.journey.field.complete?'✓ The copied collection · evidence returned':fieldCaseReady(runtime.journey)?'Return the tagged key, cassette and route map to the Keeper.':'Optional: find the tagged courier key, cassette and second route map.';evidence.appendChild(fieldTask);
    const hint=document.createElement('p');hint.textContent='E examines / rests · P spends skill points · C uses a potion. Milestones add choices; fixed tactics still invite pressure.';tasks.appendChild(hint);
   }
   const w=enemies.find(e=>e.encounterId==='crossing-warden'&&!e.dead&&Math.hypot(e.x-player.x,e.y-player.y)<22);

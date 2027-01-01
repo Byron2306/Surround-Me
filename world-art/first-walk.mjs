@@ -1,3 +1,4 @@
+import {drawEvidence} from './field-evidence.mjs';
 // Opening direction is flag-driven, never a wall-clock wait or a global slow-motion rule.
 export const FIRST_WALK_OBJECTIVES=[
  {id:'holdfast-gate',title:'Through the Holdfast gate',x:41,y:63,requires:['briefing'],opening:true,automatic:true,action:'Leave through the stone gate toward Chapel Road',note:'The gate falls quiet behind you. Keep to the road around the south wall.',reward:{}},
@@ -35,13 +36,13 @@ export function openingTactics(j,e,snapshot){
  return openingActive(j)&&e.encounterId==='clinic-lingering'?{...snapshot,firstWalk:true}:snapshot;
 }
 export const FIRST_WALK_ROUTE=[{x:50,y:60},{x:39,y:61},{x:41,y:63},{x:42,y:67},{x:44,y:67},{x:72,y:67},{x:72,y:61},{x:74,y:61},{x:94,y:61},{x:94,y:52},{x:90,y:52},{x:86.25,y:50}];
-export function drawFirstWalkProps(ctx,j,project,cam){
+export function drawFirstWalkProps(ctx,j,project,cam,image=null){
  if(!j.firstWalk||!j.flags.has('briefing'))return;
  const p=project(74,61),x=p.x+cam.x,y=p.y+cam.y;
- ctx.save();ctx.translate(x,y);ctx.fillStyle='#202722';ctx.beginPath();ctx.ellipse(0,2,13,5,0,0,Math.PI*2);ctx.fill();
+ if(image){drawEvidence(ctx,image,2,x,y,38);}else{ctx.save();ctx.translate(x,y);ctx.fillStyle='#202722';ctx.beginPath();ctx.ellipse(0,2,13,5,0,0,Math.PI*2);ctx.fill();
  ctx.fillStyle='#6b6755';ctx.beginPath();ctx.moveTo(-10,-3);ctx.lineTo(-1,-9);ctx.lineTo(11,-4);ctx.lineTo(2,3);ctx.closePath();ctx.fill();
  ctx.strokeStyle='#303b34';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#c0b99e';ctx.fillRect(-2,-7,6,5);
- ctx.strokeStyle='#9b947a';ctx.beginPath();ctx.moveTo(-8,-6);ctx.quadraticCurveTo(-3,-15,3,-9);ctx.stroke();ctx.restore();
+ ctx.strokeStyle='#9b947a';ctx.beginPath();ctx.moveTo(-8,-6);ctx.quadraticCurveTo(-3,-15,3,-9);ctx.stroke();ctx.restore();}
  // Sparse marks, drawn without additional textures, lights, particles or colliders.
  if(j.flags.has('delivery-bag')){ctx.save();ctx.fillStyle='rgba(35,44,40,.65)';
   for(let i=0;i<8;i++){const q=project(90-i*.4,52-i*.08);ctx.beginPath();ctx.ellipse(q.x+cam.x,q.y+cam.y,3,1.4,-.4,0,Math.PI*2);ctx.fill();}

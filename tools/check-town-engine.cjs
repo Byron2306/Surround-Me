@@ -40,7 +40,7 @@ const modules=new Map();
 function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modules.get(file);const promise=(async()=>{const m=new vm.SourceTextModule((process.env.TOWN_TRAVERSE&&file.endsWith('/validation/fringe-street.mjs')?fs.readFileSync(file,'utf8').replace('function bakeGround(slabs,project,images) {','function bakeGround(slabs,project,images) { window.__traverseBakes=(window.__traverseBakes??0)+1;'):fs.readFileSync(file,'utf8')),{context,identifier:file,initializeImportMeta:meta=>{meta.url='file://'+file;},importModuleDynamically:async(spec,from)=>{const d=await moduleAt(path.resolve(path.dirname(from.identifier),spec.split('?')[0]));if(d.status==='linked')await d.evaluate();return d;}});await m.link((spec,from)=>moduleAt(path.resolve(path.dirname(from.identifier),spec.split('?')[0])));return m;})();modules.set(file,promise);return promise;}
 (async()=>{
  const game=await moduleAt(root+'/game.js');await game.evaluate();
- for(let i=0;i<400&&!window.__townDebug;i++)await new Promise(r=>realTimeout(r,25));
+ for(let i=0;i<2400&&!window.__townDebug;i++)await new Promise(r=>realTimeout(r,25));
  const d=window.__townDebug;if(!d)throw Error('Engine startup did not reach the town debug surface: '+errors.join('\n'));
  console.log('ENGINE_START',JSON.stringify({structures:d.world.structures.length,enemies:d.enemies.length,chapterFlags:[...d.runtime.journey.flags],player:{x:d.player.x,y:d.player.y}}));
  if(document.getElementById('town-journey').style.display!=='none'||document.getElementById('town-boss').style.display!=='none')throw Error('Town HUD leaked onto title screen');
@@ -57,13 +57,13 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  // Exercise actual engine E-interaction path and reward integration.
  document.dispatchEvent(new window.CustomEvent('title-start'));document.dispatchEvent(new window.CustomEvent('controls-dismiss'));
  clock=performance.now();
- async function frames(count=1){for(let n=0;n<count;n++){clock+=16;const callbacks=[...raf.values()];raf.clear();for(const f of callbacks)f(clock);document.getElementById('game-canvas')._nativeCanvas?.getContext('2d').getImageData(0,0,1,1);await new Promise(r=>realTimeout(r,1));}}
+ async function frames(count=1){for(let n=0;n<count;n++){clock+=16;const callbacks=[...raf.values()];raf.clear();for(const f of callbacks)f(clock);document.getElementById('game-canvas')._nativeCanvas?.getContext('2d').getImageData(0,0,document.getElementById('game-canvas').width,document.getElementById('game-canvas').height);await new Promise(r=>realTimeout(r,1));}}
  if(process.env.TOWN_TRAVERSE){
   for(const id of ['briefing','holdfast-gate','chapel-road','market-turn','delivery-bag','clinic-threshold','medicine','first-return'])d.runtime.journey.flags.add(id);d.runtime.sync(true);
   const route=[[50,60],[39,61],[41,63],[44,67],[50,67],[58,67],[64,67],[72,67],[72,71],[66,71],[60,71],[54,71],[48,71],[44,71],[38,71],[30,71],[20,71],[14,76],[14,83],[24,83],[34,83],[44,83],[54,83],[54,76],[54,71]];
   await frames(12);
   const initial=window.__traverseBakes??0,samples=[],legs=[],slowFrames=[],stageSamples={};let previous=route[0],peakRss=process.memoryUsage().rss;
-  for(const target of route.slice(1)){const n=Math.max(1,Math.ceil(Math.hypot(target[0]-previous[0],target[1]-previous[1])/.8)),times=[];
+  for(const target of route.slice(1,process.env.TOWN_TRAVERSE_SHORT?9:undefined)){const n=Math.max(1,Math.ceil(Math.hypot(target[0]-previous[0],target[1]-previous[1])/.8)),times=[];
    for(let i=1;i<=n;i++){Object.assign(d.player,{x:previous[0]+(target[0]-previous[0])*i/n,y:previous[1]+(target[1]-previous[1])*i/n,invulnTimer:999});const t=performance.now();await frames();const elapsed=performance.now()-t;peakRss=Math.max(peakRss,process.memoryUsage().rss);times.push(elapsed);const stages={};let last=t;for(const [k,v]of Object.entries(window.__townFrameCosts??{})){const ms=v-last;stages[k]=+ms.toFixed(2);(stageSamples[k]??=[]).push(ms);last=v;}if(elapsed>130)slowFrames.push({x:d.player.x,y:d.player.y,elapsed:+elapsed.toFixed(2),stages});}
    legs.push({to:target,maxMs:+Math.max(...times).toFixed(2),firstFrameMs:+times[0].toFixed(2)});samples.push(...times);previous=target;
   }
@@ -84,6 +84,36 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  if(!d.runtime.journey.complete){window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'e'}));await frames(2);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'e'}));if(!d.runtime.journey.flags.has('briefing'))throw Error('Briefing did not complete through E input');}
  if(d.runtime.reading){if(document.getElementById('town-reading').style.display!=='flex')throw Error('Opening note not visible');const t=d.enemies[0]?.stateTimer;await frames(2);if(d.enemies[0]?.stateTimer!==t)throw Error('Reading did not pause simulation');document.getElementById('town-reading').querySelector('button').click();}
 
+ if(process.env.TOWN_NIGHT){
+  const {FIELD_FINDS}=await import(root+'/world-art/field-evidence.mjs');
+  for(const e of d.enemies)e.dead=true;
+  for(const find of FIELD_FINDS){
+   for(const [dx,dy]of [[0,0],[.24,0],[-.24,0],[0,.24],[0,-.24]])if(d.blocked(find.x+dx,find.y+dy))throw Error('Evidence body blocked: '+find.id+' at '+find.x+','+find.y);
+   Object.assign(d.player,{x:find.x,y:find.y,invulnTimer:999});await frames(2);
+   if(find.id==='courier-key')fs.writeFileSync(artifactDir+'/field-key.webp',document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));
+   for(let i=0;i<4&&!d.runtime.journey.field.found.includes(find.id);i++){d.interact();d.runtime.closeReading();}
+   if(!d.runtime.journey.field.found.includes(find.id))throw Error('Evidence unreachable through E: '+find.id);
+  }
+  Object.assign(d.player,{x:50,y:60});d.interact();d.runtime.closeReading();if(!d.runtime.journey.field.complete)throw Error('Optional case return missing');
+  d.runtime.journey.flags.add('medicine');d.runtime.journey.flags.add('records');
+  for(const id of ['clinic','school']){
+   d.interior.enter(id);Object.assign(d.interior.active.pos,{x:10,y:11});await frames(2);
+   if(!d.interior.flashlight.on)throw Error('Starter torch unavailable');
+   fs.writeFileSync(artifactDir+'/'+id+'-torch-on.webp',document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));
+   window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'f'}));await frames(3);
+   if(d.interior.flashlight.on)throw Error('F hold retriggered torch');
+   fs.writeFileSync(artifactDir+'/'+id+'-torch-off.webp',document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));
+   window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'f'}));await frames();
+   if(d.runtime.journey.serialize().field.lampOn!==false)throw Error('Torch setting not saved');
+   window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'f'}));await frames();window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'f'}));await frames();
+   if(!d.interior.flashlight.on)throw Error('F release/repress lost');
+   if(d.interior.shellStats.bytes+d.interior.flashlight.maskBytes>64*1024*1024)throw Error('Interior lighting exceeded combined cache budget');
+   console.log('NIGHT_LIGHT',JSON.stringify({id,light:d.interior.flashlight,shell:d.interior.shellStats}));
+   d.interior.leave();
+  }
+  d.runtime.save();fs.writeFileSync(artifactDir+'/night-save.json',window.localStorage.getItem(saveKey));
+  console.log('NIGHT_WALK_PASS',JSON.stringify(d.runtime.journey.field));process.exit(0);
+ }
  if(process.env.TOWN_PRESENTATION){
   const {modernAssetPaths}=await import(root+'/world-art/modern-asset-paths.mjs');
   for(const file of Object.values(modernAssetPaths))await loadImage(path.join(root,file));
@@ -175,7 +205,7 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  if(process.env.TOWN_INTERIORS){for(const id of ['police','firehouse','cbd']){d.interior.enter(id);await completeInterior();}console.log('ALL_INTERIORS_PASS');}
  if(process.env.TOWN_STORIES){
   const {TOWN_STORIES,discoveredConnections}=await import(root+'/world-art/town-stories.mjs');
-  if(!process.env.TOWN_SAVE_PATH){
+  if(!process.env.TOWN_SAVE_PATH||process.env.TOWN_STORIES_REVIEW){
    for(const story of TOWN_STORIES){
     for(const [dx,dy]of [[0,0],[.24,0],[-.24,0],[0,.24],[0,-.24]])if(d.blocked(story.x+dx,story.y+dy))throw Error('Story body blocked: '+story.id);
     Object.assign(d.player,{x:story.x,y:story.y,invulnTimer:999});d.runtime.update(.1);
