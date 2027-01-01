@@ -1,24 +1,26 @@
+import {EncounterDirector,pressurePosition} from './encounter-director.mjs';
 import {FIELD_FINDS,fieldCaseReady,nearestField,collectField} from './field-evidence.mjs';
-import {INTERIORS} from './interior-model.mjs';
+import {INTERIORS} from './interior-model.mjs?v=20270101-reactive-town';
 import {TOWN_STORIES,nearestStory,examineStory,discoveredConnections,storyText} from './town-stories.mjs';
 import {openingActive,openingEncounterAllows,openingTactics,drawFirstWalkProps,returnGuide} from './first-walk.mjs';
-import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs';
+import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs?v=20270101-reactive-town';
 import {TOWN_ENCOUNTERS,findTownSpawn,attachTownEncounter,stepTownEnemy,advanceTownHazards,hubSafe,lineClear} from './town-encounters.mjs';
 export function createTownRuntime(ctx){
  // The world already uses exact spatial buckets. Retaining arbitrary floating
  // coordinates duplicates that index and creates large short-lived string maps.
  const blockedAt=(x,y)=>ctx.blocked(x,y);
  const journey=loadJourney(ctx.storage);restoreProgress(journey.gameProgress,ctx.progression,ctx.economy,ctx.inventory,ctx.player);
- const runtime={journey,hazards:[],snapshot:null,journalOpen:false,notice:journey.warning||'Read the Keeper’s field note at the Holdfast gate. E examines; J opens your journal.',noticeTime:10,
+ const director=new EncounterDirector(journey.director);
+ const runtime={journey,director,hazards:[],snapshot:null,journalOpen:false,notice:journey.warning||'Read the Keeper’s field note at the Holdfast gate. E examines; J opens your journal.',noticeTime:10,
   saveTimer:0,syncTimer:0,restTimer:0,lastSave:null,reading:null,onRead:null,returnRouteIndex:null,
   guide(){return returnGuide(journey,ctx.player,this);},
-  closeReading(){this.reading=null;this.onRead?.(null);},
-  save(){const p=captureProgress(ctx.progression,ctx.economy,ctx.inventory,ctx.player),json=JSON.stringify(journey.serialize(p));if(json===this.lastSave)return true;const ok=saveJourney(ctx.storage,journey,p);if(ok)this.lastSave=json;return ok;},
+  closeReading(){director.suspend();this.reading=null;this.onRead?.(null);},
+  save(){journey.director=director.serialize();const p=captureProgress(ctx.progression,ctx.economy,ctx.inventory,ctx.player),json=JSON.stringify(journey.serialize(p));if(json===this.lastSave)return true;const ok=saveJourney(ctx.storage,journey,p);if(ok)this.lastSave=json;return ok;},
   inform(message){this.notice=message;this.noticeTime=8;},
   reward(result){
    if(!result)return;ctx.onNarrative?.(result);this.inform(result.message);
-   if(result.reading){this.reading=result.reading;this.onRead?.(this.reading);}
-   if(result.id==='first-return'){ctx.player.health=ctx.player.maxHealth;ctx.player.stamina=ctx.player.maxStamina;ctx.player.burden=Math.max(0,ctx.player.burden-12);journey.checkpointId=null;journey.checkpoint={x:50,y:60};}
+   if(result.reading){director.suspend();this.reading=result.reading;this.onRead?.(this.reading);}
+   if(result.id==='first-return'){director.relieve(45);ctx.player.health=ctx.player.maxHealth;ctx.player.stamina=ctx.player.maxStamina;ctx.player.burden=Math.max(0,ctx.player.burden-12);journey.checkpointId=null;journey.checkpoint={x:50,y:60};}
    if(result.reward){ctx.progression.skillPoints+=result.reward.skillPoints??0;
     const xp=result.reward.insight??0;ctx.progression.insightCurrent+=xp;ctx.progression.insightTotal+=xp;
     while(ctx.progression.insightCurrent>=ctx.progression.insightToNext)ctx.progression.levelUp();}
@@ -39,6 +41,20 @@ export function createTownRuntime(ctx){
    this.snapshot=Object.freeze({x:ctx.player.x,y:ctx.player.y,vx:ctx.player.vx,vy:ctx.player.vy,g:ctx.greyline.g??0,trend:ctx.greyline.momentum??0,
     awareness:ctx.psychStats.awareness.value,agency:ctx.psychStats.agency.value,rank:ctx.progression.level});
    if(openingActive(journey)&&!this.reading){const waypoint=journey.active().find(o=>o.automatic&&Math.hypot(o.x-ctx.player.x,o.y-ctx.player.y)<1.1);if(waypoint)this.reward(journey.interact(waypoint.id));}
+   const actors=ctx.enemies(),alive=actors.filter(e=>!e.dead),dynamic=alive.filter(e=>e.pressureSpawn);
+   for(let i=actors.length-1;i>=0;i--){const e=actors[i];if(!e.pressureSpawn)continue;e.pressureLife-=dt;if(e.dead&&e.deathTimer>4||!e.dead&&e.pressureLife<=0&&Math.hypot(e.x-ctx.player.x,e.y-ctx.player.y)>14&&!ctx.inView?.(e))actors.splice(i,1);}
+   const clear=(x,y)=>[[0,0],[.24,0],[-.24,0],[0,.24],[0,-.24]].every(([dx,dy])=>!ctx.blocked(x+dx,y+dy))&&!hubSafe({x,y});
+   const avoid=p=>[...OBJECTIVES,...Object.values(INTERIORS).map(c=>c.entrance)].some(o=>Math.hypot(p.x-o.x,p.y-o.y)<2.2);
+   const valid=p=>Math.hypot(p.x-ctx.player.x,p.y-ctx.player.y)>=5.5&&clear(p.x,p.y)&&!ctx.inView?.(p)&&!avoid(p)&&alive.every(e=>Math.hypot(p.x-e.x,p.y-e.y)>2);
+   const event=director.update(dt,{scene:'town',x:ctx.player.x,y:ctx.player.y,health:ctx.player.health,maxHealth:ctx.player.maxHealth,g:ctx.greyline.g??0,
+    near:alive.filter(e=>Math.hypot(e.x-ctx.player.x,e.y-ctx.player.y)<7.5).length,dynamic:dynamic.length,boss:alive.some(e=>e.isBoss&&Math.hypot(e.x-ctx.player.x,e.y-ctx.player.y)<18),
+    safe:hubSafe(ctx.player),eligible:journey.flags.has('briefing')&&!openingActive(journey),paused:ctx.paused?.()??false},
+    {pick:()=>pressurePosition(ctx.player,{clear,visible:p=>ctx.inView?.(p)??true,avoid,near:alive}),valid});
+   if(event?.kind==='warning'){this.inform('Footsteps answer beyond the fog.');ctx.onPressure?.('footsteps');}
+   if(event?.kind==='spawn'){
+    const p=event.position,actor=attachTownEncounter(ctx.createEnemy(event.type,p.x,p.y),{id:event.id,type:event.type,x:p.x,y:p.y,route:[p],leash:14});
+    actor.pressureSpawn=true;actor.pressureLife=180;actor.town.lastSeen={x:ctx.player.x,y:ctx.player.y};actor.town.memory=8;actor.town.mode='chase';actor.health=actor.maxHealth=Math.max(48,actor.maxHealth??48);actor.stunTimer=1.25;actor.aggroRange=Math.max(11,actor.aggroRange??0);actors.push(actor);this.save();
+   }
    this.sync();this.hazards=advanceTownHazards(this.hazards,dt,{player:ctx.player,blocked:ctx.blocked,damage:n=>ctx.player.takeDamage(n)});
    if(this.saveTimer<=0){this.saveTimer=6;this.save();}
   },
@@ -49,7 +65,7 @@ export function createTownRuntime(ctx){
     projectile:(from,to,damage,speed)=>{const d=Math.hypot(to.x-from.x,to.y-from.y)||1;
      ctx.projectile({type:'watchful_bolt',townShot:true,x:from.x,y:from.y,vx:(to.x-from.x)/d*speed,vy:(to.y-from.y)/d*speed,damage,timer:3,size:3,hitRadius:.5});}});
   },
-  onKill(e){const result=journey.onDefeat(e.encounterId);if(result)this.reward(result);else this.save();},
+  onKill(e){if(e.pressureSpawn){director.relieve();this.save();return;}const result=journey.onDefeat(e.encounterId);if(result)this.reward(result);else this.save();},
   nearest(){
    const station=nearestStation(journey,ctx.player);if(station&&!journey.flags.has(station.id))return station;
    const visible=(a,b)=>lineClear(a,b,blockedAt),story=nearestStory(journey,ctx.player,1.8,visible);
@@ -64,10 +80,10 @@ export function createTownRuntime(ctx){
    if(journey.flags.has(station.id)&&['medicine','records'].includes(station.id)&&this.restTimer>0){this.inform('Rest is available again shortly.');return true;}
    if(!station.storyId&&['medicine','records'].includes(station.id)&&!ctx.wantsRest?.()&&!journey.interiors[station.id==='medicine'?'clinic':'school']?.complete&&ctx.enterInterior){ctx.enterInterior(station.id==='medicine'?'clinic':'school');return true;}
    const result=station.fieldId?collectField(journey,station.fieldId,{danger}):station.storyId?examineStory(journey,station.storyId,{danger}):journey.interact(station.id,{danger});
-   if(result.rest){ctx.player.health=ctx.player.maxHealth;ctx.player.stamina=ctx.player.maxStamina;ctx.player.burden=Math.max(0,ctx.player.burden-12);this.restTimer=20;}
+   if(result.rest){director.relieve();ctx.player.health=ctx.player.maxHealth;ctx.player.stamina=ctx.player.maxStamina;ctx.player.burden=Math.max(0,ctx.player.burden-12);this.restTimer=20;}
    if(result.ok&&station.fieldId)ctx.onField?.();this.reward(result);return true;
   },
-  recover(){this.returnRouteIndex=null;this.hazards=[];Object.assign(ctx.player,journey.checkpoint);ctx.player.invulnTimer=3;
+  recover(){director.relieve(95);const actors=ctx.enemies();for(let i=actors.length-1;i>=0;i--)if(actors[i].pressureSpawn)actors.splice(i,1);this.returnRouteIndex=null;this.hazards=[];Object.assign(ctx.player,journey.checkpoint);ctx.player.invulnTimer=3;
    for(const e of ctx.enemies())if(e.town&&!e.dead){e.x=e.town.home.x;e.y=e.town.home.y;e.town.mode='patrol';e.town.aim=null;e.town.timer=0;e.town.memory=0;e.town.navPoint=null;}
    this.inform('You return to the last rest point. What you learned remains.');this.save();
   },

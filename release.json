@@ -1,6 +1,6 @@
 {
-  "release": "town-fog-city-2027-01-01",
-  "content_base_commit": "aae52764cceb8018813eba549d5b5b1f4650705d",
+  "release": "town-reactive-encounters-2027-01-01",
+  "content_base_commit": "ee0d10aa151c5d05f1e87fc60cec5b4a2a9ae67b",
   "development_branch": "main",
   "entry": "?district=town&first-walk=1",
   "includes": [
@@ -17,7 +17,11 @@
     "seven additional premises and repaired service approaches",
     "reservoir, quarry, ridge and rail-cut boundaries",
     "world-anchored foreground distance fog",
-    "original rendered outskirts scenery"
+    "original rendered outskirts scenery",
+    "behaviour-reactive warned encounters with refuge and low-health protection",
+    "distinct durable interior enemies with poise and committed attacks",
+    "Greyline updates within interior rooms",
+    "bounded encounter searches and prewarmed enemy sprite cache"
   ],
   "known_limits": [
     "native route timings do not establish browser/GPU frame rates; town stutter is not yet proven eliminated",

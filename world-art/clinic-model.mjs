@@ -1,3 +1,4 @@
+import {interiorEnemy} from './interior-combat.mjs';
 // The clinic shares a bounded 32 × 25 shell, but each service has its own plan.
 const room=(x,y,w,h,dx,dy,label,prop,text)=>({x,y,w,h,door:{x:dx,y:dy},label,prop,text});
 const plans=[
@@ -40,5 +41,5 @@ export function clinicFloor(n){
  ][n];for(const [x,y,clinicProp]of dressing)furniture.push({x,y,clinicProp});
  return {n,stairRequires:CLINIC_STAGES[n],stairHint:n===0?'Emergency power has failed. Find the treatment-room crash sheet and restore the correct circuit.':'The night discharge board holds the service stair shut. Find the chart without a bed.',title:plan.title,cells,rooms:plan.rooms,furniture,clues:[plan.clue],station:plan.station,secret:n===0?{id:'carbon',x:28,y:21,label:'Sealed carbon drawer'}:null,
  stairsUp:n<2?{x:29,y:12}:null,stairsDown:n>0?{x:2,y:12}:null,exit:n===0?{x:2,y:12}:null,cabinet:n===2?{x:26,y:20}:null,
- enemies:[{id:`${n}-hall`,type:n===1?'deferred':'rehearsed',x:18,y:12,hp:36,timer:1,mode:'patrol',home:18},...(n>0?[{id:`${n}-ward`,type:'drifting',x:26,y:18,hp:28,timer:2,mode:'patrol',home:26}]:[])]};
+ enemies:[interiorEnemy(n===1?'deferred':'rehearsed',`${n}-hall`,18,12,n),...(n>0?[interiorEnemy('drifting',`${n}-ward`,26,18,n)]:[])]};
 }

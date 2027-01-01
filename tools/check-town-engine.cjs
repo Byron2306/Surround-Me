@@ -14,7 +14,7 @@ proto.getContext=function(){this._nativeCanvas??=createCanvas(300,150);this._pro
  if(key==='drawImage')return(i,...a)=>obj.drawImage(imageSource(i),...a);
  if(key==='createPattern')return(i,...a)=>obj.createPattern(imageSource(i),...a);
  const v=obj[key];return typeof v==='function'?v.bind(obj):v;},set:(obj,k,v)=>{obj[k]=v;return true;}});return this._proxyContext;};
-proto.getBoundingClientRect=()=>({x:0,y:0,left:0,top:0,width:1440,height:900});
+proto.getBoundingClientRect=()=>({x:0,y:0,left:0,top:0,right:1440,bottom:900,width:1440,height:900});
 class TestImage{
  set src(v){this._src=String(v);this._promise=(async()=>{let p=this._src;if(p.startsWith('file:'))p=new URL(p).pathname;
  if(/^https?:/.test(p))throw Error('External art disabled in smoke harness');if(!path.isAbsolute(p))p=path.join(root,p.split('?')[0]);
@@ -84,6 +84,44 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  if(!d.runtime.journey.complete){window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'e'}));await frames(2);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'e'}));if(!d.runtime.journey.flags.has('briefing'))throw Error('Briefing did not complete through E input');}
  if(d.runtime.reading){if(document.getElementById('town-reading').style.display!=='flex')throw Error('Opening note not visible');const t=d.enemies[0]?.stateTimer;await frames(2);if(d.enemies[0]?.stateTimer!==t)throw Error('Reading did not pause simulation');document.getElementById('town-reading').querySelector('button').click();}
 
+ if(process.env.TOWN_PRESSURE){
+  const {bodyClear,hubSafe}=await import(root+'/world-art/town-encounters.mjs');
+  for(const id of ['holdfast-gate','chapel-road','market-turn','delivery-bag','clinic-threshold','medicine','first-return'])d.runtime.journey.flags.add(id);
+  for(const e of d.enemies)e.dead=true;
+  Object.assign(d.player,{x:34,y:83,health:100,stamina:100,ammo:12});
+  const camera=()=>{const p=d.player;Object.assign(d.camera,{x:(p.x-p.y)*32,y:(p.x+p.y)*16,targetX:(p.x-p.y)*32,targetY:(p.x+p.y)*16});};camera();
+  for(let i=0;i<270;i++)d.tick(.1);
+  let warning=false,spawn=null;
+  for(let i=0;i<240&&!spawn;i++){
+   window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:Math.floor(i/3)%2?'a':'d'}));
+   window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:Math.floor(i/3)%2?'d':'a'}));
+   d.player.update(.1,.1);camera();if(i%4===0)d.player.shootGun();d.tick(.1);warning||=!!d.runtime.director.pending;spawn=d.enemies.find(e=>e.pressureSpawn&&!e.dead);
+  }
+  window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'a'}));window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'d'}));
+  if(!warning||!spawn)throw Error('Actual movement/fire hooks did not produce a warned town encounter: '+JSON.stringify({pressure:d.runtime.director.pressure,turns:d.runtime.director.turns,shots:d.runtime.director.shots,player:{x:d.player.x,y:d.player.y}}));
+  if(!bodyClear(spawn.x,spawn.y,d.blocked)||hubSafe(spawn)||Math.hypot(spawn.x-d.player.x,spawn.y-d.player.y)<5.5||spawn.stunTimer<=0)throw Error('Unsafe town pressure placement');
+  const from={x:spawn.x,y:spawn.y};for(let i=0;i<35;i++)d.tick(.1);if(Math.hypot(spawn.x-from.x,spawn.y-from.y)<.2)throw Error('Town stalker failed to investigate the noise');
+  const gain={xp:d.progression.insightTotal,gold:d.economy.gold,burden:d.player.burden,drops:d.drops.length,defeated:d.runtime.journey.defeated.size};spawn.takeDamage(1000000,d.player.x,d.player.y,'probe');if(d.progression.insightTotal!==gain.xp||d.economy.gold!==gain.gold||d.player.burden!==gain.burden||d.drops.length!==gain.drops||d.runtime.journey.defeated.size!==gain.defeated)throw Error('Pressure actor generated farmable rewards');
+  console.log('TOWN_PRESSURE_PASS',JSON.stringify({sequence:d.runtime.director.sequence,cooldown:d.runtime.director.cooldown}));
+  d.runtime.journey.flags.add('records');d.interior.enter('clinic');Object.assign(d.interior.active.pos,{x:10,y:12});await frames(2);
+  d.player.ammo=d.player.maxAmmo;const axis=d.greyline.value;const f=d.interior.floorData,foe=f.enemies[0],base=foe.hp,ammo=d.player.ammo;
+  Object.assign(d.interior.active.pos,{x:foe.x-1,y:foe.y});const cv=document.getElementById('game-canvas'),px=(cv.width*.5+32*d.interior.zoom)*1440/cv.width,py=(cv.height*.58+16*d.interior.zoom-40*d.interior.zoom)*900/cv.height;
+  document.getElementById('ui-overlay').dispatchEvent(Object.assign(new window.Event('pointermove',{bubbles:true}),{clientX:px,clientY:py}));
+  cv.dispatchEvent(Object.assign(new window.Event('pointerdown',{bubbles:true}),{button:2,clientX:px,clientY:py}));await frames();cv.dispatchEvent(Object.assign(new window.Event('pointerup',{bubbles:true}),{button:2,clientX:px,clientY:py}));
+  if(foe.hp<=0||foe.hp>=base||d.player.ammo!==ammo-1)throw Error('Clinic still one-shot or lost damage: '+JSON.stringify({base,hp:foe.hp,ammo,before:d.player.ammo}));
+  await frames(6);if(Math.abs(d.greyline.value-axis)<1e-7)throw Error('Greyline did not update inside clinic');
+  console.log('CLINIC_RESISTANCE_PASS',JSON.stringify({before:base,after:foe.hp}));
+  for(const e of f.enemies)e.hp=0;Object.assign(d.interior.active.pos,{x:10,y:12});
+  for(let i=0;i<1050;i++)d.interior.update(.1,{keys:{},mouse:{}});
+  let inner=false;for(let i=0;i<270&&!inner;i++){const fire=i%4===0;if(d.player.ammo===0)d.interior.update(.1,{keys:{r:true},mouse:{}});d.interior.update(.1,{keys:Math.floor(i/3)%2?{a:true}:{d:true},mouse:{rightClicked:fire}});inner=f.enemies.some(e=>e.pressureSpawn&&e.hp>0);}
+  if(!inner)throw Error('Clinic pressure did not stage an encounter: '+JSON.stringify({pressure:d.runtime.director.pressure,turns:d.runtime.director.turns,shots:d.runtime.director.shots,pos:d.interior.active.pos}));
+  const added=f.enemies.find(e=>e.pressureSpawn&&e.hp>0);if(added.hp<=28||added.emerge<=0)throw Error('Interior spawn lost resistance/grace');
+  d.runtime.save();const saved=JSON.parse(window.localStorage.getItem(saveKey));if(saved.director.used['clinic:0']!==1||saved.director.sequence!==2)throw Error('Director budget not saved');
+  const fromInside={x:added.x,y:added.y};await frames(150);const costs=[];for(let i=0;i<30;i++){const start=performance.now();await frames();costs.push(performance.now()-start);}costs.sort((a,b)=>a-b);if(d.interior.shellStats.bytes+d.interior.flashlight.maskBytes>64*1024*1024)throw Error('Pressure encounter exceeded interior cache budget');console.log('PRESSURE_RENDER_BUDGET',JSON.stringify({medianMs:costs[15],p95Ms:costs[28],actors:f.enemies.length,bytes:d.interior.shellStats.bytes+d.interior.flashlight.maskBytes}));
+  if(Math.hypot(added.x-fromInside.x,added.y-fromInside.y)<.1)throw Error('Clinic stalker failed to investigate the noise');
+  await frames(2);fs.writeFileSync(artifactDir+'/clinic-pressure.webp',document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));
+  console.log('CLINIC_PRESSURE_PASS',JSON.stringify({added:added.type,hp:added.hp,used:saved.director.used,sequence:saved.director.sequence}));process.exit(0);
+ }
  if(process.env.TOWN_FINISH){
   const {outsideTown,finishingLots}=await import(root+'/world-art/town-finish.mjs');
   if(d.finish.homes.length!==finishingLots().length)throw Error('Finishing lots rejected: '+d.finish.rejected);
@@ -159,7 +197,7 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
   if(process.env.TOWN_INTERIORS){
    const original={...d.interior.active.pos};window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'d'}));await frames(6);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'d'}));if(Math.hypot(d.interior.active.pos.x-original.x,d.interior.active.pos.y-original.y)<.01)throw Error('Interior movement input lost');
    window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'i'}));const stopped={...d.interior.active.pos},timer=d.interior.floorData.enemies[0].timer;await frames(3);if(d.interior.floorData.enemies[0].timer!==timer)throw Error('Interior inventory did not pause');document.dispatchEvent(new window.CustomEvent('inv-close'));
-   const foe=d.interior.floorData.enemies[0],ammo=d.player.ammo;Object.assign(d.interior.active.pos,{x:foe.x-1,y:foe.y});d.interior.update(.05,{keys:{},mouse:{rightClicked:true}});if(d.player.ammo!==ammo-1||foe.hp>=36)throw Error('Interior gun lost ammo or damage');d.interior.update(.7,{keys:{},mouse:{}});d.interior.update(.05,{keys:{' ':true},mouse:{}});if(foe.hp>0)throw Error('Interior melee did not finish the enemy');Object.assign(d.interior.active.pos,original);console.log('INTERIOR_CONTROLS_PASS',name);
+   const foe=d.interior.floorData.enemies[0],ammo=d.player.ammo,hp=foe.hp;Object.assign(d.interior.active.pos,{x:foe.x-1,y:foe.y});d.interior.update(.05,{keys:{},mouse:{rightClicked:true}});if(d.player.ammo!==ammo-1||foe.hp>=hp||foe.hp<=0)throw Error('Interior gun damage/resistance regression');let hits=1;for(let i=0;i<10&&foe.hp>0;i++){d.interior.update(.1,{keys:{},mouse:{}});d.interior.update(.7,{keys:{},mouse:{}});Object.assign(d.interior.active.pos,{x:foe.x-1,y:foe.y});d.interior.update(.05,{keys:{' ':true},mouse:{}});hits++;}if(foe.hp>0||hits<3)throw Error('Interior combat resistance/finish regression');Object.assign(d.interior.active.pos,original);console.log('INTERIOR_CONTROLS_PASS',name,'HITS',hits);
   }
   const panel=[...document.querySelectorAll('section')].find(e=>e.getAttribute('aria-label')==='Recovered records');
   for(let n=0;n<8;n++){
@@ -218,7 +256,15 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  }else{if(!d.runtime.journey.complete||d.runtime.journey.checkpointId!=='records'||d.progression.skillUpgrades.snare.level!==1)throw Error('Reload lost journey, checkpoint or purchased skill');if(process.env.TOWN_EXPECT_INTERIORS)for(const id of ['clinic','school','police','firehouse','cbd'])if(!d.runtime.journey.interiors[id]?.complete||d.runtime.journey.interiors[id].clues.length!==3)throw Error('Reload lost interior: '+id);if(process.env.TOWN_EXPECT_CLINIC){const clinic=d.runtime.journey.interiors.clinic;if(clinic.stages?.length!==2||!clinic.secrets?.includes('carbon'))throw Error('Reload lost clinic mechanisms or secret');}if(process.env.TOWN_EXPECT_SCHOOL){const school=d.runtime.journey.interiors.school;if(school.stages?.length!==2||school.secrets?.length!==2)throw Error('Reload lost school puzzles or secrets');}console.log('ENGINE_RELOAD_PASS');}
  await frames(3);
 
- if(process.env.TOWN_INTERIORS){for(const id of ['police','firehouse','cbd']){d.interior.enter(id);await completeInterior();}console.log('ALL_INTERIORS_PASS');}
+ if(process.env.TOWN_INTERIORS){
+  // The death-recovery test leaves Aliza at 30% integrity. Use the existing
+  // field-rest interaction before probing the optional buildings, rather than
+  // silently granting health or expecting a tougher combatant never to hurt her.
+  Object.assign(d.player,d.runtime.journey.checkpoint);
+  for(let i=0;i<230&&d.player.health<d.player.maxHealth;i++){d.interact();if(d.runtime.reading)d.runtime.closeReading();if(d.player.health<d.player.maxHealth)d.tick(.1);}
+  if(d.player.health<d.player.maxHealth)throw Error('Field rest unavailable before optional interiors');
+  console.log('OPTIONAL_FIELD_REST_PASS');for(const id of ['police','firehouse','cbd']){d.interior.enter(id);await completeInterior();}console.log('ALL_INTERIORS_PASS');
+ }
  if(process.env.TOWN_STORIES){
   const {TOWN_STORIES,discoveredConnections}=await import(root+'/world-art/town-stories.mjs');
   if(!process.env.TOWN_SAVE_PATH||process.env.TOWN_STORIES_REVIEW){

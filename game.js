@@ -5,7 +5,7 @@ import {opaqueTerrainCoverage,compactVisible} from './world-art/town-render-budg
 import {canvasGrade} from './world-art/canvas-grade.mjs';
 import {FIELD_FINDS,drawEvidence} from './world-art/field-evidence.mjs';
 import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs';
-import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270101-fog-city';
+import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270101-reactive-town';
 import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs?v=20270101-fog-city';
 import {createTownAudio} from './world-art/town-audio.mjs';
 import {modernAssetPaths} from './world-art/modern-asset-paths.mjs';
@@ -16,7 +16,7 @@ import {buildTownScenes,buildSceneGround,drawTownDetail} from './world-art/town-
 import {firstWalkSaveKey} from './world-art/first-walk.mjs';
 import {indexTownCollision} from './world-art/town-collision.mjs';
 import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=20270101-fog-city';
-import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=1';
+import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270101-reactive-town';
 import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs';
 import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, buildingCacheBounds, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=3';
 import { createGroundAtlas } from './verge-ground.mjs';
@@ -2990,7 +2990,7 @@ let townRuntime = null;
 let townHUD = null;
 let townJournalOpen = false;
 let alizaPresence=null;
-let interiorSystem=null,townSound=null;
+let interiorSystem=null,townSound=null,interiorGreyContext=null;
 let dialogueReply=null;
 const SUBURB_REVIEW = CIVIC_REVIEW || suburbQuery.get('suburb') === '1';
 const FOUR_HOUSE_FRINGE = CIVIC_REVIEW || suburbQuery.get('fringe') === '4';
@@ -3629,7 +3629,8 @@ const psychStats = {
         bc.stealthTimer = 0; // using skills = engaging
     },
     
-    recordAttack() {
+    recordAttack(trackPressure=true) {
+        if(trackPressure)townRuntime?.director.attack();
         const bc = this._behaviorCounters;
         bc.attacksInWindow++;
         bc.attackWindowTimer = 3;
@@ -3637,6 +3638,7 @@ const psychStats = {
     },
     
     recordDodge() {
+        townRuntime?.director.dodge();
         const bc = this._behaviorCounters;
         bc.dodgesInWindow++;
         // Dodging builds adaptability
@@ -5919,6 +5921,7 @@ const player = {
 
         this.stamina -= stamCost;
         this.ammo -= 1;
+        townRuntime?.director.attack({fire:true});psychStats.recordAttack(false);
 
         // Cadence: restraint slows, compulsion tempts speed but costs later (handled in stamina/instability systems)
         const cadenceMult = (greyline.knobs?.gun?.cadence ?? (1.0 - wL * 0.20 + wR * 0.10));
@@ -8272,13 +8275,13 @@ update(dt) {
             this.deathForm = this.civicHuddle?.form ?? samsarraEnemyForm(samsarraEvent.snapshot);
             this.dead = true;
             this.deathTimer = 0;
-            player.burden = Math.max(0, player.burden - 2);
+            if(!this.pressureSpawn)player.burden = Math.max(0, player.burden - 2);
             
             // Grant insight from kill
-            progression.grantInsight(this.type);
+            if(!this.pressureSpawn)progression.grantInsight(this.type);
             
             // Spawn loot drops
-            spawnEnemyDrops(this.type, this.x, this.y);
+            if(!this.pressureSpawn)spawnEnemyDrops(this.type, this.x, this.y);
             
             // SFX — type-specific death tone
             if (audioEngine) audioEngine.playDeath(this.type);
@@ -14692,13 +14695,14 @@ function gameLoop(timestamp) {
     if (gameState === GameState.TITLE || gameState === GameState.CONTROLS) return;
     if(interiorSystem?.active){
         const dt=Math.min(.05,Math.max(0,(timestamp-lastTime)/1000));lastTime=timestamp;TIME.elapsed+=dt;
-        if(inventoryOpen||upgradeOpen||settingsOpen||settingsOverlayOpen){townSound?.stopVoice();alizaPresence?.update(0,{visible:false});input.clearFrame();return;}
+        if(inventoryOpen||upgradeOpen||settingsOpen||settingsOverlayOpen){townRuntime?.director.suspend();townSound?.stopVoice();alizaPresence?.update(0,{visible:false});input.clearFrame();return;}
         interiorSystem.update(dt,input);townSound?.update(dt,{inside:true,playing:true,paused:interiorSystem.panelOpen,building:interiorSystem.active?.id,floor:interiorSystem.active?.floor??0,moving:player.state==='moving'});
+        if(interiorSystem.active&&!interiorSystem.panelOpen&&interiorGreyContext){interiorGreyContext.enemies=interiorSystem.floorData.enemies;greyline.update(dt,interiorGreyContext);psychStats.update(dt);}
         if(interiorSystem.active)interiorSystem.draw(ctx,canvas.width,canvas.height);else render();
         alizaPresence?.update(dt,{visible:!!interiorSystem.active,blocked:interiorSystem.panelOpen,g:greyline.g});input.clearFrame();return;
     }
     if (inventoryOpen || upgradeOpen || shopOpen || settingsOpen || settingsOverlayOpen || townJournalOpen) {
-        alizaPresence?.update(0,{visible:false});townSound?.stopVoice();
+        townRuntime?.director.suspend();alizaPresence?.update(0,{visible:false});townSound?.stopVoice();
         lastTime = timestamp;
         input.clearFrame();
         return;
@@ -14713,7 +14717,8 @@ function gameLoop(timestamp) {
     handleInput();
     if(interiorSystem?.active){interiorSystem.draw(ctx,canvas.width,canvas.height);input.clearFrame();return;}
     const dialogueActive=!!activeDialogue;
-    if(townRuntime?.reading){lastTime=timestamp;input.clearFrame();render();return;}
+    if(dialogueActive)townRuntime?.director.suspend();
+    if(townRuntime?.reading){townRuntime.director.suspend();lastTime=timestamp;input.clearFrame();render();return;}
     
     // During dialogue, still render but pause simulation
     if (!dialogueActive) {
@@ -15257,15 +15262,18 @@ async function init() {
         alizaPresence=mountAlizaPresence(document,{speak:key=>townSound.voice(key),stop:()=>townSound.stopVoice()});
         townRuntime=createTownRuntime({player,inventory,progression,economy,greyline,psychStats,blocked:isBlockedAt,direction:angleToDir8,
             storage:{getItem:key=>localStorage.getItem(firstWalkSaveKey(key,suburbQuery.get('first-walk')==='1')),setItem:(key,value)=>localStorage.setItem(firstWalkSaveKey(key,suburbQuery.get('first-walk')==='1'),value)},
+            inView:p=>{const q=worldToScreen(p.x,p.y),c=camera.getOffset(),x=(q.x+c.x)*camera.zoom,y=(q.y+c.y)*camera.zoom;return x> -140&&x<canvas.width+140&&y> -20&&y<canvas.height+160;},paused:()=>document.hidden,onPressure:key=>townSound.environment(key,.8),
             enemies:()=>enemies,createEnemy:(type,x,y)=>new Enemy(type,x,y),projectile:p=>particles.push(p),
             onField:()=>townSound.effect('paper',.65),boss:actor=>{bossEntity=actor;bossSpawned=true;},onNarrative:result=>alizaPresence?.cue(result),enterInterior:id=>interiorSystem?.enter(id),wantsRest:()=>!!input.keys.shift});
-        interiorSystem=createInteriorRuntime({document,journey:townRuntime.journey,player,images:loadedImages,sound:townSound,direction:angleToDir8,drawPlayer,
+        interiorSystem=createInteriorRuntime({document,journey:townRuntime.journey,player,images:loadedImages,sound:townSound,director:townRuntime.director,mood:()=>greyline.g??0,direction:angleToDir8,drawPlayer,
             damage:()=>equipBonuses.damage,defense:()=>equipBonuses.defense,
-            onAttack:(fire,hit)=>{if(fire)audioEngine?.playGunShot?.();else audioEngine?.playAttack?.();if(hit)audioEngine?.playHit?.();},
+            onDefeat:e=>audioEngine?.playDeath(e.type),onAttack:(fire,hit)=>{player.actionCount++;player.lastActionTime=performance.now();psychStats.recordAttack(false);greyline.push(1,fire?.005:.008);if(fire)audioEngine?.playGunShot?.();else audioEngine?.playAttack?.();if(hit)audioEngine?.playHit?.();},
             save:()=>townRuntime.save(),inform:text=>townRuntime.inform(text),recover:()=>{player.health=player.maxHealth;townRuntime.recover();},
             say:(key,index)=>alizaPresence.say(['Reception. Somebody left the light on for me.','The clock has no hands. The ward cards have times. They want me to put them in order.','That is the second floor. I can hear someone walking above it.','The parcel is sealed. There is breathing inside the cupboard.','I opened the way back. I am not staying to find out who closed it.'][index-13], 'aliza-'+key),
             onEnter:()=>{document.body.classList.add('building-active');audioEngine?.quietRoom?.(true);input.keys={};input.mouse.down=input.mouse.rightDown=false;input.clearFrame();townSound.stopVoice();alizaPresence.clear();},onLeave:()=>{document.body.classList.remove('building-active');audioEngine?.quietRoom?.(false);input.keys={};input.clearFrame();alizaPresence.clear();},
             onComplete:(id,building)=>{if(id)townRuntime.reward(townRuntime.journey.interact(id));else townRuntime.reward({ok:true,id:'interior-'+building,message:'Recovered the '+building+' return entry.',reward:{insight:25}});}});
+        const indoorSignals=Object.create(player);Object.defineProperties(indoorSignals,{x:{get:()=>interiorSystem.active?.pos.x??player.x},y:{get:()=>interiorSystem.active?.pos.y??player.y}});
+        interiorGreyContext={player:indoorSignals,enemies:[],inHub:false,xp:progression,inventoryOpen:false,upgradeOpen:false,shopOpen:false};
         computeEquipBonuses();
         const begin=document.getElementById('title-prompt');if(begin)begin.textContent=townRuntime.journey.flags.size?'Continue journey':'Begin journey';
         townHUD=mountTownJournal(townRuntime,document,open=>{townJournalOpen=open;if(open){input.keys={};input.mouse.down=input.mouse.rightDown=false;}input.clearFrame();},()=>!interiorSystem?.active&&(gameState===GameState.HUB||gameState===GameState.EXPLORING));
@@ -15384,7 +15392,7 @@ async function init() {
     
     if(TOWN_REVIEW && suburbQuery.has('town-debug'))window.__townDebug={
         get camera(){return camera;},get finish(){return townFinish;},get fogStats(){return townFog.stats;},get groundStats(){return {...groundCacheStats};},get runtime(){return townRuntime;},get player(){return player;},get enemies(){return enemies;},get world(){return world;},
-        get interior(){return interiorSystem;},get progression(){return progression;},get gameState(){return gameState;},blocked:isBlockedAt,
+        get interior(){return interiorSystem;},get greyline(){return greyline;},get economy(){return economy;},get drops(){return worldDrops;},get progression(){return progression;},get gameState(){return gameState;},blocked:isBlockedAt,
         interact:()=>townRuntime.interact(),tick:dt=>{townRuntime.update(dt);for(const e of enemies)e.update(dt);},
     };
     // Start the loop — it won't actually update until gameStarted

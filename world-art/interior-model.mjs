@@ -1,5 +1,6 @@
-import {schoolFloor,schoolState} from './school-model.mjs';
-import {clinicFloor,clinicState} from './clinic-model.mjs';
+import {interiorEnemy} from './interior-combat.mjs';
+import {schoolFloor,schoolState} from './school-model.mjs?v=20270101-reactive-town';
+import {clinicFloor,clinicState} from './clinic-model.mjs?v=20270101-reactive-town';
 const def=(id,title,floors,entrance,props,words,riddle,reward=null)=>({id,title,floors,entrance,props,words,riddle,reward});
 export const INTERIORS=Object.freeze({
  clinic:def('clinic','Eastbank Clinic',3,{x:86.25,y:50},[0,1,2,3,10,11],['DAWN','ROUND','REST'],'The ward wakes with dawn. The round follows waking. Rest comes after the last round. Arrange the cards as the ward once lived.','medicine'),
@@ -31,7 +32,7 @@ export function interiorFloor(config,n){
  const furniture=ROOMS.flatMap((r,i)=>furnishings[config.id][i].map((prop,j)=>({prop,x:r.x+[2,5.5,2,5.5][j],y:r.y+[2,2,5,5][j]})));
  return{n,cells,clues,furniture,stairsUp:n<config.floors-1?{x:29,y:12}:null,stairsDown:n>0?{x:2,y:12}:null,exit:n===0?{x:2,y:12}:null,cabinet:n===config.floors-1?{x:26,y:19}:null,
  rooms:ROOMS.map((r,i)=>({...r,label:(config.id==='clinic'?['Reception','Consulting','Treatment','Waiting','Ward','Dispensary']:config.id==='school'?['Classroom','Staff room','Library','Art room','Assembly','Records']:config.id==='police'?['Front desk','Interview','Evidence','Cells','Duty room','Custody register']:config.id==='firehouse'?['Watch room','Equipment','Pump room','Mess','Lockers','Incident ledger']:['Accounts','Office','Meeting room','Archive','Lift service','Dispatch'])[i],prop:config.props[i]})),
- enemies:[{id:`${n}-hall`,type:n%2?'deferred':'rehearsed',x:18,y:12,hp:36,timer:1,mode:'patrol',home:18},...(n>0?[{id:`${n}-ward`,type:'drifting',x:26,y:18,hp:28,timer:2,mode:'patrol',home:26}]:[])],};
+ enemies:[interiorEnemy(n%2?'deferred':'rehearsed',`${n}-hall`,18,12,n),...(n>0?[interiorEnemy('drifting',`${n}-ward`,26,18,n)]:[])],};
 }
 export function interiorClear(floor,x,y){return [[0,0],[.2,0],[-.2,0],[0,.2],[0,-.2]].every(([dx,dy])=>{const a=Math.floor(x+dx),b=Math.floor(y+dy);return a>=0&&a<32&&b>=0&&b<25&&floor.cells[b*32+a]===1&&!floor.furniture?.some(p=>Math.abs(x+dx-p.x)<.65&&Math.abs(y+dy-p.y)<.65);});}
 export function puzzleSolved(order){return Array.isArray(order)&&order.length===3&&order.every((x,i)=>x===i);}

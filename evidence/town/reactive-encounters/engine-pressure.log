@@ -1,0 +1,9 @@
+(node:350) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ENGINE_START {"structures":116,"enemies":11,"chapterFlags":[],"player":{"x":50,"y":60}}
+INTERIOR_ENTRANCES_PASS
+FIRST_WALK_FULL_WORLD_ROUTE_PASS
+TOWN_PRESSURE_PASS {"sequence":1,"cooldown":91.5000000000002}
+CLINIC_RESISTANCE_PASS {"before":100,"after":72}
+PRESSURE_RENDER_BUDGET {"medianMs":112.91107199999533,"p95Ms":155.64017199999944,"actors":2,"bytes":23904704}
+CLINIC_PRESSURE_PASS {"added":"drifting","hp":84,"used":{"clinic:0":1},"sequence":2}

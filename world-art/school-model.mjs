@@ -1,3 +1,4 @@
+import {interiorEnemy} from './interior-combat.mjs';
 const room=(x,y,w,h,dx,dy,label,prop,text)=>({x,y,w,h,door:{x:dx,y:dy},label,prop,text});
 const plans=[
  {title:'Admissions & the last timetable',rooms:[
@@ -35,6 +36,6 @@ export function schoolFloor(n){
  const secret=n===0?{id:'ribbon',schoolProp:3,x:7,y:22,label:'Unnumbered coat peg',requires:'place',heading:'Secret found · the reserved place',text:'Behind the blue ribbon is an old collection label: ALIZA. No surname. On the reverse: she is not absent; she has not arrived yet. You copy the label without moving the ribbon.'}:n===2?{id:'letter',prop:1,x:9,y:7,label:'Unsent staff letter',requires:'place',heading:'Secret found · the substitute',text:'A letter in Harren’s handwriting: I taught them to leave room for corrections. I did not mean to teach them to erase each other. Please stop sending me a class I cannot remember. A second hand has added: you counted her first.'}:null;
  return {n,title:p.title,cells,rooms:p.rooms,furniture,clues:[p.clue],station:p.station,secret,stairRequires:SCHOOL_STAGES[n],stairHint:n===0?'The collection bell is disconnected. Read the office timetable and select the first bell in the caretaker’s room.':'The roll still counts a spare place as occupied. Compare the cloakroom pegs and art-room seating drawing.',
  stairsUp:n<2?{x:29,y:12}:null,stairsDown:n>0?{x:2,y:12}:null,exit:n===0?{x:2,y:12}:null,cabinet:n===2?{x:26,y:20}:null,
- enemies:[{id:`${n}-hall`,type:n===1?'deferred':'rehearsed',x:18,y:12,hp:36,timer:1,mode:'patrol',home:18},...(n>0?[{id:`${n}-room`,type:'remembered',x:26,y:18,hp:28,timer:2,mode:'patrol',home:26}]:[])]};
+ enemies:[interiorEnemy(n===1?'deferred':'rehearsed',`${n}-hall`,18,12,n),...(n>0?[interiorEnemy('remembered',`${n}-room`,26,18,n)]:[])]};
 }
 export const SCHOOL_BEATS={'0:0':'The register opens at the page you were about to choose.','0:3':'A coat peg clicks against the wall. Nothing hangs from it.','1:0':'A chair scrapes in the next row. Every chair is tucked in.','1:3':'One note answers from inside a packed instrument case.','2:1':'Paper rustles behind the archive shelves. Then the sound stops.','2:2':'You hear applause once. It is one pair of hands.'};
