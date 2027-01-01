@@ -1,0 +1,79 @@
+[
+  {
+    "file": "assets/audio/nerves-main.mp3",
+    "duration": 120.0,
+    "peakDb": -3.79,
+    "longestBelowMinus50DbSeconds": 0.0,
+    "audibleWindowsPercent": 100.0
+  },
+  {
+    "file": "assets/audio/nerves-industrial.mp3",
+    "duration": 120.0,
+    "peakDb": -7.49,
+    "longestBelowMinus50DbSeconds": 0.0,
+    "audibleWindowsPercent": 100.0
+  },
+  {
+    "file": "assets/audio/enemy-huddled.mp3",
+    "duration": 5.0,
+    "peakDb": -3.45,
+    "longestBelowMinus50DbSeconds": 2.0,
+    "audibleWindowsPercent": 60.0
+  },
+  {
+    "file": "assets/audio/enemy-remembered.mp3",
+    "duration": 5.0,
+    "peakDb": -3.12,
+    "longestBelowMinus50DbSeconds": 0.25,
+    "audibleWindowsPercent": 90.0
+  },
+  {
+    "file": "assets/audio/enemy-watchful.mp3",
+    "duration": 5.0,
+    "peakDb": -3.86,
+    "longestBelowMinus50DbSeconds": 0.5,
+    "audibleWindowsPercent": 80.0
+  },
+  {
+    "file": "assets/audio/enemy-drifting.mp3",
+    "duration": 5.0,
+    "peakDb": -4.1,
+    "longestBelowMinus50DbSeconds": 0.75,
+    "audibleWindowsPercent": 80.0
+  },
+  {
+    "file": "assets/audio/enemy-lingering.mp3",
+    "duration": 5.0,
+    "peakDb": -3.46,
+    "longestBelowMinus50DbSeconds": 0.25,
+    "audibleWindowsPercent": 95.0
+  },
+  {
+    "file": "assets/audio/enemy-hollow_warden.mp3",
+    "duration": 5.0,
+    "peakDb": -8.8,
+    "longestBelowMinus50DbSeconds": 1.25,
+    "audibleWindowsPercent": 70.0
+  },
+  {
+    "file": "assets/audio/enemy-deferred.mp3",
+    "duration": 5.0,
+    "peakDb": -5.17,
+    "longestBelowMinus50DbSeconds": 0.5,
+    "audibleWindowsPercent": 65.0
+  },
+  {
+    "file": "assets/audio/enemy-rehearsed.mp3",
+    "duration": 5.0,
+    "peakDb": -3.46,
+    "longestBelowMinus50DbSeconds": 1.75,
+    "audibleWindowsPercent": 35.0
+  },
+  {
+    "file": "assets/audio/enemy-burdened.mp3",
+    "duration": 5.0,
+    "peakDb": -3.43,
+    "longestBelowMinus50DbSeconds": 0.25,
+    "audibleWindowsPercent": 80.0
+  }
+]

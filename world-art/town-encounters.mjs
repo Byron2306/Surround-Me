@@ -84,8 +84,8 @@ export function stepTownEnemy(e,dt,ctx){
  t.timer=Math.max(0,t.timer-dt);t.navTimer=Math.max(0,t.navTimer-dt);
  t.staticTime=Math.hypot(s.vx??0,s.vy??0)<.15?t.staticTime+dt:0;
  const p=townTactics(e.type,{...s,staticTime:t.staticTime}),distance=dist(e,s);
- const sees=!hubSafe(s)&&distance<(e.type==='deferred'?3:(e.aggroRange??8)*(s.g<-.4?1.15:1))&&lineClear(e,s,ctx.blocked);
- if(sees){t.lastSeen={x:s.x,y:s.y};t.memory=p.investigate;
+ const sees=!e.decoy&&!hubSafe(s)&&distance<(e.type==='deferred'?3:(e.aggroRange??8)*(s.g<-.4?1.15:1))&&lineClear(e,s,ctx.blocked);
+ if(e.decoy){t.lastSeen={...e.decoy};t.memory=e.decoy.life;}if(sees){t.lastSeen={x:s.x,y:s.y};t.memory=p.investigate;
   for(const ally of ctx.allies??[])if(ally!==e&&!ally.dead&&ally.town&&dist(e,ally)<5&&lineClear(e,ally,ctx.blocked)){ally.town.lastSeen={x:s.x,y:s.y};ally.town.memory=Math.max(ally.town.memory,3);}
  }
  else t.memory=Math.max(0,t.memory-dt);
@@ -95,7 +95,7 @@ export function stepTownEnemy(e,dt,ctx){
  const move=(target,speed)=>{
   if(!target)return;
   if(t.navTimer<=0||!t.navPoint||dist(e,t.navPoint)<.25){t.navPoint=navigationStep(e,target,blocked);t.navTimer=.65;}
-  if(t.navPoint)moveTownActor(e,t.navPoint,Math.max(0,speed)*dt,blocked);
+  if(t.navPoint)moveTownActor(e,t.navPoint,Math.max(0,speed)*(e.specialSlow>0?.25:1)*dt,blocked);
  };
  if(t.mode==='return'){
   move(t.home,Math.max(.8,e.speed??1));e.state='retreating';if(dist(e,t.home)<.5){t.mode='patrol';t.navPoint=null;}

@@ -1,3 +1,4 @@
+import {loadoutFor,abilityArtIndex,abilityName} from './specialist-skills.mjs?v=20270101-under-skin-1';
 export function mountCasebook(document,window,settings,{onAudio}={}){
  for(const el of document.querySelectorAll('.control-key'))if(/^[1-6] \//.test(el.textContent))el.textContent=el.textContent.trim()[0];
  document.body.classList.add('casebook');const nav=document.createElement('nav');nav.id='casebook-nav';nav.setAttribute('aria-label','Aliza’s field records');
@@ -8,13 +9,13 @@ export function mountCasebook(document,window,settings,{onAudio}={}){
  const reduced=document.createElement('label'),name=document.createElement('span'),check=document.createElement('input');name.textContent='Steady lamps';check.type='checkbox';check.checked=!!settings.steadyLamps;check.addEventListener('change',()=>{settings.steadyLamps=check.checked;});reduced.append(name,check);section.appendChild(reduced);const close=document.createElement('button');close.textContent='Return · Esc';close.addEventListener('click',()=>{for(const type of ['keydown','keyup']){const event=new window.Event(type,{bubbles:true});Object.defineProperty(event,'key',{value:'Escape'});document.dispatchEvent(event);}});section.appendChild(close);settingsBox.prepend(section);}
  return{setLive(value){document.body.classList.toggle('casebook-live',value);}};
 }
-export function paintCaseHUD(g,W,H,{player,rank=1,points=0,g:axis=0,cooldowns={},inside=false}={}){
+export function paintCaseHUD(g,W,H,{player,progression=null,art=null,rank=1,points=0,g:axis=0,cooldowns={},inside=false}={}){
  g.save();const unit=Math.min(1,W/1100),base=H-18;g.scale(unit,unit);W/=unit;const y=base/unit;
  g.fillStyle='#101c1ee8';g.fillRect(18,y-88,230,86);g.strokeStyle='#62786d';g.strokeRect(18.5,y-87.5,230,86);g.fillStyle='#b9c9ba';g.font='11px monospace';g.fillText('ALIZA / FIELD RECORD   R'+rank,30,y-67);
  const bar=(label,v,max,color,offset)=>{g.fillStyle='#9eb1a4';g.font='10px monospace';g.fillText(label,30,y-offset);g.fillStyle='#273a35';g.fillRect(99,y-offset-7,132,5);g.fillStyle=color;g.fillRect(99,y-offset-7,132*Math.max(0,Math.min(1,v/Math.max(1,max))),5);};
  bar('INTEGRITY',player.health,player.maxHealth,'#b38175',48);bar('STAMINA',player.stamina,player.maxStamina,'#a6b88f',30);g.fillStyle='#c7d3bf';g.font='10px monospace';g.fillText('AMMO '+player.ammo+'   C / CARE '+player.potions,30,y-10);
- const keys=['predatory','snare','reclaim','attune','burdenShift','shadow'],names=['MOTION','SNARE','RECLAIM','ATTUNE','BURDEN','SHADOW'],start=Math.max(265,W/2-197);
- for(let i=0;i<6;i++){const x=start+i*64,cd=cooldowns[keys[i]]??0;g.fillStyle='#112022e8';g.fillRect(x,y-55,59,52);g.strokeStyle=cd>0?'#40584e':'#79916f';g.strokeRect(x+.5,y-54.5,59,52);g.fillStyle=cd>0?'#82968b':'#d1d8c3';g.font='15px Georgia';g.fillText(String(i+1),x+7,y-32);paintGlyph(g,i,x+39,y-33);g.font='8px monospace';g.fillText(cd>0?Math.ceil(cd)+' s':names[i],x+5,y-13);}
+ const keys=progression?loadoutFor(progression):['predatory','snare','reclaim','attune','burdenShift','shadow'],names=['MOTION','SNARE','RECLAIM','ATTUNE','BURDEN','SHADOW'],start=Math.max(265,W/2-197);
+ for(let i=0;i<6;i++){const x=start+i*64,cd=cooldowns[keys[i]]??0;g.fillStyle='#112022e8';g.fillRect(x,y-55,59,52);g.strokeStyle=cd>0?'#40584e':'#79916f';g.strokeRect(x+.5,y-54.5,59,52);g.fillStyle=cd>0?'#82968b':'#d1d8c3';g.font='15px Georgia';g.fillText(String(i+1),x+7,y-32);if(art){const index=abilityArtIndex(keys[i]),w=art.width/6,h=art.height/3;g.drawImage(art,index%6*w,Math.floor(index/6)*h,w,h,x+27,y-51,29,29);}else paintGlyph(g,i,x+39,y-33);g.font='8px monospace';g.fillText(cd>0?Math.ceil(cd)+' s':(progression?abilityName(progression,keys[i]).slice(0,9).toUpperCase():names[i]),x+5,y-13);}
  g.fillStyle='#8ca694';g.fillRect(start,y-80,378,1);g.fillStyle='#d1d8c3';g.fillRect(start+189+Math.max(-1,Math.min(1,axis))*184,y-84,3,9);g.font='9px monospace';g.fillStyle='#a8baab';g.fillText('RESTRAINT',start,y-91);g.fillText('COMPULSION',start+313,y-91);if(points>0){g.fillStyle='#d3c79f';g.fillText('P / '+points+' UNRECORDED INSIGHT',start,y-105);}g.restore();
 }
 

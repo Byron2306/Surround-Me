@@ -1,6 +1,6 @@
 {
-  "release": "town-last-admission-2027-01-01",
-  "content_base_commit": "bd8795ebeeecea1c71b3f177b26e20375d895435",
+  "release": "town-under-the-skin-2027-01-01",
+  "content_base_commit": "be8925a656466daa1d40cde8ead7f52f12722b1d",
   "development_branch": "main",
   "entry": "?district=town&first-walk=1",
   "includes": [
@@ -27,16 +27,23 @@
     "original directional wall-muffled enemy Foley",
     "ambient silence windows and quieter attack aftermaths",
     "two simultaneous morphs and three simultaneous enemy sound sources",
-    "two original two-minute piano and industrial score cues",
     "bespoke casebook interfaces and compact field HUD",
-    "three-branch insight tree with eighteen connected upgrade nodes",
     "all six technique upgrades applied during play and local indoor techniques",
     "bounded desk lamps, room-clipped light pools and dust",
-    "steady-lamp and reduced-motion support"
+    "steady-lamp and reduced-motion support",
+    "two continuous original two-minute guitar/piano and industrial compositions",
+    "four streaming score layers with Greyline-dependent pitch and low-pass response",
+    "original compulsion and restraint atmosphere stems restored to the adaptive mix",
+    "eighteen distinct illustrated disciplines across thirty insight nodes",
+    "twelve additional active/passive disciplines with persistent six-slot assignments",
+    "nine family-specific recorded monster sounds and eight poses in all twenty-seven forms",
+    "taller hospital walls and physical opening, closing, keyed and stuck doors",
+    "three optional hospital keys, tested-door memory and room-number prompts"
   ],
   "known_limits": [
+    "long native pressure render benchmark exhausted the host process memory budget; functional encounter checks pass separately",
     "native render timings do not establish browser/GPU frame rates; cold-scene stutter remains unqualified",
-    "subjective score listening, instrument realism and speaker/headphone mix review pending",
+    "subjective score listening and speaker/headphone mix review pending",
     "mobile layout requires real-device review"
   ]
 }

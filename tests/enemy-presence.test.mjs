@@ -61,8 +61,8 @@ function audioFixture(){
  const api=createEnemyAudio(document,settings,{AudioContext:Context,fetch:async()=>{requests++;return{ok:true,arrayBuffer:async()=>new ArrayBuffer(4)};}});
  return{api,events,document,settings,Context,sources,get requests(){return requests;}};
 }
-test('Foley decodes once after a gesture and caps voices, rate, mute and hidden-tab work',async()=>{
- const f=audioFixture();assert.equal(f.requests,0);await f.events.pointerdown[0]();assert.equal(f.requests,1);await f.events.keydown[0]();assert.equal(f.requests,1);assert.ok(f.api.stats.bytes<2*1024*1024);
+test('Nine family recordings decode once after a gesture and caps voices, rate, mute and hidden-tab work',async()=>{
+ const f=audioFixture();assert.equal(f.requests,0);await f.events.pointerdown[0]();assert.equal(f.requests,9);await f.events.keydown[0]();assert.equal(f.requests,9);assert.ok(f.api.stats.bytes<16*1024*1024);
  const listener={x:0,y:0},e={x:1,y:0,type:'deferred'};assert.ok(f.api.cue(e,'tell',listener));assert.equal(f.api.cue(e,'tell',listener),false);
  for(let i=0;i<5;i++){f.Context.instance.currentTime+=.6;f.api.cue({x:1,y:0,type:'rehearsed'},'attack',listener);assert.ok(f.api.stats.active<=3);}
  assert.equal(f.api.update(.1),.2);f.document.hidden=true;f.events.visibilitychange[0]();assert.equal(f.api.stats.active,0);assert.equal(f.api.cue(e,'tell',listener),false);f.document.hidden=false;f.settings.enabled=false;assert.equal(f.api.cue(e,'tell',listener),false);

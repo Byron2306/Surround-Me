@@ -1,0 +1,28 @@
+(node:5) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ENGINE_START {"structures":116,"enemies":11,"chapterFlags":[],"player":{"x":50,"y":60}}
+INTERIOR_ENTRANCES_PASS
+FIRST_WALK_FULL_WORLD_ROUTE_PASS
+BRIEFING_REWARD 10 ENCOUNTERS 11
+OBJECTIVE_PASS holdfast-gate
+OBJECTIVE_PASS chapel-road
+OBJECTIVE_PASS market-turn
+OBJECTIVE_PASS delivery-bag
+OBJECTIVE_PASS clinic-threshold
+CLINIC_MOVING_BENCH {"floor":0,"medianMs":88.32,"p95Ms":662.23,"maxMs":740.84,"shell":{"floors":1,"wallBitmaps":37,"propSprites":6,"enemySprites":1,"bytes":43742536}}
+CLINIC_MOVING_BENCH {"floor":1,"medianMs":189.2,"p95Ms":315.36,"maxMs":543.32,"shell":{"floors":2,"wallBitmaps":86,"propSprites":9,"enemySprites":3,"bytes":60507032}}
+CLINIC_MOVING_BENCH {"floor":2,"medianMs":122.34,"p95Ms":281.96,"maxMs":302.71,"shell":{"floors":2,"wallBitmaps":78,"propSprites":12,"enemySprites":3,"bytes":60335544}}
+INTERIOR_PASS clinic
+OBJECTIVE_PASS medicine
+OBJECTIVE_PASS first-return
+SCHOOL_MOVING_BENCH {"floor":0,"medianMs":348.9,"p95Ms":788.58,"maxMs":916.92,"shell":{"floors":2,"wallBitmaps":72,"propSprites":16,"enemySprites":3,"bytes":61842936}}
+SCHOOL_MOVING_BENCH {"floor":1,"medianMs":88.17,"p95Ms":178.56,"maxMs":260.6,"shell":{"floors":2,"wallBitmaps":80,"propSprites":19,"enemySprites":4,"bytes":61945080}}
+SCHOOL_MOVING_BENCH {"floor":2,"medianMs":74.31,"p95Ms":189.95,"maxMs":265.7,"shell":{"floors":2,"wallBitmaps":65,"propSprites":20,"enemySprites":4,"bytes":62879944}}
+INTERIOR_PASS school
+OBJECTIVE_PASS records
+OBJECTIVE_PASS water
+OBJECTIVE_PASS signal
+CHAPTER_COMPLETE {"rank":5,"points":7,"defeated":15,"patterns":["slam","charge","void"],"checkpoint":"records"}
+DEATH_RECOVERY_PASS
+ENGINE_ERRORS []
+ENGINE_SMOKE_PASS

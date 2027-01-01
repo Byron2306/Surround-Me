@@ -1,6 +1,7 @@
+import {doorBlocks,sanitizeDoorRecord} from './hospital-doors.mjs?v=20270101-under-skin-1';
 import {interiorEnemy} from './interior-combat.mjs';
-import {schoolFloor,schoolState} from './school-model.mjs?v=20270101-last-admission';
-import {clinicFloor,clinicState} from './clinic-model.mjs?v=20270101-last-admission';
+import {schoolFloor,schoolState} from './school-model.mjs?v=20270101-under-skin-1';
+import {clinicFloor,clinicState} from './clinic-model.mjs?v=20270101-under-skin-1';
 const def=(id,title,floors,entrance,props,words,riddle,reward=null)=>({id,title,floors,entrance,props,words,riddle,reward});
 export const INTERIORS=Object.freeze({
  clinic:def('clinic','Eastbank Clinic',3,{x:86.25,y:50},[0,1,2,3,10,11],['DAWN','ROUND','REST'],'The ward wakes with dawn. The round follows waking. Rest comes after the last round. Arrange the cards as the ward once lived.','medicine'),
@@ -34,6 +35,6 @@ export function interiorFloor(config,n){
  rooms:ROOMS.map((r,i)=>({...r,label:(config.id==='clinic'?['Reception','Consulting','Treatment','Waiting','Ward','Dispensary']:config.id==='school'?['Classroom','Staff room','Library','Art room','Assembly','Records']:config.id==='police'?['Front desk','Interview','Evidence','Cells','Duty room','Custody register']:config.id==='firehouse'?['Watch room','Equipment','Pump room','Mess','Lockers','Incident ledger']:['Accounts','Office','Meeting room','Archive','Lift service','Dispatch'])[i],prop:config.props[i]})),
  enemies:[interiorEnemy(n%2?'deferred':'rehearsed',`${n}-hall`,18,12,n),...(n>0?[interiorEnemy('drifting',`${n}-ward`,26,18,n)]:[])],};
 }
-export function interiorClear(floor,x,y){return [[0,0],[.2,0],[-.2,0],[0,.2],[0,-.2]].every(([dx,dy])=>{const a=Math.floor(x+dx),b=Math.floor(y+dy);return a>=0&&a<32&&b>=0&&b<25&&floor.cells[b*32+a]===1&&!floor.furniture?.some(p=>Math.abs(x+dx-p.x)<.65&&Math.abs(y+dy-p.y)<.65);});}
+export function interiorClear(floor,x,y){return [[0,0],[.2,0],[-.2,0],[0,.2],[0,-.2]].every(([dx,dy])=>{const a=Math.floor(x+dx),b=Math.floor(y+dy);return a>=0&&a<32&&b>=0&&b<25&&floor.cells[b*32+a]===1&&!doorBlocks(floor,x+dx,y+dy)&&!floor.furniture?.some(p=>Math.abs(x+dx-p.x)<.65&&Math.abs(y+dy-p.y)<.65);});}
 export function puzzleSolved(order){return Array.isArray(order)&&order.length===3&&order.every((x,i)=>x===i);}
-export function sanitizeInteriors(saved){const out={};for(const [id,c]of Object.entries(INTERIORS)){const v=saved?.[id];if(!v||typeof v!=='object')continue;out[id]={clues:[...new Set(Array.isArray(v.clues)?v.clues.filter(i=>Number.isInteger(i)&&i>=0&&i<3):[])],complete:v.complete===true,...((id==='clinic'||id==='school')&&(v.stages||v.secrets)?(id==='clinic'?clinicState(v):schoolState(v)):{}),floor:Number.isInteger(v.floor)?Math.max(0,Math.min(c.floors-1,v.floor)):0};}return out;}
+export function sanitizeInteriors(saved){const out={};for(const [id,c]of Object.entries(INTERIORS)){const v=saved?.[id];if(!v||typeof v!=='object')continue;out[id]={...(v.keys||v.doors?sanitizeDoorRecord(v):{}),clues:[...new Set(Array.isArray(v.clues)?v.clues.filter(i=>Number.isInteger(i)&&i>=0&&i<3):[])],complete:v.complete===true,...((id==='clinic'||id==='school')&&(v.stages||v.secrets)?(id==='clinic'?clinicState(v):schoolState(v)):{}),floor:Number.isInteger(v.floor)?Math.max(0,Math.min(c.floors-1,v.floor)):0};}return out;}

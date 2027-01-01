@@ -1,0 +1,17 @@
+{
+  "automatedTests": {
+    "passed": 230,
+    "failed": 0
+  },
+  "nativeCasebook": "passed: purchase, bind, outdoor/indoor specialist, healing, saved door interaction",
+  "nativeCampaign": "passed: staged positions/probe defeats, clinic3,school3,ending,death recovery,zero errors",
+  "clinicPressure": "passed: separate simulation and short render; emergence,damage,saved budget,pursuit",
+  "longPressureRender": "incomplete: native host memory exhaustion around1.4GiB RSS",
+  "browserFpsQualified": false,
+  "subjectiveListeningComplete": false,
+  "sourceFrames": 216,
+  "individualEnemyRecordings": 9,
+  "disciplines": 18,
+  "treeNodes": 30,
+  "sourceArtAndSurfaceBudgetMiB": 96
+}

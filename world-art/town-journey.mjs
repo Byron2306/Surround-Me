@@ -1,6 +1,7 @@
+import {loadoutFor} from './specialist-skills.mjs?v=20270101-under-skin-1';
 import {directorSave} from './encounter-director.mjs';
 import {fieldState} from './field-evidence.mjs';
-import {sanitizeInteriors} from './interior-model.mjs?v=20270101-last-admission';
+import {sanitizeInteriors} from './interior-model.mjs?v=20270101-under-skin-1';
 import {validStoryIds,TOWN_STORIES,discoveredConnections} from './town-stories.mjs';
 import {FIRST_WALK_OBJECTIVES,openingAllows} from './first-walk.mjs';
 import {CHAPTER_START} from './town-chapter.mjs';
@@ -70,7 +71,7 @@ export function loadJourney(storage){
 }
 export function captureProgress(progression,economy,inventory=null,player=null){
  const levels=group=>Object.fromEntries(Object.entries(group).map(([k,v])=>[k,finite(v.level,0,v.maxLevel)]));
- return{level:finite(progression.level,1,50,1),insightTotal:finite(progression.insightTotal,0,1e8),insightCurrent:finite(progression.insightCurrent,0,1e8),skillPoints:finite(progression.skillPoints,0,100),killCount:finite(progression.killCount,0,1e7),gold:finite(economy.gold,0,1e7),skills:levels(progression.skillUpgrades),passives:levels(progression.passiveUpgrades),items:inventory?sanitizeItems(inventory.items):null,potions:player?finite(player.potions,0,player.maxPotions):null};
+ return{loadout:loadoutFor(progression),level:finite(progression.level,1,50,1),insightTotal:finite(progression.insightTotal,0,1e8),insightCurrent:finite(progression.insightCurrent,0,1e8),skillPoints:finite(progression.skillPoints,0,100),killCount:finite(progression.killCount,0,1e7),gold:finite(economy.gold,0,1e7),skills:levels(progression.skillUpgrades),passives:levels(progression.passiveUpgrades),items:inventory?sanitizeItems(inventory.items):null,potions:player?finite(player.potions,0,player.maxPotions):null};
 }
 export function restoreProgress(saved,progression,economy,inventory=null,player=null){
  if(!saved)return;
@@ -83,6 +84,7 @@ export function restoreProgress(saved,progression,economy,inventory=null,player=
  for(const [savedKey,liveKey]of [['skills','skillUpgrades'],['passives','passiveUpgrades']])for(const [k,v]of Object.entries(progression[liveKey])){
   v.level=finite(saved[savedKey]?.[k],0,v.maxLevel);if(liveKey==='passiveUpgrades')v.effect?.();
  }
+ progression.loadout=loadoutFor(progression,saved.loadout);
 }
 export function saveJourney(storage,journey,progress){
  if(journey.preserveExisting)return false;

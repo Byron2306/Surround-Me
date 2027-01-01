@@ -18,6 +18,7 @@ export function transformationGate(limit=2){const active=new Set();const permit=
 };permit.reset=()=>active.clear();return permit;}
 export function advancePresence(e,dt,g,emit=()=>{},permit=()=>true){
  const seed=e.presence?0:identitySeed(e),p=e.presence??(e.presence={form:enemyForm(g),from:null,blend:1,candidate:null,dwell:0,lock:0,clock:0,seed,voice:7+seed%13,mode:null});
+ p.motion=Number.isFinite(p.lastX)?Math.hypot(e.x-p.lastX,e.y-p.lastY):0;p.lastX=e.x;p.lastY=e.y;
  p.clock+=dt;p.lock=Math.max(0,p.lock-dt);p.voice-=dt;e.attackPulse=Math.max(0,(e.attackPulse??0)-dt);
  if(p.blend<1){p.blend=Math.min(1,p.blend+dt/1.8);if(p.blend===1)p.from=null;}
  const target=enemyForm(g,p.form);

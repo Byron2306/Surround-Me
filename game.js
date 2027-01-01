@@ -1,16 +1,18 @@
-import {mountCasebook,paintCaseHUD} from './world-art/casebook-ui.mjs';
-import {improvedKnobs,canImproveSkill,mountInsightTree} from './world-art/insight-tree.mjs';
-import {drawEnemyPresence} from './world-art/enemy-presence.mjs';
+import {expandProgression,loadoutFor,bindTechnique,createSpecialistTechniques,BASE_TECHNIQUES,weaponSkillMultiplier,careMultiplier} from './world-art/specialist-skills.mjs?v=20270101-under-skin-1';
+import {ANIMATION_ASSETS,drawAnimatedEnemy} from './world-art/enemy-animation.mjs?v=20270101-under-skin-1';
+import {mountCasebook,paintCaseHUD} from './world-art/casebook-ui.mjs?v=20270101-under-skin-1';
+import {improvedKnobs,canImproveSkill,mountInsightTree} from './world-art/insight-tree.mjs?v=20270101-under-skin-1';
+import {drawEnemyPresence} from './world-art/enemy-presence.mjs?v=20270101-under-skin-1';
 import {finishTown,finishGround,outsideTown,drawBoundaryTerrain,drawEdgeScenery} from './world-art/town-finish.mjs';
 import {createTownFog} from './world-art/town-fog.mjs';
 import {mapAimPointer} from './world-art/pointer-aim.mjs';
 import {opaqueTerrainCoverage,compactVisible} from './world-art/town-render-budget.mjs';
 import {canvasGrade} from './world-art/canvas-grade.mjs';
 import {FIELD_FINDS,drawEvidence} from './world-art/field-evidence.mjs';
-import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs';
-import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270101-last-admission';
+import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs?v=20270101-under-skin-1';
+import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270101-under-skin-1';
 import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs?v=20270101-fog-city';
-import {createTownAudio} from './world-art/town-audio.mjs?v=20270101-last-admission';
+import {createTownAudio} from './world-art/town-audio.mjs?v=20270101-under-skin-1';
 import {modernAssetPaths} from './world-art/modern-asset-paths.mjs';
 import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs';
 import {buildCityPlan,prepareCityBlocks,buildCityGround,inCityArea} from './world-art/city-blocks.mjs';
@@ -19,8 +21,8 @@ import {buildTownScenes,buildSceneGround,drawTownDetail} from './world-art/town-
 import {firstWalkSaveKey} from './world-art/first-walk.mjs';
 import {indexTownCollision} from './world-art/town-collision.mjs';
 import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=20270101-fog-city';
-import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270101-last-admission';
-import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270101-last-admission';
+import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270101-under-skin-1';
+import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270101-under-skin-1';
 import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, buildingCacheBounds, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=3';
 import { createGroundAtlas } from './verge-ground.mjs';
 import { civicStart, civicAssetIds, civicLocation, civicExposure, civicHazePools, civicDressingSites,
@@ -569,7 +571,7 @@ function initTitleMusic() {
     if (!audioEl) {
         audioEl = document.createElement('audio');
         audioEl.id = 'title-mp3';
-        audioEl.src = TOWN_REVIEW ? './assets/audio/last-admission.mp3' : 'Surround Me.mp3';
+        audioEl.src = TOWN_REVIEW ? './assets/audio/nerves-main.mp3' : 'Surround Me.mp3';
         audioEl.loop = true;
         audioEl.preload = 'auto';
         audioEl.style.display = 'none';
@@ -2473,7 +2475,7 @@ const progression = {
     // Passive upgrades
     passiveUpgrades: {
         vitality:     { level: 0, maxLevel: 5, name: 'Vitality',     desc: '+10 max health per level',       effect: () => { player.maxHealth = 100 + progression.passiveUpgrades.vitality.level * 10; } },
-        endurance:    { level: 0, maxLevel: 5, name: 'Endurance',    desc: '+8 max stamina per level',       effect: () => { player.maxStamina = 100 + progression.passiveUpgrades.endurance.level * 8; } },
+        endurance:    { level: 0, maxLevel: 5, name: 'Endurance',    desc: '+8 max stamina per level',       effect: () => { player.maxStamina = 100 + progression.passiveUpgrades.endurance.level * 8 + (progression.getSkillLevel('resolve')?10:0); } },
         resilience:   { level: 0, maxLevel: 5, name: 'Resilience',   desc: '+3% damage reduction per level', effect: () => {} },
         swiftness:    { level: 0, maxLevel: 5, name: 'Swiftness',    desc: '+0.15 move speed per level',     effect: () => { player.speed = 3.5 + progression.passiveUpgrades.swiftness.level * 0.15; } },
     },
@@ -2594,6 +2596,7 @@ const progression = {
     },
     
     applySkillUpgrade(key, level) {
+        if(key==='resolve')progression.passiveUpgrades.endurance.effect();
         // Skill upgrade effects are checked dynamically in skill execution
         // This just ensures the level is set
     },
@@ -2606,6 +2609,7 @@ const progression = {
         return this.insightCurrent / Math.max(1, this.insightToNext);
     }
 };
+expandProgression(progression);
 const xpSystem = progression;
 // ============================================================
 // CANVAS & CONTEXT
@@ -2994,7 +2998,7 @@ let townRuntime = null;
 let townHUD = null;
 let townJournalOpen = false;
 let alizaPresence=null;
-let interiorSystem=null,townSound=null,interiorGreyContext=null;
+let interiorSystem=null,townSound=null,interiorGreyContext=null,worldSpecialists=null;
 let dialogueReply=null;
 const SUBURB_REVIEW = CIVIC_REVIEW || suburbQuery.get('suburb') === '1';
 const FOUR_HOUSE_FRINGE = CIVIC_REVIEW || suburbQuery.get('fringe') === '4';
@@ -4711,7 +4715,7 @@ const player = {
 
     consumePotion() {
         if (!this.potions || this.potions <= 0) return;
-        const heal = 30;
+        const heal = 30 * careMultiplier(key=>progression.getSkillLevel(key));
         this.health = Math.min(this.maxHealth, this.health + heal);
         this.potions = Math.max(0, this.potions - 1);
         // Healing gives a small restraint nudge (matches pickup behaviour)
@@ -7890,7 +7894,7 @@ update(dt) {
         const dy = this.y - fromY;
         const dist = Math.sqrt(dx * dx + dy * dy) || 1;
         
-        let finalDmg = amount;
+        let finalDmg = amount * (['gun','stab','knife'].includes(weapon)?weaponSkillMultiplier(key=>progression.getSkillLevel(key),this):1);
         let knockMult = 1.0;
         
         // ── TYPE-SPECIFIC DAMAGE RESPONSE ──
@@ -10864,9 +10868,9 @@ function render() {
         }
     } catch(e) {}
     
+    worldSpecialists?.draw(ctx,worldToScreen,cam);
     // End zoom transform — everything after is screen-space
     ctx.restore();
-    
     if(townFinish)townFog.draw(ctx,W,H,{cam,zoom:camera.zoom,player,project:worldToScreen,time:TIME.percept,inHub:isPlayerInHub(),g:greyline.g});
     // Vignette (screen-space, not zoomed)
     if(frameProfile)frameProfile.effects=performance.now();
@@ -10911,7 +10915,7 @@ const SKILL_DATA = [
 // Greyline with gargoyle bar, XP bar, psych stats with better visibility
 // ============================================================
 function renderCanvasHUD() {
-    if(TOWN_REVIEW){paintCaseHUD(ctx,canvas.width,canvas.height,{player,rank:progression.level,points:progression.skillPoints,g:greyline.g,cooldowns:player.cooldowns});return;}
+    if(TOWN_REVIEW){paintCaseHUD(ctx,canvas.width,canvas.height,{player,progression,art:loadedImages.abilityArt,rank:progression.level,points:progression.skillPoints,g:greyline.g,cooldowns:player.cooldowns});return;}
     const W = canvas.width;
     const H = canvas.height;
     // Calculate the visible portion of the internal canvas when CSS-scaled & cropped.
@@ -13142,6 +13146,8 @@ function drawEnemySprite(ctx, img, dx, dy, dw, dh, enemyType, fitted = false) {
 }
 
 function drawEnemy(ctx, sx, sy, e, cam) {
+    if(TOWN_REVIEW&&e.presence&&drawAnimatedEnemy(ctx,loadedImages,e,sx,sy+5,actorHeight(e.type,e.heightM)*ACTOR_SPRITE_SCALE,TIME.elapsed,Math.sign(worldToScreen(player.x-e.x,player.y-e.y).x)||1)){if(!e.dead&&e.health<e.maxHealth){const h=actorHeight(e.type,e.heightM)*ACTOR_SPRITE_SCALE;ctx.save();ctx.fillStyle='#252a28';ctx.fillRect(sx-14,sy-h-8,28,3);ctx.fillStyle='#af9a88';ctx.fillRect(sx-14,sy-h-8,28*Math.max(0,e.health/e.maxHealth),3);ctx.restore();}return;}
+
     if(TOWN_REVIEW&&!e.dead&&e.presence){
         const p=e.presence,img=loadedImages[`${e.type}-${p.form}`]??loadedImages[`${e.type}-ordinary`]??loadedImages[e.type],old=p.from?loadedImages[`${e.type}-${p.from}`]:null;
         if(img){const h=actorHeight(e.type,e.heightM)*ACTOR_SPRITE_SCALE,w=h*img.width/img.height,side=Math.sign(worldToScreen(player.x-e.x,player.y-e.y).x)||1;
@@ -14597,6 +14603,7 @@ function handleInput() {
         input.keys['e'] = false;
     }
     
+    if(TOWN_REVIEW&&worldSpecialists){const requested=loadoutFor(progression).filter((key,i)=>input.keys[String(i+1)]);for(let i=1;i<=6;i++)input.keys[String(i)]=false;for(const key of requested){const i=BASE_TECHNIQUES.indexOf(key);if(i>=0)input.keys[String(i+1)]=true;else worldSpecialists.cast(key);}}
     // Skill 1: Predatory Motion — Space or 1
     if (input.keys['1'] || input.keys[' ']) {
         player.requestSkill('predatory', () => player.predatoryMotion(), 0.04, 0.08);
@@ -14709,14 +14716,14 @@ function gameLoop(timestamp) {
     if (gameState === GameState.TITLE || gameState === GameState.CONTROLS) return;
     if(interiorSystem?.active){
         const dt=Math.min(.05,Math.max(0,(timestamp-lastTime)/1000));lastTime=timestamp;TIME.elapsed+=dt;
-        if(inventoryOpen||upgradeOpen||settingsOpen||settingsOverlayOpen){townSound?.update(dt,{inside:true,building:interiorSystem.active?.id,playing:true,paused:true});townRuntime?.director.suspend();townSound?.stopVoice();alizaPresence?.update(0,{visible:false});input.clearFrame();return;}
-        interiorSystem.update(dt,input);townSound?.update(dt,{inside:true,playing:true,paused:interiorSystem.panelOpen,building:interiorSystem.active?.id,floor:interiorSystem.active?.floor??0,moving:player.state==='moving'});
+        if(inventoryOpen||upgradeOpen||settingsOpen||settingsOverlayOpen){townSound?.update(dt,{g:greyline.g,inside:true,building:interiorSystem.active?.id,playing:true,paused:true});townRuntime?.director.suspend();townSound?.stopVoice();alizaPresence?.update(0,{visible:false});input.clearFrame();return;}
+        interiorSystem.update(dt,input);townSound?.update(dt,{g:greyline.g,inside:true,playing:true,paused:interiorSystem.panelOpen,building:interiorSystem.active?.id,floor:interiorSystem.active?.floor??0,moving:player.state==='moving'});
         if(interiorSystem.active&&!interiorSystem.panelOpen&&interiorGreyContext){interiorGreyContext.enemies=interiorSystem.floorData.enemies;greyline.update(dt,interiorGreyContext);psychStats.update(dt);}
         if(interiorSystem.active)interiorSystem.draw(ctx,canvas.width,canvas.height);else render();
         alizaPresence?.update(dt,{visible:!!interiorSystem.active,blocked:interiorSystem.panelOpen,g:greyline.g});input.clearFrame();return;
     }
     if (inventoryOpen || upgradeOpen || shopOpen || settingsOpen || settingsOverlayOpen || townJournalOpen) {
-        townSound?.update(Math.min(.05,Math.max(0,(timestamp-lastTime)/1000)),{playing:true,paused:true});
+        townSound?.update(Math.min(.05,Math.max(0,(timestamp-lastTime)/1000)),{g:greyline.g,playing:true,paused:true});
         townRuntime?.director.suspend();alizaPresence?.update(0,{visible:false});townSound?.stopVoice();
         lastTime = timestamp;
         input.clearFrame();
@@ -14729,11 +14736,12 @@ function gameLoop(timestamp) {
     TIME.elapsed += dt;
     gameTime = TIME.elapsed; // keep phase clock in sync
     
+    worldSpecialists?.update(dt,{scene:'town',pos:player,enemies,aim:Math.atan2(input.mouse.y-(worldToScreen(player.x,player.y).y+camera.getOffset().y)*camera.zoom,input.mouse.x-(worldToScreen(player.x,player.y).x+camera.getOffset().x)*camera.zoom),advanceCooldowns:false});
     handleInput();
     if(interiorSystem?.active){interiorSystem.draw(ctx,canvas.width,canvas.height);input.clearFrame();return;}
     const dialogueActive=!!activeDialogue;
     if(dialogueActive)townRuntime?.director.suspend();
-    if(townRuntime?.reading){townSound?.update(dt,{playing:true,paused:true});townRuntime.director.suspend();lastTime=timestamp;input.clearFrame();render();return;}
+    if(townRuntime?.reading){townSound?.update(dt,{g:greyline.g,playing:true,paused:true});townRuntime.director.suspend();lastTime=timestamp;input.clearFrame();render();return;}
     
     // During dialogue, still render but pause simulation
     if (!dialogueActive) {
@@ -14902,7 +14910,7 @@ function gameLoop(timestamp) {
     updateUI();
     townHUD?.update(dt,player,enemies,gameState===GameState.HUB || gameState===GameState.EXPLORING);
     alizaPresence?.update(dt,{visible:gameState===GameState.HUB||gameState===GameState.EXPLORING,blocked:!!activeDialogue||townJournalOpen||inventoryOpen||upgradeOpen||shopOpen||settingsOpen||settingsOverlayOpen,g:greyline.g});
-    townSound?.update(dt,{playing:gameState===GameState.HUB||gameState===GameState.EXPLORING,paused:!!activeDialogue});
+    townSound?.update(dt,{g:greyline.g,playing:gameState===GameState.HUB||gameState===GameState.EXPLORING,paused:!!activeDialogue});
     input.clearFrame();
 }
 
@@ -15153,7 +15161,7 @@ async function init() {
         for (const id of civicAssetIds) ASSETS[id] = `./world-art/civic/${id}.webp`;
         totalImages = Object.keys(ASSETS).length;
     }
-    if(TOWN_REVIEW){Object.assign(ASSETS,modernAssetPaths,urbanAssetPaths,{architectureMaterials:'./assets/dungeons/architecture-materials.webp'});totalImages=Object.keys(ASSETS).length;}
+    if(TOWN_REVIEW){Object.assign(ASSETS,modernAssetPaths,ANIMATION_ASSETS,{abilityArt:'./assets/skills/insight-abilities.png'},urbanAssetPaths,{architectureMaterials:'./assets/dungeons/architecture-materials.webp'});totalImages=Object.keys(ASSETS).length;}
     await Promise.all([loadImages(), animationReady, craftReady]);
     if (HOUSE_VARIANT_REVIEW) {
         try {
@@ -15275,15 +15283,16 @@ async function init() {
     giveStartingItems();
     if(TOWN_REVIEW) {
         mountCasebook(document,window,audioSettings,{onAudio:(key,value)=>window.updateAudioSetting(key,value)}).setLive(gameState===GameState.HUB||gameState===GameState.EXPLORING);
-        townSound=createTownAudio(document,audioSettings,{footstep:()=>audioEngine?.playFootstep?.()});
+        townSound=createTownAudio(document,audioSettings,{footstep:()=>audioEngine?.playFootstep?.(),getContext:()=>getAudioCtx()});
         alizaPresence=mountAlizaPresence(document,{speak:key=>townSound.voice(key),stop:()=>townSound.stopVoice()});
         townRuntime=createTownRuntime({player,inventory,progression,economy,greyline,psychStats,blocked:isBlockedAt,direction:angleToDir8,
             storage:{getItem:key=>localStorage.getItem(firstWalkSaveKey(key,suburbQuery.get('first-walk')==='1')),setItem:(key,value)=>localStorage.setItem(firstWalkSaveKey(key,suburbQuery.get('first-walk')==='1'),value)},
             inView:p=>{const q=worldToScreen(p.x,p.y),c=camera.getOffset(),x=(q.x+c.x)*camera.zoom,y=(q.y+c.y)*camera.zoom;return x> -140&&x<canvas.width+140&&y> -20&&y<canvas.height+160;},paused:()=>document.hidden,onPressure:key=>townSound.environment(key,.8),onEnemy:(e,kind,occluded)=>townSound.enemy(e,kind,player,occluded),
             enemies:()=>enemies,createEnemy:(type,x,y)=>new Enemy(type,x,y),projectile:p=>particles.push(p),
             onField:()=>townSound.effect('paper',.65),boss:actor=>{bossEntity=actor;bossSpawned=true;},onNarrative:result=>alizaPresence?.cue(result),enterInterior:id=>interiorSystem?.enter(id),wantsRest:()=>!!input.keys.shift});
+        worldSpecialists=createSpecialistTechniques({player,level:key=>progression.getSkillLevel(key),clear:(x,y)=>!isBlockedAt(x,y),line:(a,b)=>{const n=Math.max(1,Math.ceil(Math.hypot(a.x-b.x,a.y-b.y)*10));for(let i=1;i<=n;i++)if(isBlockedAt(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n))return false;return true;},hurt:(e,n)=>e.takeDamage(n,player.x,player.y,'skill'),evade:n=>player.invulnTimer=Math.max(player.invulnTimer??0,n),notice:text=>townRuntime.inform(text),relieve:()=>townRuntime.director.relieve(),onUse:key=>{psychStats.recordSkillUse(key);player.actionCount++;player.lastActionTime=performance.now();greyline.push(.5,.006);}});
         interiorSystem=createInteriorRuntime({document,journey:townRuntime.journey,player,images:loadedImages,sound:townSound,director:townRuntime.director,mood:()=>greyline.g??0,direction:angleToDir8,drawPlayer,
-            damage:()=>equipBonuses.damage,defense:()=>Math.min(.8,(equipBonuses.defense??0)+(progression.passiveUpgrades.resilience.level*.03)),levels:key=>progression.getSkillLevel(key),rank:()=>progression.level,points:()=>progression.skillPoints,knobs:()=>greyline.knobs?.skl,onSkill:key=>{psychStats.recordSkillUse(key);player.actionCount++;player.lastActionTime=performance.now();greyline.push(key==='reclaim'||key==='attune'?-1:1,.008);},steadyLamps:()=>audioSettings.steadyLamps||window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+            progression,weaponBonus:e=>weaponSkillMultiplier(key=>progression.getSkillLevel(key),e),damage:()=>equipBonuses.damage,defense:()=>Math.min(.8,(equipBonuses.defense??0)+(progression.passiveUpgrades.resilience.level*.03)),levels:key=>progression.getSkillLevel(key),rank:()=>progression.level,points:()=>progression.skillPoints,knobs:()=>greyline.knobs?.skl,loadout:()=>loadoutFor(progression),onSkill:key=>{psychStats.recordSkillUse(key);player.actionCount++;player.lastActionTime=performance.now();greyline.push(key==='reclaim'||key==='attune'?-1:1,.008);},steadyLamps:()=>audioSettings.steadyLamps||window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
             onDefeat:e=>audioEngine?.playDeath(e.type),onAttack:(fire,hit)=>{player.actionCount++;player.lastActionTime=performance.now();psychStats.recordAttack(false);greyline.push(1,fire?.005:.008);if(fire)audioEngine?.playGunShot?.();else audioEngine?.playAttack?.();if(hit)audioEngine?.playHit?.();},
             save:()=>townRuntime.save(),inform:text=>townRuntime.inform(text),recover:()=>{player.health=player.maxHealth;townRuntime.recover();},
             say:(key,index)=>alizaPresence.say(['Reception. Somebody left the light on for me.','The clock has no hands. The ward cards have times. They want me to put them in order.','That is the second floor. I can hear someone walking above it.','The parcel is sealed. There is breathing inside the cupboard.','I opened the way back. I am not staying to find out who closed it.'][index-13], 'aliza-'+key),
@@ -15423,7 +15432,7 @@ function updateUpgradeUI() {
     const pointsEl = document.getElementById('upgrade-points');
     if (pointsEl) pointsEl.textContent = `${progression.skillPoints} point${progression.skillPoints !== 1 ? 's' : ''} available`;
     
-    if(TOWN_REVIEW){mountInsightTree(document,progression,{purchase:key=>window.handleSkillUpgrade(key),passive:key=>window.handlePassiveUpgrade(key)});return;}
+    if(TOWN_REVIEW){mountInsightTree(document,progression,{purchase:key=>window.handleSkillUpgrade(key),passive:key=>window.handlePassiveUpgrade(key),bind:(key,slot)=>{if(bindTechnique(progression,key,slot)){townRuntime?.save();updateUpgradeUI();}}});return;}
     // Skill upgrades
     const skillsContainer = document.getElementById('upgrade-skills');
     if (skillsContainer) {

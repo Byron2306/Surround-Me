@@ -1,5 +1,5 @@
-import {createCaseScore} from './case-score.mjs';
-import {createEnemyAudio} from './enemy-audio.mjs';
+import {createCaseScore} from './case-score.mjs?v=20270101-under-skin-1';
+import {createEnemyAudio} from './enemy-audio.mjs?v=20270101-under-skin-1';
 import {townAudioPaths} from './town-audio-paths.mjs';
 export const AMBIENT_PALETTES=Object.freeze({street:['gust','latch','drip'],clinic:['pipe','fluorescent','trolley','drip','latch','footsteps','power'],school:['bell','chair','latch','gust','footsteps']});
 export function createTownAudio(document,settings,options={}){
@@ -14,11 +14,11 @@ export function createTownAudio(document,settings,options={}){
  function effect(key,gain=1,ambient=false){if(!unlocked||!enabled()||document.hidden||!townAudioPaths[key])return;if(key==='step'&&options.footstep){options.footstep();return;}const a=effects[effectIndex++%effects.length];a.pause();a.src=townAudioPaths[key];a._townGain=gain;a._townAmbient=ambient;a.volume=Math.min(1,settings.master*(ambient?settings.ambient:settings.sfx)*gain*(voice?.paused===false?.35:1));play(a);}
  const api={stopVoice,enemy:(e,kind,listener,occluded)=>creatures.cue(e,kind,listener,occluded),get enemyStats(){return creatures.stats;},get scoreStats(){return score.stats;},voice(key){stopVoice();if(!unlocked||!enabled()||document.hidden||!townAudioPaths[key])return;voice=voicePlayer;voice.src=townAudioPaths[key];voice.volume=Math.min(1,settings.master*settings.sfx);play(voice);},effect,
  environment(key,gain=.7){effect(key,gain,true);},
- update(dt,{inside=false,building=null,floor=0,playing=false,moving=false,paused=false}={}){if(!unlocked)return;const live=playing&&!document.hidden&&enabled(),duck=voice?.paused===false?.35:1,aftermath=creatures.update(dt,{paused:!playing||paused,duck}),targetPlace=inside?(building==='school'?'school':'clinic'):'street';
+ update(dt,{inside=false,building=null,floor=0,playing=false,moving=false,paused=false,g=0}={}){if(!unlocked)return;const live=playing&&!document.hidden&&enabled(),duck=voice?.paused===false?.35:1,aftermath=creatures.update(dt,{paused:!playing||paused,duck}),targetPlace=inside?(building==='school'?'school':'clinic'):'street';
  if(targetPlace!==place){place=targetPlace;eventClock=0;nextEvent=10+random()*10;}
  if(live&&!paused){breathClock+=Math.min(.25,dt);hush=Math.max(0,hush-dt);if(breathClock>nextHush){hush=4+random()*4;breathClock=0;nextHush=30+random()*24;}}
  for(const [name,a]of Object.entries(loops)){const target=live&&name===place?settings.master*settings.ambient*(score.mixing?.3:.6)*duck*aftermath*(hush>0?.12:1):0;a.volume=Math.max(0,Math.min(1,a.volume+(target-a.volume)*Math.min(1,dt*1.2)));if(target>0&&a.paused!==false)play(a);if(target===0&&a.volume<.005)a.pause();}
- score.update(dt,{inside,playing:live,paused,duck,space:hush>0?.2:aftermath});
+ score.update(dt,{inside,playing:live,paused,duck,g});
  if(voice){voice.volume=live?Math.min(1,settings.master*settings.sfx):0;if(!live)stopVoice();}
  for(const a of effects){a.volume=live?Math.min(1,settings.master*(a._townAmbient?settings.ambient:settings.sfx)*(a._townGain??0)*duck):0;}
  if(live&&!paused&&hush===0&&aftermath===1){eventClock+=Math.min(.25,dt);if(eventClock>=nextEvent){const palette=AMBIENT_PALETTES[place],choices=palette.filter(k=>k!==lastCue);const key=choices[(Math.floor(random()*choices.length)+floor)%choices.length];api.environment(key,inside?.6:.4);lastCue=key;eventClock=0;nextEvent=18+random()*24;}}

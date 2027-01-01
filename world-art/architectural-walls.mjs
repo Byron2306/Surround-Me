@@ -44,11 +44,16 @@ export function paintInteriorWall(g,run,project,height,image,kind){
  g.strokeStyle='#26332b88';g.lineWidth=1;g.beginPath();g.moveTo(a.x,a.y-height);g.lineTo(b.x,b.y-height);g.stroke();
 }
 export function paintDoorFrame(g,door,project,cut=false){
- const y=door.y+.5,a=project(door.x,y),b=project(door.x+2,y),h=cut?48:84;
- g.save();if(cut)g.globalAlpha=.75;g.lineCap='butt';g.strokeStyle='#353e36';g.lineWidth=7;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(a.x,a.y-h);g.lineTo(b.x,b.y-h);g.lineTo(b.x,b.y);g.stroke();g.lineWidth=2;g.strokeStyle='#a6ad9a';g.beginPath();g.moveTo(a.x+2,a.y);g.lineTo(a.x+2,a.y-h+3);g.lineTo(b.x-2,b.y-h+3);g.stroke();
- // Open leaves sit beside the aperture; the two walkable door cells stay clear.
- const leaf={x:a.x+10,y:a.y-10};polygon(g,[a,leaf,{x:leaf.x,y:leaf.y-h+6},{x:a.x,y:a.y-h+6}]);g.fillStyle='#657568';g.fill();g.strokeStyle='#293b30';g.lineWidth=1;g.stroke();g.fillStyle='#aab8ac66';polygon(g,[{x:a.x+2,y:a.y-h+15},{x:leaf.x-1,y:leaf.y-h+15},{x:leaf.x-1,y:leaf.y-26},{x:a.x+2,y:a.y-26}]);g.fill();g.restore();
+ const y=door.y+.5,a=project(door.x,y),b=project(door.x+2,y),h=cut?94:132,open=door.state===undefined||door.state==='open';
+ g.save();g.lineCap='butt';g.strokeStyle='#26342f';g.lineWidth=8;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(a.x,a.y-h);g.lineTo(b.x,b.y-h);g.lineTo(b.x,b.y);g.stroke();g.strokeStyle='#8c9b8a';g.lineWidth=2;g.stroke();
+ const topA={x:a.x,y:a.y-h+5},topB={x:b.x,y:b.y-h+5};
+ if(!open){polygon(g,[a,b,topB,topA]);g.fillStyle=door.jammed?'#343e39':'#53665d';g.fill();g.strokeStyle='#1a3027';g.lineWidth=1;g.stroke();
+  const glassA={x:a.x+9,y:a.y-h+25},glassB={x:b.x-9,y:b.y-h+25};polygon(g,[glassA,glassB,{x:glassB.x,y:glassB.y+34},{x:glassA.x,y:glassA.y+34}]);g.fillStyle='#172929';g.fill();g.strokeStyle='#8a9b8d';g.stroke();g.fillStyle='#c2b88c';g.fillRect(b.x-12,b.y-40,3,8);
+  if(door.jammed){g.strokeStyle='#9b9572';g.lineWidth=5;g.beginPath();g.moveTo(a.x+8,a.y-25);g.lineTo(b.x-8,b.y-h+20);g.moveTo(a.x+8,a.y-h+20);g.lineTo(b.x-8,b.y-25);g.stroke();}
+ }else{const leaf={x:a.x+13,y:a.y-11};polygon(g,[a,leaf,{x:leaf.x,y:leaf.y-h+6},{x:a.x,y:a.y-h+6}]);g.fillStyle='#657568';g.fill();g.strokeStyle='#293b30';g.stroke();}
+ g.fillStyle='#c5c9b1';g.font='9px monospace';g.fillText(String(door.number??''),a.x+16,a.y-h+17);g.restore();
 }
+
 const perimeterCache=new WeakMap();
 export function drawPerimeterMasonry(g,sx,sy,w,project,image){
  if(!image)return false;let entry=perimeterCache.get(w);if(!entry){
