@@ -57,7 +57,9 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  // Exercise actual engine E-interaction path and reward integration.
  document.dispatchEvent(new window.CustomEvent('title-start'));document.dispatchEvent(new window.CustomEvent('controls-dismiss'));
  clock=performance.now();
- async function frames(count=1){for(let n=0;n<count;n++){clock+=16;const callbacks=[...raf.values()];raf.clear();for(const f of callbacks)f(clock);document.getElementById('game-canvas')._nativeCanvas?.getContext('2d').getImageData(0,0,document.getElementById('game-canvas').width,document.getElementById('game-canvas').height);await new Promise(r=>realTimeout(r,1));}}
+ // A one-pixel readback flushes the native surface without allocating a full
+ // 3.3 MiB screenshot on every simulation frame. Captures still export full frames.
+ async function frames(count=1){for(let n=0;n<count;n++){clock+=16;const callbacks=[...raf.values()];raf.clear();for(const f of callbacks)f(clock);document.getElementById('game-canvas')._nativeCanvas?.getContext('2d').getImageData(0,0,1,1);await new Promise(r=>realTimeout(r,1));}}
  if(process.env.TOWN_TRAVERSE){
   for(const id of ['briefing','holdfast-gate','chapel-road','market-turn','delivery-bag','clinic-threshold','medicine','first-return'])d.runtime.journey.flags.add(id);d.runtime.sync(true);
   const route=[[50,60],[39,61],[41,63],[44,67],[50,67],[58,67],[64,67],[72,67],[72,71],[66,71],[60,71],[54,71],[48,71],[44,71],[38,71],[30,71],[20,71],[14,76],[14,83],[24,83],[34,83],[44,83],[54,83],[54,76],[54,71]];

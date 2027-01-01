@@ -1,0 +1,11 @@
+{
+  "source": "Original nonmusical Sound Foley recording",
+  "duration_seconds": 18,
+  "processing": "Three six-second material groups; independently levelled, short edge fades, mono 24 kHz MP3. Original WAV and continuation retained privately.",
+  "groups": [
+    "breath and shoe drag",
+    "leather, buckles and joints",
+    "chain, skids and thump"
+  ],
+  "review": "Decoded and measured for duration and peaks; subjective listening remains to be confirmed."
+}

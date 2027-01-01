@@ -1,3 +1,4 @@
+import {enemyTellScale} from './enemy-greyline.mjs';
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 export const hubSafe=p=>Math.hypot(p.x-50,p.y-50)<16.5;
 const spawn=(id,type,x,y,requires=[],route=null)=>({id,type,x,y,requires,route:route??[{x,y}],leash:type==='hollow_warden'?12:11});
@@ -72,9 +73,9 @@ const profiles={lingering:{reach:1.35,tell:.85,recover:1.2},watchful:{reach:9,te
 export function townTactics(type,snapshot){
  const p={...profiles[type]},g=snapshot.g??0,pressure=Math.min(1,(snapshot.rank??1)/12),aware=snapshot.awareness??.5,agency=snapshot.agency??.5;
  if(snapshot.firstWalk){p.tell=1.6;p.recover=2.1;}
- p.tell=Math.max(.6,p.tell+(g<-.4?.25:0)-(g>.4?.10:0));
+ p.tell=Math.max(.6,p.tell*(snapshot.firstWalk?1:enemyTellScale(type,g<-.4?'restraint':g>.4?'compulsion':'ordinary',Math.min(1,Math.abs(g)))));
  p.pace=snapshot.firstWalk ? .8 : (g>.4?1.12:g<-.4?1.04:1)+(snapshot.staticTime>3?.12:0);
- p.flank=(g>.4||snapshot.trend>.3)&&['huddled','drifting','remembered'].includes(type);
+ p.flank=type==='drifting'||(g>.4||snapshot.trend>.3)&&['huddled','remembered'].includes(type);
  p.feint=g>.55&&['rehearsed','remembered'].includes(type);
  p.investigate=(4+aware*2+pressure*2)*(1+(1-agency)*.15);p.echo=pressure>.25&&type==='remembered';return p;
 }
@@ -102,7 +103,7 @@ export function stepTownEnemy(e,dt,ctx){
   e.state='windup';
   if(t.timer<=0){
    if(t.feint){t.feint=false;t.mode='recover';t.timer=.7;}
-   else if(t.pattern==='charge') {t.mode='charge';t.timer=.6;t.hit=false;}
+   else if(t.pattern==='charge') {t.mode='charge';t.timer=e.type==='rehearsed'?.32:.6;t.hit=false;e.attackPulse=.28;}
    else {
     if(t.pattern==='void')ctx.hazard({x:t.aim.x,y:t.aim.y,radius:1.8,warmup:.8,life:4.8,tick:0});
     else if(p.ranged){
@@ -110,7 +111,7 @@ export function stepTownEnemy(e,dt,ctx){
      if(p.echo)ctx.projectile(e,{x:t.aim.x+.7,y:t.aim.y-.7},e.damage,6);
     }else if(!hubSafe(s)&&dist(s,t.aim)<t.radius&&distance<(e.type==='hollow_warden'?5:p.reach+.8)&&lineClear(e,s,ctx.blocked))ctx.damage(e.damage);
     if(p.echo&&!p.ranged&&t.pattern!=='void')ctx.hazard({x:t.aim.x,y:t.aim.y,radius:1.0,warmup:.9,life:1.4,tick:0});
-    t.mode='recover';t.timer=p.recover;e.attackCooldown=p.recover;
+    e.attackPulse=.28;ctx.cue?.('attack',e);t.mode='recover';t.timer=p.recover;e.attackCooldown=p.recover;
    }
   }
  }else if(t.mode==='charge'){
@@ -123,7 +124,7 @@ export function stepTownEnemy(e,dt,ctx){
   t.mode='chase';e.state='approaching';
   const target=sees?s:t.lastSeen;
   if(sees&&distance<=p.reach&&e.attackCooldown<=0){
-   t.mode='windup';t.aim={x:s.x,y:s.y};t.pattern='strike';t.radius=p.ranged?.5:p.reach+.35;
+   t.mode='windup';t.aim={x:s.x,y:s.y};t.pattern=e.type==='rehearsed'?'charge':'strike';t.radius=p.ranged?.5:p.reach+.35;
    if(e.type==='hollow_warden'){
     e.bossPhase=e.health/e.maxHealth<.25?2:e.health/e.maxHealth<.6?1:0;
     t.pattern=['slam','charge','void'][(t.attackCount+e.bossPhase)%3];t.radius=t.pattern==='slam'?2.8:1.8;
@@ -131,7 +132,8 @@ export function stepTownEnemy(e,dt,ctx){
    t.attackCount++;t.feint=p.feint&&t.attackCount%3===0;t.windup=p.tell;t.timer=p.tell;t.navPoint=null;
   }else if(e.type!=='watchful'&&e.type!=='deferred'){
    const flank=p.flank&&sees&&distance>p.reach+1&&distance<7?{x:target.x+Math.sin(t.attackCount+e.bobPhase)*2,y:target.y+Math.cos(t.attackCount+e.bobPhase)*2}:target;
-   move(flank,(e.speed??1)*p.pace*(e.snaredSlowTimer>0?.3:1));
+   const litPace=e.type==='lingering'&&e.torchLit&&distance>1.8?.08:1;
+   move(flank,(e.speed??1)*p.pace*litPace*(e.snaredSlowTimer>0?.3:1));
   }
  }else{
   e.state='patrolling';const target=t.route[t.routeIndex%t.route.length];

@@ -1,6 +1,6 @@
 import {interiorEnemy} from './interior-combat.mjs';
-import {schoolFloor,schoolState} from './school-model.mjs?v=20270101-reactive-town';
-import {clinicFloor,clinicState} from './clinic-model.mjs?v=20270101-reactive-town';
+import {schoolFloor,schoolState} from './school-model.mjs?v=20270101-uncanny-town';
+import {clinicFloor,clinicState} from './clinic-model.mjs?v=20270101-uncanny-town';
 const def=(id,title,floors,entrance,props,words,riddle,reward=null)=>({id,title,floors,entrance,props,words,riddle,reward});
 export const INTERIORS=Object.freeze({
  clinic:def('clinic','Eastbank Clinic',3,{x:86.25,y:50},[0,1,2,3,10,11],['DAWN','ROUND','REST'],'The ward wakes with dawn. The round follows waking. Rest comes after the last round. Arrange the cards as the ward once lived.','medicine'),

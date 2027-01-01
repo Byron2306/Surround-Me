@@ -1,6 +1,6 @@
 {
-  "release": "town-reactive-encounters-2027-01-01",
-  "content_base_commit": "ee0d10aa151c5d05f1e87fc60cec5b4a2a9ae67b",
+  "release": "town-faces-in-the-fog-2027-01-01",
+  "content_base_commit": "6f009241a244192f36bda4de6ebb1ef967e53fd0",
   "development_branch": "main",
   "entry": "?district=town&first-walk=1",
   "includes": [
@@ -21,7 +21,12 @@
     "behaviour-reactive warned encounters with refuge and low-health protection",
     "distinct durable interior enemies with poise and committed attacks",
     "Greyline updates within interior rooms",
-    "bounded encounter searches and prewarmed enemy sprite cache"
+    "bounded encounter searches and prewarmed enemy sprite cache",
+    "family-specific stalking and committed Rehearsed lunges",
+    "continuous enemy attack poses and state transformations",
+    "original directional wall-muffled enemy Foley",
+    "ambient silence windows and quieter attack aftermaths",
+    "two simultaneous morphs and three simultaneous enemy sound sources"
   ],
   "known_limits": [
     "native route timings do not establish browser/GPU frame rates; town stutter is not yet proven eliminated",

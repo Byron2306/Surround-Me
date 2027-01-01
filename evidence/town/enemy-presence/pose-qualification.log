@@ -1,0 +1,2 @@
+ENEMY_RIG_DRAW {"costs":{"patrol":{"medianMs":0.30907999999999447,"p95Ms":1.2731019999998807},"windup":{"medianMs":1.1772929999999633,"p95Ms":2.20819500000016},"morph":{"medianMs":2.822910999999749,"p95Ms":4.647060999999667}},"idleDraws":1,"attackDraws":12,"maxMorphDraws":24,"temporaryReviewSurfaceBytes":5948640}
+ENEMY_TRANSFORMATION_PASS

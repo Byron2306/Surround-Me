@@ -1,16 +1,17 @@
+import {transformationGate,advancePresence,torchSees} from './enemy-presence.mjs';
 import {EncounterDirector,pressurePosition} from './encounter-director.mjs';
 import {FIELD_FINDS,fieldCaseReady,nearestField,collectField} from './field-evidence.mjs';
-import {INTERIORS} from './interior-model.mjs?v=20270101-reactive-town';
+import {INTERIORS} from './interior-model.mjs?v=20270101-uncanny-town';
 import {TOWN_STORIES,nearestStory,examineStory,discoveredConnections,storyText} from './town-stories.mjs';
 import {openingActive,openingEncounterAllows,openingTactics,drawFirstWalkProps,returnGuide} from './first-walk.mjs';
-import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs?v=20270101-reactive-town';
-import {TOWN_ENCOUNTERS,findTownSpawn,attachTownEncounter,stepTownEnemy,advanceTownHazards,hubSafe,lineClear} from './town-encounters.mjs';
+import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs?v=20270101-uncanny-town';
+import {TOWN_ENCOUNTERS,findTownSpawn,attachTownEncounter,stepTownEnemy,advanceTownHazards,hubSafe,lineClear} from './town-encounters.mjs?v=20270101-uncanny-town';
 export function createTownRuntime(ctx){
  // The world already uses exact spatial buckets. Retaining arbitrary floating
  // coordinates duplicates that index and creates large short-lived string maps.
  const blockedAt=(x,y)=>ctx.blocked(x,y);
  const journey=loadJourney(ctx.storage);restoreProgress(journey.gameProgress,ctx.progression,ctx.economy,ctx.inventory,ctx.player);
- const director=new EncounterDirector(journey.director);
+ const director=new EncounterDirector(journey.director),permitMorph=transformationGate(2);
  const runtime={journey,director,hazards:[],snapshot:null,journalOpen:false,notice:journey.warning||'Read the Keeper’s field note at the Holdfast gate. E examines; J opens your journal.',noticeTime:10,
   saveTimer:0,syncTimer:0,restTimer:0,lastSave:null,reading:null,onRead:null,returnRouteIndex:null,
   guide(){return returnGuide(journey,ctx.player,this);},
@@ -59,8 +60,10 @@ export function createTownRuntime(ctx){
    if(this.saveTimer<=0){this.saveTimer=6;this.save();}
   },
   enemyStep(e,dt){
+   advancePresence(e,dt,ctx.greyline.g??0,(kind,actor)=>ctx.onEnemy?.(actor,kind,!lineClear(actor,ctx.player,blockedAt)),actor=>Math.hypot(actor.x-ctx.player.x,actor.y-ctx.player.y)>12?'instant':permitMorph(actor));
+   e.torchLit=ctx.torch?.()?torchSees(e,ctx.player,ctx.torch().angle,ctx.torch().on)&&lineClear(e,ctx.player,blockedAt):false;
    stepTownEnemy(e,dt,{allies:ctx.enemies(),snapshot:openingTactics(journey,e,this.snapshot??{...ctx.player,g:ctx.greyline.g??0,rank:ctx.progression.level}),blocked:blockedAt,
-    damage:n=>{if(!hubSafe(ctx.player))ctx.player.takeDamage(n);},direction:ctx.direction,
+    cue:(kind,e)=>ctx.onEnemy?.(e,kind,!lineClear(e,ctx.player,blockedAt)),damage:n=>{if(!hubSafe(ctx.player))ctx.player.takeDamage(n);},direction:ctx.direction,
     hazard:h=>{if(!hubSafe(h)&&!ctx.blocked(h.x,h.y))this.hazards.push(h);},
     projectile:(from,to,damage,speed)=>{const d=Math.hypot(to.x-from.x,to.y-from.y)||1;
      ctx.projectile({type:'watchful_bolt',townShot:true,x:from.x,y:from.y,vx:(to.x-from.x)/d*speed,vy:(to.y-from.y)/d*speed,damage,timer:3,size:3,hitRadius:.5});}});

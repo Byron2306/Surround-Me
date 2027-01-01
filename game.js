@@ -1,3 +1,4 @@
+import {drawEnemyPresence} from './world-art/enemy-presence.mjs';
 import {finishTown,finishGround,outsideTown,drawBoundaryTerrain,drawEdgeScenery} from './world-art/town-finish.mjs';
 import {createTownFog} from './world-art/town-fog.mjs';
 import {mapAimPointer} from './world-art/pointer-aim.mjs';
@@ -5,9 +6,9 @@ import {opaqueTerrainCoverage,compactVisible} from './world-art/town-render-budg
 import {canvasGrade} from './world-art/canvas-grade.mjs';
 import {FIELD_FINDS,drawEvidence} from './world-art/field-evidence.mjs';
 import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs';
-import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270101-reactive-town';
+import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270101-uncanny-town';
 import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs?v=20270101-fog-city';
-import {createTownAudio} from './world-art/town-audio.mjs';
+import {createTownAudio} from './world-art/town-audio.mjs?v=20270101-uncanny-town';
 import {modernAssetPaths} from './world-art/modern-asset-paths.mjs';
 import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs';
 import {buildCityPlan,prepareCityBlocks,buildCityGround,inCityArea} from './world-art/city-blocks.mjs';
@@ -16,8 +17,8 @@ import {buildTownScenes,buildSceneGround,drawTownDetail} from './world-art/town-
 import {firstWalkSaveKey} from './world-art/first-walk.mjs';
 import {indexTownCollision} from './world-art/town-collision.mjs';
 import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=20270101-fog-city';
-import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270101-reactive-town';
-import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs';
+import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270101-uncanny-town';
+import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270101-uncanny-town';
 import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, buildingCacheBounds, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=3';
 import { createGroundAtlas } from './verge-ground.mjs';
 import { civicStart, civicAssetIds, civicLocation, civicExposure, civicHazePools, civicDressingSites,
@@ -8272,7 +8273,7 @@ update(dt) {
         // ── DEATH ──
         
         if (this.health <= 0) {
-            this.deathForm = this.civicHuddle?.form ?? samsarraEnemyForm(samsarraEvent.snapshot);
+            this.deathForm = this.presence?.form ?? this.civicHuddle?.form ?? samsarraEnemyForm(samsarraEvent.snapshot);
             this.dead = true;
             this.deathTimer = 0;
             if(!this.pressureSpawn)player.burden = Math.max(0, player.burden - 2);
@@ -13136,6 +13137,14 @@ function drawEnemySprite(ctx, img, dx, dy, dw, dh, enemyType, fitted = false) {
 }
 
 function drawEnemy(ctx, sx, sy, e, cam) {
+    if(TOWN_REVIEW&&!e.dead&&e.presence){
+        const p=e.presence,img=loadedImages[`${e.type}-${p.form}`]??loadedImages[`${e.type}-ordinary`]??loadedImages[e.type],old=p.from?loadedImages[`${e.type}-${p.from}`]:null;
+        if(img){const h=actorHeight(e.type,e.heightM)*ACTOR_SPRITE_SCALE,w=h*img.width/img.height,side=Math.sign(worldToScreen(player.x-e.x,player.y-e.y).x)||1;
+            ctx.save();ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(sx,sy+2,w*.25,4,0,0,Math.PI*2);ctx.fill();
+            drawEnemyPresence(ctx,img,old,e,sx,sy+5,w,h,TIME.elapsed,side);
+            if(e.health<e.maxHealth){ctx.fillStyle='#252a28';ctx.fillRect(sx-14,sy-h-8,28,3);ctx.fillStyle='#af9a88';ctx.fillRect(sx-14,sy-h-8,28*Math.max(0,e.health/e.maxHealth),3);}ctx.restore();return;}
+    }
+
     const stunFlash = e.stunTimer > 0 && Math.floor(TIME.elapsed * 15) % 2;
     const bobY = e.dead ? 0 : Math.sin(e.bobPhase) * 2;
     cam = cam || { x: 0, y: 0 };
@@ -15262,7 +15271,7 @@ async function init() {
         alizaPresence=mountAlizaPresence(document,{speak:key=>townSound.voice(key),stop:()=>townSound.stopVoice()});
         townRuntime=createTownRuntime({player,inventory,progression,economy,greyline,psychStats,blocked:isBlockedAt,direction:angleToDir8,
             storage:{getItem:key=>localStorage.getItem(firstWalkSaveKey(key,suburbQuery.get('first-walk')==='1')),setItem:(key,value)=>localStorage.setItem(firstWalkSaveKey(key,suburbQuery.get('first-walk')==='1'),value)},
-            inView:p=>{const q=worldToScreen(p.x,p.y),c=camera.getOffset(),x=(q.x+c.x)*camera.zoom,y=(q.y+c.y)*camera.zoom;return x> -140&&x<canvas.width+140&&y> -20&&y<canvas.height+160;},paused:()=>document.hidden,onPressure:key=>townSound.environment(key,.8),
+            inView:p=>{const q=worldToScreen(p.x,p.y),c=camera.getOffset(),x=(q.x+c.x)*camera.zoom,y=(q.y+c.y)*camera.zoom;return x> -140&&x<canvas.width+140&&y> -20&&y<canvas.height+160;},paused:()=>document.hidden,onPressure:key=>townSound.environment(key,.8),onEnemy:(e,kind,occluded)=>townSound.enemy(e,kind,player,occluded),
             enemies:()=>enemies,createEnemy:(type,x,y)=>new Enemy(type,x,y),projectile:p=>particles.push(p),
             onField:()=>townSound.effect('paper',.65),boss:actor=>{bossEntity=actor;bossSpawned=true;},onNarrative:result=>alizaPresence?.cue(result),enterInterior:id=>interiorSystem?.enter(id),wantsRest:()=>!!input.keys.shift});
         interiorSystem=createInteriorRuntime({document,journey:townRuntime.journey,player,images:loadedImages,sound:townSound,director:townRuntime.director,mood:()=>greyline.g??0,direction:angleToDir8,drawPlayer,

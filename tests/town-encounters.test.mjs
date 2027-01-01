@@ -29,7 +29,7 @@ test('watchful projectiles launch only after a tell and an unobstructed sightlin
 });
 test('Greyline changes tactics and timings without changing health or base damage',()=>{
  const stable=townTactics('rehearsed',{g:0,rank:1}),r=townTactics('rehearsed',{g:-.9,rank:1}),c=townTactics('rehearsed',{g:.9,rank:1});
- assert.ok(r.tell>stable.tell);assert.ok(c.tell<stable.tell);assert.ok(c.tell>=.6);assert.equal(c.feint,true);
+ assert.ok(r.tell<stable.tell);assert.ok(c.tell>stable.tell);assert.ok(c.tell>=.6);assert.equal(c.feint,true);
  const low=townTactics('remembered',{g:0,rank:1}),high=townTactics('remembered',{g:0,rank:5});assert.equal(low.echo,false);assert.equal(high.echo,true);
  const e=enemy(),ctx=context({x:71,y:70,g:.9,rank:8});tick(e,ctx,5);assert.equal(e.maxHealth,50);assert.equal(e.damage,8);
 });
