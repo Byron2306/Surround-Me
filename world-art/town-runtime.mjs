@@ -1,11 +1,11 @@
 import {transformationGate,advancePresence,torchSees} from './enemy-presence.mjs';
 import {EncounterDirector,pressurePosition} from './encounter-director.mjs';
 import {FIELD_FINDS,fieldCaseReady,nearestField,collectField} from './field-evidence.mjs';
-import {INTERIORS} from './interior-model.mjs?v=20270101-uncanny-town';
+import {INTERIORS} from './interior-model.mjs?v=20270101-last-admission';
 import {TOWN_STORIES,nearestStory,examineStory,discoveredConnections,storyText} from './town-stories.mjs';
 import {openingActive,openingEncounterAllows,openingTactics,drawFirstWalkProps,returnGuide} from './first-walk.mjs';
-import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs?v=20270101-uncanny-town';
-import {TOWN_ENCOUNTERS,findTownSpawn,attachTownEncounter,stepTownEnemy,advanceTownHazards,hubSafe,lineClear} from './town-encounters.mjs?v=20270101-uncanny-town';
+import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs?v=20270101-last-admission';
+import {TOWN_ENCOUNTERS,findTownSpawn,attachTownEncounter,stepTownEnemy,advanceTownHazards,hubSafe,lineClear} from './town-encounters.mjs?v=20270101-last-admission';
 export function createTownRuntime(ctx){
  // The world already uses exact spatial buckets. Retaining arbitrary floating
  // coordinates duplicates that index and creates large short-lived string maps.

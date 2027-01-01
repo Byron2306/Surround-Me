@@ -1,0 +1,19 @@
+{
+  "source": "Original Sound instrumental compositions",
+  "tracks": [
+    {
+      "title": "The Last Admission",
+      "file": "last-admission.mp3",
+      "duration": "120.024000",
+      "size": "2040788"
+    },
+    {
+      "title": "A Shift Without End",
+      "file": "shift-without-end.mp3",
+      "duration": "120.024000",
+      "size": "2325116"
+    }
+  ],
+  "processing": "Quiet -22 LUFS target, -3 dBTP ceiling, gentle opening and six-second ending fades. Original WAVs and signed continuations retained privately.",
+  "review": "Decode, duration and level checks. Subjective listening and instrument realism remain unverified."
+}

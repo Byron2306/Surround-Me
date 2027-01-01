@@ -1,6 +1,6 @@
 import {directorSave} from './encounter-director.mjs';
 import {fieldState} from './field-evidence.mjs';
-import {sanitizeInteriors} from './interior-model.mjs?v=20270101-uncanny-town';
+import {sanitizeInteriors} from './interior-model.mjs?v=20270101-last-admission';
 import {validStoryIds,TOWN_STORIES,discoveredConnections} from './town-stories.mjs';
 import {FIRST_WALK_OBJECTIVES,openingAllows} from './first-walk.mjs';
 import {CHAPTER_START} from './town-chapter.mjs';

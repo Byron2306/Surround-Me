@@ -86,6 +86,24 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  if(!d.runtime.journey.complete){window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'e'}));await frames(2);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'e'}));if(!d.runtime.journey.flags.has('briefing'))throw Error('Briefing did not complete through E input');}
  if(d.runtime.reading){if(document.getElementById('town-reading').style.display!=='flex')throw Error('Opening note not visible');const t=d.enemies[0]?.stateTimer;await frames(2);if(d.enemies[0]?.stateTimer!==t)throw Error('Reading did not pause simulation');document.getElementById('town-reading').querySelector('button').click();}
 
+ if(process.env.TOWN_CASEBOOK){
+  d.progression.level=6;d.progression.skillPoints=5;
+  window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'p'}));await frames(2);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'p'}));
+  const tree=document.getElementById('upgrade-skills');if(tree.querySelectorAll('[data-node]').length!==18)throw Error('Insight tree did not render eighteen nodes');
+  tree.querySelector('[data-node="predatory:1"]').click();tree.querySelector('.tree-detail button').click();if(d.progression.skillUpgrades.predatory.level!==1||d.progression.skillPoints!==4)throw Error('Tree investment did not reach live progression');
+  tree.querySelector('[data-node="shadow:3"]').click();if(!tree.querySelector('.tree-detail button').disabled)throw Error('Locked insight has an active purchase');
+  if(document.querySelectorAll('.tree-links path').length<12)throw Error('Prerequisite connectors missing');
+  fs.writeFileSync(artifactDir+'/insight-panel.html',document.getElementById('upgrade-panel').outerHTML);
+  document.dispatchEvent(new window.CustomEvent('upgrade-close'));
+  d.runtime.journey.flags.add('records');d.runtime.journey.flags.add('clinic-threshold');if(!d.interior.enter('clinic'))throw Error('Clinic entry failed');Object.assign(d.interior.active.pos,{x:5,y:5});d.player.health=60;d.player.stamina=100;await frames(3);
+  window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'3'}));await frames();window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'3'}));
+  if(d.interior.techniqueStats.zones!==1||d.player.cooldowns.reclaim<=0)throw Error('Indoor Reclamation key did not create a real zone/cooldown');await frames(90);if(d.player.health<=60)throw Error('Indoor Reclamation failed to heal Aliza');
+  if(d.interior.atmosphereStats.lamps===0||d.interior.atmosphereStats.lamps>4||d.interior.atmosphereStats.extraSurfaceBytes!==0)throw Error('Room lighting exceeded budget');
+  const bytes=d.interior.shellStats.bytes+d.interior.flashlight.maskBytes;if(bytes>64*1024*1024)throw Error('Casebook effects exceeded surface budget');
+  fs.writeFileSync(artifactDir+'/clinic-lamps.webp',document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));
+  console.log('CASEBOOK_UI_AND_SKILLS_PASS',JSON.stringify({nodes:18,connectors:document.querySelectorAll('.tree-links path').length,points:d.progression.skillPoints,health:d.player.health,techniques:d.interior.techniqueStats,atmosphere:d.interior.atmosphereStats,bytes}));
+  console.log('ENGINE_ERRORS',JSON.stringify(errors));if(errors.length)throw Error(errors.join('\n'));process.exit(0);
+ }
  if(process.env.TOWN_PRESSURE){
   const {bodyClear,hubSafe}=await import(root+'/world-art/town-encounters.mjs');
   for(const id of ['holdfast-gate','chapel-road','market-turn','delivery-bag','clinic-threshold','medicine','first-return'])d.runtime.journey.flags.add(id);

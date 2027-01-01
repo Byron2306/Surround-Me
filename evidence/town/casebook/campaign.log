@@ -1,0 +1,44 @@
+(node:6) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ENGINE_START {"structures":116,"enemies":11,"chapterFlags":[],"player":{"x":50,"y":60}}
+INTERIOR_ENTRANCES_PASS
+FIRST_WALK_FULL_WORLD_ROUTE_PASS
+BRIEFING_REWARD 10 ENCOUNTERS 11
+OBJECTIVE_PASS holdfast-gate
+OBJECTIVE_PASS chapel-road
+OBJECTIVE_PASS market-turn
+OBJECTIVE_PASS delivery-bag
+OBJECTIVE_PASS clinic-threshold
+INTERIOR_BENCH {"name":"clinic","medianMs":101.28,"p95Ms":190.08,"maxMs":193.94,"floorCache":1,"shell":{"floors":1,"wallBitmaps":29,"propSprites":6,"enemySprites":15,"bytes":18339088}}
+INTERIOR_CONTROLS_PASS clinic HITS 5
+CLINIC_MOVING_BENCH {"floor":0,"medianMs":136.57,"p95Ms":170.13,"maxMs":318.35,"shell":{"floors":1,"wallBitmaps":60,"propSprites":9,"enemySprites":15,"bytes":23616640}}
+CLINIC_MOVING_BENCH {"floor":1,"medianMs":59.56,"p95Ms":66.04,"maxMs":73.35,"shell":{"floors":2,"wallBitmaps":144,"propSprites":11,"enemySprites":15,"bytes":42469120}}
+CLINIC_MOVING_BENCH {"floor":2,"medianMs":56.43,"p95Ms":64.74,"maxMs":69.27,"shell":{"floors":2,"wallBitmaps":131,"propSprites":12,"enemySprites":15,"bytes":43034608}}
+INTERIOR_PASS clinic
+OBJECTIVE_PASS medicine
+OBJECTIVE_PASS first-return
+INTERIOR_BENCH {"name":"school","medianMs":28.17,"p95Ms":32.44,"maxMs":34.36,"floorCache":2,"shell":{"floors":2,"wallBitmaps":85,"propSprites":16,"enemySprites":15,"bytes":38995600}}
+INTERIOR_CONTROLS_PASS school HITS 5
+SCHOOL_MOVING_BENCH {"floor":0,"medianMs":43.89,"p95Ms":55.8,"maxMs":61.12,"shell":{"floors":2,"wallBitmaps":114,"propSprites":17,"enemySprites":15,"bytes":43070688}}
+SCHOOL_MOVING_BENCH {"floor":1,"medianMs":55.45,"p95Ms":85.07,"maxMs":115.37,"shell":{"floors":2,"wallBitmaps":123,"propSprites":19,"enemySprites":15,"bytes":42393104}}
+SCHOOL_MOVING_BENCH {"floor":2,"medianMs":60.88,"p95Ms":76.25,"maxMs":86.34,"shell":{"floors":2,"wallBitmaps":100,"propSprites":20,"enemySprites":15,"bytes":44032288}}
+INTERIOR_PASS school
+OBJECTIVE_PASS records
+OBJECTIVE_PASS water
+OBJECTIVE_PASS signal
+CHAPTER_COMPLETE {"rank":5,"points":7,"defeated":15,"patterns":["slam","charge","void"],"checkpoint":"records"}
+DEATH_RECOVERY_PASS
+OPTIONAL_FIELD_REST_PASS
+INTERIOR_BENCH {"name":"police","medianMs":27.32,"p95Ms":29.88,"maxMs":32.17,"floorCache":2,"shell":{"floors":2,"wallBitmaps":80,"propSprites":22,"enemySprites":15,"bytes":39308640}}
+INTERIOR_CONTROLS_PASS police HITS 5
+INTERIOR_PASS police
+INTERIOR_BENCH {"name":"firehouse","medianMs":41.37,"p95Ms":52,"maxMs":52.28,"floorCache":2,"shell":{"floors":2,"wallBitmaps":101,"propSprites":23,"enemySprites":15,"bytes":37751536}}
+INTERIOR_CONTROLS_PASS firehouse HITS 5
+INTERIOR_PASS firehouse
+INTERIOR_BENCH {"name":"cbd","medianMs":36.32,"p95Ms":48.42,"maxMs":57.15,"floorCache":2,"shell":{"floors":2,"wallBitmaps":101,"propSprites":23,"enemySprites":15,"bytes":37751536}}
+INTERIOR_CONTROLS_PASS cbd HITS 5
+INTERIOR_PASS cbd
+ALL_INTERIORS_PASS
+TOWN_STORIES_PASS 25 CONNECTIONS 4
+ENGINE_ERRORS []
+ENGINE_SMOKE_PASS

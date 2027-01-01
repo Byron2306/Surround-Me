@@ -1,6 +1,6 @@
 {
-  "release": "town-faces-in-the-fog-2027-01-01",
-  "content_base_commit": "6f009241a244192f36bda4de6ebb1ef967e53fd0",
+  "release": "town-last-admission-2027-01-01",
+  "content_base_commit": "bd8795ebeeecea1c71b3f177b26e20375d895435",
   "development_branch": "main",
   "entry": "?district=town&first-walk=1",
   "includes": [
@@ -26,10 +26,17 @@
     "continuous enemy attack poses and state transformations",
     "original directional wall-muffled enemy Foley",
     "ambient silence windows and quieter attack aftermaths",
-    "two simultaneous morphs and three simultaneous enemy sound sources"
+    "two simultaneous morphs and three simultaneous enemy sound sources",
+    "two original two-minute piano and industrial score cues",
+    "bespoke casebook interfaces and compact field HUD",
+    "three-branch insight tree with eighteen connected upgrade nodes",
+    "all six technique upgrades applied during play and local indoor techniques",
+    "bounded desk lamps, room-clipped light pools and dust",
+    "steady-lamp and reduced-motion support"
   ],
   "known_limits": [
-    "native route timings do not establish browser/GPU frame rates; town stutter is not yet proven eliminated",
-    "audio listening review pending"
+    "native render timings do not establish browser/GPU frame rates; cold-scene stutter remains unqualified",
+    "subjective score listening, instrument realism and speaker/headphone mix review pending",
+    "mobile layout requires real-device review"
   ]
 }

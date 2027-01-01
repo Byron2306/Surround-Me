@@ -1,3 +1,5 @@
+import {mountCasebook,paintCaseHUD} from './world-art/casebook-ui.mjs';
+import {improvedKnobs,canImproveSkill,mountInsightTree} from './world-art/insight-tree.mjs';
 import {drawEnemyPresence} from './world-art/enemy-presence.mjs';
 import {finishTown,finishGround,outsideTown,drawBoundaryTerrain,drawEdgeScenery} from './world-art/town-finish.mjs';
 import {createTownFog} from './world-art/town-fog.mjs';
@@ -6,9 +8,9 @@ import {opaqueTerrainCoverage,compactVisible} from './world-art/town-render-budg
 import {canvasGrade} from './world-art/canvas-grade.mjs';
 import {FIELD_FINDS,drawEvidence} from './world-art/field-evidence.mjs';
 import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs';
-import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270101-uncanny-town';
+import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270101-last-admission';
 import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs?v=20270101-fog-city';
-import {createTownAudio} from './world-art/town-audio.mjs?v=20270101-uncanny-town';
+import {createTownAudio} from './world-art/town-audio.mjs?v=20270101-last-admission';
 import {modernAssetPaths} from './world-art/modern-asset-paths.mjs';
 import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs';
 import {buildCityPlan,prepareCityBlocks,buildCityGround,inCityArea} from './world-art/city-blocks.mjs';
@@ -17,8 +19,8 @@ import {buildTownScenes,buildSceneGround,drawTownDetail} from './world-art/town-
 import {firstWalkSaveKey} from './world-art/first-walk.mjs';
 import {indexTownCollision} from './world-art/town-collision.mjs';
 import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=20270101-fog-city';
-import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270101-uncanny-town';
-import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270101-uncanny-town';
+import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270101-last-admission';
+import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270101-last-admission';
 import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, buildingCacheBounds, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=3';
 import { createGroundAtlas } from './verge-ground.mjs';
 import { civicStart, civicAssetIds, civicLocation, civicExposure, civicHazePools, civicDressingSites,
@@ -567,7 +569,7 @@ function initTitleMusic() {
     if (!audioEl) {
         audioEl = document.createElement('audio');
         audioEl.id = 'title-mp3';
-        audioEl.src = 'Surround Me.mp3';
+        audioEl.src = TOWN_REVIEW ? './assets/audio/last-admission.mp3' : 'Surround Me.mp3';
         audioEl.loop = true;
         audioEl.preload = 'auto';
         audioEl.style.display = 'none';
@@ -687,7 +689,7 @@ function initTitleMusic() {
     }
     titleMasterGain = titleMediaMaster;
     if (titleMasterGain) titleMasterGain.gain.value = audioConfig.titleVolume ?? 1;
-    audioEl.volume = 0.8;
+    audioEl.volume = typeof TOWN_REVIEW!=='undefined'&&TOWN_REVIEW?.5:.8;
     titleMusicPending = true;
     audioEl.play().then(() => {
         if (!current()) {
@@ -701,8 +703,8 @@ function initTitleMusic() {
     }).catch(error => {
         if (!current()) return;
         titleMusicPending = false;
-        console.warn('[Audio] Title MP3 failed, falling back to procedural engine', error);
-        startProcedural();
+        console.warn('[Audio] Title recording unavailable', error);
+        if(typeof TOWN_REVIEW==='undefined'||!TOWN_REVIEW)startProcedural();
     });
 }
 
@@ -1024,7 +1026,7 @@ function initAudio() {
         // Source stems remain outside the per-frame sound generator. The old oscillator
         // score is only an explicit fallback while loading, on decode failure or at 0 volume.
         const sonoris = createGreylineSonorisDirector(ctx, musicBus);
-        void sonoris.load().then(ok => {
+        if(!TOWN_REVIEW)void sonoris.load().then(ok => {
             if (ok) console.info('[SONORIS V4] DECODED=4; LIVE_STEMS=ACTIVE');
         });
         window.__surroundMeSonorisStatus = () => ({
@@ -1045,14 +1047,14 @@ function initAudio() {
                 this._subPulseAmplitude = 0;
                 this._smoothedPulseBpm = 96;
             },
-            quietRoom(inside) { musicBus.gain.setTargetAtTime((audioSettings.music??1)*(inside ? .025 : .16),ctx.currentTime,.7); },
+            quietRoom(inside) { musicBus.gain.setTargetAtTime(TOWN_REVIEW?0:(audioSettings.music??1)*(inside ? .025 : .16),ctx.currentTime,.7); },
             applySettings() {
                 master.gain.value = audioSettings.master;
                 // Boost SFX bus heavily so attacks, gunshots etc. punch
                 sfxBus.gain.value = (audioSettings.sfx || 1.0) * 2.5;
                 // Make music bus louder to let layers breathe; scale further under compulsion
                 // raised from 1.5 to 2.0 for generally louder melodies
-                let musicMul = (audioSettings.music ?? 1.0) * 2.0 * (TOWN_REVIEW ? .16 : 1);
+                let musicMul = (audioSettings.music ?? 1.0) * 2.0 * (TOWN_REVIEW ? 0 : 1);
                 try {
                     if (greyline && greyline.getSide() === 'compulsion') {
                         // muddy compulsion: make the music more chaotic but louder
@@ -1264,6 +1266,7 @@ function initAudio() {
 
 update(dt, preview = null, event = null) {
                 if (!audioSettings.enabled) return;
+                if(TOWN_REVIEW&&preview===null){musicBus.gain.value=0;ambGain.gain.value=0;master.gain.value=audioSettings.master;sfxBus.gain.value=audioSettings.sfx;return;}
                 const inHub = preview === null ? isPlayerInHub() : false;
                 const side = preview === 'neutral' ? 'greyline' : preview ?? greyline.getSide();
                 const g = preview === 'compulsion' ? 1 : preview === 'restraint' ? -1
@@ -2459,12 +2462,12 @@ const progression = {
     
     // Skill upgrade tiers — each skill can be upgraded 3 times
     skillUpgrades: {
-        predatory:    { level: 0, maxLevel: 3, name: 'Predatory Motion',     desc: ['Faster dash', 'Phase through enemies', 'Shadow trail damages'] },
-        snare:        { level: 0, maxLevel: 3, name: 'Adaptive Snare',       desc: ['Wider trap radius', 'Slows enemies longer', 'Detonates on expire'] },
-        reclaim:      { level: 0, maxLevel: 3, name: 'Reclamation',          desc: ['Larger zone', 'Heals in zone', 'Zone persists longer'] },
-        attune:       { level: 0, maxLevel: 3, name: 'Attunement',           desc: ['Longer duration', 'Reveals weaknesses', 'Pulse damages nearby'] },
-        burdenShift:  { level: 0, maxLevel: 3, name: 'Burden Shift',         desc: ['More damage absorbed', 'Wider blast radius', 'Stuns on release'] },
-        shadow:       { level: 0, maxLevel: 3, name: 'Shadow Acknowledgement', desc: ['Longer duration', 'Shadow tendrils', 'Integration heals'] },
+        predatory:    { level: 0, maxLevel: 3, name: 'Predatory Motion',     desc: ["+15% duration / reach \u00b7 +10% cooldown recovery", "+30% duration / reach \u00b7 +20% cooldown recovery", "+45% duration / reach \u00b7 +30% cooldown recovery"] },
+        snare:        { level: 0, maxLevel: 3, name: 'Adaptive Snare',       desc: ["+15% area radius \u00b7 +15% duration / reach \u00b7 +10% cooldown recovery", "+30% area radius \u00b7 +30% duration / reach \u00b7 +20% cooldown recovery", "+45% area radius \u00b7 +45% duration / reach \u00b7 +30% cooldown recovery"] },
+        reclaim:      { level: 0, maxLevel: 3, name: 'Reclamation',          desc: ["+15% area radius \u00b7 +15% duration / reach \u00b7 +10% cooldown recovery", "+30% area radius \u00b7 +30% duration / reach \u00b7 +20% cooldown recovery", "+45% area radius \u00b7 +45% duration / reach \u00b7 +30% cooldown recovery"] },
+        attune:       { level: 0, maxLevel: 3, name: 'Attunement',           desc: ["+15% duration / reach \u00b7 +10% cooldown recovery", "+30% duration / reach \u00b7 +20% cooldown recovery", "+45% duration / reach \u00b7 +30% cooldown recovery"] },
+        burdenShift:  { level: 0, maxLevel: 3, name: 'Burden Shift',         desc: ["+15% area radius \u00b7 +10% cooldown recovery", "+30% area radius \u00b7 +20% cooldown recovery", "+45% area radius \u00b7 +30% cooldown recovery"] },
+        shadow:       { level: 0, maxLevel: 3, name: 'Shadow Acknowledgement', desc: ["+15% duration / reach \u00b7 +10% cooldown recovery", "+30% duration / reach \u00b7 +20% cooldown recovery", "+45% duration / reach \u00b7 +30% cooldown recovery"] },
     },
     
     // Passive upgrades
@@ -2573,7 +2576,7 @@ const progression = {
     
     upgradeSkill(skillKey) {
         const skill = this.skillUpgrades[skillKey];
-        if (!skill || skill.level >= skill.maxLevel || this.skillPoints <= 0) return false;
+        if (!skill || skill.level >= skill.maxLevel || this.skillPoints <= 0 || TOWN_REVIEW&&!canImproveSkill(this,skillKey)) return false;
         skill.level++;
         this.skillPoints--;
         // Apply upgrade effects
@@ -5119,7 +5122,7 @@ const player = {
     // ================================================================
     predatoryMotion() {
         if (this.cooldowns.predatory > 0 || this.stamina < 18) return;
-        const skl = greyline?.knobs?.skl || { size: 1.0, dur: 1.0, noise: 0.0, selfCost: 1.0 };
+        const skl = improvedKnobs(greyline?.knobs?.skl || { size: 1.0, dur: 1.0, noise: 0.0, selfCost: 1.0 },'predatory',progression.getSkillLevel('predatory'));
         const sizeM = skl.size;
         const durM  = skl.dur;
         const noise = skl.noise;
@@ -5204,7 +5207,7 @@ const player = {
     // ================================================================
     adaptiveSnare() {
         if (this.cooldowns.snare > 0 || this.stamina < 15) return;
-        const skl = greyline?.knobs?.skl || { size: 1.0, dur: 1.0, noise: 0.0, selfCost: 1.0 };
+        const skl = improvedKnobs(greyline?.knobs?.skl || { size: 1.0, dur: 1.0, noise: 0.0, selfCost: 1.0 },'snare',progression.getSkillLevel('snare'));
         const sizeM = skl.size;
         const durM  = skl.dur;
         const noise = skl.noise;
@@ -5286,7 +5289,7 @@ const player = {
     // ================================================================
     reclamation() {
         if (this.cooldowns.reclaim > 0 || this.stamina < 20) return;
-        const skl = greyline?.knobs?.skl || { size: 1.0, dur: 1.0, noise: 0.0, selfCost: 1.0 };
+        const skl = improvedKnobs(greyline?.knobs?.skl || { size: 1.0, dur: 1.0, noise: 0.0, selfCost: 1.0 },'reclaim',progression.getSkillLevel('reclaim'));
         const sizeM = skl.size;
         const durM  = skl.dur;
         const noise = skl.noise;
@@ -5392,7 +5395,7 @@ const player = {
     // ================================================================
     attune() {
         if (this.cooldowns.attune > 0) return;
-        const skl = greyline?.knobs?.skl || { size: 1.0, dur: 1.0, noise: 0.0, selfCost: 1.0 };
+        const skl = improvedKnobs(greyline?.knobs?.skl || { size: 1.0, dur: 1.0, noise: 0.0, selfCost: 1.0 },'attune',progression.getSkillLevel('attune'));
         const sizeM = skl.size;
         const durM  = skl.dur;
         const noise = skl.noise;
@@ -5472,7 +5475,7 @@ const player = {
     // ================================================================
     burdenShift() {
         if (this.cooldowns.burdenShift > 0 || this.burden < 15) return;
-        const skl = greyline?.knobs?.skl || { size: 1.0, dur: 1.0, noise: 0.0, selfCost: 1.0 };
+        const skl = improvedKnobs(greyline?.knobs?.skl || { size: 1.0, dur: 1.0, noise: 0.0, selfCost: 1.0 },'burdenShift',progression.getSkillLevel('burdenShift'));
         const sizeM = skl.size;
         const durM  = skl.dur;
         const noise = skl.noise;
@@ -5620,7 +5623,7 @@ const player = {
     // ================================================================
     shadowAcknowledge() {
         if (this.cooldowns.shadow > 0 || this.shadowActive) return;
-        const skl = greyline?.knobs?.skl || { size: 1.0, dur: 1.0, noise: 0.0, selfCost: 1.0 };
+        const skl = improvedKnobs(greyline?.knobs?.skl || { size: 1.0, dur: 1.0, noise: 0.0, selfCost: 1.0 },'shadow',progression.getSkillLevel('shadow'));
         const sizeM = skl.size;
         const durM  = skl.dur;
         const noise = skl.noise;
@@ -5977,7 +5980,7 @@ const player = {
         }
         
         // Equipment defense reduces damage
-        const defenseMod = Math.max(0, 1 - equipBonuses.defense);
+        const defenseMod = Math.max(0, 1 - equipBonuses.defense - (progression.passiveUpgrades.resilience.level*.03));
         const dmg = amount * dmgMult * defenseMod;
         this.health -= dmg;
         // Burden resist from equipment
@@ -10907,6 +10910,7 @@ const SKILL_DATA = [
 // Greyline with gargoyle bar, XP bar, psych stats with better visibility
 // ============================================================
 function renderCanvasHUD() {
+    if(TOWN_REVIEW){paintCaseHUD(ctx,canvas.width,canvas.height,{player,rank:progression.level,points:progression.skillPoints,g:greyline.g,cooldowns:player.cooldowns});return;}
     const W = canvas.width;
     const H = canvas.height;
     // Calculate the visible portion of the internal canvas when CSS-scaled & cropped.
@@ -14704,13 +14708,14 @@ function gameLoop(timestamp) {
     if (gameState === GameState.TITLE || gameState === GameState.CONTROLS) return;
     if(interiorSystem?.active){
         const dt=Math.min(.05,Math.max(0,(timestamp-lastTime)/1000));lastTime=timestamp;TIME.elapsed+=dt;
-        if(inventoryOpen||upgradeOpen||settingsOpen||settingsOverlayOpen){townRuntime?.director.suspend();townSound?.stopVoice();alizaPresence?.update(0,{visible:false});input.clearFrame();return;}
+        if(inventoryOpen||upgradeOpen||settingsOpen||settingsOverlayOpen){townSound?.update(dt,{inside:true,building:interiorSystem.active?.id,playing:true,paused:true});townRuntime?.director.suspend();townSound?.stopVoice();alizaPresence?.update(0,{visible:false});input.clearFrame();return;}
         interiorSystem.update(dt,input);townSound?.update(dt,{inside:true,playing:true,paused:interiorSystem.panelOpen,building:interiorSystem.active?.id,floor:interiorSystem.active?.floor??0,moving:player.state==='moving'});
         if(interiorSystem.active&&!interiorSystem.panelOpen&&interiorGreyContext){interiorGreyContext.enemies=interiorSystem.floorData.enemies;greyline.update(dt,interiorGreyContext);psychStats.update(dt);}
         if(interiorSystem.active)interiorSystem.draw(ctx,canvas.width,canvas.height);else render();
         alizaPresence?.update(dt,{visible:!!interiorSystem.active,blocked:interiorSystem.panelOpen,g:greyline.g});input.clearFrame();return;
     }
     if (inventoryOpen || upgradeOpen || shopOpen || settingsOpen || settingsOverlayOpen || townJournalOpen) {
+        townSound?.update(Math.min(.05,Math.max(0,(timestamp-lastTime)/1000)),{playing:true,paused:true});
         townRuntime?.director.suspend();alizaPresence?.update(0,{visible:false});townSound?.stopVoice();
         lastTime = timestamp;
         input.clearFrame();
@@ -14727,7 +14732,7 @@ function gameLoop(timestamp) {
     if(interiorSystem?.active){interiorSystem.draw(ctx,canvas.width,canvas.height);input.clearFrame();return;}
     const dialogueActive=!!activeDialogue;
     if(dialogueActive)townRuntime?.director.suspend();
-    if(townRuntime?.reading){townRuntime.director.suspend();lastTime=timestamp;input.clearFrame();render();return;}
+    if(townRuntime?.reading){townSound?.update(dt,{playing:true,paused:true});townRuntime.director.suspend();lastTime=timestamp;input.clearFrame();render();return;}
     
     // During dialogue, still render but pause simulation
     if (!dialogueActive) {
@@ -15015,6 +15020,7 @@ async function init() {
         if (!ov) return;
         ov.style.display = 'flex';
         settingsOverlayOpen = true;
+        if(TOWN_REVIEW){for(const el of document.querySelectorAll('[data-case-audio]'))el.value=String(Math.round((audioSettings[el.dataset.caseAudio]??1)*100));return;}
         // fill sliders
         document.getElementById('setting-bass').value = audioConfig.hubBassVolume;
         document.getElementById('setting-beat').value = audioConfig.subBassVolume;
@@ -15267,6 +15273,7 @@ async function init() {
     // Give starting items
     giveStartingItems();
     if(TOWN_REVIEW) {
+        mountCasebook(document,window,audioSettings,{onAudio:(key,value)=>window.updateAudioSetting(key,value)}).setLive(gameState===GameState.HUB||gameState===GameState.EXPLORING);
         townSound=createTownAudio(document,audioSettings,{footstep:()=>audioEngine?.playFootstep?.()});
         alizaPresence=mountAlizaPresence(document,{speak:key=>townSound.voice(key),stop:()=>townSound.stopVoice()});
         townRuntime=createTownRuntime({player,inventory,progression,economy,greyline,psychStats,blocked:isBlockedAt,direction:angleToDir8,
@@ -15275,7 +15282,7 @@ async function init() {
             enemies:()=>enemies,createEnemy:(type,x,y)=>new Enemy(type,x,y),projectile:p=>particles.push(p),
             onField:()=>townSound.effect('paper',.65),boss:actor=>{bossEntity=actor;bossSpawned=true;},onNarrative:result=>alizaPresence?.cue(result),enterInterior:id=>interiorSystem?.enter(id),wantsRest:()=>!!input.keys.shift});
         interiorSystem=createInteriorRuntime({document,journey:townRuntime.journey,player,images:loadedImages,sound:townSound,director:townRuntime.director,mood:()=>greyline.g??0,direction:angleToDir8,drawPlayer,
-            damage:()=>equipBonuses.damage,defense:()=>equipBonuses.defense,
+            damage:()=>equipBonuses.damage,defense:()=>Math.min(.8,(equipBonuses.defense??0)+(progression.passiveUpgrades.resilience.level*.03)),levels:key=>progression.getSkillLevel(key),rank:()=>progression.level,points:()=>progression.skillPoints,knobs:()=>greyline.knobs?.skl,onSkill:key=>{psychStats.recordSkillUse(key);player.actionCount++;player.lastActionTime=performance.now();greyline.push(key==='reclaim'||key==='attune'?-1:1,.008);},steadyLamps:()=>audioSettings.steadyLamps||window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
             onDefeat:e=>audioEngine?.playDeath(e.type),onAttack:(fire,hit)=>{player.actionCount++;player.lastActionTime=performance.now();psychStats.recordAttack(false);greyline.push(1,fire?.005:.008);if(fire)audioEngine?.playGunShot?.();else audioEngine?.playAttack?.();if(hit)audioEngine?.playHit?.();},
             save:()=>townRuntime.save(),inform:text=>townRuntime.inform(text),recover:()=>{player.health=player.maxHealth;townRuntime.recover();},
             say:(key,index)=>alizaPresence.say(['Reception. Somebody left the light on for me.','The clock has no hands. The ward cards have times. They want me to put them in order.','That is the second floor. I can hear someone walking above it.','The parcel is sealed. There is breathing inside the cupboard.','I opened the way back. I am not staying to find out who closed it.'][index-13], 'aliza-'+key),
@@ -15415,6 +15422,7 @@ function updateUpgradeUI() {
     const pointsEl = document.getElementById('upgrade-points');
     if (pointsEl) pointsEl.textContent = `${progression.skillPoints} point${progression.skillPoints !== 1 ? 's' : ''} available`;
     
+    if(TOWN_REVIEW){mountInsightTree(document,progression,{purchase:key=>window.handleSkillUpgrade(key),passive:key=>window.handlePassiveUpgrade(key)});return;}
     // Skill upgrades
     const skillsContainer = document.getElementById('upgrade-skills');
     if (skillsContainer) {
