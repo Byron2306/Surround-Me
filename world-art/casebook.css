@@ -44,3 +44,6 @@ body.casebook{color:var(--case-ink);font-family:Georgia,serif}
 @media(max-width:600px){.tree-links{left:25px;width:calc(100% - 50px);height:calc(100% - 18px)}}
 
 .casebook #title-prompt{background:transparent;border-left:0;border-right:0;text-align:left;cursor:pointer}.casebook #upgrade-close,.casebook #inv-close,.casebook #shop-close,.casebook #controls-dismiss{background:transparent;border:0;color:#c1d0bb;cursor:pointer}
+/* Records sit above the world journal; game prompts never cover a modal. */
+.casebook #upgrade-panel,.casebook #inventory-panel,.casebook #shop-panel{z-index:1300}
+body.casebook:has(#upgrade-panel.visible) :is(#town-journey,#town-boss,#area-name,#interact-prompt,#casebook-nav),body.casebook:has(#inventory-panel.visible) :is(#town-journey,#town-boss,#area-name,#interact-prompt,#casebook-nav),body.casebook:has(#shop-panel.visible) :is(#town-journey,#town-boss,#area-name,#interact-prompt,#casebook-nav),body.casebook:has(#settings-overlay[style*="flex"]) :is(#town-journey,#town-boss,#area-name,#interact-prompt,#casebook-nav){visibility:hidden!important;pointer-events:none!important}
