@@ -15,7 +15,7 @@ export const CHAPTER_AREAS=[
 export const inChapterArea=(x,y)=>CHAPTER_AREAS.some(a=>x>=a.minX&&x<=a.maxX&&y>=a.minY&&y<=a.maxY);
 export const CHAPTER_ROADS=[
  {id:'East Ash Street',axis:'x',from:{x:44,y:20},to:{x:94,y:20},halfWidth:1},
- {id:'East Birch Street',axis:'x',from:{x:44,y:36},to:{x:94,y:36},halfWidth:1},
+ {id:'East Birch Street',axis:'x',from:{x:63,y:36},to:{x:94,y:36},halfWidth:1},
  {id:'East Avenue',axis:'y',from:{x:94,y:20},to:{x:94,y:71},halfWidth:1},
  {id:'Market extension',axis:'x',from:{x:88,y:61},to:{x:94,y:61},halfWidth:1},
  {id:'School approach',axis:'x',from:{x:86,y:71},to:{x:94,y:71},halfWidth:1},

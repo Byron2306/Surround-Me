@@ -21,7 +21,7 @@ test('optional evidence is collected once, survives old/new saves, and never gat
 });
 test('flashlight rays stop at opaque cells, borders and stay open down a corridor',()=>{
  const f={cells:new Uint8Array(32*25).fill(1)},p={x:8.5,y:12.5},a=Math.atan2(16,32);
- const open=beamPolygon(f,p,a,{rays:2,spread:0});assert.equal(Math.round(Math.hypot(open[1].x,open[1].y)),268);
+ const open=beamPolygon(f,p,a,{rays:2,spread:0});assert.equal(Math.round(Math.hypot(open[1].x,open[1].y)),270);
  for(let y=0;y<25;y++)f.cells[y*32+12]=0;
  const stopped=beamPolygon(f,p,a,{rays:2,spread:0});assert.ok(Math.hypot(stopped[1].x,stopped[1].y)<130);
  assert.equal(beamPolygon(f,{x:31.95,y:12.5},a,{rays:2,spread:0})[1].x,0);
@@ -31,7 +31,7 @@ test('darkness mask is bounded, darker without torch, and does not accumulate da
  const f={n:0,cells:new Uint8Array(32*25).fill(1)},pos={x:12,y:12},project=(x,y)=>({x:(x-y)*32,y:(x+y)*16}),cam={x:320,y:200-384};
  function sample(on,angle=0){g.fillStyle='white';g.fillRect(0,0,640,400);light.draw(g,640,400,{floor:f,pos,cam,zoom:1,on,angle,project});return [...g.getImageData(420,176,1,1).data];}
  const on=sample(true),off=sample(false);assert.ok(on[0]>off[0]+100);assert.ok(off[0]<25);
- sample(true,.1);const again=sample(true);assert.deepEqual(again,on);assert.equal(light.bytes,320*200*4);
+ sample(true,.1);const again=sample(true);assert.deepEqual(again,on);assert.equal(light.bytes,640*400*4+640*640*4);
 });
 test('CSS colour grades retain authored values within a quarter percent',()=>{
  for(const x of [.64,.995,1,1.324,1.8]){const n=Number(canvasGrade(x,1).match(/saturate\(([^)]+)/)[1]);assert.ok(Math.abs(x-n)<=.00251);}

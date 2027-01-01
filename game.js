@@ -1,9 +1,12 @@
+import {finishTown,finishGround,outsideTown,drawBoundaryTerrain,drawEdgeScenery} from './world-art/town-finish.mjs';
+import {createTownFog} from './world-art/town-fog.mjs';
+import {mapAimPointer} from './world-art/pointer-aim.mjs';
 import {opaqueTerrainCoverage,compactVisible} from './world-art/town-render-budget.mjs';
 import {canvasGrade} from './world-art/canvas-grade.mjs';
 import {FIELD_FINDS,drawEvidence} from './world-art/field-evidence.mjs';
 import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs';
-import {createInteriorRuntime} from './world-art/interior-runtime.mjs';
-import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs';
+import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270101-fog-city';
+import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs?v=20270101-fog-city';
 import {createTownAudio} from './world-art/town-audio.mjs';
 import {modernAssetPaths} from './world-art/modern-asset-paths.mjs';
 import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs';
@@ -12,7 +15,7 @@ import {warmGroundChunks,prepareFringeGround,groundCacheStats} from './world-art
 import {buildTownScenes,buildSceneGround,drawTownDetail} from './world-art/town-scenes.mjs';
 import {firstWalkSaveKey} from './world-art/first-walk.mjs';
 import {indexTownCollision} from './world-art/town-collision.mjs';
-import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=1';
+import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=20270101-fog-city';
 import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=1';
 import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs';
 import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, buildingCacheBounds, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=3';
@@ -2606,6 +2609,7 @@ const xpSystem = progression;
 const canvas = document.getElementById('game-canvas');
 let lastCanvasGrade='';
 let townTerrainCover=null;
+const townFog=createTownFog(document);let townFinish=null;
 const ctx = canvas.getContext('2d');
 // Developer VFX debug toggle (press F2 to show grain thumbnail & knobs)
 let DEV_VFX_DEBUG = false;
@@ -3027,6 +3031,7 @@ let townPreparing=TOWN_REVIEW;
 let townCollision=null;
 const townGroundCover=new Set();
 function isBlockedAt(wx, wy) {
+    if(townFinish&&outsideTown(wx,wy))return true;
     if (suburbReview?.blocked(wx,wy)) return true;
     if(townCollision)return townCollision.blocked(wx,wy);
     // Structures (axis-aligned rectangles)
@@ -3757,12 +3762,7 @@ const input = {
 
         const mapPointer = (px, py) => {
             const rect = canvas.getBoundingClientRect();
-            const cx = (px - rect.left);
-            const cy = (py - rect.top);
-            const sx = rect.width > 0 ? (cx * (canvas.width / rect.width)) : 0;
-            const sy = rect.height > 0 ? (cy * (canvas.height / rect.height)) : 0;
-            this.mouse.x = sx;
-            this.mouse.y = sy;
+            mapAimPointer(this.mouse,px,py,rect,canvas.width,canvas.height);
         };
 
         const handleMove = e => {
@@ -3773,8 +3773,8 @@ const input = {
             }
         };
 
-        canvas.addEventListener('mousemove', handleMove);
-        canvas.addEventListener('pointermove', handleMove);
+        window.addEventListener('mousemove', handleMove, true);
+        window.addEventListener('pointermove', handleMove, true);
         canvas.addEventListener('touchmove', e => { e.preventDefault(); handleMove(e); }, { passive: false });
         
         // also listen globally in capture phase so clicks pass through light DOM overlays
@@ -9302,6 +9302,7 @@ function render() {
     
     // Render world tiles
     renderTerrain(cam);
+    if(townFinish)drawBoundaryTerrain(ctx,worldToScreen,cam,{width:W/camera.zoom,height:H/camera.zoom},loadedImages);
     if(frameProfile)frameProfile.terrain=performance.now();
     if (SUBURB_REVIEW && fringeArtKit.enabled) fringeArtKit.drawGroundDecals(ctx, world, cam, player, worldToScreen, samsarraEvent.snapshot);
     const event = samsarraEvent.snapshot;
@@ -9365,6 +9366,8 @@ function render() {
         renderables.push({type:'town_detail',data:detail,y:pos.y,pos});
     }
     if(townRuntime)for(const find of FIELD_FINDS){if(townRuntime.journey.field.found.includes(find.id))continue;const pos=worldToScreen(find.x,find.y);if(pos.x+cam.x< -80||pos.x+cam.x>W/camera.zoom+80||pos.y+cam.y< -80||pos.y+cam.y>H/camera.zoom+80)continue;renderables.push({type:'field_evidence',data:find,pos,y:pos.y+.1});}
+    if(townFinish)for(const edge of townFinish.edges){const pos=worldToScreen(edge.x,edge.y);renderables.push({type:'town_edge',data:edge,pos,y:worldToScreen((edge.x+edge.end.x)/2,(edge.y+edge.end.y)/2).y});}
+    if(townFinish)for(const p of townFinish.scenery){const pos=worldToScreen(p.x,p.y);renderables.push({type:'edge_scenery',data:p,pos,y:pos.y});}
     // Fence posts
     for (const f of world.fencePosts) {
         const pos = worldToScreen(f.x, f.y);
@@ -9462,6 +9465,8 @@ function render() {
         const sy = r.pos.y + cam.y;
         
         switch (r.type) {
+            case 'edge_scenery':drawEdgeScenery(ctx,loadedImages.townEdges,r.data,sx,sy);break;
+            case 'town_edge':drawPerimeterMasonry(ctx,sx,sy,r.data,worldToScreen,loadedImages.architectureMaterials);break;
             case 'field_evidence': drawEvidence(ctx,loadedImages.fieldEvidence,r.data.art,sx,sy,r.data.size);break;
             case 'town_detail': drawTownDetail(ctx,sx,sy,r.data,townRuntime?.journey,loadedImages.townStoryProps,loadedImages.townVehicles);break;
             case 'civic_sign': drawCivicSign(ctx, sx, sy, r.data, event); break;
@@ -10854,6 +10859,7 @@ function render() {
     // End zoom transform — everything after is screen-space
     ctx.restore();
     
+    if(townFinish)townFog.draw(ctx,W,H,{cam,zoom:camera.zoom,player,project:worldToScreen,time:TIME.percept,inHub:isPlayerInHub(),g:greyline.g});
     // Vignette (screen-space, not zoomed)
     if(frameProfile)frameProfile.effects=performance.now();
     renderVignette();
@@ -15178,15 +15184,19 @@ async function init() {
                     cityPlan=prepareCityBlocks(world,structureBounds,buildCityPlan());
                     const urban=prepareUrbanDistrict(world,structureBounds,chapterPlan);cityPlan.signs.push(...urban.signs);
                     fringeHazePools.push(...cityPlan.hazePools);
-                    townScenes=buildTownScenes(townPlan,{...chapterPlan,homes:[...chapterPlan.homes,...cityPlan.homes],shops:[...chapterPlan.shops,...cityPlan.shops]});
+                    townFinish=finishTown(world,structureBounds);cityPlan.signs.push(...townFinish.signs);
+                    townScenes=buildTownScenes(townPlan,{...chapterPlan,homes:[...chapterPlan.homes,...cityPlan.homes,...townFinish.homes],shops:[...chapterPlan.shops,...cityPlan.shops]});
                     townCollision=indexTownCollision(world,structureBounds,4,townScenes.solids);
-                    civicGround=[...buildTownGround(townPlan),...buildChapterGround(chapterPlan),...buildSceneGround(),...buildCityGround(cityPlan),...buildUrbanGround(),...civicGround].sort((a,b)=>(a.stage??0)-(b.stage??0));
+                    civicGround=[...buildTownGround(townPlan),...buildChapterGround(chapterPlan),...buildSceneGround(),...buildCityGround(cityPlan),...buildUrbanGround(),...finishGround(townFinish),...civicGround].sort((a,b)=>(a.stage??0)-(b.stage??0));
                     const prompt=document.getElementById('title-prompt');
                     await warmGroundChunks(civicGround,worldToScreen,loadedImages,(n,total)=>{if(prompt&&n%12===0)prompt.textContent=`Preparing streets ${Math.round(n/total*100)}%`;});
                     if(suburbReview?.ground)prepareFringeGround(suburbReview.ground,worldToScreen,loadedImages);
                     const warmCanvas=document.createElement('canvas');warmCanvas.width=1;warmCanvas.height=1;const warmCtx=warmCanvas.getContext('2d');
                     for(const s of world.structures)if(s.type==='townBuilding')drawTownBuilding(warmCtx,0,0,s,loadedImages[s.asset],{intensity:0});
                     for(const w of world.wallSegments)drawPerimeterMasonry(warmCtx,0,0,w,worldToScreen,loadedImages.architectureMaterials);
+                    for(const w of townFinish.edges)drawPerimeterMasonry(warmCtx,0,0,w,worldToScreen,loadedImages.architectureMaterials);
+                    for(const p of townFinish.scenery)drawEdgeScenery(warmCtx,loadedImages.townEdges,p,0,0);
+                    {const p=worldToScreen(50,60);townFog.draw(warmCtx,canvas.width,canvas.height,{cam:{x:canvas.width/2/camera.zoom-p.x,y:canvas.height/2/camera.zoom-p.y},zoom:camera.zoom,player:{x:50,y:60},project:worldToScreen,time:0,inHub:true,g:0});}
                     townPreparing=false;if(prompt)prompt.textContent='Begin journey';
                     for(const chunk of civicGround)if(chunk.stage===0)for(const slab of chunk.slabs){
                         if(slab.x1-slab.x0===1&&slab.y1-slab.y0===1)townGroundCover.add(`${slab.x0},${slab.y0}`);
@@ -15373,7 +15383,7 @@ async function init() {
     });
     
     if(TOWN_REVIEW && suburbQuery.has('town-debug'))window.__townDebug={
-        get groundStats(){return {...groundCacheStats};},get runtime(){return townRuntime;},get player(){return player;},get enemies(){return enemies;},get world(){return world;},
+        get camera(){return camera;},get finish(){return townFinish;},get fogStats(){return townFog.stats;},get groundStats(){return {...groundCacheStats};},get runtime(){return townRuntime;},get player(){return player;},get enemies(){return enemies;},get world(){return world;},
         get interior(){return interiorSystem;},get progression(){return progression;},get gameState(){return gameState;},blocked:isBlockedAt,
         interact:()=>townRuntime.interact(),tick:dt=>{townRuntime.update(dt);for(const e of enemies)e.update(dt);},
     };

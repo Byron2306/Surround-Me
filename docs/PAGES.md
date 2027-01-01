@@ -8,4 +8,4 @@ The existing GitHub Pages deployment builds the repository root from `main`. The
 
 No save keys are cleared by publication. GitHub Pages and localhost have different browser storage origins, so local progress is not automatically transferred to the hosted site. The public demo uses the existing First Walk save slot. New demo remains an explicit user action.
 
-For a browser that already had the older build open, hard-refresh once after deployment. The public entry and game module have updated release query tags. The January update is documented in `docs/NIGHT-WALK.md`. Browser/GPU frame rates and an audible mix review remain to be confirmed.
+For a browser that already had the older build open, hard-refresh once after deployment. The public entry and game module have updated release query tags. The latest January update is documented in `docs/FOGBOUND-TOWN.md`. Browser/GPU frame rates and an audible mix review remain to be confirmed.

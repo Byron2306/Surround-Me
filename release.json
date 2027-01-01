@@ -1,6 +1,6 @@
 {
-  "release": "town-night-walk-2027-01-01",
-  "content_base_commit": "3b0ea4b4f0cbbad450eaffb32ce3b6b544f71c08",
+  "release": "town-fog-city-2027-01-01",
+  "content_base_commit": "aae52764cceb8018813eba549d5b5b1f4650705d",
   "development_branch": "main",
   "entry": "?district=town&first-walk=1",
   "includes": [
@@ -11,7 +11,13 @@
     "expanded environmental Foley",
     "dark interiors with wall-occluded flashlight",
     "six collectable evidence props and optional Keeper case",
-    "compiled ground coverage and stable visibility compaction"
+    "compiled ground coverage and stable visibility compaction",
+    "independent mouse aiming through HUD overlays",
+    "full-resolution feathered flashlight optics",
+    "seven additional premises and repaired service approaches",
+    "reservoir, quarry, ridge and rail-cut boundaries",
+    "world-anchored foreground distance fog",
+    "original rendered outskirts scenery"
   ],
   "known_limits": [
     "native route timings do not establish browser/GPU frame rates; town stutter is not yet proven eliminated",

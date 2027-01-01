@@ -12,7 +12,7 @@ test('Town spatial collision matches the original engine, including boundaries a
  trees:[{x:8,y:8,height:2}],fencePosts:[{x:9,y:9}],wallSegments:[{x:21,y:4}],gatePos:{leftPillar:{x:7,y:6},rightPillar:{x:11,y:6}}};
  const src=fs.readFileSync(new URL('../game.js',import.meta.url),'utf8');
  const original=src.slice(src.indexOf('function isBlockedAt('),src.indexOf('\nconst greyline ='));
- const reference=vm.runInNewContext(`(${original.trim()})`,{world,structureBounds,suburbReview:null,townCollision:null});
+ const reference=vm.runInNewContext(`(${original.trim()})`,{world,structureBounds,suburbReview:null,townCollision:null,townFinish:null});
  const index=indexTownCollision(world,structureBounds);
  for(let i=0;i<20000;i++){const x=(i*7919%10001)/100,y=(i*3571%10001)/100;assert.equal(index.blocked(x,y),reference(x,y),`${x},${y}`);}
  for(const s of world.structures){const b=structureBounds(s);for(const x of [b.minX,b.minX+.001,b.maxX-.001,b.maxX])for(const y of [b.minY,b.minY+.001,b.maxY-.001,b.maxY])assert.equal(index.blocked(x,y),reference(x,y));}

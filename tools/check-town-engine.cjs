@@ -84,6 +84,17 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  if(!d.runtime.journey.complete){window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'e'}));await frames(2);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'e'}));if(!d.runtime.journey.flags.has('briefing'))throw Error('Briefing did not complete through E input');}
  if(d.runtime.reading){if(document.getElementById('town-reading').style.display!=='flex')throw Error('Opening note not visible');const t=d.enemies[0]?.stateTimer;await frames(2);if(d.enemies[0]?.stateTimer!==t)throw Error('Reading did not pause simulation');document.getElementById('town-reading').querySelector('button').click();}
 
+ if(process.env.TOWN_FINISH){
+  const {outsideTown,finishingLots}=await import(root+'/world-art/town-finish.mjs');
+  if(d.finish.homes.length!==finishingLots().length)throw Error('Finishing lots rejected: '+d.finish.rejected);
+  for(const home of [...d.finish.homes,...d.world.structures.filter(s=>['birch-provisions','birch-repairs'].includes(s.id))])for(let i=1;i<home.path.length;i++){const a=home.path[i-1],b=home.path[i];for(let n=0;n<=80;n++)for(const [dx,dy]of [[0,0],[.24,0],[-.24,0],[0,.24],[0,-.24]])if(d.blocked(a.x+(b.x-a.x)*n/80+dx,a.y+(b.y-a.y)*n/80+dy))throw Error('New door route blocked: '+home.id+' at '+(a.x+(b.x-a.x)*n/80+dx)+','+(a.y+(b.y-a.y)*n/80+dy));}
+  for(let n=0;n<=100;n+=.5)for(const p of [[0,n],[99,n],[n,3],[n,99]])if(!outsideTown(...p)||!d.blocked(...p))throw Error('Perimeter escape');
+  const scenes=[['reservoir-mews',82.7,10.2],['birch-cottages',61,33.5],['westgate',14,83],['reservoir',29,6.5],['quarry',3.5,52],['ridge',97,61],['railcut',78,97]];
+  for(const e of d.enemies)e.dead=true;
+  for(const [name,x,y]of scenes){Object.assign(d.player,{x,y,invulnTimer:999});Object.assign(d.camera,{x:(x-y)*32,y:(x+y)*16,targetX:(x-y)*32,targetY:(x+y)*16});await frames(2);fs.writeFileSync(artifactDir+'/'+name+'.webp',document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));}
+  if(d.fogStats.bytes>256*160*4)throw Error('Fog budget exceeded');
+  console.log('TOWN_FINISH_PASS',JSON.stringify({homes:d.finish.homes.length,edges:d.finish.edges.length,fog:d.fogStats,ground:d.groundStats}));process.exit(0);
+ }
  if(process.env.TOWN_NIGHT){
   const {FIELD_FINDS}=await import(root+'/world-art/field-evidence.mjs');
   for(const e of d.enemies)e.dead=true;
@@ -99,6 +110,11 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
   for(const id of ['clinic','school']){
    d.interior.enter(id);Object.assign(d.interior.active.pos,{x:10,y:11});await frames(2);
    if(!d.interior.flashlight.on)throw Error('Starter torch unavailable');
+   document.getElementById('ui-overlay').dispatchEvent(Object.assign(new window.Event('pointermove',{bubbles:true}),{clientX:1250,clientY:450}));await frames();
+   const aimed=d.interior.flashlight.angle;if(Math.abs(aimed)>.12)throw Error('HUD blocked independent mouse aim');
+   const beforeAimMove={...d.interior.active.pos};window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'a'}));await frames(3);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'a'}));if(Math.abs(d.interior.flashlight.angle-aimed)>.01)throw Error('Movement overwrote pointer aim');if(Math.hypot(d.interior.active.pos.x-beforeAimMove.x,d.interior.active.pos.y-beforeAimMove.y)<.02)throw Error('Aim movement test did not move Aliza');
+   document.getElementById('ui-overlay').dispatchEvent(Object.assign(new window.Event('pointermove',{bubbles:true}),{clientX:150,clientY:450}));await frames();if(Math.abs(d.interior.flashlight.angle)<3)throw Error('Torch did not aim backwards');
+
    fs.writeFileSync(artifactDir+'/'+id+'-torch-on.webp',document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));
    window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'f'}));await frames(3);
    if(d.interior.flashlight.on)throw Error('F hold retriggered torch');
