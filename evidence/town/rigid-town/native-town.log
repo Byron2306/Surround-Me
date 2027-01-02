@@ -1,0 +1,18 @@
+(node:6) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+RIGID_TRACE townFinish=finishTown 850
+RIGID_TRACE townScenes=buildTownScenes 871
+RIGID_TRACE townCollision=indexTownCollision 871
+RIGID_TRACE civicGround=compositeTownGround 871
+RIGID_TRACE await warmGroundChunks 1075
+RIGID_TRACE const warmCanvas=document.createElement 1138
+RIGID_TRACE warmStreetProps(loadedImages) 1306
+GROUND_PLACEMENT {"failed":[],"roads":[],"paths":[]}
+ENGINE_START {"structures":144,"enemies":11,"chapterFlags":[],"player":{"x":50,"y":60}}
+INTERIOR_ENTRANCES_PASS
+FIRST_WALK_FULL_WORLD_ROUTE_PASS
+RENDERED_GROUND_PASS {"checked":143,"roads":2131,"roadOverlaps":0,"failed":0,"paths":48}
+SURFACE_STATS {"bakes":170,"bytes":83033412}
+ARCHITECTURE_STATS {"bakes":25,"bytes":32156684,"entries":25}
+PROP_STATS {"bakes":25,"bytes":13518848}
+WEST_REVIEW_PASS

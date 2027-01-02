@@ -1,0 +1,21 @@
+export const RIGID_TOWN_ASSETS={
+  "townHouseBrick": "./assets/town/house-brick-rigid-v3.webp",
+  "townHousePlaster": "./assets/town/house-plaster-rigid-v3.webp",
+  "townCornerShop": "./assets/town/corner-shop-rigid-v3.webp",
+  "townPharmacy": "./assets/town/pharmacy-rigid-v3.webp",
+  "townHardware": "./assets/town/hardware-rigid-v3.webp",
+  "townLaundrette": "./assets/town/laundrette-rigid-v3.webp",
+  "townClinic": "./assets/town/clinic-rigid-v3.webp",
+  "townSchool": "./assets/town/school-rigid-v3.webp",
+  "townPolice": "./assets/town/police-rigid-v3.webp",
+  "townFirehouse": "./assets/town/firehouse-rigid-v3.webp",
+  "townTowerOffice": "./assets/town/tower-office-rigid-v3.webp",
+  "townTowerApartments": "./assets/town/tower-apartments-rigid-v3.webp",
+  "townChapel": "./assets/town/chapel-rigid-v3.webp",
+  "townRoxy": "./assets/town/roxy-rigid-v3.webp",
+  "townHall": "./assets/town/hall-rigid-v3.webp",
+  "townPump": "./assets/town/pump-rigid-v3.webp",
+  "townRail": "./assets/town/rail-rigid-v3.webp",
+  "townWarehouse": "./assets/town/warehouse-rigid-v3.webp",
+  "townBoardingHouse": "./assets/town/boarding-house-rigid-v3.webp"
+};

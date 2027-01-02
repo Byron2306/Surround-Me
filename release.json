@@ -1,6 +1,6 @@
 {
-  "release": "street-perspective-2027-01-02",
-  "content_base_commit": "8cdb005c9db0c73cc2e882928217b8aa032faecc",
+  "release": "rigid-town-2027-01-02",
+  "content_base_commit": "9b7ed45e74514e51bad040588fc15bd296f6da11",
   "development_branch": "main",
   "entry": "?district=town&first-walk=1",
   "includes": [
@@ -117,6 +117,28 @@
     "ground_bakes": 170,
     "ground_bytes": 82915848,
     "source_art_replaced": false,
-    "collision_changes": false
+    "collision_changes": false,
+    "superseded_by": "rigid_town"
+  },
+  "rigid_town": {
+    "cache_tag": "20270102-rigid-town-1",
+    "unit_tests": 299,
+    "town_views": 17,
+    "intact_sprite_families": 19,
+    "structures": 144,
+    "foundation_polygons": 143,
+    "asphalt_cells": 2131,
+    "foundation_road_overlaps": 0,
+    "foundation_overlaps": 0,
+    "source_base_pixels_checked": 49981,
+    "source_pixel_road_intrusions": 0,
+    "rerouted_approaches": 48,
+    "architecture_bytes": 32156684,
+    "architecture_entries": 25,
+    "ground_bytes": 83033412,
+    "ground_bakes": 170,
+    "roof_shear": false,
+    "uniform_scaling": true,
+    "qualification": "scripted native rendering and source-pixel checks; browser GPU and manual long-session review pending"
   }
 }

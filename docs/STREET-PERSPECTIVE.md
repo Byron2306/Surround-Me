@@ -1,3 +1,7 @@
+# Superseded: street perspective attempt
+
+The 2 January column-projection attempt below was rejected after in-game review: it distorted roof geometry and only validated authored lots, leaving rendered foundations over roads. It is retained as historical context, not a description of the current renderer. See `RIGID-TOWN.md` for the replacement.
+
 # Street perspective — 2 January 2027
 
 Several source images use a shallow, asymmetric camera angle while Eastbank's roads use a 2:1 isometric projection. Increasing building scale made that mismatch easier to see.

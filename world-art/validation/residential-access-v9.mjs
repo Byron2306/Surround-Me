@@ -1,5 +1,5 @@
-import { evaluateA01V8 } from './residential-admission-v8.mjs?v=20270102-street-perspective-1';
-import { nominalParcelBounds } from './residential-admission-v7.mjs?v=20270102-street-perspective-1';
+import { evaluateA01V8 } from './residential-admission-v8.mjs?v=20270102-rigid-town-1';
+import { nominalParcelBounds } from './residential-admission-v7.mjs?v=20270102-rigid-town-1';
 
 export const WALK_RADIUS = 0.12;
 const key = (x,y) => `${x},${y}`;
