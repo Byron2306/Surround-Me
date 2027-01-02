@@ -1,28 +1,28 @@
-import {expandProgression,loadoutFor,bindTechnique,createSpecialistTechniques,BASE_TECHNIQUES,weaponSkillMultiplier,careMultiplier} from './world-art/specialist-skills.mjs?v=20270101-under-skin-2';
-import {ANIMATION_ASSETS,drawAnimatedEnemy} from './world-art/enemy-animation.mjs?v=20270101-under-skin-2';
-import {mountCasebook,paintCaseHUD} from './world-art/casebook-ui.mjs?v=20270101-under-skin-2';
-import {improvedKnobs,canImproveSkill,mountInsightTree} from './world-art/insight-tree.mjs?v=20270101-under-skin-2';
-import {drawEnemyPresence} from './world-art/enemy-presence.mjs?v=20270101-under-skin-2';
+import {expandProgression,loadoutFor,bindTechnique,createSpecialistTechniques,BASE_TECHNIQUES,weaponSkillMultiplier,careMultiplier} from './world-art/specialist-skills.mjs?v=20270102-uncorrected-list-1';
+import {ANIMATION_ASSETS,drawAnimatedEnemy} from './world-art/enemy-animation.mjs?v=20270102-uncorrected-list-1';
+import {mountCasebook,paintCaseHUD} from './world-art/casebook-ui.mjs?v=20270102-uncorrected-list-1';
+import {improvedKnobs,canImproveSkill,mountInsightTree} from './world-art/insight-tree.mjs?v=20270102-uncorrected-list-1';
+import {drawEnemyPresence} from './world-art/enemy-presence.mjs?v=20270102-uncorrected-list-1';
 import {finishTown,finishGround,outsideTown,drawBoundaryTerrain,drawEdgeScenery} from './world-art/town-finish.mjs';
 import {createTownFog} from './world-art/town-fog.mjs';
 import {mapAimPointer} from './world-art/pointer-aim.mjs';
 import {opaqueTerrainCoverage,compactVisible} from './world-art/town-render-budget.mjs';
 import {canvasGrade} from './world-art/canvas-grade.mjs';
 import {FIELD_FINDS,drawEvidence} from './world-art/field-evidence.mjs';
-import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs?v=20270101-under-skin-2';
-import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270101-under-skin-2';
-import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs?v=20270101-fog-city';
-import {createTownAudio} from './world-art/town-audio.mjs?v=20270101-under-skin-2';
+import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs?v=20270102-uncorrected-list-1';
+import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270102-uncorrected-list-1';
+import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs?v=20270102-uncorrected-list-1';
+import {createTownAudio} from './world-art/town-audio.mjs?v=20270102-uncorrected-list-1';
 import {modernAssetPaths} from './world-art/modern-asset-paths.mjs';
-import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs';
+import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs?v=20270102-uncorrected-list-1';
 import {buildCityPlan,prepareCityBlocks,buildCityGround,inCityArea} from './world-art/city-blocks.mjs';
 import {warmGroundChunks,prepareFringeGround,groundCacheStats} from './world-art/validation/fringe-street.mjs';
 import {buildTownScenes,buildSceneGround,drawTownDetail} from './world-art/town-scenes.mjs';
-import {firstWalkSaveKey} from './world-art/first-walk.mjs';
+import {firstWalkSaveKey} from './world-art/first-walk.mjs?v=20270102-uncorrected-list-1';
 import {indexTownCollision} from './world-art/town-collision.mjs';
 import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=20270101-fog-city';
-import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270101-under-skin-2';
-import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270101-under-skin-2';
+import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270102-uncorrected-list-1';
+import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270102-uncorrected-list-1';
 import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, buildingCacheBounds, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=3';
 import { createGroundAtlas } from './verge-ground.mjs';
 import { civicStart, civicAssetIds, civicLocation, civicExposure, civicHazePools, civicDressingSites,
@@ -14550,7 +14550,7 @@ function handleInput() {
     const interactPrompt = document.getElementById('interact-prompt');
     if (interactPrompt) {
         const entrance=interiorSystem?.nearest(player);
-        if(entrance&&!activeDialogue&&!shopOpen){interactPrompt.textContent='E — enter '+entrance.title+(['clinic','school'].includes(entrance.id)&&townRuntime?.journey.flags.has('medicine')&&townRuntime?.journey.flags.has('records')?' · Shift+E — field rest':'');interactPrompt.classList.add('visible');}
+        if(entrance&&!activeDialogue&&!shopOpen){interactPrompt.textContent='E — enter '+entrance.title+(townRuntime?.journey.interiors[entrance.id]?.complete&&townRuntime?.journey.flags.has('medicine')&&townRuntime?.journey.flags.has('records')?' · Shift+E — field rest':'');interactPrompt.classList.add('visible');}
         else if (nearestNPC && !activeDialogue && !shopOpen) {
             interactPrompt.textContent = nearestNPC.id === 'mender' ? `E — speak / trade with ${nearestNPC.name}` : `E — speak to ${nearestNPC.name}`;
             interactPrompt.classList.add('visible');

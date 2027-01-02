@@ -1,6 +1,6 @@
 {
-  "release": "town-under-the-skin-2027-01-01",
-  "content_base_commit": "be8925a656466daa1d40cde8ead7f52f12722b1d",
+  "release": "town-the-uncorrected-list-2027-01-02",
+  "content_base_commit": "e0a73bed0db3a3e084b1d0452540abedd4ccd981",
   "development_branch": "main",
   "entry": "?district=town&first-walk=1",
   "includes": [
@@ -26,24 +26,31 @@
     "continuous enemy attack poses and state transformations",
     "original directional wall-muffled enemy Foley",
     "ambient silence windows and quieter attack aftermaths",
-    "two simultaneous morphs and three simultaneous enemy sound sources",
     "bespoke casebook interfaces and compact field HUD",
     "all six technique upgrades applied during play and local indoor techniques",
     "bounded desk lamps, room-clipped light pools and dust",
     "steady-lamp and reduced-motion support",
-    "two continuous original two-minute guitar/piano and industrial compositions",
-    "four streaming score layers with Greyline-dependent pitch and low-pass response",
-    "original compulsion and restraint atmosphere stems restored to the adaptive mix",
     "eighteen distinct illustrated disciplines across thirty insight nodes",
     "twelve additional active/passive disciplines with persistent six-slot assignments",
     "nine family-specific recorded monster sounds and eight poses in all twenty-seven forms",
     "taller hospital walls and physical opening, closing, keyed and stuck doors",
-    "three optional hospital keys, tested-door memory and room-number prompts"
+    "three optional hospital keys, tested-door memory and room-number prompts",
+    "depth-ordered floor, wall, door and opaque-prop lighting with a bounded reusable full-resolution buffer",
+    "continuous parent-wall cutaways with short depth-sorted panels",
+    "clean prop silhouettes, grounded contact anchors and room-safe collision footprints",
+    "piano and melancholic guitar compositions retained; industrial score layers removed",
+    "clinic to school to police to firehouse to Lantern Pier progression",
+    "seven new institutional floors/park areas and six new mechanisms",
+    "Lantern Pier entrance, ticket court, midway and mirror house with original rendered props",
+    "Iris Vale evidence thread, contextual Keeper leads and responsive Aliza replies",
+    "seven new existing-cast quest voice clips",
+    "old earned flags and institutional progress preserved across repeated migration saves",
+    "245 passing automated tests and a completed scripted five-institution campaign"
   ],
   "known_limits": [
-    "long native pressure render benchmark exhausted the host process memory budget; functional encounter checks pass separately",
-    "native render timings do not establish browser/GPU frame rates; cold-scene stutter remains unqualified",
-    "subjective score listening and speaker/headphone mix review pending",
-    "mobile layout requires real-device review"
+    "scripted native runs use staged positions and probe defeats; not a manual uninterrupted playthrough",
+    "native CPU render timings do not establish browser/GPU frame rates or long-session stability",
+    "new speech decodes and levels were checked; subjective performance/listening review remains pending",
+    "mobile layout still requires real-device review"
   ]
 }

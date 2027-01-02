@@ -1,11 +1,11 @@
-import {transformationGate,advancePresence,torchSees} from './enemy-presence.mjs?v=20270101-under-skin-2';
+import {transformationGate,advancePresence,torchSees} from './enemy-presence.mjs?v=20270102-uncorrected-list-1';
 import {EncounterDirector,pressurePosition} from './encounter-director.mjs';
 import {FIELD_FINDS,fieldCaseReady,nearestField,collectField} from './field-evidence.mjs';
-import {INTERIORS} from './interior-model.mjs?v=20270101-under-skin-2';
+import {INTERIORS} from './interior-model.mjs?v=20270102-uncorrected-list-1';
 import {TOWN_STORIES,nearestStory,examineStory,discoveredConnections,storyText} from './town-stories.mjs';
-import {openingActive,openingEncounterAllows,openingTactics,drawFirstWalkProps,returnGuide} from './first-walk.mjs';
-import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs?v=20270101-under-skin-2';
-import {TOWN_ENCOUNTERS,findTownSpawn,attachTownEncounter,stepTownEnemy,advanceTownHazards,hubSafe,lineClear} from './town-encounters.mjs?v=20270101-under-skin-2';
+import {openingActive,openingEncounterAllows,openingTactics,drawFirstWalkProps,returnGuide} from './first-walk.mjs?v=20270102-uncorrected-list-1';
+import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs?v=20270102-uncorrected-list-1';
+import {TOWN_ENCOUNTERS,findTownSpawn,attachTownEncounter,stepTownEnemy,advanceTownHazards,hubSafe,lineClear} from './town-encounters.mjs?v=20270102-uncorrected-list-1';
 export function createTownRuntime(ctx){
  // The world already uses exact spatial buckets. Retaining arbitrary floating
  // coordinates duplicates that index and creates large short-lived string maps.
@@ -80,8 +80,8 @@ export function createTownRuntime(ctx){
   interact(){
    const station=this.nearest();if(!station)return false;
    const danger=ctx.enemies().some(e=>!e.dead&&Math.hypot(e.x-ctx.player.x,e.y-ctx.player.y)<7);
-   if(journey.flags.has(station.id)&&['medicine','records'].includes(station.id)&&this.restTimer>0){this.inform('Rest is available again shortly.');return true;}
-   if(!station.storyId&&['medicine','records'].includes(station.id)&&!ctx.wantsRest?.()&&!journey.interiors[station.id==='medicine'?'clinic':'school']?.complete&&ctx.enterInterior){ctx.enterInterior(station.id==='medicine'?'clinic':'school');return true;}
+   if(journey.flags.has(station.id)&&['medicine','records','police','firehouse','park'].includes(station.id)&&this.restTimer>0){this.inform('Rest is available again shortly.');return true;}
+   const interior=station.interior??({medicine:'clinic',records:'school'}[station.id]);if(!station.storyId&&interior&&!ctx.wantsRest?.()&&!journey.interiors[interior]?.complete&&ctx.enterInterior){ctx.enterInterior(interior);return true;}
    const result=station.fieldId?collectField(journey,station.fieldId,{danger}):station.storyId?examineStory(journey,station.storyId,{danger}):journey.interact(station.id,{danger});
    if(result.rest){director.relieve();ctx.player.health=ctx.player.maxHealth;ctx.player.stamina=ctx.player.maxStamina;ctx.player.burden=Math.max(0,ctx.player.burden-12);this.restTimer=20;}
    if(result.ok&&station.fieldId)ctx.onField?.();this.reward(result);return true;

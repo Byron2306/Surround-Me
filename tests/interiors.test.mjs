@@ -16,7 +16,7 @@ test('every interior floor connects all rooms, clues, stairs and cabinet through
  }
 });
 test('all three cards exist exactly once, riddles require an actual order and each building has its own wording',()=>{
- const riddles=new Set();for(const c of Object.values(INTERIORS)){const clues=Array.from({length:c.floors},(_,n)=>interiorFloor(c,n)).flatMap(f=>f.clues.map(q=>q.index));assert.deepEqual(clues.sort(),[0,1,2]);riddles.add(c.riddle);}assert.equal(riddles.size,5);
+ const riddles=new Set();for(const c of Object.values(INTERIORS)){const clues=Array.from({length:c.floors},(_,n)=>interiorFloor(c,n)).flatMap(f=>f.clues.map(q=>q.index));assert.deepEqual(clues.sort(),[0,1,2]);riddles.add(c.riddle);}assert.equal(riddles.size,6);
  assert.equal(puzzleSolved([0,1,2]),true);for(const order of [[],[2,0,1],[0,0,0],[0,1,2,3]])assert.equal(puzzleSolved(order),false);
 });
 test('interior evidence survives a journey reload and malformed state cannot create unbounded floors or card lists',()=>{

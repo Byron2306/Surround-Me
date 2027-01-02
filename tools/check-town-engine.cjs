@@ -88,6 +88,20 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  if(!d.runtime.journey.complete){window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'e'}));await frames(2);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'e'}));if(!d.runtime.journey.flags.has('briefing'))throw Error('Briefing did not complete through E input');}
  if(d.runtime.reading){if(document.getElementById('town-reading').style.display!=='flex')throw Error('Opening note not visible');const t=d.enemies[0]?.stateTimer;await frames(2);if(d.enemies[0]?.stateTimer!==t)throw Error('Reading did not pause simulation');document.getElementById('town-reading').querySelector('button').click();}
 
+ if(process.env.TOWN_CLIP_REVIEW){
+  d.runtime.journey.flags.add('clinic-threshold');d.runtime.journey.flags.add('medicine');d.runtime.journey.flags.add('records');d.interior.enter('clinic');
+  const cv=document.getElementById('game-canvas');
+  for(const [floor,x,y,angle,label]of [[0,10,12,0,'corridor-east'],[0,10,12,.7,'corridor-wall'],[0,5,5,.2,'reception-desks'],[1,17,12,0,'isolation-door'],[1,17,12,1.25,'isolation-front'],[1,4,5,.4,'ward-beds'],[1,26,5,2.5,'observation']]){
+   d.interior.active.floor=floor;Object.assign(d.interior.active.pos,{x,y});for(const enemy of d.interior.floorData.enemies)enemy.hp=0;d.player.health=100;d.interior.update(.9,{keys:{},mouse:{}});await frames();const px=cv.width*.5+300*Math.cos(angle),py=cv.height*.58-24*d.interior.zoom+300*Math.sin(angle);document.getElementById('ui-overlay').dispatchEvent(Object.assign(new window.Event('pointermove',{bubbles:true}),{clientX:px*1440/cv.width,clientY:py*900/cv.height}));await frames(2);
+   fs.writeFileSync(artifactDir+'/'+label+'.webp',cv._nativeCanvas.toBuffer('image/webp'));const l=d.interior.flashlight,bytes=d.interior.shellStats.bytes+l.maskBytes;if(l.wallFaces>32||l.propMasks>24||bytes>96*1024*1024)throw Error('Clipping review exceeded surface or light budget');console.log('CLIP_REVIEW',JSON.stringify({label,light:l,bytes}));
+  }
+  console.log('ENGINE_ERRORS',JSON.stringify(errors));if(errors.length)throw Error(errors.join('\n'));console.log('CLIPPING_REVIEW_PASS');process.exit(0);
+ }
+ if(process.env.TOWN_LANTERN_REVIEW){
+  for(const id of ['briefing','medicine','records','police','firehouse'])d.runtime.journey.flags.add(id);Object.assign(d.player,{x:13,y:13,invulnTimer:999});Object.assign(d.camera,{x:0,y:416,targetX:0,targetY:416});await frames(3);fs.writeFileSync(artifactDir+'/lantern-pier-exterior.webp',document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));
+  if(!d.interior.enter('park'))throw Error('Park entry failed');const cv=document.getElementById('game-canvas');for(let floor=0;floor<3;floor++){d.interior.active.floor=floor;Object.assign(d.interior.active.pos,{x:6,y:5});for(const e of d.interior.floorData.enemies)e.hp=0;d.interior.update(.9,{keys:{},mouse:{}});await frames(2);const px=cv.width*.5+260,py=cv.height*.58-24*d.interior.zoom+60;document.getElementById('ui-overlay').dispatchEvent(Object.assign(new window.Event('pointermove',{bubbles:true}),{clientX:px*1440/cv.width,clientY:py*900/cv.height}));await frames(2);fs.writeFileSync(artifactDir+'/lantern-pier-area-'+floor+'.webp',cv._nativeCanvas.toBuffer('image/webp'));if(d.interior.shellStats.bytes+d.interior.flashlight.maskBytes>96*1024*1024)throw Error('Park surface budget exceeded');}
+  if(errors.length)throw Error(errors.join('\n'));console.log('LANTERN_PIER_REVIEW_PASS');process.exit(0);
+ }
  if(process.env.TOWN_CASEBOOK){
   d.progression.level=6;d.progression.skillPoints=5;
   window.dispatchEvent(Object.assign(new window.Event('keydown'),{key:'p'}));await frames(2);window.dispatchEvent(Object.assign(new window.Event('keyup'),{key:'p'}));
@@ -237,7 +251,7 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
   for(let n=0;n<8;n++){
    const f=d.interior.floorData;
    if(process.env.TOWN_INTERIORS){for(const room of f.rooms){Object.assign(d.interior.active.pos,{x:room.x+4,y:room.y+3});await frames();}if(d.interior.floorCacheSize>2||d.interior.shellStats.bytes>96*1024*1024)throw Error('Interior shell cache budget exceeded');}
-   if(name==='clinic'||name==='school'){
+   if(['clinic','school','police','firehouse','park'].includes(name)){
     // Exercise actual interlocks and both wrong/right responses, without changing saved flags directly.
     if(name==='school'&&f.n===0){Object.assign(d.interior.active.pos,f.secret);d.interior.interact();if(d.interior.active.secrets.length)throw Error('School secret unlocked before seating correction');[...panel.querySelectorAll('button')].find(b=>b.textContent.includes('Put away')).click();}
     if(f.stairsUp&&!d.interior.active.stages.includes(f.station.id)){Object.assign(d.interior.active.pos,f.stairsUp);d.interior.interact();if(d.interior.active.floor!==f.n)throw Error('Clinic stair lock bypassed');[...panel.querySelectorAll('button')].find(b=>b.textContent.includes('Put away')).click();}
@@ -265,7 +279,7 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  console.log('BRIEFING_REWARD',d.progression.insightTotal,'ENCOUNTERS',d.enemies.length);
  for(let n=0;n<20;n++)d.tick(.05);
  if(!process.env.TOWN_SAVE_PATH){
-  for(const [id,x,y]of [['holdfast-gate',41,63],['chapel-road',44,67],['market-turn',72,67],['delivery-bag',74,61],['clinic-threshold',90,52],['medicine',86.25,50],['first-return',50,60],['records',92.5,80.5],['water',88,88],['signal',64,89.5]]){
+  for(const [id,x,y]of [['holdfast-gate',41,63],['chapel-road',44,67],['market-turn',72,67],['delivery-bag',74,61],['clinic-threshold',90,52],['medicine',86.25,50],['first-return',50,60],['records',92.5,80.5],['police',8,76.7],['firehouse',8,93.7],['park',8,10.7],['water',88,88],['signal',64,89.5]]){
    Object.assign(d.player,{x,y,invulnTimer:999});if(d.blocked(x,y))throw Error(id+' interaction point blocked');
    d.runtime.update(.1);
    for(const e of [...d.enemies])if(!e.dead&&Math.hypot(e.x-x,e.y-y)<12)e.takeDamage(1000000,x,y,'probe');

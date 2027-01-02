@@ -1,6 +1,6 @@
-import {createCaseScore} from './case-score.mjs?v=20270101-under-skin-2';
-import {createEnemyAudio} from './enemy-audio.mjs?v=20270101-under-skin-2';
-import {townAudioPaths} from './town-audio-paths.mjs';
+import {createCaseScore} from './case-score.mjs?v=20270102-uncorrected-list-1';
+import {createEnemyAudio} from './enemy-audio.mjs?v=20270102-uncorrected-list-1';
+import {townAudioPaths} from './town-audio-paths.mjs?v=20270102-uncorrected-list-1';
 export const AMBIENT_PALETTES=Object.freeze({street:['gust','latch','drip'],clinic:['pipe','fluorescent','trolley','drip','latch','footsteps','power'],school:['bell','chair','latch','gust','footsteps']});
 export function createTownAudio(document,settings,options={}){
  const score=createCaseScore(document,settings,options),creatures=createEnemyAudio(document,settings,options);const voicePlayer=new Audio();voicePlayer.preload='none';

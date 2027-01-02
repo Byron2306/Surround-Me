@@ -1,0 +1,30 @@
+{
+  "automatedTests": {
+    "passed": 245,
+    "failed": 0
+  },
+  "questOrder": [
+    "clinic",
+    "school",
+    "police",
+    "firehouse",
+    "park"
+  ],
+  "scriptedInstitutionAreas": 13,
+  "newAreas": 7,
+  "newMechanisms": 6,
+  "newVoiceFiles": 7,
+  "music": [
+    "nerves-main.mp3",
+    "last-admission.mp3"
+  ],
+  "floorBakeLimit": 2,
+  "wallLightLimit": 32,
+  "propLightLimit": 24,
+  "fullResolutionLightingSurfaces": 2,
+  "accountedSurfaceBudgetMiB": 96,
+  "nativeCampaign": "passed: staged positions and probe defeats, all five institutions, ending, save and death recovery, zero errors",
+  "clinicVisualSweep": "passed: seven captured views reviewed",
+  "browserFpsQualification": false,
+  "subjectiveAudioReview": "pending"
+}

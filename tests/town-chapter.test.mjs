@@ -33,12 +33,7 @@ test('installation retains existing town and civic landmarks while clearing new-
  const w={structures:[...buildTownPlan().buildings,{x:94,y:40,w:1,h:1,label:'old random'}],props:[{x:94,y:40}],trees:[],fencePosts:[]};prepareCivicTown(w,structureBounds);const old=w.structures.slice();prepareChapterWorld(w,structureBounds);
  for(const s of old.filter(s=>s.id))assert.ok(w.structures.includes(s));assert.equal(w.props.length,0);
 });
-test('objectives permit clinic and school in either order, but never skip prerequisites or the Warden',()=>{
- for(const order of [['medicine','records'],['records','medicine']]){const j=new TownJourney({version:1,flags:[],defeated:[]});assert.equal(j.interact('signal').ok,false);assert.equal(j.interact('briefing').ok,true);
- for(const id of order)assert.equal(j.interact(id).ok,true);assert.equal(j.interact('water').ok,true);assert.equal(j.interact('signal').ok,true);
- assert.equal(j.interact('warden').ok,false);assert.equal(j.interact('return').ok,false);
- assert.equal(j.onDefeat('crossing-warden').id,'warden');assert.equal(j.interact('return').ok,true);assert.ok(j.complete);}
-});
+test('the main quest follows clinic, school, police, firehouse and park before the old crossing',()=>{const j=new TownJourney({version:1,flags:[],defeated:[]});assert.equal(j.interact('records').ok,false);assert.ok(j.interact('briefing').ok);assert.equal(j.interact('records').ok,false);assert.ok(j.interact('medicine').ok);assert.ok(j.interact('records').ok);assert.equal(j.interact('water').ok,false);for(const id of ['police','firehouse','park']){assert.equal(j.interact(id).ok,false,'cannot claim a record at the entrance');j.interiors[id]={complete:true};assert.ok(j.interact(id).ok);}assert.ok(j.interact('water').ok);assert.ok(j.interact('signal').ok);assert.equal(j.interact('warden').ok,false);assert.equal(j.interact('return').ok,false);assert.equal(j.onDefeat('crossing-warden').id,'warden');assert.ok(j.interact('return').ok);assert.ok(j.complete);});
 test('danger prevents examining and repeated objectives cannot award another reward',()=>{
  const j=new TownJourney();assert.equal(j.interact('briefing',{danger:true}).ok,false);assert.equal(j.flags.size,0);
  assert.ok(j.interact('briefing').reward);assert.equal(j.interact('briefing').reward,undefined);
@@ -70,7 +65,7 @@ test('live runtime rewards each milestone once and restores equipment/progressio
  const killed=actors[0];r.onKill(killed);const actors2=[];createTownRuntime({...context,enemies:()=>actors2});assert.ok(!actors2.some(e=>e.encounterId===killed.encounterId));
 });
 test('late chapter objectives remain on authored corridors rather than lethal boundary haze',async()=>{
- const {inChapterArea}=await import('../world-art/town-chapter.mjs');const {inTownArea}=await import('../world-art/town-expansion.mjs');const {civicExposure}=await import('../world-art/civic-town.mjs');
- for(const o of OBJECTIVES)assert.ok(inChapterArea(o.x,o.y)||inTownArea(o.x,o.y)||civicExposure(o.x,o.y)<=0,o.id+' exposed to boundary damage');
+ const {inUrbanArea}=await import('../world-art/urban-district.mjs');const {inChapterArea}=await import('../world-art/town-chapter.mjs');const {inTownArea}=await import('../world-art/town-expansion.mjs');const {civicExposure}=await import('../world-art/civic-town.mjs');
+ for(const o of OBJECTIVES)assert.ok(inUrbanArea(o.x,o.y)||inChapterArea(o.x,o.y)||inTownArea(o.x,o.y)||civicExposure(o.x,o.y)<=0,o.id+' exposed to boundary damage');
  assert.equal(civicExposure(72,71),0);assert.equal(civicExposure(82,88),0);assert.ok(civicExposure(99,2)>0);
 });

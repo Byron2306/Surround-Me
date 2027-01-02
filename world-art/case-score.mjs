@@ -1,7 +1,7 @@
-export const CASE_SCORE=Object.freeze([{title:'Under the Skin',src:'./assets/audio/nerves-main.mp3'},{title:'Pressure Line',src:'./assets/audio/nerves-industrial.mp3'},{title:'Original compulsion machinery',src:'./audio/greyline/compulsion_atmosphere.ogg'},{title:'Original restraint air',src:'./audio/greyline/restraint_atmosphere.ogg'}]);
+export const CASE_SCORE=Object.freeze([{title:'Under the Skin · piano and melancholic guitar',src:'./assets/audio/nerves-main.mp3'},{title:'The Last Admission · piano',src:'./assets/audio/last-admission.mp3'}]);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,Number.isFinite(v)?v:0));
-export function scoreTargets(g=0,inside=false){g=clamp(g,-1,1);const left=Math.max(0,-g),right=Math.max(0,g);return{rate:1-left*.16+right*.14,cutoff:6800-left*5400+right*1000,gains:[(inside?.44:.60)*(1-.3*right),(.06+(inside?.13:0)+right*.48)*(1-left*.6),right*.20,left*.20]};}
-// Stream the compositions and reuse the user's original state textures.
+export function scoreTargets(g=0,inside=false){g=clamp(g,-1,1);const left=Math.max(0,-g),right=Math.max(0,g);return{rate:1-left*.16+right*.14,cutoff:6800-left*5400+right*1000,gains:inside?[0,.58]:[.62,0]};}
+// Preserve the approved piano/guitar recordings. Greyline alters pitch and colour, not the songs.
 export function createCaseScore(document,settings,options={}){
  const Media=options.Media??globalThis.Audio,tracks=CASE_SCORE.map(v=>{const a=new Media();a.preload='none';a.loop=true;a.volume=0;a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false;a.playbackRate=1;return a;}),pending=tracks.map(()=>false),failed=tracks.map(()=>false),wanted=tracks.map(()=>false),filters=[];
  let unlocked=false,epoch=0,context=null,routed=false;

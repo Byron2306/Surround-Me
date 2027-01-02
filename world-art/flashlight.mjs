@@ -1,3 +1,4 @@
+import {sightClear,iso} from './interior-scene.mjs?v=20270102-uncorrected-list-1';
 // Light is cast on the floor topology; a solid cell stops each ray.
 export function beamPolygon(floor,pos,angle,{range=270,spread=.48,rays=96}={}){
  const points=[];for(let i=0;i<=rays;i++){const a=angle-spread+2*spread*i/rays,sx=Math.cos(a),sy=Math.sin(a);let end=0;
@@ -5,22 +6,41 @@ export function beamPolygon(floor,pos,angle,{range=270,spread=.48,rays=96}={}){
   points.push({x:Math.cos(a)*end,y:Math.sin(a)*end});
  }return points;
 }
+export function wallBeamSpot(wall,pos,angle){
+ const ux=(Math.cos(angle)/32+Math.sin(angle)/16)/2,uy=(Math.sin(angle)/16-Math.cos(angle)/32)/2,axis=wall.axis??(wall.a.y===wall.b.y?'x':'y'),fixed=axis==='x'?wall.a.y:wall.a.x,v=axis==='x'?uy:ux;if(Math.abs(v)<1e-7)return null;
+ const t=(fixed-(axis==='x'?pos.y:pos.x))/v;if(t<=0||t>285)return null;const point={x:pos.x+ux*t,y:pos.y+uy*t},coordinate=axis==='x'?point.x:point.y,parent=wall.parent??wall,from=axis==='x'?parent.a.x:parent.a.y,to=axis==='x'?parent.b.x:parent.b.y,radius=Math.max(16,Math.min(100,t*.36));
+ if(coordinate<Math.min(from,to)-radius/32||coordinate>Math.max(from,to)+radius/32)return null;return{point,along:(coordinate-(axis==='x'?wall.a.x:wall.a.y))*32,height:Math.max(8,24-t*.045),radius,alpha:Math.max(0,1-t/310)*.9};
+}
 const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
 export function beamAlpha(x,y){const r=Math.hypot(x,y);return r>270?0:.98*(1-smooth((r-105)/165))*smooth((.48-Math.abs(Math.atan2(y,x)))/.10);}
 export function createInteriorLight(document){
- const mask=document.createElement('canvas');let beam=null,texture=null,oldKey='',oldFloor=null;
+ const mask=document.createElement('canvas'),illumination=document.createElement('canvas');let texture=null,oldKey='',oldFloor=null,wallFaces=0,propMasks=0;
  function beamTexture(){if(texture)return texture;texture=document.createElement('canvas');texture.width=texture.height=640;const c=texture.getContext('2d'),p=c.createImageData(640,640);for(let y=0;y<640;y++)for(let x=0;x<640;x++)p.data[(y*640+x)*4+3]=Math.round(255*beamAlpha(x-319.5,y-319.5));c.putImageData(p,0,0);return texture;}
- beamTexture(); // Prepare optics during startup, not on the first indoor frame.
- return{get bytes(){return mask.width*mask.height*4+(texture?640*640*4:0);},draw(g,W,H,{floor,pos,cam,zoom,on,angle,project,lamps=[]}){
-  if(floor!==oldFloor){oldFloor=floor;oldKey='';}
-  const w=W,h=H;if(mask.width!==w||mask.height!==h){mask.width=w;mask.height=h;oldKey='';}
+ beamTexture();
+ return{get stats(){return{wallFaces,propMasks,extraSurfaces:1};},get bytes(){return mask.width*mask.height*4+illumination.width*illumination.height*4+640*640*4;},draw(g,W,H,{floor,pos,cam,zoom,on,angle,project,lamps=[],surfaces=[]}){
+  if(floor!==oldFloor){oldFloor=floor;oldKey='';}if(mask.width!==W||mask.height!==H){mask.width=illumination.width=W;mask.height=illumination.height=H;oldKey='';}
   const key=[floor.n,floor.doorRevision??0,pos.x.toFixed(2),pos.y.toFixed(2),angle.toFixed(3),zoom,on,cam.x.toFixed(1),cam.y.toFixed(1),...lamps.map(l=>l.intensity.toFixed(1))].join(':');
-  if(key!==oldKey){oldKey=key;const c=mask.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='copy';c.fillStyle='rgba(1,4,6,.965)';c.fillRect(0,0,w,h);
-   const p=project(pos.x,pos.y),x=(p.x+cam.x)*zoom,y=((p.y+cam.y)*zoom-24*zoom);
-   c.globalCompositeOperation='destination-out';const near=c.createRadialGradient(x,y,0,x,y,(on?55:35)*zoom);near.addColorStop(0,on?'rgba(0,0,0,.72)':'rgba(0,0,0,.35)');near.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=near;c.fillRect(0,0,w,h);
-   if(on){beam=beamPolygon(floor,pos,angle);c.save();c.beginPath();c.moveTo(x,y);for(const p of beam)c.lineTo(x+p.x*zoom,y+p.y*zoom);c.closePath();c.clip();c.translate(x,y);c.rotate(angle);c.scale(zoom,zoom);c.drawImage(beamTexture(),-320,-320);c.restore();}
-   for(const lamp of lamps){const r=lamp.room;c.save();c.beginPath();for(const [i,q]of [[r.x,r.y],[r.x+r.w,r.y],[r.x+r.w,r.y+r.h],[r.x,r.y+r.h]].entries()){const v=project(q[0],q[1]),px=(v.x+cam.x)*zoom,py=(v.y+cam.y)*zoom;if(i)c.lineTo(px,py);else c.moveTo(px,py);}c.closePath();c.clip();const v=project(lamp.x,lamp.y),lx=(v.x+cam.x)*zoom,ly=(v.y+cam.y)*zoom;c.globalCompositeOperation='destination-out';const pool=c.createRadialGradient(lx,ly,0,lx,ly,85*zoom);pool.addColorStop(0,'rgba(0,0,0,'+(lamp.intensity*.84)+')');pool.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=pool;c.fillRect(lx-86*zoom,ly-86*zoom,172*zoom,172*zoom);c.restore();}
-   c.globalCompositeOperation='source-over';
+  if(key!==oldKey){oldKey=key;wallFaces=propMasks=0;const c=mask.getContext('2d'),l=illumination.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='copy';c.fillStyle='rgba(1,4,6,.965)';c.fillRect(0,0,W,H);l.setTransform(1,0,0,1,0,0);l.globalCompositeOperation='source-over';l.clearRect(0,0,W,H);
+   const origin=project(pos.x,pos.y),x=(origin.x+cam.x)*zoom,groundY=(origin.y+cam.y)*zoom,y=groundY-24*zoom;
+   if(on){const beam=beamPolygon(floor,pos,angle);l.save();l.beginPath();l.moveTo(x,groundY);for(const q of beam)l.lineTo(x+q.x*zoom,groundY+q.y*zoom);l.closePath();l.clip();l.translate(x,y);l.rotate(angle);l.scale(zoom,zoom);l.drawImage(beamTexture(),-320,-320);l.restore();}
+   // Room lights start on the ground plane, then pass through the same depth mask.
+   for(const lamp of lamps){const r=lamp.room;l.save();l.beginPath();for(const [i,q]of [[r.x,r.y],[r.x+r.w,r.y],[r.x+r.w,r.y+r.h],[r.x,r.y+r.h]].entries()){const v=project(q[0],q[1]),px=(v.x+cam.x)*zoom,py=(v.y+cam.y)*zoom;if(i)l.lineTo(px,py);else l.moveTo(px,py);}l.closePath();l.clip();const v=project(lamp.x,lamp.y),lx=(v.x+cam.x)*zoom,ly=(v.y+cam.y)*zoom,pool=l.createRadialGradient(lx,ly,0,lx,ly,85*zoom);pool.addColorStop(0,'rgba(0,0,0,'+lamp.intensity*.84+')');pool.addColorStop(1,'rgba(0,0,0,0)');l.fillStyle=pool;l.fillRect(lx-86*zoom,ly-86*zoom,172*zoom,172*zoom);l.restore();}
+   // Same back-to-front sequence as the scene: remove ground light from each
+   // upright surface before adding its own projected light. No floor-shaped cuts.
+   for(const surface of surfaces){
+    if(surface.type==='wall'){
+     const wall=surface,a=project(wall.a.x,wall.a.y),b=project(wall.b.x,wall.b.y),height=wall.height;
+     l.save();l.beginPath();l.moveTo((a.x+cam.x)*zoom,(a.y+cam.y)*zoom);l.lineTo((b.x+cam.x)*zoom,(b.y+cam.y)*zoom);l.lineTo((b.x+cam.x)*zoom,(b.y+cam.y-height)*zoom);l.lineTo((a.x+cam.x)*zoom,(a.y+cam.y-height)*zoom);l.closePath();l.globalCompositeOperation='destination-out';l.fillStyle='#000';l.fill();
+     const spot=on&&wallFaces<32&&surface.lit?wallBeamSpot(wall,pos,angle):null;
+     if(spot){l.clip();l.globalCompositeOperation='source-over';const length=Math.hypot(wall.b.x-wall.a.x,wall.b.y-wall.a.y)*32;l.transform((b.x-a.x)/length*zoom,(b.y-a.y)/length*zoom,0,zoom,(a.x+cam.x)*zoom,(a.y+cam.y)*zoom);l.scale(1,.72);const centre=-spot.height/.72,gradient=l.createRadialGradient(spot.along,centre,0,spot.along,centre,spot.radius);gradient.addColorStop(0,'rgba(0,0,0,'+spot.alpha+')');gradient.addColorStop(.35,'rgba(0,0,0,'+spot.alpha*.78+')');gradient.addColorStop(1,'rgba(0,0,0,0)');l.fillStyle=gradient;l.fillRect(spot.along-spot.radius,centre-spot.radius,spot.radius*2,spot.radius*2);wallFaces++;}l.restore();
+    }else if(surface.type==='sprite'){
+     const s=surface,r=s.source;l.save();l.globalCompositeOperation='destination-out';l.drawImage(s.image,r.x,r.y,r.w,r.h,s.x*zoom,s.y*zoom,s.w*zoom,s.h*zoom);let amount=0;
+     if(on&&sightClear(floor,pos,s.world)){const v=iso(s.world.x-pos.x,s.world.y-pos.y),dx=v.x,dy=v.y-Math.min(55,s.h*.55)+24,ca=Math.cos(angle),sa=Math.sin(angle);amount=beamAlpha(dx*ca+dy*sa,-dx*sa+dy*ca)*.9;}
+     for(const lamp of lamps){const room=lamp.room;if(s.world.x>=room.x&&s.world.x<room.x+room.w&&s.world.y>=room.y&&s.world.y<room.y+room.h)amount=Math.max(amount,lamp.intensity*.6*Math.exp(-(Math.hypot(lamp.x-s.world.x,lamp.y-s.world.y)**2)/7));}
+     if(amount>.025&&propMasks<24){l.globalCompositeOperation='source-over';l.globalAlpha=Math.min(.88,amount);l.drawImage(s.image,r.x,r.y,r.w,r.h,s.x*zoom,s.y*zoom,s.w*zoom,s.h*zoom);propMasks++;}l.restore();
+    }
+   }
+   c.globalCompositeOperation='destination-out';c.drawImage(illumination,0,0);const near=c.createRadialGradient(x,y,0,x,y,(on?55:35)*zoom);near.addColorStop(0,on?'rgba(0,0,0,.72)':'rgba(0,0,0,.35)');near.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=near;c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';
   }g.drawImage(mask,0,0,W,H);
  }};
 }

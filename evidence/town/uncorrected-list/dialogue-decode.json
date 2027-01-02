@@ -1,0 +1,44 @@
+[
+  {
+    "file": "assets/audio/aliza-firehouse.mp3",
+    "duration": 10.0,
+    "peakDb": -5.3,
+    "rmsDb": -25.75
+  },
+  {
+    "file": "assets/audio/aliza-park.mp3",
+    "duration": 10.0,
+    "peakDb": -7.2,
+    "rmsDb": -24.76
+  },
+  {
+    "file": "assets/audio/aliza-police.mp3",
+    "duration": 10.0,
+    "peakDb": -6.72,
+    "rmsDb": -24.87
+  },
+  {
+    "file": "assets/audio/keeper-fire-lead.mp3",
+    "duration": 16.0,
+    "peakDb": -2.48,
+    "rmsDb": -24.45
+  },
+  {
+    "file": "assets/audio/keeper-pier-return.mp3",
+    "duration": 16.0,
+    "peakDb": -5.37,
+    "rmsDb": -26.07
+  },
+  {
+    "file": "assets/audio/keeper-police-lead.mp3",
+    "duration": 16.0,
+    "peakDb": -4.86,
+    "rmsDb": -24.93
+  },
+  {
+    "file": "assets/audio/keeper-school-lead.mp3",
+    "duration": 16.0,
+    "peakDb": -5.97,
+    "rmsDb": -24.53
+  }
+]

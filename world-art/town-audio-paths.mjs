@@ -1,4 +1,11 @@
 export const townAudioPaths={
+  'keeper-school-lead':'./assets/audio/keeper-school-lead.mp3',
+  'keeper-police-lead':'./assets/audio/keeper-police-lead.mp3',
+  'keeper-fire-lead':'./assets/audio/keeper-fire-lead.mp3',
+  'keeper-pier-return':'./assets/audio/keeper-pier-return.mp3',
+  'aliza-police':'./assets/audio/aliza-police.mp3',
+  'aliza-firehouse':'./assets/audio/aliza-firehouse.mp3',
+  'aliza-park':'./assets/audio/aliza-park.mp3',
   footsteps:'./assets/audio/environment-footsteps.mp3',
   power:'./assets/audio/environment-power.mp3',
   paper:'./assets/audio/evidence-paper.mp3',

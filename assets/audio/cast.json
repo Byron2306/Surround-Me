@@ -1,11 +1,11 @@
 {
   "Aliza": {
     "voice_id": "voice_vc_e73ffe29789c_e16cd0ba165f43568e60881e9ca4e5ab",
-    "clips": 18
+    "clips": 21
   },
   "Keeper": {
     "voice_id": "voice_vc_e73ffe29789c_cf9eec4e23c3463b9564b1883260dc0b",
-    "clips": 4
+    "clips": 8
   },
   "audition_available": false,
   "performance_listening_review": "pending; recordings decode and exports peak-normalised; no audition available",
@@ -25,5 +25,6 @@
     "voice_id": "voice_vc_e73ffe29789c_16c0d2b87dae45b9937ee1055cc6e3c6",
     "clips": 2
   },
-  "additional_aliza_replies": "not generated: Sound blocked the clip; captions retained"
+  "additional_aliza_replies": "not generated: Sound blocked the clip; captions retained",
+  "quest_dialogue": "Seven new quest clips use the existing Aliza and Keeper catalog IDs; original WAV/DAT pairs preserved privately. Listening review remains pending."
 }

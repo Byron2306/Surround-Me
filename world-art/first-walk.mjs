@@ -9,7 +9,7 @@ export const FIRST_WALK_OBJECTIVES=[
  {id:'clinic-threshold',title:'The second set of footprints',x:90,y:52,requires:['delivery-bag'],opening:true,action:'Examine the clinic entrance from the east approach',
  note:'Wet footprints lead toward the clinic. Halfway along the path, a second set begins inside the first. Both pairs face the door. The intake slate reads: ONE ARRIVAL. TWO RETURNS. Something shifts beyond the entrance. You can draw it into the avenue; you do not have to stand your ground.',reward:{}},
  {id:'first-return',title:'Ask who sent the delivery',x:50,y:60,requires:['medicine'],opening:true,action:'Bring the supplies and signed delivery slip back to the Keeper',
- note:'The Keeper turns the slip over. “We have not sent a delivery in weeks.” He covers the signature with his thumb. “You came back. Keep that part.” He gives you a clean place to sit. The school register is the next lead; it can wait until you are ready.',reward:{insight:30,skillPoints:1}},
+ note:'The Keeper turns the slip over. “We have not sent a delivery in weeks.” He covers the signature with his thumb. “You came back. Keep that part.” He gives you a clean place to sit. The clinic carbon carries a school seal beneath its stamp. “Mara kept the original excursion register,” he says. “Find it at the school. Compare the escort’s name before anyone corrects yours again.” It can wait until you are ready.',reward:{insight:30,skillPoints:1}},
 ];
 export const openingActive=j=>j.firstWalk&&!j.flags.has('first-return');
 export function openingAllows(j,id){

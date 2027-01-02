@@ -3,6 +3,10 @@ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 export const hubSafe=p=>Math.hypot(p.x-50,p.y-50)<16.5;
 const spawn=(id,type,x,y,requires=[],route=null)=>({id,type,x,y,requires,route:route??[{x,y}],leash:type==='hollow_warden'?12:11});
 export const TOWN_ENCOUNTERS=[
+ spawn('westgate-case-watch','watchful',14,78,['records']),
+ spawn('southrow-pump-deferred','deferred',14,90,['police']),
+ spawn('pier-approach-remembered','remembered',13,14,['firehouse'],[{x:13,y:14},{x:13,y:18}]),
+
  spawn('south-row-lingering','lingering',26,83,[],[{x:26,y:83},{x:36,y:83}]),
  spawn('south-row-deferred','deferred',46,83),
  spawn('roxy-lingering','lingering',58,71,[],[{x:54,y:71},{x:62,y:71}]),
