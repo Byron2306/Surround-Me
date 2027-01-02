@@ -132,6 +132,8 @@
         }
         
         #title-prompt {
+            appearance: none; -webkit-appearance: none;
+            background: transparent; box-shadow: none;
             font-family: 'Montserrat', 'Source Sans Pro', 'Inter', 'Georgia', sans-serif;
             font-weight: 500; /* slightly heavier than subtitle */
             font-size: 13px;
@@ -147,9 +149,11 @@
             border: 1px solid rgba(160,140,100,0);
             transition: border-color 0.5s ease, background 0.5s ease;
         }
+        #title-prompt:is(:hover,:active,:focus,:focus-visible,:disabled) { background: transparent; box-shadow: none; }
+        #title-prompt:focus-visible { outline: 1px solid #a8ba9c; outline-offset: 6px; }
         #title-prompt:hover {
             border-color: rgba(160,140,100,0.2);
-            background: rgba(160,140,100,0.03);
+            background: transparent;
         }
         @keyframes promptPulse {
             0%, 100% { color: rgba(190,170,130,0.4); text-shadow: 0 2px 8px rgba(0,0,0,0.7); border-color: rgba(160,140,100,0.05); }
@@ -1015,7 +1019,7 @@
 #inventory-panel{background:linear-gradient(120deg,#182221f7,#101717fa);border-color:#6d7769;box-shadow:0 10px 50px #000a}
 .inv-header{border-bottom:1px solid #788271}.inv-item-img,.inv-equip-img,.shop-item-img{object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
 @media(max-width:600px){#dialogue-box{padding-left:105px}#dialogue-portrait{width:72px;height:86px;left:14px}}
-</style><style>.building-active #town-journey,.building-active #town-boss,.building-active #area-name,.building-active #interact-prompt{display:none!important}</style><link rel="stylesheet" href="./world-art/casebook.css?v=20270102-intact-town-1"></head>
+</style><style>.building-active #town-journey,.building-active #town-boss,.building-active #area-name,.building-active #interact-prompt{display:none!important}</style><link rel="stylesheet" href="./world-art/casebook.css?v=20270102-institution-bosses-1"></head>
 <body>
     <!-- TITLE SCREEN -->
     <div id="title-screen">
@@ -1026,10 +1030,11 @@
             <div id="title-text">Surround Me</div>
             <div id="title-subtitle">A town waiting for someone who has already returned.</div>
             <button type="button" id="title-prompt" onclick="document.dispatchEvent(new CustomEvent('title-start'))">begin</button>
+            <small id="title-sound-hint" hidden>Click the background for sound</small>
             <button id="title-options" type="button">Options · Esc</button>
 
         </div>
-        <div id="title-version">Latest demo · West Gate · 2027.01.02</div>
+        <div id="title-version">Latest demo · Eastbank · 2027.01.02</div>
         <div id="title-credit">rosebud</div>
 
     </div>
@@ -1069,8 +1074,9 @@
         <div class="control-row"><span class="control-key">W A S D</span><span class="control-desc">Run — combine keys to move diagonally</span></div>
         <div class="control-row"><span class="control-key">Hold Shift</span><span class="control-desc">Crouch or crouch-walk with movement</span></div>
         <div class="control-row"><span class="control-key">Left Click</span><span class="control-desc">Knife attack toward the pointer</span></div>
-        <div class="control-row"><span class="control-key">Right Click</span><span class="control-desc">Fire toward the pointer</span></div>
-        <div class="control-row"><span class="control-key">1 / Space / Q</span><span class="control-desc">Predatory Motion — dash through enemies</span></div>
+        <div class="control-row"><span class="control-key">Right Click</span><span class="control-desc">Raise, settle and fire toward the pointer</span></div>
+        <div class="control-row"><span class="control-key">Space</span><span class="control-desc">Directional dodge — 20 stamina, brief evasion window</span></div>
+        <div class="control-row"><span class="control-key">V / B</span><span class="control-desc">Switch knife / bat and pistol / shotgun after recovery</span></div>
         <div class="control-row"><span class="control-key">2 / E</span><span class="control-desc">Adaptive Snare — traps weaken with repetition</span></div>
         <div class="control-row"><span class="control-key">3 / R</span><span class="control-desc">Reclamation — slow growth, not domination</span></div>
         <div class="control-row"><span class="control-key">4 / F outside</span><span class="control-desc">Attunement — stillness as perception, not escape</span></div>
@@ -1208,6 +1214,6 @@
     <canvas id="game-canvas"></canvas>
     
     <!-- cache‑bust to avoid stale script causing syntax errors -->
-    <script type="module" src="./pages-entry.mjs?v=published-town-20270102-intact-town-1"></script>
+    <script type="module" src="./pages-entry.mjs?v=published-town-20270102-institution-bosses-1"></script>
 </body>
 </html>

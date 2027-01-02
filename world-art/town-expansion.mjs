@@ -1,8 +1,8 @@
-import {intactBuildingGeometry,drawIntactBuilding} from './intact-buildings.mjs?v=20270102-intact-town-1';
-import {houseRoofGeometry, roofGeometryFor} from './town-roofs.mjs?v=20270102-intact-town-1';
+import {intactBuildingGeometry,drawIntactBuilding} from './intact-buildings.mjs?v=20270102-institution-bosses-1';
+import {houseRoofGeometry, roofGeometryFor} from './town-roofs.mjs?v=20270102-institution-bosses-1';
 export {houseRoofGeometry};
-import {compileStreetLayout} from './street-layout.mjs?v=20270102-intact-town-1';
-import {fringeStreetGround, alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-intact-town-1';
+import {compileStreetLayout} from './street-layout.mjs?v=20270102-institution-bosses-1';
+import {fringeStreetGround, alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-institution-bosses-1';
 
 export const townAssetPaths = {
     townClinic:'./assets/town/clinic-v2.webp',townSchool:'./assets/town/school-v2.webp',townPolice:'./assets/town/police-v2.webp',townFirehouse:'./assets/town/firehouse-v2.webp',

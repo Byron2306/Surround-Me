@@ -1,6 +1,6 @@
-import {drawStreetProp} from './street-props.mjs?v=20270102-intact-town-1';
-import {TOWN_STORIES} from './town-stories.mjs?v=20270102-intact-town-1';
-import {alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-intact-town-1';
+import {drawStreetProp} from './street-props.mjs?v=20270102-institution-bosses-1';
+import {TOWN_STORIES} from './town-stories.mjs?v=20270102-institution-bosses-1';
+import {alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-institution-bosses-1';
 export const PARKED_VEHICLES=[
  ...[[16,18.5],[36.5,18.5],[57,18.5],[78,18.5],[90,18.5],[16,34.5],[36.5,34.5],[74.4,34.5],[90.3,34.5],[16,50.5],[36.5,50.5],[88.8,60.1]].map(([x,y],i)=>({kind:'vehicle-ew',x,y,variant:i%3})),
  ...[[92,40],[92,66],[68.5,90]].map(([x,y],i)=>({kind:'vehicle-ns',x,y,variant:i%3})),

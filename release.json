@@ -1,6 +1,6 @@
 {
-  "release": "town-the-fractured-town-2027-01-02",
-  "content_base_commit": "dfa22b126a3026d98335cc1fe2497cef44c98e4d",
+  "release": "institution-bosses-and-town-balance-2027-01-02",
+  "content_base_commit": "b3fe394b2b3a70d7230156589b3196ebce2cd4a0",
   "development_branch": "main",
   "entry": "?district=town&first-walk=1",
   "includes": [
@@ -45,13 +45,21 @@
     "Iris Vale evidence thread, contextual Keeper leads and responsive Aliza replies",
     "seven new existing-cast quest voice clips",
     "old earned flags and institutional progress preserved across repeated migration saves",
-    "245 passing automated tests and a completed scripted five-institution campaign",
     "144-structure enclosed town, 27 new frontage/depot/skyline buildings and six named districts",
     "shared jagged missing-ground collision and cliff rendering at five outbound roads",
     "in-game M map with combat pause and separately inspectable actual world map",
     "four original piano/guitar-led location themes using two reusable streaming decks",
     "four institution-specific monster families with eight poses, distinct recorded Foley and area-specific pressure spawns",
-    "ordered animated-actor flashlight silhouettes without added lighting surfaces"
+    "ordered animated-actor flashlight silhouettes without added lighting surfaces",
+    "five institutional service-level bosses with original four-pose art, unique warned patterns, second phases and recovery windows",
+    "record recovery gated behind boss defeat; repeatable retreat, retry and persistent kills without duplicate supplies",
+    "shared indoor and outdoor directional dodge with swept collision and a short evasion window",
+    "deliberate firearm raise and finite aim turning, committed knife slash, aluminium bat and pump shotgun",
+    "finite pistol and shell reserves, interruptible reload, weapon pickups, satchel selection and persistent arsenal",
+    "four original boss creature recordings; clinic retains existing audio after a blocked Sound take",
+    "original Surround Me title recording restored with gesture fallback and transparent Begin button states",
+    "whole-building height families, shared raster bands and tight visible bounds",
+    "170 composited ground caches and 18 shared building rasters; fog and material art preserved"
   ],
   "known_limits": [
     "scripted native runs use staged positions and probe defeats; not a manual uninterrupted playthrough",
@@ -79,5 +87,23 @@
     "Native scripted campaign is not uninterrupted manual play",
     "Native timing/RSS is not browser GPU FPS or device memory qualification",
     "Subjective music/Foley listening and long-session device checks pending"
-  ]
+  ],
+  "institution_bosses": {
+    "cache_tag": "20270102-institution-bosses-1",
+    "bosses": [
+      "The Unbedded",
+      "The Last Lesson",
+      "The Redaction",
+      "Engine Two",
+      "The Last Passenger"
+    ],
+    "arena_levels": 5,
+    "new_art_poses": 20,
+    "new_recordings": 4,
+    "unit_tests": 294,
+    "dodge_tiles": 3.2978,
+    "ground_bytes": 82915848,
+    "building_raster_bytes": 29494992,
+    "qualification": "scripted native checks; human combat balance and browser GPU performance pending"
+  }
 }

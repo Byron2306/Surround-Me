@@ -1,10 +1,11 @@
-import {loadoutFor} from './specialist-skills.mjs?v=20270102-intact-town-1';
-import {directorSave} from './encounter-director.mjs?v=20270102-intact-town-1';
-import {fieldState} from './field-evidence.mjs?v=20270102-intact-town-1';
-import {sanitizeInteriors} from './interior-model.mjs?v=20270102-intact-town-1';
-import {validStoryIds,TOWN_STORIES,discoveredConnections} from './town-stories.mjs?v=20270102-intact-town-1';
-import {FIRST_WALK_OBJECTIVES,openingAllows} from './first-walk.mjs?v=20270102-intact-town-1';
-import {CHAPTER_START} from './town-chapter.mjs?v=20270102-intact-town-1';
+import {arsenalState} from './arsenal.mjs?v=20270102-institution-bosses-1';
+import {loadoutFor} from './specialist-skills.mjs?v=20270102-institution-bosses-1';
+import {directorSave} from './encounter-director.mjs?v=20270102-institution-bosses-1';
+import {fieldState} from './field-evidence.mjs?v=20270102-institution-bosses-1';
+import {sanitizeInteriors} from './interior-model.mjs?v=20270102-institution-bosses-1';
+import {validStoryIds,TOWN_STORIES,discoveredConnections} from './town-stories.mjs?v=20270102-institution-bosses-1';
+import {FIRST_WALK_OBJECTIVES,openingAllows} from './first-walk.mjs?v=20270102-institution-bosses-1';
+import {CHAPTER_START} from './town-chapter.mjs?v=20270102-institution-bosses-1';
 export const JOURNEY_KEY='surround-me:unfinished-circuit:v1';
 export const OBJECTIVES=[
  {id:'briefing',title:'The unfinished circuit',x:50,y:60,requires:[],action:'Read the Keeper’s field note',note:'You came to Eastbank because Iris Vale stopped answering. Her envelope named the clinic. The Keeper will help you read its old records if you bring back the medical parcel left for the Holdfast. He will not say how he knew you were coming. Keep Iris’s photograph. Keep the first copy.',reward:{insight:10}},
@@ -77,10 +78,11 @@ export function loadJourney(storage){
 }
 export function captureProgress(progression,economy,inventory=null,player=null){
  const levels=group=>Object.fromEntries(Object.entries(group).map(([k,v])=>[k,finite(v.level,0,v.maxLevel)]));
- return{loadout:loadoutFor(progression),level:finite(progression.level,1,50,1),insightTotal:finite(progression.insightTotal,0,1e8),insightCurrent:finite(progression.insightCurrent,0,1e8),skillPoints:finite(progression.skillPoints,0,100),killCount:finite(progression.killCount,0,1e7),gold:finite(economy.gold,0,1e7),skills:levels(progression.skillUpgrades),passives:levels(progression.passiveUpgrades),items:inventory?sanitizeItems(inventory.items):null,potions:player?finite(player.potions,0,player.maxPotions):null};
+ return{arsenal:player?arsenalState(player.arsenal):null,loadout:loadoutFor(progression),level:finite(progression.level,1,50,1),insightTotal:finite(progression.insightTotal,0,1e8),insightCurrent:finite(progression.insightCurrent,0,1e8),skillPoints:finite(progression.skillPoints,0,100),killCount:finite(progression.killCount,0,1e7),gold:finite(economy.gold,0,1e7),skills:levels(progression.skillUpgrades),passives:levels(progression.passiveUpgrades),items:inventory?sanitizeItems(inventory.items):null,potions:player?finite(player.potions,0,player.maxPotions):null};
 }
 export function restoreProgress(saved,progression,economy,inventory=null,player=null){
  if(!saved)return;
+ if(player&&saved.arsenal)player.arsenal=arsenalState(saved.arsenal);
  if(inventory&&Array.isArray(saved.items))inventory.items=sanitizeItems(saved.items);
  if(player&&Number.isFinite(saved.potions))player.potions=finite(saved.potions,0,player.maxPotions);
  progression.level=finite(saved.level,1,50,1);progression.insightToNext=Math.floor(50*Math.pow(1.35,progression.level-1));

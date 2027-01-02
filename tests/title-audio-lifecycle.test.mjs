@@ -20,6 +20,7 @@ function fixture() {
         pause() { this.pauses++; },
     };
     const context = runInNewContext(`
+        const TOWN_REVIEW=false;let titleRecording=null;
         const GameState = { TITLE: 'title', HUB: 'hub' };
         let gameState = GameState.TITLE;
         let demoMode = null;

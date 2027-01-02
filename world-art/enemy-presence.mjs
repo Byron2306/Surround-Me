@@ -1,4 +1,4 @@
-import {enemyTellScale} from './enemy-greyline.mjs?v=20270102-intact-town-1';
+import {enemyTellScale} from './enemy-greyline.mjs?v=20270102-institution-bosses-1';
 // Shared, bounded presentation state. Greyline changes identity, never health.
 export const ENEMY_IDENTITIES=Object.freeze({absentee:{cue:'paper',name:'The Absentee'},redactor:{cue:'stamp',name:'The Redactor'},backdraft:{cue:'bellows',name:'The Backdraft'},usher:{cue:'punch',name:'The Usher'},
  lingering:{cue:'breath',name:'The hesitant follower'},rehearsed:{cue:'heels',name:'The rehearsed lunge'},

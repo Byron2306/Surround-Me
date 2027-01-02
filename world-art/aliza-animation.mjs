@@ -1,4 +1,4 @@
-import { atlasFrames, muzzlePivots } from './aliza-frames.mjs?v=20270102-intact-town-1';
+import { atlasFrames, muzzlePivots } from './aliza-frames.mjs?v=20270102-institution-bosses-1';
 
 export const ALIZA_GUN_DURATION = 0.18;
 const cycle = value => value - Math.floor(value);
@@ -45,11 +45,11 @@ export function advanceAlizaMotion(motion, dx, dy, dt, crouched, restrained) {
 
 export function alizaPose(player) {
     const { action, direction, phase, stance } = player._alizaMotion;
-    if (player.dashTimer > 0 && player._alizaDashDuration > 0) {
+    if (Math.max(player.dashTimer??0,player._combatDodge??0) > 0 && player._alizaDashDuration > 0) {
         return {
             action: 'dash',
             direction: alizaDirection(player.dashDirX, player.dashDirY, direction),
-            progress: 1 - player.dashTimer / player._alizaDashDuration,
+            progress: 1 - Math.max(player.dashTimer??0,player._combatDodge??0) / player._alizaDashDuration,
         };
     }
     if (player._gunSpriteTimer > 0) {

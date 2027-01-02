@@ -1,54 +1,57 @@
-import {drawStreetProp,streetPropStats,warmStreetProps,drawGatePier} from './world-art/street-props.mjs?v=20270102-intact-town-1';
-import {intactBuildingStats} from './world-art/intact-buildings.mjs?v=20270102-intact-town-1';
-import {unifyTownGround} from './world-art/town-surface.mjs?v=20270102-intact-town-1';
-import {mountReturnIntro,shouldPlayReturn} from './world-art/the-return.mjs?v=20270102-intact-town-1';
-import {createFrameAudit} from './world-art/frame-audit.mjs?v=20270102-intact-town-1';
-import {prepareHoldfastWalls} from './world-art/holdfast-walls.mjs?v=20270102-intact-town-1';
-import {cityMapSnapshot,mountCityMap} from './world-art/world-map.mjs?v=20270102-intact-town-1';
-import {completeCity,completedCityGround,drawCityAtlasBuilding,cityAtlasBuildingBounds} from './world-art/completed-city.mjs?v=20270102-intact-town-1';
-import {inCityFracture,drawCityFractures} from './world-art/city-fractures.mjs?v=20270102-intact-town-1';
-import {expandProgression,loadoutFor,bindTechnique,createSpecialistTechniques,BASE_TECHNIQUES,weaponSkillMultiplier,careMultiplier} from './world-art/specialist-skills.mjs?v=20270102-intact-town-1';
-import {ANIMATION_ASSETS,drawAnimatedEnemy} from './world-art/enemy-animation.mjs?v=20270102-intact-town-1';
-import {mountCasebook,paintCaseHUD} from './world-art/casebook-ui.mjs?v=20270102-intact-town-1';
-import {improvedKnobs,canImproveSkill,mountInsightTree} from './world-art/insight-tree.mjs?v=20270102-intact-town-1';
-import {drawEnemyPresence} from './world-art/enemy-presence.mjs?v=20270102-intact-town-1';
-import {finishTown,finishGround,outsideTown,drawBoundaryTerrain,drawEdgeScenery} from './world-art/town-finish.mjs?v=20270102-intact-town-1';
-import {createTownFog} from './world-art/town-fog.mjs?v=20270102-intact-town-1';
-import {mapAimPointer} from './world-art/pointer-aim.mjs?v=20270102-intact-town-1';
-import {opaqueTerrainCoverage,compactVisible} from './world-art/town-render-budget.mjs?v=20270102-intact-town-1';
-import {canvasGrade} from './world-art/canvas-grade.mjs?v=20270102-intact-town-1';
-import {FIELD_FINDS,drawEvidence} from './world-art/field-evidence.mjs?v=20270102-intact-town-1';
-import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs?v=20270102-intact-town-1';
-import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270102-intact-town-1';
-import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs?v=20270102-intact-town-1';
-import {createTownAudio} from './world-art/town-audio.mjs?v=20270102-intact-town-1';
-import {modernAssetPaths} from './world-art/modern-asset-paths.mjs?v=20270102-intact-town-1';
-import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs?v=20270102-intact-town-1';
-import {buildCityPlan,prepareCityBlocks,buildCityGround,inCityArea} from './world-art/city-blocks.mjs?v=20270102-intact-town-1';
-import {warmGroundChunks,prepareFringeGround,groundCacheStats} from './world-art/validation/fringe-street.mjs?v=20270102-intact-town-1';
-import {buildTownScenes,buildSceneGround,drawTownDetail} from './world-art/town-scenes.mjs?v=20270102-intact-town-1';
-import {firstWalkSaveKey} from './world-art/first-walk.mjs?v=20270102-intact-town-1';
-import {indexTownCollision} from './world-art/town-collision.mjs?v=20270102-intact-town-1';
-import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=20270102-intact-town-1';
-import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270102-intact-town-1';
-import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270102-intact-town-1';
-import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, buildingCacheBounds, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=20270102-intact-town-1';
-import { createGroundAtlas } from './verge-ground.mjs?v=20270102-intact-town-1';
+import {createArsenal,WEAPONS,weaponHits,moveSwept,aimWorld,drawHeldWeapon} from './world-art/arsenal.mjs?v=20270102-institution-bosses-1';
+import {compositeTownGround} from './world-art/ground-composite.mjs?v=20270102-institution-bosses-1';
+import {createTitleRecording} from './world-art/title-recording.mjs?v=20270102-institution-bosses-1';
+import {drawStreetProp,streetPropStats,warmStreetProps,drawGatePier} from './world-art/street-props.mjs?v=20270102-institution-bosses-1';
+import {intactBuildingStats} from './world-art/intact-buildings.mjs?v=20270102-institution-bosses-1';
+import {unifyTownGround} from './world-art/town-surface.mjs?v=20270102-institution-bosses-1';
+import {mountReturnIntro,shouldPlayReturn} from './world-art/the-return.mjs?v=20270102-institution-bosses-1';
+import {createFrameAudit} from './world-art/frame-audit.mjs?v=20270102-institution-bosses-1';
+import {prepareHoldfastWalls} from './world-art/holdfast-walls.mjs?v=20270102-institution-bosses-1';
+import {cityMapSnapshot,mountCityMap} from './world-art/world-map.mjs?v=20270102-institution-bosses-1';
+import {completeCity,completedCityGround,drawCityAtlasBuilding,cityAtlasBuildingBounds} from './world-art/completed-city.mjs?v=20270102-institution-bosses-1';
+import {inCityFracture,drawCityFractures} from './world-art/city-fractures.mjs?v=20270102-institution-bosses-1';
+import {expandProgression,loadoutFor,bindTechnique,createSpecialistTechniques,BASE_TECHNIQUES,weaponSkillMultiplier,careMultiplier} from './world-art/specialist-skills.mjs?v=20270102-institution-bosses-1';
+import {ANIMATION_ASSETS,drawAnimatedEnemy} from './world-art/enemy-animation.mjs?v=20270102-institution-bosses-1';
+import {mountCasebook,paintCaseHUD} from './world-art/casebook-ui.mjs?v=20270102-institution-bosses-1';
+import {improvedKnobs,canImproveSkill,mountInsightTree} from './world-art/insight-tree.mjs?v=20270102-institution-bosses-1';
+import {drawEnemyPresence} from './world-art/enemy-presence.mjs?v=20270102-institution-bosses-1';
+import {finishTown,finishGround,outsideTown,drawBoundaryTerrain,drawEdgeScenery} from './world-art/town-finish.mjs?v=20270102-institution-bosses-1';
+import {createTownFog} from './world-art/town-fog.mjs?v=20270102-institution-bosses-1';
+import {mapAimPointer} from './world-art/pointer-aim.mjs?v=20270102-institution-bosses-1';
+import {opaqueTerrainCoverage,compactVisible} from './world-art/town-render-budget.mjs?v=20270102-institution-bosses-1';
+import {canvasGrade} from './world-art/canvas-grade.mjs?v=20270102-institution-bosses-1';
+import {FIELD_FINDS,drawEvidence} from './world-art/field-evidence.mjs?v=20270102-institution-bosses-1';
+import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs?v=20270102-institution-bosses-1';
+import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270102-institution-bosses-1';
+import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs?v=20270102-institution-bosses-1';
+import {createTownAudio} from './world-art/town-audio.mjs?v=20270102-institution-bosses-1';
+import {modernAssetPaths} from './world-art/modern-asset-paths.mjs?v=20270102-institution-bosses-1';
+import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs?v=20270102-institution-bosses-1';
+import {buildCityPlan,prepareCityBlocks,buildCityGround,inCityArea} from './world-art/city-blocks.mjs?v=20270102-institution-bosses-1';
+import {warmGroundChunks,prepareFringeGround,groundCacheStats} from './world-art/validation/fringe-street.mjs?v=20270102-institution-bosses-1';
+import {buildTownScenes,buildSceneGround,drawTownDetail} from './world-art/town-scenes.mjs?v=20270102-institution-bosses-1';
+import {firstWalkSaveKey} from './world-art/first-walk.mjs?v=20270102-institution-bosses-1';
+import {indexTownCollision} from './world-art/town-collision.mjs?v=20270102-institution-bosses-1';
+import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=20270102-institution-bosses-1';
+import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270102-institution-bosses-1';
+import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270102-institution-bosses-1';
+import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, buildingCacheBounds, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=20270102-institution-bosses-1';
+import { createGroundAtlas } from './verge-ground.mjs?v=20270102-institution-bosses-1';
 import { civicStart, civicAssetIds, civicLocation, civicExposure, civicHazePools, civicDressingSites,
     civicSigns, civicStreetCells, huddledPositions, prepareCivicTown, buildCivicGround, drawCivicGround,
-    drawCivicLandmark, drawCivicSign, civicHuddledPose, civicStrikeClear } from './world-art/civic-town.mjs?v=20270102-intact-town-1';
-import { createFringeArtKit } from './world-art/fringe-art-kit-v1/kit-runtime.mjs?v=20270102-intact-town-1';
-import { advanceSamsarraDepth, createSamsarraEvent, samsarraEnemyForm } from './world-art/samsarra-event.mjs?v=20270102-intact-town-1';
-import { createGreylineSonorisDirector, greylinePulseBpm } from './world-art/greyline-sonoris-director.mjs?v=20270102-intact-town-1';
-import { drawRestraintSamsarraVeil } from './world-art/restraint-samsarra-veil.mjs?v=20270102-intact-town-1';
-import { createHazeRenderer } from './world-art/haze-renderer.mjs?v=20270102-intact-town-1';
-import { enemyTellScale } from './world-art/enemy-greyline.mjs?v=20270102-intact-town-1';
-import { buildFringeDressing, drawFringeDressing, drawFringeLamp, loadFringeCraftArt } from './world-art/fringe-craft-art.mjs?v=20270102-intact-town-1';
-import { clearLingeringStrike, drawEnemyCraftForm, drawEnemyCraftFrame, enemyCraftPose, lingeringWindup } from './world-art/fringe-craft-motion.mjs?v=20270102-intact-town-1';
-import { basicHitDamage, dashDuration, dashFrame, walkVelocity } from './world-art/combat-motion.mjs?v=20270102-intact-town-1';
-import { variantStructure, loadVariant, reviewLayout } from './world-art/house-variant-runtime.mjs?v=20270102-intact-town-1';
-import { prepareHouseRuntime } from './world-art/house-runtime-alpha.mjs?v=20270102-intact-town-1';
-import { structureAnchor, structureBounds, actorHeight, viewportSize, placementClear, wallFace, buildingOccludesPlayer } from './world-art/live-world-spatial.mjs?v=20270102-intact-town-1';
+    drawCivicLandmark, drawCivicSign, civicHuddledPose, civicStrikeClear } from './world-art/civic-town.mjs?v=20270102-institution-bosses-1';
+import { createFringeArtKit } from './world-art/fringe-art-kit-v1/kit-runtime.mjs?v=20270102-institution-bosses-1';
+import { advanceSamsarraDepth, createSamsarraEvent, samsarraEnemyForm } from './world-art/samsarra-event.mjs?v=20270102-institution-bosses-1';
+import { createGreylineSonorisDirector, greylinePulseBpm } from './world-art/greyline-sonoris-director.mjs?v=20270102-institution-bosses-1';
+import { drawRestraintSamsarraVeil } from './world-art/restraint-samsarra-veil.mjs?v=20270102-institution-bosses-1';
+import { createHazeRenderer } from './world-art/haze-renderer.mjs?v=20270102-institution-bosses-1';
+import { enemyTellScale } from './world-art/enemy-greyline.mjs?v=20270102-institution-bosses-1';
+import { buildFringeDressing, drawFringeDressing, drawFringeLamp, loadFringeCraftArt } from './world-art/fringe-craft-art.mjs?v=20270102-institution-bosses-1';
+import { clearLingeringStrike, drawEnemyCraftForm, drawEnemyCraftFrame, enemyCraftPose, lingeringWindup } from './world-art/fringe-craft-motion.mjs?v=20270102-institution-bosses-1';
+import { basicHitDamage, dashDuration, dashFrame, walkVelocity } from './world-art/combat-motion.mjs?v=20270102-institution-bosses-1';
+import { variantStructure, loadVariant, reviewLayout } from './world-art/house-variant-runtime.mjs?v=20270102-institution-bosses-1';
+import { prepareHouseRuntime } from './world-art/house-runtime-alpha.mjs?v=20270102-institution-bosses-1';
+import { structureAnchor, structureBounds, actorHeight, viewportSize, placementClear, wallFace, buildingOccludesPlayer } from './world-art/live-world-spatial.mjs?v=20270102-institution-bosses-1';
 // SURROUND ME — The Verge (Area 1)
 // An isometric dark fantasy action RPG that asks whether the player can remain present
 // ============================================================
@@ -153,6 +156,8 @@ const samsarraEvent = createSamsarraEvent();
 const fringeArtKit = createFringeArtKit({ enabled: new URLSearchParams(location.search).get('fringeart') === '1' });
 window.__fringeArtKitStatus = () => fringeArtKit.status();
 const ASSETS = {
+    institutionBosses:'./assets/enemies/institution-bosses.webp',
+    arsenalArt:'./assets/ui/arsenal.webp',
     ...Object.fromEntries(SAMSARRA_ENEMIES.flatMap(type =>
         SAMSARRA_FORMS.map(form => [`${type}-${form}`, samsarraAsset(`${type}-${form}`)]))),
     aliza: 'https://rosebud.ai/assets/aliza-definitive-final.webp?HLrg',
@@ -395,6 +400,7 @@ let _subBeatTimer = 0;
 let _subLastPulse = 0;
 let audioStarted = false;
 let titleMusicEngine = null;
+let titleRecording = null;
 let titleMusicPending = false;
 let titleMusicEpoch = 0;
 let titleMasterGain = null;
@@ -572,6 +578,7 @@ function nf(n) { return NOTE_FREQ[n] || 220; }
 // TITLE SCREEN MUSIC — Haunting ambient, pure Web Audio API
 // ============================================================
 function initTitleMusic() {
+    if(TOWN_REVIEW){titleRecording??=createTitleRecording(document,{isTitle:()=>gameState===GameState.TITLE&&!demoMode&&!document.getElementById('return-intro'),volume:()=>audioSettings.enabled===false?0:audioSettings.master*audioSettings.music*.8});titleRecording.start();return;}
     if (gameState !== GameState.TITLE || demoMode || titleMusicPending || titleMusicEngine) return;
     const epoch = ++titleMusicEpoch;
     const current = () => epoch === titleMusicEpoch && gameState === GameState.TITLE;
@@ -720,6 +727,7 @@ function initTitleMusic() {
 }
 
 function stopTitleMusic() {
+    titleRecording?.stop();
     titleMusicEpoch++;
     titleMusicPending = false;
     const audioEl = document.getElementById('title-mp3');
@@ -748,10 +756,10 @@ function initAudio() {
         sfxBus.connect(master);
         const musicBus = createGain(ctx, audioSettings.music);
         musicBus.connect(master);
-        // special bus for gunshots that bypasses greyline muting/master gain
+        // Dedicated weapon bus, routed through the effects and master controls
         const gunBus = createGain(ctx, 1.0);
-        // gunBus bypasses master so it is always audible even if greyline mutes or lowers master
-        gunBus.connect(ctx.destination);
+        // Weapon effects follow the same master and effects controls as combat.
+        gunBus.connect(sfxBus);
 
         // ── CONVOLUTION-LIKE REVERB via delay network ──
         const reverbBus = createGain(ctx, 0.25);
@@ -1062,7 +1070,7 @@ function initAudio() {
             applySettings() {
                 master.gain.value = audioSettings.master;
                 // Boost SFX bus heavily so attacks, gunshots etc. punch
-                sfxBus.gain.value = (audioSettings.sfx || 1.0) * 2.5;
+                sfxBus.gain.value = (audioSettings.sfx ?? 1.0) * (TOWN_REVIEW?1:2.5);
                 // Make music bus louder to let layers breathe; scale further under compulsion
                 // raised from 1.5 to 2.0 for generally louder melodies
                 let musicMul = (audioSettings.music ?? 1.0) * 2.0 * (TOWN_REVIEW ? 0 : 1);
@@ -1078,17 +1086,21 @@ function initAudio() {
             
             // === SFX ===
             playAttack() {
+                if(audioSettings.enabled===false)return;
                 playNoiseBurst(0.1, 3000, 'highpass', 0.18);
                 playNote(ctx, sfxBus, 800, 'sine', 0.005, 0.08, 0.05);
                 playNote(ctx, sfxBus, 1200, 'sine', 0.003, 0.04, 0.02);
             },
-            playHit() {
+            playHit(heavy=false) {
+                if(audioSettings.enabled===false)return;
+                if(heavy)playNote(ctx,sfxBus,420,'triangle',.003,.23,.13);
                 playNote(ctx, sfxBus, 55, 'sine', 0.005, 0.15, 0.22);
                 playNote(ctx, sfxBus, 110, 'triangle', 0.005, 0.1, 0.08);
                 playNoiseBurst(0.06, 200, 'lowpass', 0.12);
                 combatIntensity = Math.min(1, combatIntensity + 0.15);
             },
             playDash() {
+                if(audioSettings.enabled===false)return;
                 playNoiseBurst(0.15, 1500, 'bandpass', 0.18);
                 playNote(ctx, sfxBus, 200, 'sine', 0.01, 0.12, 0.04);
                 playNote(ctx, sfxBus, 350, 'sine', 0.005, 0.18, 0.03);
@@ -1165,16 +1177,15 @@ function initAudio() {
             // ================================================================
             // Gun / reload SFX (minimalistic, Silent-Hill-adjacent: presence > punch)
             // ================================================================
-            playGunShot(compulsionWeight = 0, extremity = 0) {
+            playGunShot(compulsionWeight = 0, extremity = 0, heavy = false) {
                 if (!audioSettings.enabled) return;
-                console.log('[Gun] shot triggered', compulsionWeight, extremity, 'aud.mute', greyline?.knobs?.aud?.mute,
-                    'sfxGain', sfxBus.gain.value.toFixed(2), 'gunGain', gunBus.gain.value.toFixed(2));
+                if(heavy){playNoiseBurst(.18,900,'lowpass',.3);playNote(ctx,sfxBus,48,'sine',.003,.27,.22);}
                 // small HF noise click for presence — avoid HF clicks when in restraint
                 try { if (greyline.getSide() !== 'restraint') playNoiseBurst(0.02, 8000, 'highpass', 0.12); } catch(e){}
                 const now = ctx.currentTime;
                 const wR = Math.max(0, compulsionWeight);
                 // temporarily boost gunBus gain for clarity
-                try { gunBus.gain.setValueAtTime(4.0, now); gunBus.gain.exponentialRampToValueAtTime(1.0, now + 0.5); } catch(e) {}
+                try { gunBus.gain.setValueAtTime(1.2, now); gunBus.gain.exponentialRampToValueAtTime(1.0, now + 0.5); } catch(e) {}
 
                 // Short filtered noise (the "bang" edge)
                 try {
@@ -1758,6 +1769,12 @@ const inventory = {
             goldEl.innerHTML = coinUrl ? `<img src="${coinUrl}" alt="gold"> ${economy.gold} gold` : `${economy.gold} gold`;
         }
         
+        if(TOWN_REVIEW&&player.arsenal){
+            let rack=panel.querySelector('#inv-arsenal');if(!rack){rack=document.createElement('section');rack.id='inv-arsenal';rankEl?.after(rack);}
+            const a=player.arsenal,keys=['knife',...(a.bat?['bat']:[]),'pistol',...(a.shotgun?['shotgun']:[])];
+            rack.innerHTML='<h3>FIELD WEAPONS</h3><p>Left: melee · Right: firearm · Space: dodge. V / B switch recovered weapons.</p><div class="arsenal-rack">'+keys.map(key=>{const w=WEAPONS[key],index=['knife','bat','pistol','shotgun'].indexOf(key),selected=a.melee===key||a.gun===key;return `<button type="button" data-field-weapon="${key}" aria-pressed="${selected}"><span class="arsenal-icon" style="background-image:url('${ASSETS.arsenalArt}');background-position:${index/3*100}% center"></span><strong>${w.name}${selected?' · READY':''}</strong><small>${w.capacity?key==='shotgun'?a.shells+' loaded / '+a.shellReserve+' spare':a.pistol+' loaded / '+a.reserve+' spare':w.cost+' stamina · '+(key==='bat'?'heavy cleave':'quick slash')}</small></button>`;}).join('')+'</div>';
+            for(const b of rack.querySelectorAll('[data-field-weapon]'))b.addEventListener('click',()=>{const key=b.dataset.fieldWeapon;fieldCombat?.reset();interiorSystem?.combat.reset();a[key==='knife'||key==='bat'?'melee':'gun']=key;townRuntime?.save();this.updateUI();});
+        }
         // Burden bar
         const burdenFill = document.getElementById('inv-burden-fill');
         const burdenText = document.getElementById('inv-burden-text');
@@ -2825,7 +2842,7 @@ resize();
 import {
     ALIZA_GUN_DURATION, advanceAlizaMotion, alizaDirection, alizaFrame, alizaPose,
     alizaWorldDirection, createAlizaMotion, drawAlizaFrame, loadAlizaAtlas,
-} from './world-art/aliza-animation.mjs?v=20270102-intact-town-1';
+} from './world-art/aliza-animation.mjs?v=20270102-institution-bosses-1';
 let alizaAtlas = null;
 
 // ISOMETRIC HELPERS
@@ -10935,7 +10952,7 @@ const SKILL_DATA = [
 // Greyline with gargoyle bar, XP bar, psych stats with better visibility
 // ============================================================
 function renderCanvasHUD() {
-    if(TOWN_REVIEW){paintCaseHUD(ctx,canvas.width,canvas.height,{player,progression,art:loadedImages.abilityArt,rank:progression.level,points:progression.skillPoints,g:greyline.g,cooldowns:player.cooldowns});return;}
+    if(TOWN_REVIEW){fieldCombat?.draw(ctx,canvas.width,canvas.height);paintCaseHUD(ctx,canvas.width,canvas.height,{player,progression,art:loadedImages.abilityArt,rank:progression.level,points:progression.skillPoints,g:greyline.g,cooldowns:player.cooldowns});return;}
     const W = canvas.width;
     const H = canvas.height;
     // Calculate the visible portion of the internal canvas when CSS-scaled & cropped.
@@ -12982,6 +12999,7 @@ function drawPlayer(ctx, sx, sy) {
             const breath = pose.action === 'stand' ? 1 + Math.sin(T * 2.2) * 0.012 : 1;
             const flash = pose.action === 'gunfire' ? Math.max(0, 1 - pose.progress / 0.34) : 0;
             drawAlizaFrame(ctx, alizaAtlas, frame, sx, sy, PLAYER_SPRITE_H, breath, flash);
+            drawHeldWeapon(ctx,loadedImages.arsenalArt,player,sx,sy,player._weaponScreenAngle??0);
         } else {
             const spriteH = PLAYER_SPRITE_H; // character render height
             // Crop bottom 5% of source to remove green circle artifacts from bg removal
@@ -14550,7 +14568,8 @@ function updateUI() {
 // ============================================================
 // INPUT HANDLING
 // ============================================================
-function handleInput() {
+let fieldCombat=null;
+function handleInput(dt=1/60) {
     // ── NPC PROXIMITY CHECK ──
     nearestNPC = null;
     if (isPlayerInHub()) {
@@ -14590,17 +14609,18 @@ function handleInput() {
         return; // Block all other input during dialogue
     }
     
+    if(TOWN_REVIEW&&fieldCombat){const p=worldToScreen(player.x,player.y),cam=camera.getOffset(),aim=Math.atan2(input.mouse.y-(p.y+cam.y-24)*camera.zoom,input.mouse.x-(p.x+cam.x)*camera.zoom),sx=(input.keys.d?1:0)-(input.keys.a?1:0),sy=(input.keys.s?1:0)-(input.keys.w?1:0);fieldCombat.update(dt,{keys:input.keys,mouse:input.mouse,aim,pos:player,moving:!!(sx||sy),dx:sx+sy,dy:sy-sx});player._combatDodge=fieldCombat.dodgeRemaining;player._alizaDashDuration=.34;if(fieldCombat.dodging){player.state='dashing';player.vx=player.vy=0;if(fieldCombat.evade)player.invulnTimer=Math.max(player.invulnTimer,.08);}}
     // Basic attack — left click
-    if (input.mouse.clicked) {
+    if (input.mouse.clicked&&!TOWN_REVIEW) {
         player.attack();
     }
     // Gun — right click
-    if (input.mouse.rightClicked) {
+    if (input.mouse.rightClicked&&!TOWN_REVIEW) {
         player.shootGun();
         input.mouse.rightClicked = false;
     }
     // Reload — R (optional)
-    if (input.keys['r']) {
+    if (input.keys['r']&&!TOWN_REVIEW) {
         player.startReload();
         if(TOWN_REVIEW)input.keys['r']=false;
     }
@@ -14624,7 +14644,7 @@ function handleInput() {
     
     if(TOWN_REVIEW&&worldSpecialists){const requested=loadoutFor(progression).filter((key,i)=>input.keys[String(i+1)]);for(let i=1;i<=6;i++)input.keys[String(i)]=false;for(const key of requested){const i=BASE_TECHNIQUES.indexOf(key);if(i>=0)input.keys[String(i+1)]=true;else worldSpecialists.cast(key);}}
     // Skill 1: Predatory Motion — Space or 1
-    if (input.keys['1'] || input.keys[' ']) {
+    if (input.keys['1'] || !TOWN_REVIEW&&input.keys[' ']) {
         player.requestSkill('predatory', () => player.predatoryMotion(), 0.04, 0.08);
         input.keys['1'] = false;
         input.keys[' '] = false;
@@ -14669,7 +14689,7 @@ function handleInput() {
         input.keys['c'] = false;
         input.keys['q'] = false;
     }
-    if (input.keys['r']) {
+    if (input.keys['r']&&!TOWN_REVIEW) {
         player.requestSkill('reclaim', () => player.reclamation(), 0.08, 0.15);
         input.keys['r'] = false;
     }
@@ -14758,7 +14778,7 @@ function gameLoop(timestamp) {
     gameTime = TIME.elapsed; // keep phase clock in sync
     
     worldSpecialists?.update(dt,{scene:'town',pos:player,enemies,aim:Math.atan2(input.mouse.y-(worldToScreen(player.x,player.y).y+camera.getOffset().y)*camera.zoom,input.mouse.x-(worldToScreen(player.x,player.y).x+camera.getOffset().x)*camera.zoom),advanceCooldowns:false});
-    handleInput();
+    handleInput(dt);
     if(interiorSystem?.active){interiorSystem.draw(ctx,canvas.width,canvas.height);input.clearFrame();return;}
     const dialogueActive=!!activeDialogue;
     if(dialogueActive)townRuntime?.director.suspend();
@@ -14783,7 +14803,9 @@ function gameLoop(timestamp) {
         const fromX = player.x;
         const fromY = player.y;
         const wasDashing = player.dashTimer > 0;
+        const dodgeKeys=fieldCombat?.dodging?input.keys:null;if(dodgeKeys)input.keys={};
         player.update(simDt, dt);
+        if(dodgeKeys)input.keys=dodgeKeys;
         if (civicStatus) {
             const label = (chapterPlan && chapterLocation(player.x,player.y)) || (townPlan && townLocation(player.x,player.y)) || civicLocation(player.x,player.y);
             if (civicStatus.textContent !== label) civicStatus.textContent = label;
@@ -14995,12 +15017,13 @@ async function init() {
     gameState = GameState.TITLE;
     if(TOWN_REVIEW){const p=document.getElementById('title-prompt');if(p)p.textContent='Preparing town…';}
     initTitleScreen();
+    if(TOWN_REVIEW)initTitleMusic();
 
     // === TITLE SCREEN — click or keypress to proceed (register early so 'begin' works while assets load) ===
     const titleScreen = document.getElementById('title-screen');
     const controlsOverlay = document.getElementById('controls-overlay');
     let titleTransitioning = false, introPassed=false;
-    const replay=document.createElement('button');replay.id='replay-return';replay.type='button';replay.textContent='The Return · illustrated prologue';replay.addEventListener('click',event=>{event.stopPropagation();mountReturnIntro(document,{storage:localStorage,settings:audioSettings,replay:true});});document.getElementById('new-demo-button')?.after(replay);document.getElementById('title-options')?.addEventListener('click',event=>{event.stopPropagation();showSettings();});
+    const replay=document.createElement('button');replay.id='replay-return';replay.type='button';replay.textContent='The Return · illustrated prologue';replay.addEventListener('click',event=>{event.stopPropagation();stopTitleMusic();mountReturnIntro(document,{storage:localStorage,settings:audioSettings,replay:true});});document.getElementById('new-demo-button')?.after(replay);document.getElementById('title-options')?.addEventListener('click',event=>{event.stopPropagation();showSettings();});
 
     async function tryStartTitleMusic() {
         if (gameState !== GameState.TITLE) return;
@@ -15167,11 +15190,11 @@ async function init() {
             fringeLink.hidden = SAMSARRA_REVIEW && FOUR_HOUSE_FRINGE;
             fringeLink.addEventListener('click', event => event.stopPropagation());
         }
-        titleScreen.addEventListener('click', handleTitleStart);
+        if(!TOWN_REVIEW)titleScreen.addEventListener('click', handleTitleStart);
         setupTitleDemoButtons();
         initSettingsUI();
     }
-    window.addEventListener('keydown', function titleKey(e) { if(e.key==='Escape'||settingsOverlayOpen||e.target?.id==='title-options')return; if (gameState === GameState.TITLE) { handleTitleStart(); } else if (gameState === GameState.CONTROLS) { handleControlsDismiss(); window.removeEventListener('keydown', titleKey); } });
+    window.addEventListener('keydown', function titleKey(e) { if(e.key==='Escape'||settingsOverlayOpen||e.target?.id==='title-options')return; if (gameState === GameState.TITLE) { if(!TOWN_REVIEW||e.key==='Enter'||e.key===' ')handleTitleStart(); } else if (gameState === GameState.CONTROLS) { handleControlsDismiss(); window.removeEventListener('keydown', titleKey); } });
 
     // Load the local atlas alongside the existing world assets.
     const animationReady = loadAlizaAtlas().then(image => { alizaAtlas = image; }).catch(error => {
@@ -15210,7 +15233,7 @@ async function init() {
         panel.style.cssText='position:fixed;bottom:10px;left:10px;z-index:99999;background:#211d16;color:#eee;padding:10px;font:14px system-ui';
         document.body.appendChild(panel);
         try {
-            const suburb=await import('./world-art/validation/suburb-playtest.mjs?v=20270102-intact-town-1');
+            const suburb=await import('./world-art/validation/suburb-playtest.mjs?v=20270102-institution-bosses-1');
             const variant=await loadVariant();
             suburbReview=await suburb.installSuburbPlaytest({
                 world,structureBounds,variant,variantStructure,loadedImages,isBlockedAt,
@@ -15242,20 +15265,20 @@ async function init() {
                     townScenes.props=townScenes.props.filter(p=>!townFinish.city.structures.some(s=>{const b=structureBounds(s);return p.x>b.minX-.15&&p.x<b.maxX+.15&&p.y>b.minY-.15&&p.y<b.maxY+.15;}));
                     townFinish.wallReview=prepareHoldfastWalls(world,structureBounds);
                     townCollision=indexTownCollision(world,structureBounds,4,townScenes.solids);
-                    civicGround=unifyTownGround([...buildTownGround(townPlan),...buildChapterGround(chapterPlan),...buildSceneGround(),...buildCityGround(cityPlan),...buildUrbanGround(),...completedCityGround(townFinish.city),...finishGround(townFinish),...civicGround],townFinish.city.streetLayout);
+                    civicGround=compositeTownGround(unifyTownGround([...buildTownGround(townPlan),...buildChapterGround(chapterPlan),...buildSceneGround(),...buildCityGround(cityPlan),...buildUrbanGround(),...completedCityGround(townFinish.city),...finishGround(townFinish),...civicGround],townFinish.city.streetLayout));
                     const prompt=document.getElementById('title-prompt');
                     await warmGroundChunks(civicGround,worldToScreen,loadedImages,(n,total)=>{if(prompt&&n%12===0)prompt.textContent=`Preparing streets ${Math.round(n/total*100)}%`;});
                     if(suburbReview?.ground)prepareFringeGround(suburbReview.ground,worldToScreen,loadedImages);
                     const warmCanvas=document.createElement('canvas');warmCanvas.width=1;warmCanvas.height=1;const warmCtx=warmCanvas.getContext('2d');
-                    for(const s of world.structures)if(s.type==='cityAtlasBuilding')drawCityAtlasBuilding(warmCtx,0,0,s,loadedImages.cityBuildings,{intensity:0});
-                    for(const s of world.structures)if(s.type==='townBuilding')drawTownBuilding(warmCtx,0,0,s,loadedImages[s.asset],{intensity:0});
+                    for(const s of world.structures)if(s.type==='cityAtlasBuilding'){s.renderBounds=cityAtlasBuildingBounds(s,loadedImages.cityBuildings);drawCityAtlasBuilding(warmCtx,0,0,s,loadedImages.cityBuildings,{intensity:0});}
+                    for(const s of world.structures)if(s.type==='townBuilding'){s.renderBounds=buildingCacheBounds(s);s.renderHeight=s.renderBounds.top;drawTownBuilding(warmCtx,0,0,s,loadedImages[s.asset],{intensity:0});}
                     warmStreetProps(loadedImages);
                     for(const w of world.wallSegments)drawPerimeterMasonry(warmCtx,0,0,w,worldToScreen,loadedImages.architectureMaterials);
                     for(const w of townFinish.edges)drawPerimeterMasonry(warmCtx,0,0,w,worldToScreen,loadedImages.architectureMaterials);
                     for(const p of townFinish.scenery)drawEdgeScenery(warmCtx,loadedImages.townEdges,p,0,0);
                     {const p=worldToScreen(50,60);townFog.draw(warmCtx,canvas.width,canvas.height,{cam:{x:canvas.width/2/camera.zoom-p.x,y:canvas.height/2/camera.zoom-p.y},zoom:camera.zoom,player:{x:50,y:60},project:worldToScreen,time:0,inHub:true,g:0});}
                     townPreparing=false;if(prompt)prompt.textContent='Begin journey';
-                    for(const chunk of civicGround)if(chunk.stage===0)for(const slab of chunk.slabs){
+                    for(const chunk of civicGround)for(const slab of chunk.coverageSlabs??(chunk.stage===0?chunk.slabs:[])){
                         if(slab.x1-slab.x0===1&&slab.y1-slab.y0===1)townGroundCover.add(`${slab.x0},${slab.y0}`);
                     }
                     townTerrainCover=opaqueTerrainCoverage(townGroundCover,WORLD_SIZE);
@@ -15320,12 +15343,16 @@ async function init() {
             onField:()=>townSound.effect('paper',.65),boss:actor=>{bossEntity=actor;bossSpawned=true;},onNarrative:result=>alizaPresence?.cue(result),enterInterior:id=>interiorSystem?.enter(id),wantsRest:()=>!!input.keys.shift});
         worldSpecialists=createSpecialistTechniques({player,level:key=>progression.getSkillLevel(key),clear:(x,y)=>!isBlockedAt(x,y),line:(a,b)=>{const n=Math.max(1,Math.ceil(Math.hypot(a.x-b.x,a.y-b.y)*10));for(let i=1;i<=n;i++)if(isBlockedAt(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n))return false;return true;},hurt:(e,n)=>e.takeDamage(n,player.x,player.y,'skill'),evade:n=>player.invulnTimer=Math.max(player.invulnTimer??0,n),notice:text=>townRuntime.inform(text),relieve:()=>townRuntime.director.relieve(),onUse:key=>{psychStats.recordSkillUse(key);player.actionCount++;player.lastActionTime=performance.now();greyline.push(.5,.006);}});
         interiorSystem=createInteriorRuntime({document,journey:townRuntime.journey,player,images:loadedImages,sound:townSound,director:townRuntime.director,mood:()=>greyline.g??0,direction:angleToDir8,drawPlayer,
-            progression,weaponBonus:e=>weaponSkillMultiplier(key=>progression.getSkillLevel(key),e),damage:()=>equipBonuses.damage,defense:()=>Math.min(.8,(equipBonuses.defense??0)+(progression.passiveUpgrades.resilience.level*.03)),levels:key=>progression.getSkillLevel(key),rank:()=>progression.level,points:()=>progression.skillPoints,knobs:()=>greyline.knobs?.skl,loadout:()=>loadoutFor(progression),onSkill:key=>{psychStats.recordSkillUse(key);player.actionCount++;player.lastActionTime=performance.now();greyline.push(key==='reclaim'||key==='attune'?-1:1,.008);},steadyLamps:()=>audioSettings.steadyLamps||window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
-            onDefeat:e=>audioEngine?.playDeath(e.type),onAttack:(fire,hit)=>{player.actionCount++;player.lastActionTime=performance.now();psychStats.recordAttack(false);greyline.push(1,fire?.005:.008);if(fire)audioEngine?.playGunShot?.();else audioEngine?.playAttack?.();if(hit)audioEngine?.playHit?.();},
+            pointer:()=>input.mouse,progression,weaponBonus:e=>weaponSkillMultiplier(key=>progression.getSkillLevel(key),e),damage:()=>equipBonuses.damage,defense:()=>Math.min(.8,(equipBonuses.defense??0)+(progression.passiveUpgrades.resilience.level*.03)),levels:key=>progression.getSkillLevel(key),rank:()=>progression.level,points:()=>progression.skillPoints,knobs:()=>greyline.knobs?.skl,loadout:()=>loadoutFor(progression),onSkill:key=>{psychStats.recordSkillUse(key);player.actionCount++;player.lastActionTime=performance.now();greyline.push(key==='reclaim'||key==='attune'?-1:1,.008);},steadyLamps:()=>audioSettings.steadyLamps||window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+            onBossDefeat:b=>townRuntime.reward({ok:true,id:'institution-boss-'+b.id,message:b.name+' is silenced. One insight point recorded.',reward:{insight:35+b.column*15,skillPoints:1}}),onDefeat:e=>audioEngine?.playDeath(e.type),onAttack:(fire,hit,weapon)=>{player.actionCount++;player.lastActionTime=performance.now();psychStats.recordAttack(false);greyline.push(1,fire?.005:.008);if(fire)audioEngine?.playGunShot?.(0,0,weapon==='shotgun');else audioEngine?.playAttack?.();if(hit)audioEngine?.playHit?.(weapon==='bat');},
             save:()=>townRuntime.save(),inform:text=>townRuntime.inform(text),recover:()=>{player.health=player.maxHealth;townRuntime.recover();},
             say:(key,index)=>alizaPresence.say(['Reception. Somebody left the light on for me.','The clock has no hands. The ward cards have times. They want me to put them in order.','That is the second floor. I can hear someone walking above it.','The parcel is sealed. There is breathing inside the cupboard.','I opened the way back. I am not staying to find out who closed it.'][index-13], 'aliza-'+key),
-            onEnter:()=>{document.body.classList.add('building-active');audioEngine?.quietRoom?.(true);input.keys={};input.mouse.down=input.mouse.rightDown=false;input.clearFrame();townSound.stopVoice();alizaPresence.clear();},onLeave:()=>{document.body.classList.remove('building-active');audioEngine?.quietRoom?.(false);input.keys={};input.clearFrame();alizaPresence.clear();},
+            onEnter:()=>{fieldCombat?.reset();document.body.classList.add('building-active');audioEngine?.quietRoom?.(true);input.keys={};input.mouse.down=input.mouse.rightDown=false;input.clearFrame();townSound.stopVoice();alizaPresence.clear();},onLeave:()=>{fieldCombat?.reset();document.body.classList.remove('building-active');audioEngine?.quietRoom?.(false);input.keys={};input.clearFrame();alizaPresence.clear();},
             onComplete:(id,building)=>{if(id)townRuntime.reward(townRuntime.journey.interact(id));else townRuntime.reward({ok:true,id:'interior-'+building,message:'Recovered the '+building+' return entry.',reward:{insight:25}});}});
+        fieldCombat=createArsenal(player,{clear:(x,y)=>!isBlockedAt(x,y),notice:text=>townRuntime.inform(text),sound:kind=>kind==='dodge'?audioEngine?.playDash():audioEngine?.playReload(),attack:q=>{
+            const hits=weaponHits(enemies,player,q,(a,b)=>lineClear(a,b,isBlockedAt));for(const hit of hits)hit.enemy.takeDamage(hit.damage*equipBonuses.damage*.42,player.x,player.y,q.fire?'gun':'stab');
+            player._heldWeapon=q.key;player.attackTimer=q.fire?0:q.key==='bat'?.55:.25;player._alizaKnifeDuration=player.attackTimer;const facing=aimWorld(q.angle),dir=alizaDirection(facing.x,facing.y,player._alizaMotion.direction);player._alizaMotion.direction=dir;player._alizaKnifeDirection=player._alizaGunDirection=dir;player._gunSpriteTimer=q.fire?ALIZA_GUN_DURATION:0;player.state=q.fire?'idle':'attacking';player.attackAngle=Math.atan2(facing.y,facing.x);player._weaponScreenAngle=q.angle;townRuntime.director.attack({fire:q.fire,hit:hits.length>0});psychStats.recordAttack(false);if(q.fire)audioEngine?.playGunShot(0,0,q.key==='shotgun');else audioEngine?.playAttack();if(hits.length)audioEngine?.playHit(q.key==='bat');
+        }});
         const indoorSignals=Object.create(player);Object.defineProperties(indoorSignals,{x:{get:()=>interiorSystem.active?.pos.x??player.x},y:{get:()=>interiorSystem.active?.pos.y??player.y}});
         interiorGreyContext={player:indoorSignals,enemies:[],inHub:false,xp:progression,inventoryOpen:false,upgradeOpen:false,shopOpen:false};
         computeEquipBonuses();
@@ -15446,7 +15473,7 @@ async function init() {
     });
     
     if(TOWN_REVIEW && suburbQuery.has('town-debug'))window.__townDebug={
-        get input(){return input;},get map(){return cityMapSnapshot(world);},get camera(){return camera;},get finish(){return townFinish;},get fogStats(){return townFog.stats;},get groundStats(){return {...groundCacheStats};},get architectureStats(){return {...intactBuildingStats};},get streetPropStats(){return {...streetPropStats};},get runtime(){return townRuntime;},get player(){return player;},get enemies(){return enemies;},get world(){return world;},
+        get combat(){return fieldCombat;},get input(){return input;},get map(){return cityMapSnapshot(world);},get camera(){return camera;},get finish(){return townFinish;},get fogStats(){return townFog.stats;},get groundStats(){return {...groundCacheStats};},get architectureStats(){return {...intactBuildingStats};},get streetPropStats(){return {...streetPropStats};},get runtime(){return townRuntime;},get player(){return player;},get enemies(){return enemies;},get world(){return world;},
         get interior(){return interiorSystem;},get greyline(){return greyline;},get economy(){return economy;},get drops(){return worldDrops;},get progression(){return progression;},get gameState(){return gameState;},blocked:isBlockedAt,
         interact:()=>townRuntime.interact(),tick:dt=>{townRuntime.update(dt);for(const e of enemies)e.update(dt);},
     };

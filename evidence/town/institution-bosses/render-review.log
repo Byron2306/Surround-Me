@@ -1,0 +1,11 @@
+(node:27) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ENGINE_START {"structures":144,"enemies":11,"chapterFlags":[],"player":{"x":50,"y":60}}
+INTERIOR_ENTRANCES_PASS
+FIRST_WALK_FULL_WORLD_ROUTE_PASS
+BOSS_VISUAL_PASS clinic {"floors":1,"wallBitmaps":10,"propSprites":42,"enemySprites":0,"bytes":71605536}
+BOSS_VISUAL_PASS school {"floors":2,"wallBitmaps":20,"propSprites":42,"enemySprites":0,"bytes":80403296}
+BOSS_VISUAL_PASS police {"floors":2,"wallBitmaps":20,"propSprites":42,"enemySprites":0,"bytes":80403296}
+BOSS_VISUAL_PASS firehouse {"floors":2,"wallBitmaps":20,"propSprites":42,"enemySprites":0,"bytes":80403296}
+BOSS_VISUAL_PASS park {"floors":2,"wallBitmaps":20,"propSprites":42,"enemySprites":0,"bytes":80403296}
+BOSS_VISUAL_REVIEW_PASS

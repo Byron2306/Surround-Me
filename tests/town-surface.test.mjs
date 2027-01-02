@@ -24,8 +24,8 @@ test('district lawns, foundations and footpaths cannot paint across the final ro
 test('lot ground has actual soil/grass material instead of plain green slabs',()=>{
  const slabs=fringeStreetGround({cells:[],lots:[{id:'lot',bounds:{minX:1,minY:1,maxX:2,maxY:2}}]});assert.ok(slabs.filter(s=>s.x1-s.x0===1).every(s=>['dead_grass','dirt'].includes(s.material)));
 });
-test('new skyline has tall facades, exact 2:1 contact edges, and a cache tall enough for the art',()=>{
- for(const asset of ['townTowerOffice','townTowerApartments']){const s={asset,w:9,d:7},m=buildingFaceTransforms(asset,s.w,s.d),cache=buildingCacheBounds(s);assert.ok(m.left.d>=680);assert.ok(cache.top>m.left.d*m.contact.y);for(const [face,x,y]of [[m.left,-288,-144],[m.right,224,-112]]){const a=face.source;assert.ok(Math.abs(face.a*(a.x-m.contact.x)-x)<1e-7);assert.ok(Math.abs(face.b*(a.x-m.contact.x)+face.d*(a.y-m.contact.y)-y)<1e-7);assert.equal(face.c,0);}}
+test('skyline cache covers its complete intact silhouette at the normalized height',async()=>{
+ const {intactBuildingGeometry}=await import('../world-art/intact-buildings.mjs');for(const asset of ['townTowerOffice','townTowerApartments']){const s={asset,w:9,d:7},q=intactBuildingGeometry(s),cache=buildingCacheBounds(s);assert.ok(q.height>=600&&q.height<=700);assert.ok(cache.top+cache.bottom>=q.height);assert.ok(cache.left+cache.right>=q.width);}
 });
 test('the full town union joins Fringe/Roxy Parade and retains the Civic Loop carriageway width',async()=>{
  const {buildTownPlan}=await import('../world-art/town-expansion.mjs'),{buildChapterPlan}=await import('../world-art/town-chapter.mjs'),{buildCityPlan}=await import('../world-art/city-blocks.mjs'),{CITY_STREETS}=await import('../world-art/completed-city.mjs'),{CIVIC_STREETS}=await import('../world-art/civic-town.mjs'),{URBAN_STREETS}=await import('../world-art/urban-district.mjs');

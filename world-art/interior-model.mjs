@@ -1,9 +1,10 @@
-import {civicCaseFloor,civicState} from './civic-case-model.mjs?v=20270102-intact-town-1';
-import {propBlocks} from './interior-scene.mjs?v=20270102-intact-town-1';
-import {doorBlocks,sanitizeDoorRecord} from './hospital-doors.mjs?v=20270102-intact-town-1';
-import {interiorEnemy} from './interior-combat.mjs?v=20270102-intact-town-1';
-import {schoolFloor,schoolState} from './school-model.mjs?v=20270102-intact-town-1';
-import {clinicFloor,clinicState} from './clinic-model.mjs?v=20270102-intact-town-1';
+import {BOSSES,bossFloor,bossState} from './institution-bosses.mjs?v=20270102-institution-bosses-1';
+import {civicCaseFloor,civicState} from './civic-case-model.mjs?v=20270102-institution-bosses-1';
+import {propBlocks} from './interior-scene.mjs?v=20270102-institution-bosses-1';
+import {doorBlocks,sanitizeDoorRecord} from './hospital-doors.mjs?v=20270102-institution-bosses-1';
+import {interiorEnemy} from './interior-combat.mjs?v=20270102-institution-bosses-1';
+import {schoolFloor,schoolState} from './school-model.mjs?v=20270102-institution-bosses-1';
+import {clinicFloor,clinicState} from './clinic-model.mjs?v=20270102-institution-bosses-1';
 const def=(id,title,floors,entrance,props,words,riddle,reward=null)=>({id,title,floors,entrance,props,words,riddle,reward});
 export const INTERIORS=Object.freeze({
  clinic:def('clinic','Eastbank Clinic',3,{x:86.25,y:50},[0,1,2,3,10,11],['DAWN','ROUND','REST'],'The ward wakes with dawn. The round follows waking. Rest comes after the last round. Arrange the cards as the ward once lived.','medicine'),
@@ -26,6 +27,7 @@ export const ROOM_TEXT={
  cbd:['The invoice charges the clinic for a delivery made to this office.','A staff list has a blank line between every name. The blanks have been promoted.','The meeting minutes approve a return route before approving the building.','All folders are addressed to the floor below. The ground floor uses the same address.','The lift inspection says the missing floor passed inspection.','Dispatch asked for a collector, not a courier. Your slip uses both words.'],
 };
 export function interiorFloor(config,n){
+ if(BOSSES[config.id]&&n===config.floors)return bossFloor(config.id,n);
  if(config.id==='clinic')return clinicFloor(n);
  if(config.id==='school')return schoolFloor(n);
  if(['police','firehouse','park'].includes(config.id))return civicCaseFloor(config.id,n);
@@ -41,4 +43,4 @@ export function interiorFloor(config,n){
 }
 export function interiorClear(floor,x,y){return [[0,0],[.2,0],[-.2,0],[0,.2],[0,-.2]].every(([dx,dy])=>{const a=Math.floor(x+dx),b=Math.floor(y+dy);return a>=0&&a<32&&b>=0&&b<25&&floor.cells[b*32+a]===1&&!doorBlocks(floor,x+dx,y+dy)&&!floor.furniture?.some(p=>p.footprint?propBlocks(p,x+dx,y+dy):Math.abs(x+dx-p.x)<.65&&Math.abs(y+dy-p.y)<.65);});}
 export function puzzleSolved(order){return Array.isArray(order)&&order.length===3&&order.every((x,i)=>x===i);}
-export function sanitizeInteriors(saved){const out={};for(const [id,c]of Object.entries(INTERIORS)){const v=saved?.[id];if(!v||typeof v!=='object')continue;out[id]={...(v.keys||v.doors?sanitizeDoorRecord(v):{}),clues:[...new Set(Array.isArray(v.clues)?v.clues.filter(i=>Number.isInteger(i)&&i>=0&&i<3):[])],complete:v.complete===true,...(['police','firehouse','park'].includes(id)?civicState(id,v):{}),...((id==='clinic'||id==='school')&&(v.stages||v.secrets)?(id==='clinic'?clinicState(v):schoolState(v)):{}),floor:Number.isInteger(v.floor)?Math.max(0,Math.min(c.floors-1,v.floor)):0};}return out;}
+export function sanitizeInteriors(saved){const out={};for(const [id,c]of Object.entries(INTERIORS)){const v=saved?.[id];if(!v||typeof v!=='object')continue;out[id]={...(v.keys||v.doors?sanitizeDoorRecord(v):{}),clues:[...new Set(Array.isArray(v.clues)?v.clues.filter(i=>Number.isInteger(i)&&i>=0&&i<3):[])],complete:v.complete===true,...('bossUnlocked' in v||'bossDefeated' in v||'bossSupplied' in v?bossState(v):{}),...(['police','firehouse','park'].includes(id)?civicState(id,v):{}),...((id==='clinic'||id==='school')&&(v.stages||v.secrets)?(id==='clinic'?clinicState(v):schoolState(v)):{}),floor:Number.isInteger(v.floor)?Math.max(0,Math.min(c.floors-(BOSSES[id]&&v.bossUnlocked===true?0:1),v.floor)):0};}return out;}

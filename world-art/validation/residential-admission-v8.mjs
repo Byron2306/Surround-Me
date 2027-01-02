@@ -2,7 +2,7 @@
 import {
   checkStructure,
   structureFootprint
-} from './residential-admission-v7.mjs?v=20270102-intact-town-1';
+} from './residential-admission-v7.mjs?v=20270102-institution-bosses-1';
 
 const EPS=1e-9;
 

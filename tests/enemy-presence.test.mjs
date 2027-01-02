@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {advancePresence,transformationGate,enemyForm,interiorIntent,torchSees,enemyPose,drawEnemyPresence,ENEMY_IDENTITIES} from '../world-art/enemy-presence.mjs';
-import {enemyMix,createEnemyAudio,FOLEY_CUES,ENEMY_FOLEY} from '../world-art/enemy-audio.mjs';
+import {enemyMix,createEnemyAudio,ENEMY_SOUNDS,FOLEY_CUES,ENEMY_FOLEY} from '../world-art/enemy-audio.mjs';
 import {interiorEnemy} from '../world-art/interior-combat.mjs';
 import {attachTownEncounter,stepTownEnemy} from '../world-art/town-encounters.mjs';
 const advance=(e,g,n=100,emit)=>{for(let i=0;i<n;i++)advancePresence(e,.02,g,emit);};
@@ -61,8 +61,8 @@ function audioFixture(){
  const api=createEnemyAudio(document,settings,{AudioContext:Context,fetch:async()=>{requests++;return{ok:true,arrayBuffer:async()=>new ArrayBuffer(4)};}});
  return{api,events,document,settings,Context,sources,get requests(){return requests;}};
 }
-test('Thirteen family recordings decode once after a gesture and caps voices, rate, mute and hidden-tab work',async()=>{
- const f=audioFixture();assert.equal(f.requests,0);await f.events.pointerdown[0]();assert.equal(f.requests,13);await f.events.keydown[0]();assert.equal(f.requests,13);assert.ok(f.api.stats.bytes<24*1024*1024);
+test('Family and boss recordings decode once after a gesture and caps voices, rate, mute and hidden-tab work',async()=>{
+ const f=audioFixture();assert.equal(f.requests,0);await f.events.pointerdown[0]();assert.equal(f.requests,new Set(Object.values(ENEMY_SOUNDS)).size);await f.events.keydown[0]();assert.equal(f.requests,new Set(Object.values(ENEMY_SOUNDS)).size);assert.ok(f.api.stats.bytes<32*1024*1024);
  const listener={x:0,y:0},e={x:1,y:0,type:'deferred'};assert.ok(f.api.cue(e,'tell',listener));assert.equal(f.api.cue(e,'tell',listener),false);
  for(let i=0;i<5;i++){f.Context.instance.currentTime+=.6;f.api.cue({x:1,y:0,type:'rehearsed'},'attack',listener);assert.ok(f.api.stats.active<=3);}
  assert.equal(f.api.update(.1),.2);f.document.hidden=true;f.events.visibilitychange[0]();assert.equal(f.api.stats.active,0);assert.equal(f.api.cue(e,'tell',listener),false);f.document.hidden=false;f.settings.enabled=false;assert.equal(f.api.cue(e,'tell',listener),false);
@@ -74,6 +74,6 @@ test('a committed attack tell can supersede an incidental presence cue immediate
  assert.equal(f.api.cue({x:2,y:0,type:'deferred'},'tell',p),false);
 });
 
-test('an already loaded creature context resumes on the next gesture without decoding again',async()=>{const f=audioFixture();await f.events.pointerdown[0]();f.Context.instance.state='suspended';f.Context.instance.resume=function(){this.state='running';return Promise.resolve();};await f.events.keydown[0]();assert.equal(f.Context.instance.state,'running');assert.equal(f.requests,13);});
+test('an already loaded creature context resumes on the next gesture without decoding again',async()=>{const f=audioFixture();await f.events.pointerdown[0]();f.Context.instance.state='suspended';f.Context.instance.resume=function(){this.state='running';return Promise.resolve();};await f.events.keydown[0]();assert.equal(f.Context.instance.state,'running');assert.equal(f.requests,new Set(Object.values(ENEMY_SOUNDS)).size);});
 
-test('an immediate attack warning takes a bounded voice slot and quiets the mix without decorative theft',async()=>{const f=audioFixture();await f.events.pointerdown[0]();const p={x:0,y:0};for(let i=0;i<3;i++){f.Context.instance.currentTime+=.6;assert.ok(f.api.cue({x:2,y:0,type:'redactor'},'attack',p));}assert.equal(f.api.stats.active,3);assert.ok(f.api.cue({x:1,y:0,type:'backdraft'},'warning',p));assert.equal(f.api.stats.active,3);assert.equal(f.api.update(.1),.2);assert.equal(f.api.cue({x:2,y:0,type:'lingering'},'presence',p),false);assert.equal(f.requests,13);});
+test('an immediate attack warning takes a bounded voice slot and quiets the mix without decorative theft',async()=>{const f=audioFixture();await f.events.pointerdown[0]();const p={x:0,y:0};for(let i=0;i<3;i++){f.Context.instance.currentTime+=.6;assert.ok(f.api.cue({x:2,y:0,type:'redactor'},'attack',p));}assert.equal(f.api.stats.active,3);assert.ok(f.api.cue({x:1,y:0,type:'backdraft'},'warning',p));assert.equal(f.api.stats.active,3);assert.equal(f.api.update(.1),.2);assert.equal(f.api.cue({x:2,y:0,type:'lingering'},'presence',p),false);assert.equal(f.requests,new Set(Object.values(ENEMY_SOUNDS)).size);});

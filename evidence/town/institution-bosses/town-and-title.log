@@ -1,0 +1,10 @@
+(node:14) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ENGINE_START {"structures":144,"enemies":11,"chapterFlags":[],"player":{"x":50,"y":60}}
+INTERIOR_ENTRANCES_PASS
+FIRST_WALK_FULL_WORLD_ROUTE_PASS
+PROLOGUE_CONTROLS_PASS
+SURFACE_STATS {"bakes":170,"bytes":82915848}
+ARCHITECTURE_STATS {"bakes":18,"bytes":29394992,"entries":18}
+PROP_STATS {"bakes":25,"bytes":13518848}
+WEST_REVIEW_PASS

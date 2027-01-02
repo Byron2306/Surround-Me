@@ -1,11 +1,12 @@
-import {transformationGate,advancePresence,torchSees} from './enemy-presence.mjs?v=20270102-intact-town-1';
-import {EncounterDirector,pressurePosition} from './encounter-director.mjs?v=20270102-intact-town-1';
-import {FIELD_FINDS,fieldCaseReady,nearestField,collectField} from './field-evidence.mjs?v=20270102-intact-town-1';
-import {INTERIORS} from './interior-model.mjs?v=20270102-intact-town-1';
-import {TOWN_STORIES,nearestStory,examineStory,discoveredConnections,storyText} from './town-stories.mjs?v=20270102-intact-town-1';
-import {openingActive,openingEncounterAllows,openingTactics,drawFirstWalkProps,returnGuide} from './first-walk.mjs?v=20270102-intact-town-1';
-import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs?v=20270102-intact-town-1';
-import {TOWN_ENCOUNTERS,findTownSpawn,attachTownEncounter,stepTownEnemy,advanceTownHazards,hubSafe,lineClear} from './town-encounters.mjs?v=20270102-intact-town-1';
+import {BOSSES} from './institution-bosses.mjs?v=20270102-institution-bosses-1';
+import {transformationGate,advancePresence,torchSees} from './enemy-presence.mjs?v=20270102-institution-bosses-1';
+import {EncounterDirector,pressurePosition} from './encounter-director.mjs?v=20270102-institution-bosses-1';
+import {FIELD_FINDS,fieldCaseReady,nearestField,collectField} from './field-evidence.mjs?v=20270102-institution-bosses-1';
+import {INTERIORS} from './interior-model.mjs?v=20270102-institution-bosses-1';
+import {TOWN_STORIES,nearestStory,examineStory,discoveredConnections,storyText} from './town-stories.mjs?v=20270102-institution-bosses-1';
+import {openingActive,openingEncounterAllows,openingTactics,drawFirstWalkProps,returnGuide} from './first-walk.mjs?v=20270102-institution-bosses-1';
+import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs?v=20270102-institution-bosses-1';
+import {TOWN_ENCOUNTERS,findTownSpawn,attachTownEncounter,stepTownEnemy,advanceTownHazards,hubSafe,lineClear} from './town-encounters.mjs?v=20270102-institution-bosses-1';
 export const examinationThreat=(actors,player,blocked)=>actors.some(e=>!e.dead&&Math.hypot(e.x-player.x,e.y-player.y)<7&&lineClear(e,player,blocked));
 export function createTownRuntime(ctx){
  // The world already uses exact spatial buckets. Retaining arbitrary floating
@@ -139,7 +140,7 @@ export function mountTownJournal(runtime,document,onToggle,canOpen){
   const text=JSON.stringify([[...runtime.journey.flags],[...runtime.journey.observations],runtime.journey.interiors,runtime.journey.field]);if(text!==lastText){lastText=text;tasks.replaceChildren();
    for(const o of OBJECTIVES){if(o.opening&&!runtime.journey.firstWalk)continue;const done=runtime.journey.flags.has(o.id),available=runtime.journey.can(o.id);const entry=document.createElement('div');entry.className='task'+(!available?' muted':'');
     const title=document.createElement('strong');title.textContent=`${done?'✓':available?'◇':'○'} ${o.title}${o.optional?' (optional)':''}`;const desc=document.createElement('div');desc.textContent=done?o.note:available?o.action:'Follow the earlier field notes.';entry.append(title,desc);tasks.appendChild(entry);}
-   for(const c of Object.values(INTERIORS)){const progress=runtime.journey.interiors[c.id],entry=document.createElement('div');entry.className='task';entry.textContent=`${progress?.complete?'✓':'◇'} ${c.title} · ${c.floors} floors · cards ${progress?.clues.length??0}/3 · ${({clinic:'East Avenue',school:'School Road',police:'West Gate Road',firehouse:'South Row, west end',cbd:'East Ash Street, north side'})[c.id]}`;tasks.appendChild(entry);}
+   for(const c of Object.values(INTERIORS)){const progress=runtime.journey.interiors[c.id],entry=document.createElement('div');entry.className='task';entry.textContent=`${progress?.complete?'✓':'◇'} ${c.title} · ${c.floors} floors${BOSSES[c.id]?' + service level':''} · cards ${progress?.clues.length??0}/3 · ${({clinic:'East Avenue',school:'School Road',police:'West Gate Road',firehouse:'South Row, west end',park:'Lantern Pier, northwest',cbd:'East Ash Street, north side'})[c.id]}`;if(progress?.bossDefeated&&BOSSES[c.id]){const b=document.createElement('button');b.textContent='Read service-level memory · '+BOSSES[c.id].name;b.addEventListener('click',()=>read(BOSSES[c.id].name+' · '+BOSSES[c.id].alignment,'Aliza: '+BOSSES[c.id].line));entry.appendChild(b);}tasks.appendChild(entry);}
    evidence.replaceChildren();const heading=document.createElement('h3');heading.textContent='Town notebook · '+runtime.journey.observations.size+'/'+TOWN_STORIES.length+' observations';evidence.appendChild(heading);
    const read=(title,text)=>{runtime.reading={title,text};runtime.onRead?.(runtime.reading);};
    for(const story of TOWN_STORIES)if(runtime.journey.observations.has(story.id)){
