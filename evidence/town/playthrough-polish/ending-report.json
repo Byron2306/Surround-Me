@@ -1,0 +1,44 @@
+{
+  "combatProtection": true,
+  "ticks": 2696,
+  "metres": 313,
+  "floors": [],
+  "routes": [
+    [
+      78,
+      95
+    ]
+  ],
+  "deaths": 0,
+  "rooms": 0,
+  "shots": 1560,
+  "audioMedia": [
+    {
+      "src": "./assets/audio/atmosphere-street.mp3",
+      "volume": 0.017820000000000003,
+      "rate": 1
+    },
+    {
+      "src": "./assets/audio/nerves-main.mp3",
+      "volume": 0.020088,
+      "rate": 0.9999999872139325
+    },
+    {
+      "src": "./assets/audio/environment-gust.mp3",
+      "volume": 0.19800000000000004,
+      "rate": 1
+    },
+    {
+      "src": "./assets/audio/environment-drip.mp3",
+      "volume": 0.19800000000000004,
+      "rate": 1
+    },
+    {
+      "src": "./assets/audio/aliza-warden.mp3",
+      "volume": 0.7200000000000001,
+      "rate": 1
+    }
+  ],
+  "errors": [],
+  "complete": true
+}

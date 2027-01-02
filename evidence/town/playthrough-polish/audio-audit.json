@@ -1,0 +1,158 @@
+{
+  "files": [
+    {
+      "file": "assets/audio/nerves-main.mp3",
+      "duration": 120.024,
+      "peakDb": -6.562181,
+      "rmsDb": -20.513713,
+      "decodes": true,
+      "channels": 2
+    },
+    {
+      "file": "assets/audio/last-admission.mp3",
+      "duration": 120.024,
+      "peakDb": -3.00125,
+      "rmsDb": -26.039665,
+      "decodes": true,
+      "channels": 2
+    },
+    {
+      "file": "assets/audio/district-school.mp3",
+      "duration": 90.044082,
+      "peakDb": -8.158086,
+      "rmsDb": -23.260454,
+      "decodes": true,
+      "channels": 2
+    },
+    {
+      "file": "assets/audio/district-police.mp3",
+      "duration": 90.044082,
+      "peakDb": -10.292317,
+      "rmsDb": -25.328922,
+      "decodes": true,
+      "channels": 2
+    },
+    {
+      "file": "assets/audio/district-firehouse.mp3",
+      "duration": 90.044082,
+      "peakDb": -9.456601,
+      "rmsDb": -25.334883,
+      "decodes": true,
+      "channels": 2
+    },
+    {
+      "file": "assets/audio/district-park.mp3",
+      "duration": 90.044082,
+      "peakDb": -7.027624,
+      "rmsDb": -23.677406,
+      "decodes": true,
+      "channels": 2
+    },
+    {
+      "file": "assets/audio/enemy-lingering.mp3",
+      "duration": 5.064,
+      "peakDb": -3.461475,
+      "rmsDb": -29.71927,
+      "decodes": true,
+      "channels": 1
+    },
+    {
+      "file": "assets/audio/enemy-watchful.mp3",
+      "duration": 5.064,
+      "peakDb": -3.85878,
+      "rmsDb": -31.598443,
+      "decodes": true,
+      "channels": 1
+    },
+    {
+      "file": "assets/audio/enemy-huddled.mp3",
+      "duration": 5.064,
+      "peakDb": -3.453219,
+      "rmsDb": -24.816398,
+      "decodes": true,
+      "channels": 1
+    },
+    {
+      "file": "assets/audio/enemy-rehearsed.mp3",
+      "duration": 5.064,
+      "peakDb": -3.458503,
+      "rmsDb": -34.25444,
+      "decodes": true,
+      "channels": 1
+    },
+    {
+      "file": "assets/audio/enemy-burdened.mp3",
+      "duration": 5.064,
+      "peakDb": -3.433639,
+      "rmsDb": -25.99281,
+      "decodes": true,
+      "channels": 1
+    },
+    {
+      "file": "assets/audio/enemy-drifting.mp3",
+      "duration": 5.064,
+      "peakDb": -4.096599,
+      "rmsDb": -32.73066,
+      "decodes": true,
+      "channels": 1
+    },
+    {
+      "file": "assets/audio/enemy-deferred.mp3",
+      "duration": 5.064,
+      "peakDb": -5.165065,
+      "rmsDb": -31.876594,
+      "decodes": true,
+      "channels": 1
+    },
+    {
+      "file": "assets/audio/enemy-remembered.mp3",
+      "duration": 5.064,
+      "peakDb": -3.119725,
+      "rmsDb": -28.915482,
+      "decodes": true,
+      "channels": 1
+    },
+    {
+      "file": "assets/audio/enemy-hollow_warden.mp3",
+      "duration": 5.064,
+      "peakDb": -8.795409,
+      "rmsDb": -28.135098,
+      "decodes": true,
+      "channels": 1
+    },
+    {
+      "file": "assets/audio/enemy-absentee.mp3",
+      "duration": 8.064,
+      "peakDb": -4.806516,
+      "rmsDb": -27.702683,
+      "decodes": true,
+      "channels": 1
+    },
+    {
+      "file": "assets/audio/enemy-redactor.mp3",
+      "duration": 8.064,
+      "peakDb": -4.831103,
+      "rmsDb": -31.601939,
+      "decodes": true,
+      "channels": 1
+    },
+    {
+      "file": "assets/audio/enemy-backdraft.mp3",
+      "duration": 8.064,
+      "peakDb": -10.14969,
+      "rmsDb": -28.617869,
+      "decodes": true,
+      "channels": 1
+    },
+    {
+      "file": "assets/audio/enemy-usher.mp3",
+      "duration": 8.064,
+      "peakDb": -5.680855,
+      "rmsDb": -33.424918,
+      "decodes": true,
+      "channels": 1
+    }
+  ],
+  "listeningVerified": false,
+  "reason": "Audio input is unavailable in this execution environment"
+}

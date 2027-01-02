@@ -1,48 +1,50 @@
-import {cityMapSnapshot,mountCityMap} from './world-art/world-map.mjs?v=20270102-fractured-city-2';
-import {completeCity,completedCityGround,drawCityAtlasBuilding} from './world-art/completed-city.mjs?v=20270102-fractured-city-1';
-import {inCityFracture,drawCityFractures} from './world-art/city-fractures.mjs?v=20270102-fractured-city-1';
-import {expandProgression,loadoutFor,bindTechnique,createSpecialistTechniques,BASE_TECHNIQUES,weaponSkillMultiplier,careMultiplier} from './world-art/specialist-skills.mjs?v=20270102-fractured-city-1';
-import {ANIMATION_ASSETS,drawAnimatedEnemy} from './world-art/enemy-animation.mjs?v=20270102-fractured-city-1';
-import {mountCasebook,paintCaseHUD} from './world-art/casebook-ui.mjs?v=20270102-fractured-city-1';
-import {improvedKnobs,canImproveSkill,mountInsightTree} from './world-art/insight-tree.mjs?v=20270102-fractured-city-1';
-import {drawEnemyPresence} from './world-art/enemy-presence.mjs?v=20270102-fractured-city-1';
-import {finishTown,finishGround,outsideTown,drawBoundaryTerrain,drawEdgeScenery} from './world-art/town-finish.mjs?v=20270102-fractured-city-1';
-import {createTownFog} from './world-art/town-fog.mjs?v=20270102-fractured-city-1';
-import {mapAimPointer} from './world-art/pointer-aim.mjs?v=20270102-fractured-city-1';
-import {opaqueTerrainCoverage,compactVisible} from './world-art/town-render-budget.mjs?v=20270102-fractured-city-1';
-import {canvasGrade} from './world-art/canvas-grade.mjs?v=20270102-fractured-city-1';
-import {FIELD_FINDS,drawEvidence} from './world-art/field-evidence.mjs?v=20270102-fractured-city-1';
-import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs?v=20270102-fractured-city-1';
-import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270102-fractured-city-1';
-import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs?v=20270102-fractured-city-1';
-import {createTownAudio} from './world-art/town-audio.mjs?v=20270102-fractured-city-1';
-import {modernAssetPaths} from './world-art/modern-asset-paths.mjs?v=20270102-fractured-city-1';
-import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs?v=20270102-fractured-city-1';
-import {buildCityPlan,prepareCityBlocks,buildCityGround,inCityArea} from './world-art/city-blocks.mjs?v=20270102-fractured-city-1';
-import {warmGroundChunks,prepareFringeGround,groundCacheStats} from './world-art/validation/fringe-street.mjs?v=20270102-fractured-city-1';
-import {buildTownScenes,buildSceneGround,drawTownDetail} from './world-art/town-scenes.mjs?v=20270102-fractured-city-1';
-import {firstWalkSaveKey} from './world-art/first-walk.mjs?v=20270102-fractured-city-1';
-import {indexTownCollision} from './world-art/town-collision.mjs?v=20270102-fractured-city-1';
-import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=20270102-fractured-city-1';
-import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270102-fractured-city-1';
-import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270102-fractured-city-1';
-import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, buildingCacheBounds, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=20270102-fractured-city-1';
-import { createGroundAtlas } from './verge-ground.mjs?v=20270102-fractured-city-1';
+import {createFrameAudit} from './world-art/frame-audit.mjs?v=20270102-playthrough-polish-1';
+import {prepareHoldfastWalls} from './world-art/holdfast-walls.mjs?v=20270102-playthrough-polish-1';
+import {cityMapSnapshot,mountCityMap} from './world-art/world-map.mjs?v=20270102-playthrough-polish-1';
+import {completeCity,completedCityGround,drawCityAtlasBuilding} from './world-art/completed-city.mjs?v=20270102-playthrough-polish-1';
+import {inCityFracture,drawCityFractures} from './world-art/city-fractures.mjs?v=20270102-playthrough-polish-1';
+import {expandProgression,loadoutFor,bindTechnique,createSpecialistTechniques,BASE_TECHNIQUES,weaponSkillMultiplier,careMultiplier} from './world-art/specialist-skills.mjs?v=20270102-playthrough-polish-1';
+import {ANIMATION_ASSETS,drawAnimatedEnemy} from './world-art/enemy-animation.mjs?v=20270102-playthrough-polish-1';
+import {mountCasebook,paintCaseHUD} from './world-art/casebook-ui.mjs?v=20270102-playthrough-polish-1';
+import {improvedKnobs,canImproveSkill,mountInsightTree} from './world-art/insight-tree.mjs?v=20270102-playthrough-polish-1';
+import {drawEnemyPresence} from './world-art/enemy-presence.mjs?v=20270102-playthrough-polish-1';
+import {finishTown,finishGround,outsideTown,drawBoundaryTerrain,drawEdgeScenery} from './world-art/town-finish.mjs?v=20270102-playthrough-polish-1';
+import {createTownFog} from './world-art/town-fog.mjs?v=20270102-playthrough-polish-1';
+import {mapAimPointer} from './world-art/pointer-aim.mjs?v=20270102-playthrough-polish-1';
+import {opaqueTerrainCoverage,compactVisible} from './world-art/town-render-budget.mjs?v=20270102-playthrough-polish-1';
+import {canvasGrade} from './world-art/canvas-grade.mjs?v=20270102-playthrough-polish-1';
+import {FIELD_FINDS,drawEvidence} from './world-art/field-evidence.mjs?v=20270102-playthrough-polish-1';
+import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs?v=20270102-playthrough-polish-1';
+import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270102-playthrough-polish-1';
+import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs?v=20270102-playthrough-polish-1';
+import {createTownAudio} from './world-art/town-audio.mjs?v=20270102-playthrough-polish-1';
+import {modernAssetPaths} from './world-art/modern-asset-paths.mjs?v=20270102-playthrough-polish-1';
+import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs?v=20270102-playthrough-polish-1';
+import {buildCityPlan,prepareCityBlocks,buildCityGround,inCityArea} from './world-art/city-blocks.mjs?v=20270102-playthrough-polish-1';
+import {warmGroundChunks,prepareFringeGround,groundCacheStats} from './world-art/validation/fringe-street.mjs?v=20270102-playthrough-polish-1';
+import {buildTownScenes,buildSceneGround,drawTownDetail} from './world-art/town-scenes.mjs?v=20270102-playthrough-polish-1';
+import {firstWalkSaveKey} from './world-art/first-walk.mjs?v=20270102-playthrough-polish-1';
+import {indexTownCollision} from './world-art/town-collision.mjs?v=20270102-playthrough-polish-1';
+import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=20270102-playthrough-polish-1';
+import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270102-playthrough-polish-1';
+import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270102-playthrough-polish-1';
+import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, buildingCacheBounds, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=20270102-playthrough-polish-1';
+import { createGroundAtlas } from './verge-ground.mjs?v=20270102-playthrough-polish-1';
 import { civicStart, civicAssetIds, civicLocation, civicExposure, civicHazePools, civicDressingSites,
     civicSigns, civicStreetCells, huddledPositions, prepareCivicTown, buildCivicGround, drawCivicGround,
-    drawCivicLandmark, drawCivicSign, civicHuddledPose, civicStrikeClear } from './world-art/civic-town.mjs?v=20270102-fractured-city-1';
-import { createFringeArtKit } from './world-art/fringe-art-kit-v1/kit-runtime.mjs?v=20270102-fractured-city-1';
-import { advanceSamsarraDepth, createSamsarraEvent, samsarraEnemyForm } from './world-art/samsarra-event.mjs?v=20270102-fractured-city-1';
-import { createGreylineSonorisDirector, greylinePulseBpm } from './world-art/greyline-sonoris-director.mjs?v=20270102-fractured-city-1';
-import { drawRestraintSamsarraVeil } from './world-art/restraint-samsarra-veil.mjs?v=20270102-fractured-city-1';
-import { createHazeRenderer } from './world-art/haze-renderer.mjs?v=20270102-fractured-city-1';
-import { enemyTellScale } from './world-art/enemy-greyline.mjs?v=20270102-fractured-city-1';
-import { buildFringeDressing, drawFringeDressing, drawFringeLamp, loadFringeCraftArt } from './world-art/fringe-craft-art.mjs?v=20270102-fractured-city-1';
-import { clearLingeringStrike, drawEnemyCraftForm, drawEnemyCraftFrame, enemyCraftPose, lingeringWindup } from './world-art/fringe-craft-motion.mjs?v=20270102-fractured-city-1';
-import { basicHitDamage, dashDuration, dashFrame, walkVelocity } from './world-art/combat-motion.mjs?v=20270102-fractured-city-1';
-import { variantStructure, loadVariant, reviewLayout } from './world-art/house-variant-runtime.mjs?v=20270102-fractured-city-1';
-import { prepareHouseRuntime } from './world-art/house-runtime-alpha.mjs?v=20270102-fractured-city-1';
-import { structureAnchor, structureBounds, actorHeight, viewportSize, placementClear, wallFace, buildingOccludesPlayer } from './world-art/live-world-spatial.mjs?v=20270102-fractured-city-1';
+    drawCivicLandmark, drawCivicSign, civicHuddledPose, civicStrikeClear } from './world-art/civic-town.mjs?v=20270102-playthrough-polish-1';
+import { createFringeArtKit } from './world-art/fringe-art-kit-v1/kit-runtime.mjs?v=20270102-playthrough-polish-1';
+import { advanceSamsarraDepth, createSamsarraEvent, samsarraEnemyForm } from './world-art/samsarra-event.mjs?v=20270102-playthrough-polish-1';
+import { createGreylineSonorisDirector, greylinePulseBpm } from './world-art/greyline-sonoris-director.mjs?v=20270102-playthrough-polish-1';
+import { drawRestraintSamsarraVeil } from './world-art/restraint-samsarra-veil.mjs?v=20270102-playthrough-polish-1';
+import { createHazeRenderer } from './world-art/haze-renderer.mjs?v=20270102-playthrough-polish-1';
+import { enemyTellScale } from './world-art/enemy-greyline.mjs?v=20270102-playthrough-polish-1';
+import { buildFringeDressing, drawFringeDressing, drawFringeLamp, loadFringeCraftArt } from './world-art/fringe-craft-art.mjs?v=20270102-playthrough-polish-1';
+import { clearLingeringStrike, drawEnemyCraftForm, drawEnemyCraftFrame, enemyCraftPose, lingeringWindup } from './world-art/fringe-craft-motion.mjs?v=20270102-playthrough-polish-1';
+import { basicHitDamage, dashDuration, dashFrame, walkVelocity } from './world-art/combat-motion.mjs?v=20270102-playthrough-polish-1';
+import { variantStructure, loadVariant, reviewLayout } from './world-art/house-variant-runtime.mjs?v=20270102-playthrough-polish-1';
+import { prepareHouseRuntime } from './world-art/house-runtime-alpha.mjs?v=20270102-playthrough-polish-1';
+import { structureAnchor, structureBounds, actorHeight, viewportSize, placementClear, wallFace, buildingOccludesPlayer } from './world-art/live-world-spatial.mjs?v=20270102-playthrough-polish-1';
 // SURROUND ME — The Verge (Area 1)
 // An isometric dark fantasy action RPG that asks whether the player can remain present
 // ============================================================
@@ -2634,12 +2636,13 @@ document.addEventListener('keydown', (e) => {
 });
 
 // --- Post-process buffers for perceptual ghosting ---
-const lastFrameCanvas = document.createElement('canvas');
-const lastFrameCtx = lastFrameCanvas.getContext('2d');
+let lastFrameCanvas = document.createElement('canvas');
+let nextFrameCanvas=document.createElement('canvas'),nextFrameCtx=nextFrameCanvas.getContext('2d'),_postCaptureReady=false;
+let lastFrameCtx = lastFrameCanvas.getContext('2d');
 // --- Grain/noise buffer (cheap, reusable) ---
 const grainCanvas = document.createElement('canvas');
 const grainCtx = grainCanvas.getContext('2d');
-let _grainTick = 0;
+let _grainTick = 0, _grainPixels=null, _grainPattern=null, _grainTime=-Infinity, _postCaptureTime=-Infinity, _postFrameValid=false;
 function ensureGrainBuffer() {
     // small tileable noise texture
     if (grainCanvas.width !== 256 || grainCanvas.height !== 256) {
@@ -2647,16 +2650,15 @@ function ensureGrainBuffer() {
         grainCanvas.height = 256;
     }
     // refresh at low frequency to avoid shimmer fatigue
-    _grainTick++;
-    if (_grainTick % 4 !== 0) return;
-    const img = grainCtx.createImageData(grainCanvas.width, grainCanvas.height);
+    const now=performance.now();if(now-_grainTime<1000/15)return;_grainTime=now;_grainTick++;
+    const img = _grainPixels??(_grainPixels=grainCtx.createImageData(grainCanvas.width, grainCanvas.height));
     const data = img.data;
     for (let i = 0; i < data.length; i += 4) {
         const v = (Math.random() * 255) | 0;
         data[i] = v; data[i+1] = v; data[i+2] = v;
         data[i+3] = 255;
     }
-    grainCtx.putImageData(img, 0, 0);
+    grainCtx.putImageData(img, 0, 0);_grainPattern=null;
     // mark refresh so we can verify population (and optionally log)
     grainCanvas._lastPopulated = (performance && performance.now) ? performance.now() : Date.now();
     if (typeof DEV_VFX_DEBUG !== 'undefined' && DEV_VFX_DEBUG) console.debug('[VFX] grainCanvas refreshed', grainCanvas._lastPopulated);
@@ -2666,7 +2668,8 @@ function ensurePostBuffers() {
     if (lastFrameCanvas.width !== canvas.width || lastFrameCanvas.height !== canvas.height) {
         lastFrameCanvas.width = canvas.width;
         lastFrameCanvas.height = canvas.height;
-        lastFrameCtx.clearRect(0,0,lastFrameCanvas.width,lastFrameCanvas.height);
+        nextFrameCanvas.width=canvas.width;nextFrameCanvas.height=canvas.height;
+        _postFrameValid=false;
     }
     ensureGrainBuffer();
 }
@@ -2818,7 +2821,7 @@ resize();
 import {
     ALIZA_GUN_DURATION, advanceAlizaMotion, alizaDirection, alizaFrame, alizaPose,
     alizaWorldDirection, createAlizaMotion, drawAlizaFrame, loadAlizaAtlas,
-} from './world-art/aliza-animation.mjs?v=20270102-fractured-city-1';
+} from './world-art/aliza-animation.mjs?v=20270102-playthrough-polish-1';
 let alizaAtlas = null;
 
 // ISOMETRIC HELPERS
@@ -2999,6 +3002,7 @@ let townPlan = null;
 let chapterPlan = null;
 let townRuntime = null;
 let townHUD = null;
+const frameAudit=createFrameAudit(document,new URLSearchParams(location.search).has('town-debug'));
 let townJournalOpen = false;
 let cityMap=null;
 let alizaPresence=null;
@@ -5129,7 +5133,8 @@ const player = {
     // "Movement is survival. Standing still is ideology."
     // ================================================================
     predatoryMotion() {
-        if (this.cooldowns.predatory > 0 || this.stamina < 18) return;
+        const staminaCost = 18 * (greyline.knobs?.eco?.stamDrain ?? 1.0);
+        if (this.cooldowns.predatory > 0 || this.stamina < staminaCost) return;
         const skl = improvedKnobs(greyline?.knobs?.skl || { size: 1.0, dur: 1.0, noise: 0.0, selfCost: 1.0 },'predatory',progression.getSkillLevel('predatory'));
         const sizeM = skl.size;
         const durM  = skl.dur;
@@ -5162,7 +5167,7 @@ const player = {
         this.state = 'dashing';
         this.invulnTimer = this.dashTimer + 0.05;
         this.cooldowns.predatory = (1.2 - psychStats.adaptability.value * 0.3) / cdEff;
-        this.stamina -= 18 * (greyline.knobs?.eco?.stamDrain ?? 1.0);
+        this.stamina -= staminaCost;
         this.inactivityTimer = 0;
         this.skillUsage.predatory += 1;
         
@@ -5214,7 +5219,8 @@ const player = {
     // "Preparation without flexibility becomes dogma."
     // ================================================================
     adaptiveSnare() {
-        if (this.cooldowns.snare > 0 || this.stamina < 15) return;
+        const staminaCost = 15 * (greyline.knobs?.eco?.stamDrain ?? 1.0);
+        if (this.cooldowns.snare > 0 || this.stamina < staminaCost) return;
         const skl = improvedKnobs(greyline?.knobs?.skl || { size: 1.0, dur: 1.0, noise: 0.0, selfCost: 1.0 },'snare',progression.getSkillLevel('snare'));
         const sizeM = skl.size;
         const durM  = skl.dur;
@@ -5244,7 +5250,7 @@ const player = {
         
         // Cooldown increases with overuse
         this.cooldowns.snare = (2.5 + this.snareUseCount * 0.5) / cdEff;
-        this.stamina -= 15 * (greyline.knobs?.eco?.stamDrain ?? 1.0);
+        this.stamina -= staminaCost;
         this.inactivityTimer = 0;
         this.skillUsage.snare += 1;
         
@@ -5296,7 +5302,8 @@ const player = {
     // "You don't dominate nature. You work with time."
     // ================================================================
     reclamation() {
-        if (this.cooldowns.reclaim > 0 || this.stamina < 20) return;
+        const staminaCost = 20 * (greyline.knobs?.eco?.stamDrain ?? 1.0);
+        if (this.cooldowns.reclaim > 0 || this.stamina < staminaCost) return;
         const skl = improvedKnobs(greyline?.knobs?.skl || { size: 1.0, dur: 1.0, noise: 0.0, selfCost: 1.0 },'reclaim',progression.getSkillLevel('reclaim'));
         const sizeM = skl.size;
         const durM  = skl.dur;
@@ -5335,7 +5342,7 @@ const player = {
         });
         
         this.cooldowns.reclaim = (8) / cdEff;
-        this.stamina -= 20 * (greyline.knobs?.eco?.stamDrain ?? 1.0);
+        this.stamina -= staminaCost;
         this.inactivityTimer = 0;
         this.skillUsage.reclaim += 1;
         
@@ -5742,7 +5749,8 @@ const player = {
     // ================================================================
     attack() {
         if (this.attackCooldown > 0 || this.state === 'dashing' || this.state === 'attune') return;
-        if (this.stamina < 8) return;
+        const staminaCost = 8 * (greyline.knobs?.eco?.stamDrain ?? 1.0);
+        if (this.stamina < staminaCost) return;
         
         const precisionMod = psychStats.precision.value;
         const agencyMod = psychStats.agency.value;
@@ -5767,7 +5775,7 @@ const player = {
         this._gunSpriteTimer = 0;
         // Stronger left-click cooldown to reduce spammability
         this.attackCooldown = 0.22;
-        this.stamina -= 8 * (greyline.knobs?.eco?.stamDrain ?? 1.0);
+        this.stamina -= staminaCost;
         this.comboCount++;
         this.comboTimer = 1.0;
         this.inactivityTimer = 0;
@@ -9298,8 +9306,7 @@ function render() {
     // update our tile-step threshold (hysteresis prevents flicker)
     updateTileStep(perfQuality);
     
-    ctx.fillStyle = '#0a0908';
-    ctx.fillRect(0, 0, W, H);
+    ctx.save();ctx.globalCompositeOperation='copy';ctx.fillStyle='#0a0908';ctx.fillRect(0,0,W,H);ctx.restore();
     
     // Apply camera zoom and colour grading
     // no blur/zoom any more; CSS filters handle saturation/contrast effects
@@ -9419,7 +9426,7 @@ function render() {
     // Wall segments
     for (const w of world.wallSegments) {
         const pos = worldToScreen(w.x, w.y);
-        renderables.push({ type: 'wall', data: w, y: pos.y, pos });
+        renderables.push({ type: 'wall', data: w, y: w.end?worldToScreen((w.x+w.end.x)/2,(w.y+w.end.y)/2).y:pos.y, pos });
     }
     
     // Gate pillars
@@ -10877,6 +10884,14 @@ function render() {
     // End zoom transform — everything after is screen-space
     ctx.restore();
     if(townFinish)townFog.draw(ctx,W,H,{cam,zoom:camera.zoom,player,project:worldToScreen,time:TIME.percept,inHub:isPlayerInHub(),g:greyline.g});
+    // Snapshot the clean world before compositing history: no recursive frame graph.
+    const captureGhost=Math.max(0,greyline.knobs?.vfx?.ghost??0)*perfQuality>.02;
+    _postCaptureReady=false;
+    if(captureGhost&&nowPerf-_postCaptureTime>=1000/30){
+        ensurePostBuffers();nextFrameCtx.globalAlpha=1;nextFrameCtx.setTransform(1,0,0,1,0,0);
+        nextFrameCtx.globalCompositeOperation='copy';nextFrameCtx.drawImage(canvas,0,0);
+        nextFrameCtx.globalCompositeOperation='source-over';_postCaptureReady=true;
+    }else if(!captureGhost)_postFrameValid=false;
     // Vignette (screen-space, not zoomed)
     if(frameProfile)frameProfile.effects=performance.now();
     renderVignette();
@@ -10894,12 +10909,8 @@ function render() {
     if(frameProfile)frameProfile.static=performance.now();
 
     // Store the previous screen for perceptual ghosting.
-    ensurePostBuffers();
-    lastFrameCtx.globalAlpha = 1.0;
-    lastFrameCtx.setTransform(1,0,0,1,0,0);
-    lastFrameCtx.clearRect(0,0,lastFrameCanvas.width,lastFrameCanvas.height);
-    lastFrameCtx.drawImage(canvas, 0, 0);
-    if(frameProfile)frameProfile.finish=performance.now();
+    if(_postCaptureReady){[lastFrameCanvas,nextFrameCanvas]=[nextFrameCanvas,lastFrameCanvas];[lastFrameCtx,nextFrameCtx]=[nextFrameCtx,lastFrameCtx];_postCaptureTime=nowPerf;_postFrameValid=true;}
+    if(frameProfile){frameProfile.finish=performance.now();frameAudit.record(frameProfile.finish,frameProfile.finish-frameProfile.start,'town',{score:townSound?.scoreStats.current,playing:townSound?.scoreStats.playing,failures:townSound?.scoreStats.failures,buffers:townSound?.enemyStats.buffers,voices:townSound?.enemyStats.active});}
 }
 
 // ============================================================
@@ -12492,7 +12503,7 @@ function drawGate(ctx, sx, sy, gate) {
     const rx = rPos.x + cam.x, ry = rPos.y + cam.y;
     
     // Taller pillars flanking the gate
-    const pH = TOWN_REVIEW ? 72 : 42;
+    const pH = TOWN_REVIEW ? 40 : 42;
     for (const [px, py] of [[lx, ly], [rx, ry]]) {
         if(TOWN_REVIEW&&loadedImages.architectureMaterials)drawMasonryPier(ctx,px,py,pH,loadedImages.architectureMaterials);else{
         ctx.fillStyle = '#1e1a16';
@@ -14189,7 +14200,7 @@ function renderVignette() {
     }
 
     // Ghosting / motion trails (compulsion + trend): smear the *world* slightly, not a hard effect
-    if (ghost > 0.02) {
+    if (ghost > 0.02 && _postFrameValid && performance.now()-_postCaptureTime<200) {
         const ox = (Math.sin(TIME.percept * 2.2) * 1.2 + (Math.random() - 0.5) * 0.8) * ghost * (side === 'compulsion' ? 1.6 : 0.8);
         const oy = (Math.cos(TIME.percept * 1.9) * 1.0 + (Math.random() - 0.5) * 0.8) * ghost * (side === 'compulsion' ? 1.4 : 0.7);
         ctx.globalAlpha = 0.18 * ghost;
@@ -14248,11 +14259,8 @@ function renderVignette() {
         try { ctx.globalCompositeOperation = 'overlay'; } catch(e) { ctx.globalCompositeOperation = 'source-over'; }
         const ox = (Math.random() * 256) | 0;
         const oy = (Math.random() * 256) | 0;
-        for (let x = -256; x < W + 256; x += 256) {
-            for (let y = -256; y < H + 256; y += 256) {
-                ctx.drawImage(grainCanvas, x - ox, y - oy);
-            }
-        }
+        const noisePattern=_grainPattern??(_grainPattern=ctx.createPattern(grainCanvas,'repeat'));
+        if(noisePattern){ctx.translate(-ox,-oy);ctx.fillStyle=noisePattern;ctx.fillRect(ox,oy,W,H);}
         ctx.restore();
     }
 
@@ -14590,6 +14598,7 @@ function handleInput() {
     // Reload — R (optional)
     if (input.keys['r']) {
         player.startReload();
+        if(TOWN_REVIEW)input.keys['r']=false;
     }
     
     // ── E KEY — context sensitive ──
@@ -14649,8 +14658,8 @@ function handleInput() {
             if (player.potions > 0) {
                 player.consumePotion();
             } else {
-                // when no potions, Q/C fallback triggers predatory motion
-                player.requestSkill('predatory', () => player.predatoryMotion(), 0.04, 0.08);
+                // Preserve the old chapter fallback; town care never spends a dash.
+                if(!TOWN_REVIEW)player.requestSkill('predatory', () => player.predatoryMotion(), 0.04, 0.08);
             }
         }
         input.keys['c'] = false;
@@ -14718,17 +14727,19 @@ function isPlayerInHub() {
 function gameLoop(timestamp) {
     requestAnimationFrame(gameLoop);
     
-    if (!gameStarted) return;
+    if (!gameStarted){frameAudit.suspend();return;}
     if (gameState === GameState.TITLE || gameState === GameState.CONTROLS) return;
     if(interiorSystem?.active){
+        const indoorFrameStart=performance.now();
         const dt=Math.min(.05,Math.max(0,(timestamp-lastTime)/1000));lastTime=timestamp;TIME.elapsed+=dt;
-        if(cityMap?.open||inventoryOpen||upgradeOpen||settingsOpen||settingsOverlayOpen){townSound?.update(dt,{g:greyline.g,inside:true,building:interiorSystem.active?.id,playing:true,paused:true});townRuntime?.director.suspend();townSound?.stopVoice();alizaPresence?.update(0,{visible:false});input.clearFrame();return;}
+        if(cityMap?.open||inventoryOpen||upgradeOpen||settingsOpen||settingsOverlayOpen){frameAudit.suspend();townSound?.update(dt,{g:greyline.g,inside:true,building:interiorSystem.active?.id,playing:true,paused:true});townRuntime?.director.suspend();townSound?.stopVoice();alizaPresence?.update(0,{visible:false});input.clearFrame();return;}
         interiorSystem.update(dt,input);townSound?.update(dt,{g:greyline.g,inside:true,playing:true,paused:interiorSystem.panelOpen,building:interiorSystem.active?.id,floor:interiorSystem.active?.floor??0,moving:player.state==='moving'});
         if(interiorSystem.active&&!interiorSystem.panelOpen&&interiorGreyContext){interiorGreyContext.enemies=interiorSystem.floorData.enemies;greyline.update(dt,interiorGreyContext);psychStats.update(dt);}
-        if(interiorSystem.active)interiorSystem.draw(ctx,canvas.width,canvas.height);else render();
+        if(interiorSystem.active){interiorSystem.draw(ctx,canvas.width,canvas.height);frameAudit.record(performance.now(),performance.now()-indoorFrameStart,interiorSystem.active.id+':'+interiorSystem.active.floor,{score:townSound?.scoreStats.current,playing:townSound?.scoreStats.playing,failures:townSound?.scoreStats.failures,buffers:townSound?.enemyStats.buffers,voices:townSound?.enemyStats.active});}else render();
         alizaPresence?.update(dt,{visible:!!interiorSystem.active,blocked:interiorSystem.panelOpen,g:greyline.g});input.clearFrame();return;
     }
     if (inventoryOpen || upgradeOpen || shopOpen || settingsOpen || settingsOverlayOpen || townJournalOpen || cityMap?.open) {
+        frameAudit.suspend();
         townSound?.update(Math.min(.05,Math.max(0,(timestamp-lastTime)/1000)),{g:greyline.g,playing:true,paused:true});
         townRuntime?.director.suspend();alizaPresence?.update(0,{visible:false});townSound?.stopVoice();
         lastTime = timestamp;
@@ -15193,7 +15204,7 @@ async function init() {
         panel.style.cssText='position:fixed;bottom:10px;left:10px;z-index:99999;background:#211d16;color:#eee;padding:10px;font:14px system-ui';
         document.body.appendChild(panel);
         try {
-            const suburb=await import('./world-art/validation/suburb-playtest.mjs?v=20270102-fractured-city-1');
+            const suburb=await import('./world-art/validation/suburb-playtest.mjs?v=20270102-playthrough-polish-1');
             const variant=await loadVariant();
             suburbReview=await suburb.installSuburbPlaytest({
                 world,structureBounds,variant,variantStructure,loadedImages,isBlockedAt,
@@ -15223,6 +15234,7 @@ async function init() {
                     townFinish.edges=townFinish.edges.filter(e=>!((e.side==='reservoir'&&Math.abs(e.x-29)<5)||(e.side==='quarry'&&Math.abs(e.y-52)<5)||(e.side==='ridge'&&Math.abs(e.y-61)<5)||(e.side==='railcut'&&(Math.abs(e.x-14)<5||Math.abs(e.x-78)<5))));
                     townScenes=buildTownScenes(townPlan,{...chapterPlan,homes:[...chapterPlan.homes,...cityPlan.homes,...townFinish.homes],shops:[...chapterPlan.shops,...cityPlan.shops]});
                     townScenes.props=townScenes.props.filter(p=>!townFinish.city.structures.some(s=>{const b=structureBounds(s);return p.x>b.minX-.15&&p.x<b.maxX+.15&&p.y>b.minY-.15&&p.y<b.maxY+.15;}));
+                    townFinish.wallReview=prepareHoldfastWalls(world,structureBounds);
                     townCollision=indexTownCollision(world,structureBounds,4,townScenes.solids);
                     civicGround=[...buildTownGround(townPlan),...buildChapterGround(chapterPlan),...buildSceneGround(),...buildCityGround(cityPlan),...buildUrbanGround(),...completedCityGround(townFinish.city),...finishGround(townFinish),...civicGround].sort((a,b)=>(a.stage??0)-(b.stage??0));
                     const prompt=document.getElementById('title-prompt');
@@ -15427,7 +15439,7 @@ async function init() {
     });
     
     if(TOWN_REVIEW && suburbQuery.has('town-debug'))window.__townDebug={
-        get map(){return cityMapSnapshot(world);},get camera(){return camera;},get finish(){return townFinish;},get fogStats(){return townFog.stats;},get groundStats(){return {...groundCacheStats};},get runtime(){return townRuntime;},get player(){return player;},get enemies(){return enemies;},get world(){return world;},
+        get input(){return input;},get map(){return cityMapSnapshot(world);},get camera(){return camera;},get finish(){return townFinish;},get fogStats(){return townFog.stats;},get groundStats(){return {...groundCacheStats};},get runtime(){return townRuntime;},get player(){return player;},get enemies(){return enemies;},get world(){return world;},
         get interior(){return interiorSystem;},get greyline(){return greyline;},get economy(){return economy;},get drops(){return worldDrops;},get progression(){return progression;},get gameState(){return gameState;},blocked:isBlockedAt,
         interact:()=>townRuntime.interact(),tick:dt=>{townRuntime.update(dt);for(const e of enemies)e.update(dt);},
     };

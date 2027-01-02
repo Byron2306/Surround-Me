@@ -1,0 +1,63 @@
+(node:7) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ENGINE_START {"structures":144,"enemies":11,"chapterFlags":[],"player":{"x":50,"y":60}}
+INTERIOR_ENTRANCES_PASS
+FIRST_WALK_FULL_WORLD_ROUTE_PASS
+WALK_OBJECTIVE briefing {"x":50,"y":60,"hp":100}
+WALK_OBJECTIVE holdfast-gate {"x":40.98419546185002,"y":62.48727938740066,"hp":100}
+WALK_OBJECTIVE chapel-road {"x":44.01845447095257,"y":66.48803954562756,"hp":100}
+WALK_OBJECTIVE market-turn {"x":71.98777014349415,"y":66.51806686238771,"hp":100}
+WALK_OBJECTIVE delivery-bag {"x":74.01684499235483,"y":60.81423471584579,"hp":100}
+WALK_OBJECTIVE clinic-threshold {"x":90.00560111379855,"y":52.51459687929504,"hp":100}
+WALK_OBJECTIVE medicine {"x":86.49572905340783,"y":50.51515391485252,"hp":100}
+WALK_ACTION clinic 0 door {"x":7,"y":9.5}
+WALK_TICK 1000 {"id":"clinic","floor":0,"pos":{"x":16.669243306884155,"y":10.4892027311932}}
+WALK_ACTION clinic 0 key {"id":"ward-key","label":"Ward records key","x":18,"y":6}
+WALK_ACTION clinic 0 room {"x":26,"y":19.5}
+WALK_FLOOR {"id":"clinic","floor":0,"rooms":5,"hp":100}
+WALK_ACTION clinic 1 door {"x":4,"y":9.5}
+WALK_TICK 2000 {"id":"clinic","floor":1,"pos":{"x":14.489236155012115,"y":10.510763687833032}}
+WALK_ACTION clinic 1 room {"x":15,"y":19.5}
+WALK_ACTION clinic 1 room {"x":26,"y":19.5}
+WALK_ACTION clinic 1 room {"x":4.5,"y":5}
+WALK_FLOOR {"id":"clinic","floor":1,"rooms":7,"hp":100}
+WALK_TICK 3000 {"id":"clinic","floor":1,"pos":{"x":8.489246543037705,"y":13.510812429375209}}
+WALK_ACTION clinic 2 door {"x":6,"y":14.5}
+WALK_ACTION clinic 2 door {"x":26,"y":14.5}
+WALK_FLOOR {"id":"clinic","floor":2,"rooms":4,"hp":100}
+WALK_TICK 4000 {"id":"clinic","floor":2,"pos":{"x":13.45806756371638,"y":13.510809845765039}}
+WALK_INTERIOR_COMPLETE clinic
+WALK_OBJECTIVE first-return {"x":50.01319571958808,"y":60.51402556637027,"hp":100}
+WALK_TICK 5000 {"pos":{"x":60.94936679611588,"y":66.50969679443267,"vx":3.4995869505906643,"vy":0.05376964994808802,"speed":3.5,"_alizaMotion":{"action":"run","direction":3,"phase":0.8979443144489804,"stance":0},"health":100,"maxHealth":100,"stamina":100,"maxStamina":100,"burden":0,"maxBurden":100,"facing":1,"moveAngle":0.015363361497293695,"facingDir":5,"attackAngle":-0.5975663829952451,"state":"moving","attackTimer":0,"attackCooldown":0,"gunCooldown":0,"gunFireRate":0.32,"ammo":9,"maxAmmo":12,"potions":0,"maxPotions":5,"reloadTimer":-0.008189553331129931,"reloading":false,"dashTimer":0,"dashDirX":0,"dashDirY":0,"invulnTimer":1.9564383789108977,"comboCount":0,"comboTimer":0,"attuneTimer":0,"attuneUseCount":0,"attuneWindowTimer":0,"snarePlaced":[],"snareUseCount":0,"reclaimZones":[],"shadowTimer":0,"shadowActive":false,"shadowDenialTimer":65.15180257919997,"lastActionTime":199425.009245,"actionCount":77,"inactivityTimer":0,"lastSkillTime":0,"cooldowns":{"predatory":0,"snare":0,"reclaim":0,"attune":0,"burdenShift":0,"shadow":0,"sidestep":0,"rupture":0,"steadyHands":0,"tripwire":0,"listen":0,"aftercare":0,"beacon":0,"coldRead":0,"resolve":0,"recall":0,"undertow":0,"release":0},"actionState":{"active":null,"queued":null,"_moveSmooth":{"x":0,"y":0}},"_moveSmooth":{"x":1,"y":9.998999999999639e-112},"skillUsage":{"predatory":0,"snare":0,"reclaim":0.05375260990733849,"attune":0,"burdenShift":0,"shadow":0},"_gunSpriteTimer":0,"_hideInFogTimer":0,"_footTimer":0.2214213349832701,"_alizaGunDirection":6,"_alizaKnifeDuration":0,"_alizaKnifeDirection":2,"strideDistance":420.6580391428925}}
+WALK_OBJECTIVE records {"x":92.50270374087896,"y":79.98463008315144,"hp":100}
+WALK_ACTION school 0 door {"x":5,"y":9.5}
+WALK_ACTION school 0 door {"x":16,"y":14.5}
+WALK_ACTION school 0 room {"x":26.5,"y":5}
+WALK_TICK 6000 {"id":"school","floor":0,"pos":{"x":24.54193283204813,"y":10.489193998492754}}
+WALK_FLOOR {"id":"school","floor":0,"rooms":6,"hp":100}
+WALK_ACTION school 1 door {"x":5,"y":14.5}
+WALK_ACTION school 1 clue {"x":27,"y":5,"index":1}
+WALK_TICK 7000 {"id":"school","floor":1,"pos":{"x":25.510538931823767,"y":14.349188858649045}}
+WALK_ACTION school 1 room {"x":5.5,"y":19.5}
+WALK_FLOOR {"id":"school","floor":1,"rooms":5,"hp":100}
+WALK_ACTION school 2 door {"x":6,"y":9.5}
+WALK_ACTION school 2 door {"x":26,"y":9.5}
+WALK_TICK 8000 {"id":"school","floor":2,"pos":{"x":10.95806281647039,"y":10.48923274525583}}
+WALK_FLOOR {"id":"school","floor":2,"rooms":4,"hp":100}
+WALK_INTERIOR_COMPLETE school
+WALK_TICK 9000 {"pos":{"x":22.01509350598448,"y":80.00023793925028,"vx":-3.4999937233987812,"vy":0.006628436401920184,"speed":3.5,"_alizaMotion":{"action":"run","direction":7,"phase":0.03082678448691255,"stance":0},"health":83.19694345381635,"maxHealth":100,"stamina":3.340922295120533,"maxStamina":100,"burden":6.40152827309185,"maxBurden":100,"facing":-1,"moveAngle":3.139698813485732,"facingDir":1,"attackAngle":-0.5975663829952451,"state":"moving","attackTimer":0,"attackCooldown":0,"gunCooldown":0,"gunFireRate":0.32,"ammo":4,"maxAmmo":12,"potions":0,"maxPotions":5,"reloadTimer":-0.006178326929575793,"reloading":false,"dashTimer":0,"dashDirX":0,"dashDirY":0,"invulnTimer":1.987001608506211,"comboCount":0,"comboTimer":0,"attuneTimer":0,"attuneUseCount":0,"attuneWindowTimer":0,"snarePlaced":[],"snareUseCount":0,"reclaimZones":[],"shadowTimer":0,"shadowActive":false,"shadowDenialTimer":107.55162475589995,"lastActionTime":290504.660538,"actionCount":154,"inactivityTimer":0,"lastSkillTime":0,"cooldowns":{"predatory":0,"snare":0,"reclaim":0,"attune":0,"burdenShift":0,"shadow":0,"sidestep":0,"rupture":0,"steadyHands":0,"tripwire":0,"listen":0,"aftercare":0,"beacon":0,"coldRead":0,"resolve":0,"recall":0,"undertow":0,"release":0},"actionState":{"active":null,"queued":null,"_moveSmooth":{"x":0,"y":0}},"_moveSmooth":{"x":-1,"y":0},"skillUsage":{"predatory":0,"snare":0,"reclaim":0.2592831018126934,"attune":0,"burdenShift":0,"shadow":0},"_gunSpriteTimer":0,"_hideInFogTimer":0,"_footTimer":0.1562222707259298,"_alizaGunDirection":5,"_alizaKnifeDuration":0,"_alizaKnifeDirection":2,"strideDistance":801.5843054513283}}
+WALK_OBJECTIVE police {"x":8.496657907978515,"y":77.014678007591,"hp":83.19694345381635}
+WALK_ACTION police 0 door {"x":5,"y":9.5}
+WALK_ACTION police 0 door {"x":22,"y":14.5}
+WALK_ACTION police 0 room {"x":16,"y":5}
+WALK_TICK 10000 {"id":"police","floor":0,"pos":{"x":6.489395106219205,"y":16.958044959534202}}
+WALK_FLOOR {"id":"police","floor":0,"rooms":5,"hp":83.19694345381635}
+WALK_ACTION police 1 door {"x":5,"y":9.5}
+WALK_ACTION police 1 door {"x":22,"y":9.5}
+WALK_ACTION police 1 room {"x":24.5,"y":5}
+WALK_TICK 11000 {"id":"police","floor":1,"pos":{"x":15.991096013897447,"y":16.348904773303527}}
+WALK_FLOOR {"id":"police","floor":1,"rooms":5,"hp":71.19694345381635}
+Error: Missing card button police
+    at interior (/workspace/scratch/5cb582e0e173/surround-me/tools/walk-town-campaign.cjs:55:293)
+    at async module.exports (/workspace/scratch/5cb582e0e173/surround-me/tools/walk-town-campaign.cjs:60:395)
+    at async /workspace/scratch/5cb582e0e173/surround-me/tools/check-town-engine.cjs:67:37

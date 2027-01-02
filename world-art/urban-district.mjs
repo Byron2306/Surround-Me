@@ -1,5 +1,5 @@
-import {compileStreetLayout} from './street-layout.mjs?v=20270102-fractured-city-1';
-import {fringeStreetGround} from './validation/fringe-street.mjs?v=20270102-fractured-city-1';
+import {compileStreetLayout} from './street-layout.mjs?v=20270102-playthrough-polish-1';
+import {fringeStreetGround} from './validation/fringe-street.mjs?v=20270102-playthrough-polish-1';
 export const URBAN_AREAS=[{minX:2,maxX:15,minY:69,maxY:97},{minX:2,maxX:13,minY:5,maxY:12},{minX:47,maxX:71,minY:6,maxY:19}];
 export const inUrbanArea=(x,y)=>URBAN_AREAS.some(a=>x>=a.minX&&x<=a.maxX&&y>=a.minY&&y<=a.maxY);
 const landmark=(id,label,x,y,w,d,entrance)=>({id,label,type:'civicLandmark',district:'urban',x,y,w,d,anchor:.5,collisionBounds:{minX:-w,maxX:0,minY:-d,maxY:0},door:entrance});

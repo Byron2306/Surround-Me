@@ -1,7 +1,7 @@
-import {houseRoofGeometry, roofGeometryFor, roofWallPolygon, polygon, drawContinuousRoof} from './town-roofs.mjs?v=20270102-fractured-city-1';
+import {houseRoofGeometry, roofGeometryFor, roofWallPolygon, polygon, drawContinuousRoof} from './town-roofs.mjs?v=20270102-playthrough-polish-1';
 export {houseRoofGeometry};
-import {compileStreetLayout} from './street-layout.mjs?v=20270102-fractured-city-1';
-import {fringeStreetGround, alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-fractured-city-1';
+import {compileStreetLayout} from './street-layout.mjs?v=20270102-playthrough-polish-1';
+import {fringeStreetGround, alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-playthrough-polish-1';
 
 export const townAssetPaths = {
     townStoryProps:'./assets/town/story-props-v1.webp',

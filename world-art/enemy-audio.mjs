@@ -1,4 +1,4 @@
-import {ENEMY_IDENTITIES} from './enemy-presence.mjs?v=20270102-fractured-city-1';
+import {ENEMY_IDENTITIES} from './enemy-presence.mjs?v=20270102-playthrough-polish-1';
 export const ENEMY_SOUNDS=Object.freeze(Object.fromEntries(Object.keys(ENEMY_IDENTITIES).map(type=>[type,'./assets/audio/enemy-'+type+'.mp3'])));
 export const ENEMY_FOLEY='./assets/audio/enemy-foley.mp3';
 export const FOLEY_CUES=Object.freeze({paper:[0,1.8],stamp:[0,1.8],bellows:[0,1.8],punch:[0,1.8],breath:[1.4,2.1],heels:[7,1.1],buckle:[9.1,2.2],skid:[12.2,1.8],echo:[3.2,2.2],glass:[7.8,1.3],cloth:[6.3,1.8],chain:[15.7,2.2],transform:[8.6,3.1]});
@@ -11,7 +11,7 @@ export function enemyMix(e,listener,kind='presence',occluded=false){
 export function createEnemyAudio(document,settings,options={}){
  let context=null,buffers=new Map(),loading=false,unlocked=false,last=-100,lastKind='',quiet=0;const active=new Set(),cooldowns=new WeakMap();
  const enabled=()=>settings.enabled!==false&&settings.master>0;
- async function unlock(){if(unlocked||!enabled())return;const C=options.AudioContext??globalThis.AudioContext??globalThis.webkitAudioContext;if(!C)return;
+ async function unlock(){if(!enabled())return;if(unlocked){if(context?.state==='suspended')try{await context.resume();}catch{}return;}const C=options.AudioContext??globalThis.AudioContext??globalThis.webkitAudioContext;if(!C)return;
   unlocked=true;try{context=new C();await context.resume();if(loading)return;loading=true;
    const entries=Object.entries(ENEMY_SOUNDS);for(let i=0;i<entries.length;i+=3)await Promise.allSettled(entries.slice(i,i+3).map(async([type,path])=>{const r=await (options.fetch??globalThis.fetch)(path);if(!r.ok)throw Error('Missing Foley');buffers.set(type,await context.decodeAudioData(await r.arrayBuffer()));}));
   }catch{buffers.clear();}finally{loading=false;}

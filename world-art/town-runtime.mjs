@@ -1,11 +1,12 @@
-import {transformationGate,advancePresence,torchSees} from './enemy-presence.mjs?v=20270102-fractured-city-1';
-import {EncounterDirector,pressurePosition} from './encounter-director.mjs?v=20270102-fractured-city-1';
-import {FIELD_FINDS,fieldCaseReady,nearestField,collectField} from './field-evidence.mjs?v=20270102-fractured-city-1';
-import {INTERIORS} from './interior-model.mjs?v=20270102-fractured-city-1';
-import {TOWN_STORIES,nearestStory,examineStory,discoveredConnections,storyText} from './town-stories.mjs?v=20270102-fractured-city-1';
-import {openingActive,openingEncounterAllows,openingTactics,drawFirstWalkProps,returnGuide} from './first-walk.mjs?v=20270102-fractured-city-1';
-import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs?v=20270102-fractured-city-1';
-import {TOWN_ENCOUNTERS,findTownSpawn,attachTownEncounter,stepTownEnemy,advanceTownHazards,hubSafe,lineClear} from './town-encounters.mjs?v=20270102-fractured-city-1';
+import {transformationGate,advancePresence,torchSees} from './enemy-presence.mjs?v=20270102-playthrough-polish-1';
+import {EncounterDirector,pressurePosition} from './encounter-director.mjs?v=20270102-playthrough-polish-1';
+import {FIELD_FINDS,fieldCaseReady,nearestField,collectField} from './field-evidence.mjs?v=20270102-playthrough-polish-1';
+import {INTERIORS} from './interior-model.mjs?v=20270102-playthrough-polish-1';
+import {TOWN_STORIES,nearestStory,examineStory,discoveredConnections,storyText} from './town-stories.mjs?v=20270102-playthrough-polish-1';
+import {openingActive,openingEncounterAllows,openingTactics,drawFirstWalkProps,returnGuide} from './first-walk.mjs?v=20270102-playthrough-polish-1';
+import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs?v=20270102-playthrough-polish-1';
+import {TOWN_ENCOUNTERS,findTownSpawn,attachTownEncounter,stepTownEnemy,advanceTownHazards,hubSafe,lineClear} from './town-encounters.mjs?v=20270102-playthrough-polish-1';
+export const examinationThreat=(actors,player,blocked)=>actors.some(e=>!e.dead&&Math.hypot(e.x-player.x,e.y-player.y)<7&&lineClear(e,player,blocked));
 export function createTownRuntime(ctx){
  // The world already uses exact spatial buckets. Retaining arbitrary floating
  // coordinates duplicates that index and creates large short-lived string maps.
@@ -79,7 +80,7 @@ export function createTownRuntime(ctx){
   },
   interact(){
    const station=this.nearest();if(!station)return false;
-   const danger=ctx.enemies().some(e=>!e.dead&&Math.hypot(e.x-ctx.player.x,e.y-ctx.player.y)<7);
+   const danger=examinationThreat(ctx.enemies(),ctx.player,blockedAt);
    if(journey.flags.has(station.id)&&['medicine','records','police','firehouse','park'].includes(station.id)&&this.restTimer>0){this.inform('Rest is available again shortly.');return true;}
    const interior=station.interior??({medicine:'clinic',records:'school'}[station.id]);if(!station.storyId&&interior&&!ctx.wantsRest?.()&&!journey.interiors[interior]?.complete&&ctx.enterInterior){ctx.enterInterior(interior);return true;}
    const result=station.fieldId?collectField(journey,station.fieldId,{danger}):station.storyId?examineStory(journey,station.storyId,{danger}):journey.interact(station.id,{danger});

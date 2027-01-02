@@ -1,10 +1,10 @@
-import {loadoutFor} from './specialist-skills.mjs?v=20270102-fractured-city-1';
-import {directorSave} from './encounter-director.mjs?v=20270102-fractured-city-1';
-import {fieldState} from './field-evidence.mjs?v=20270102-fractured-city-1';
-import {sanitizeInteriors} from './interior-model.mjs?v=20270102-fractured-city-1';
-import {validStoryIds,TOWN_STORIES,discoveredConnections} from './town-stories.mjs?v=20270102-fractured-city-1';
-import {FIRST_WALK_OBJECTIVES,openingAllows} from './first-walk.mjs?v=20270102-fractured-city-1';
-import {CHAPTER_START} from './town-chapter.mjs?v=20270102-fractured-city-1';
+import {loadoutFor} from './specialist-skills.mjs?v=20270102-playthrough-polish-1';
+import {directorSave} from './encounter-director.mjs?v=20270102-playthrough-polish-1';
+import {fieldState} from './field-evidence.mjs?v=20270102-playthrough-polish-1';
+import {sanitizeInteriors} from './interior-model.mjs?v=20270102-playthrough-polish-1';
+import {validStoryIds,TOWN_STORIES,discoveredConnections} from './town-stories.mjs?v=20270102-playthrough-polish-1';
+import {FIRST_WALK_OBJECTIVES,openingAllows} from './first-walk.mjs?v=20270102-playthrough-polish-1';
+import {CHAPTER_START} from './town-chapter.mjs?v=20270102-playthrough-polish-1';
 export const JOURNEY_KEY='surround-me:unfinished-circuit:v1';
 export const OBJECTIVES=[
  {id:'briefing',title:'The unfinished circuit',x:50,y:60,requires:[],action:'Read the Keeper’s field note',note:'The clinic kept supplies. The school kept names. Bring back something that was not counted as a victory.',reward:{insight:10}},

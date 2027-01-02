@@ -1,0 +1,14 @@
+(node:23) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ENGINE_START {"structures":144,"enemies":11,"chapterFlags":[],"player":{"x":50,"y":60}}
+INTERIOR_ENTRANCES_PASS
+FIRST_WALK_FULL_WORLD_ROUTE_PASS
+CLIP_REVIEW {"label":"corridor-east","light":{"on":true,"angle":-9.473903143468003e-17,"maskBytes":8273920,"wallFaces":4,"propMasks":6,"extraSurfaces":1},"bytes":61576976}
+CLIP_REVIEW {"label":"corridor-wall","light":{"on":true,"angle":0.6999999999999996,"maskBytes":8273920,"wallFaces":7,"propMasks":6,"extraSurfaces":1},"bytes":61576976}
+CLIP_REVIEW {"label":"reception-desks","light":{"on":true,"angle":0.1999999999999998,"maskBytes":8273920,"wallFaces":0,"propMasks":5,"extraSurfaces":1},"bytes":62766912}
+CLIP_REVIEW {"label":"isolation-door","light":{"on":true,"angle":-9.473903143468003e-17,"maskBytes":8273920,"wallFaces":5,"propMasks":5,"extraSurfaces":1},"bytes":74280640}
+CLIP_REVIEW {"label":"isolation-front","light":{"on":true,"angle":1.2499999999999996,"maskBytes":8273920,"wallFaces":5,"propMasks":3,"extraSurfaces":1},"bytes":74280640}
+CLIP_REVIEW {"label":"ward-beds","light":{"on":true,"angle":0.3999999999999998,"maskBytes":8273920,"wallFaces":4,"propMasks":1,"extraSurfaces":1},"bytes":75665552}
+CLIP_REVIEW {"label":"observation","light":{"on":true,"angle":2.5000000000000004,"maskBytes":8273920,"wallFaces":3,"propMasks":1,"extraSurfaces":1},"bytes":76975424}
+ENGINE_ERRORS []
+CLIPPING_REVIEW_PASS

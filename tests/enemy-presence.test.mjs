@@ -73,3 +73,5 @@ test('a committed attack tell can supersede an incidental presence cue immediate
  assert.ok(f.api.cue({x:1,y:0,type:'rehearsed'},'tell',p));assert.equal(f.api.stats.active,2);
  assert.equal(f.api.cue({x:2,y:0,type:'deferred'},'tell',p),false);
 });
+
+test('an already loaded creature context resumes on the next gesture without decoding again',async()=>{const f=audioFixture();await f.events.pointerdown[0]();f.Context.instance.state='suspended';f.Context.instance.resume=function(){this.state='running';return Promise.resolve();};await f.events.keydown[0]();assert.equal(f.Context.instance.state,'running');assert.equal(f.requests,13);});

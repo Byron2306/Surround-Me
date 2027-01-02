@@ -1,0 +1,33 @@
+(node:5) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ENGINE_START {"structures":144,"enemies":18,"chapterFlags":["briefing","holdfast-gate","chapel-road","market-turn","delivery-bag","clinic-threshold","medicine","first-return","records","police","firehouse"],"player":{"x":50,"y":60}}
+INTERIOR_ENTRANCES_PASS
+FIRST_WALK_FULL_WORLD_ROUTE_PASS
+WALK_OBJECTIVE park {"x":8.481681632313192,"y":11.012231093290232,"hp":100}
+WALK_ACTION park 2 door {"x":5,"y":9.5}
+WALK_ACTION park 2 door {"x":22,"y":14.5}
+WALK_TICK 1000 {"id":"park","floor":2,"pos":{"x":15.510763833410063,"y":8.34923734079508},"hp":100}
+WALK_FLOOR {"id":"park","floor":2,"rooms":4,"hp":100}
+WALK_INTERIOR_COMPLETE park
+WALK_TICK 2000 {"pos":{"x":28.48535043168931,"y":14.506139469228888},"hp":100}
+WALK_TICK 3000 {"pos":{"x":83.49792574282498,"y":84.48357538211795},"hp":95.39203884566695}
+WALK_OBJECTIVE water {"x":87.9946027296971,"y":88.18517823762753,"hp":95.39203884566695}
+WALK_TICK 4000 {"pos":{"x":63.99289788258475,"y":89.68577105221186},"hp":100}
+WALK_OBJECTIVE signal {"x":63.9928978841864,"y":89.68577140372584,"hp":100}
+WALK_DISTRICT 94 36
+WALK_TICK 5000 {"pos":{"x":78.66649269539009,"y":26.494126953196307},"hp":100}
+WALK_DISTRICT 74 20
+WALK_DISTRICT 29 9
+WALK_DISTRICT 10 36
+WALK_TICK 6000 {"pos":{"x":24.835487325381358,"y":35.00487538575967},"hp":100}
+WALK_DISTRICT 29 52
+WALK_DISTRICT 31 83
+WALK_DISTRICT 14 95
+WALK_TICK 7000 {"pos":{"x":52.449710953473875,"y":94.49570689619304},"hp":100}
+WALK_DISTRICT 78 95
+WALK_TICK 8000 {"pos":{"x":78.18162538883536,"y":94.48993956525212},"hp":30.24097309683726}
+WALK_TICK 9000 {"pos":{"x":49.966720795716775,"y":64.85318854218222},"hp":30}
+Error: Unreachable outdoor objective return
+    at goObjective (/workspace/scratch/5cb582e0e173/surround-me/tools/walk-town-campaign.cjs:36:183)
+    at async module.exports (/workspace/scratch/5cb582e0e173/surround-me/tools/walk-town-campaign.cjs:66:106)
+    at async /workspace/scratch/5cb582e0e173/surround-me/tools/check-town-engine.cjs:74:37

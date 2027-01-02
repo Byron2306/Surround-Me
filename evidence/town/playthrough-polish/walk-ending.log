@@ -1,0 +1,10 @@
+(node:14) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ENGINE_START {"structures":144,"enemies":6,"chapterFlags":["briefing","holdfast-gate","chapel-road","market-turn","delivery-bag","clinic-threshold","medicine","first-return","records","police","firehouse","park","water","signal"],"player":{"x":50,"y":60}}
+INTERIOR_ENTRANCES_PASS
+FIRST_WALK_FULL_WORLD_ROUTE_PASS
+WALK_DISTRICT 78 95
+WALK_TICK 1000 {"pos":{"x":78.01750383422355,"y":94.68856884243031},"hp":100}
+WALK_TICK 2000 {"pos":{"x":78.01750383422355,"y":94.68856884243031},"hp":100}
+WALK_OBJECTIVE return {"x":50.00686862655049,"y":60.51524307163451,"hp":37.26709713770374}
+INPUT_WALK_CAMPAIGN_PASS {"combatProtection":true,"ticks":2696,"metres":313,"floors":[],"routes":[[78,95]],"deaths":0,"rooms":0,"shots":1560,"audioMedia":[{"src":"./assets/audio/atmosphere-street.mp3","volume":0.017820000000000003,"rate":1},{"src":"./assets/audio/nerves-main.mp3","volume":0.020088,"rate":0.9999999872139325},{"src":"./assets/audio/environment-gust.mp3","volume":0.19800000000000004,"rate":1},{"src":"./assets/audio/environment-drip.mp3","volume":0.19800000000000004,"rate":1},{"src":"./assets/audio/aliza-warden.mp3","volume":0.7200000000000001,"rate":1}],"errors":[],"complete":true}

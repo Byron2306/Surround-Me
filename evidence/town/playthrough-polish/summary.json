@@ -1,0 +1,52 @@
+{
+  "rooms": 64,
+  "floors": 13,
+  "interiors": [
+    "clinic",
+    "firehouse",
+    "park",
+    "police",
+    "school"
+  ],
+  "districtCheckpoints": [
+    [
+      94,
+      36
+    ],
+    [
+      74,
+      20
+    ],
+    [
+      29,
+      9
+    ],
+    [
+      10,
+      36
+    ],
+    [
+      29,
+      52
+    ],
+    [
+      31,
+      83
+    ],
+    [
+      14,
+      95
+    ],
+    [
+      78,
+      95
+    ]
+  ],
+  "endingComplete": true,
+  "engineErrors": [],
+  "automated": true,
+  "continuousManualPlaythrough": false,
+  "navigationSegments": 4,
+  "subjectiveListeningVerified": false,
+  "hardwareFpsVerified": false
+}
