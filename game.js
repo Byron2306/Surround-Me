@@ -1,4 +1,4 @@
-import {cityMapSnapshot,mountCityMap} from './world-art/world-map.mjs?v=20270102-fractured-city-1';
+import {cityMapSnapshot,mountCityMap} from './world-art/world-map.mjs?v=20270102-fractured-city-2';
 import {completeCity,completedCityGround,drawCityAtlasBuilding} from './world-art/completed-city.mjs?v=20270102-fractured-city-1';
 import {inCityFracture,drawCityFractures} from './world-art/city-fractures.mjs?v=20270102-fractured-city-1';
 import {expandProgression,loadoutFor,bindTechnique,createSpecialistTechniques,BASE_TECHNIQUES,weaponSkillMultiplier,careMultiplier} from './world-art/specialist-skills.mjs?v=20270102-fractured-city-1';

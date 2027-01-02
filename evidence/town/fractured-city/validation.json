@@ -1,6 +1,6 @@
 {
   "release": "The Fractured Town",
-  "tests": 252,
+  "tests": 253,
   "unit_failures": 0,
   "world": {
     "structures": 144,

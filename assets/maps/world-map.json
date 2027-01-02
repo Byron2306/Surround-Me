@@ -80,7 +80,7 @@
       "id": "The Holdfast",
       "label": "The Holdfast",
       "type": "townBuilding",
-      "district": "holdfast",
+      "district": "The Holdfast",
       "bounds": {
         "minX": 48.5,
         "maxX": 54.5,
@@ -93,7 +93,7 @@
       "id": "Dwelling",
       "label": "Dwelling",
       "type": "townBuilding",
-      "district": "holdfast",
+      "district": "The Holdfast",
       "bounds": {
         "minX": 41.24,
         "maxX": 45.24,
@@ -106,7 +106,7 @@
       "id": "Storehouse",
       "label": "Storehouse",
       "type": "townBuilding",
-      "district": "holdfast",
+      "district": "The Holdfast",
       "bounds": {
         "minX": 54.5,
         "maxX": 58.5,
@@ -119,7 +119,7 @@
       "id": "Archive",
       "label": "Archive",
       "type": "townBuilding",
-      "district": "holdfast",
+      "district": "The Holdfast",
       "bounds": {
         "minX": 44.5,
         "maxX": 48.5,
@@ -132,7 +132,7 @@
       "id": "Workshop",
       "label": "Workshop",
       "type": "townBuilding",
-      "district": "holdfast",
+      "district": "The Holdfast",
       "bounds": {
         "minX": 56.58,
         "maxX": 59.58,
@@ -145,7 +145,7 @@
       "id": "Hut",
       "label": "Hut",
       "type": "townBuilding",
-      "district": "holdfast",
+      "district": "The Holdfast",
       "bounds": {
         "minX": 40.06,
         "maxX": 43.06,
@@ -158,7 +158,7 @@
       "id": "Quarters",
       "label": "Quarters",
       "type": "townBuilding",
-      "district": "holdfast",
+      "district": "The Holdfast",
       "bounds": {
         "minX": 52.5,
         "maxX": 56.5,
@@ -171,7 +171,7 @@
       "id": "Dwelling",
       "label": "Dwelling",
       "type": "townBuilding",
-      "district": "holdfast",
+      "district": "The Holdfast",
       "bounds": {
         "minX": 45.96,
         "maxX": 48.96,
@@ -184,7 +184,7 @@
       "id": "Armory",
       "label": "Armory",
       "type": "townBuilding",
-      "district": "holdfast",
+      "district": "The Holdfast",
       "bounds": {
         "minX": 57.5,
         "maxX": 60.5,
@@ -197,7 +197,7 @@
       "id": "A-01 · Porch",
       "label": "A-01 · Porch",
       "type": "governedHouseA",
-      "district": "civic",
+      "district": "Market / Roxy Parade",
       "bounds": {
         "minX": 21.625,
         "maxX": 25.375,
@@ -210,7 +210,7 @@
       "id": "A-02",
       "label": "A-02",
       "type": "governedHouseA",
-      "district": "civic",
+      "district": "Market / Roxy Parade",
       "bounds": {
         "minX": 32.5,
         "maxX": 35.5,
@@ -223,7 +223,7 @@
       "id": "A-03",
       "label": "A-03",
       "type": "governedHouseA",
-      "district": "civic",
+      "district": "Market / Roxy Parade",
       "bounds": {
         "minX": 17.7,
         "maxX": 20.3,
@@ -236,7 +236,7 @@
       "id": "A-04",
       "label": "A-04",
       "type": "governedHouseA",
-      "district": "civic",
+      "district": "Market / Roxy Parade",
       "bounds": {
         "minX": 37.25,
         "maxX": 40.75,
@@ -249,7 +249,7 @@
       "id": "roxy",
       "label": "Roxy Theatre",
       "type": "civicLandmark",
-      "district": "civic",
+      "district": "Market / Roxy Parade",
       "bounds": {
         "minX": 60.150000000000006,
         "maxX": 64.65,
@@ -262,7 +262,7 @@
       "id": "hall",
       "label": "Town Hall",
       "type": "civicLandmark",
-      "district": "civic",
+      "district": "Market / Roxy Parade",
       "bounds": {
         "minX": 74.1,
         "maxX": 79.3,
@@ -275,7 +275,7 @@
       "id": "rail",
       "label": "Rail Depot",
       "type": "civicLandmark",
-      "district": "civic",
+      "district": "South Row / Rail Ward",
       "bounds": {
         "minX": 62.60000000000001,
         "maxX": 67.4,
@@ -288,7 +288,7 @@
       "id": "pump",
       "label": "Waterworks",
       "type": "civicLandmark",
-      "district": "civic",
+      "district": "South Row / Rail Ward",
       "bounds": {
         "minX": 84.00000000000001,
         "maxX": 87.80000000000001,
@@ -301,7 +301,7 @@
       "id": "home-1",
       "label": "1 Ash Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Reservoir Quarter",
       "bounds": {
         "minX": 15.25,
         "maxX": 19,
@@ -327,7 +327,7 @@
       "id": "home-2",
       "label": "2 Ash Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Reservoir Quarter",
       "bounds": {
         "minX": 22.25,
         "maxX": 26,
@@ -353,7 +353,7 @@
       "id": "home-3",
       "label": "3 Ash Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Reservoir Quarter",
       "bounds": {
         "minX": 35.25,
         "maxX": 39,
@@ -379,7 +379,7 @@
       "id": "home-4",
       "label": "4 Ash Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 15.25,
         "maxX": 19,
@@ -409,7 +409,7 @@
       "id": "home-5",
       "label": "5 Ash Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 22.25,
         "maxX": 26,
@@ -439,7 +439,7 @@
       "id": "home-6",
       "label": "6 Ash Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 35.25,
         "maxX": 39,
@@ -469,7 +469,7 @@
       "id": "home-7",
       "label": "7 Birch Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 15.25,
         "maxX": 19,
@@ -495,7 +495,7 @@
       "id": "home-8",
       "label": "8 Birch Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 22.25,
         "maxX": 26,
@@ -521,7 +521,7 @@
       "id": "home-9",
       "label": "9 Birch Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 35.25,
         "maxX": 39,
@@ -547,7 +547,7 @@
       "id": "home-10",
       "label": "10 Birch Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 15.25,
         "maxX": 19,
@@ -577,7 +577,7 @@
       "id": "home-11",
       "label": "11 Birch Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 22.25,
         "maxX": 26,
@@ -607,7 +607,7 @@
       "id": "home-12",
       "label": "12 Birch Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 35.25,
         "maxX": 39,
@@ -637,7 +637,7 @@
       "id": "home-13",
       "label": "13 Cedar Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 15.25,
         "maxX": 19,
@@ -663,7 +663,7 @@
       "id": "home-14",
       "label": "14 Cedar Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 22.25,
         "maxX": 26,
@@ -689,7 +689,7 @@
       "id": "home-15",
       "label": "15 Cedar Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 35.25,
         "maxX": 39,
@@ -715,7 +715,7 @@
       "id": "home-16",
       "label": "16 Cedar Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 15.25,
         "maxX": 19,
@@ -745,7 +745,7 @@
       "id": "home-17",
       "label": "17 Cedar Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 22.25,
         "maxX": 26,
@@ -775,7 +775,7 @@
       "id": "home-18",
       "label": "18 Cedar Street",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 35.25,
         "maxX": 39,
@@ -805,7 +805,7 @@
       "id": "terrace-0-0",
       "label": "1A Ash Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Reservoir Quarter",
       "bounds": {
         "minX": 3,
         "maxX": 6.25,
@@ -835,7 +835,7 @@
       "id": "terrace-0-1",
       "label": "1B Ash Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Reservoir Quarter",
       "bounds": {
         "minX": 19,
         "maxX": 22.25,
@@ -861,7 +861,7 @@
       "id": "terrace-0-2",
       "label": "1C Ash Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Reservoir Quarter",
       "bounds": {
         "minX": 32.5,
         "maxX": 35.25,
@@ -887,7 +887,7 @@
       "id": "terrace-1-0",
       "label": "2A Ash Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 3,
         "maxX": 6.25,
@@ -921,7 +921,7 @@
       "id": "terrace-1-1",
       "label": "2B Ash Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 19,
         "maxX": 22.25,
@@ -951,7 +951,7 @@
       "id": "terrace-1-2",
       "label": "2C Ash Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 32.5,
         "maxX": 35.25,
@@ -981,7 +981,7 @@
       "id": "terrace-2-0",
       "label": "3A Birch Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 3,
         "maxX": 6.25,
@@ -1011,7 +1011,7 @@
       "id": "terrace-2-1",
       "label": "3B Birch Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 19,
         "maxX": 22.25,
@@ -1037,7 +1037,7 @@
       "id": "terrace-2-2",
       "label": "3C Birch Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 32.5,
         "maxX": 35.25,
@@ -1063,7 +1063,7 @@
       "id": "terrace-3-0",
       "label": "4A Birch Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 3,
         "maxX": 6.25,
@@ -1097,7 +1097,7 @@
       "id": "terrace-3-1",
       "label": "4B Birch Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 19,
         "maxX": 22.25,
@@ -1127,7 +1127,7 @@
       "id": "terrace-3-2",
       "label": "4C Birch Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 32.5,
         "maxX": 35.25,
@@ -1157,7 +1157,7 @@
       "id": "terrace-4-0",
       "label": "5A Cedar Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 3,
         "maxX": 6.25,
@@ -1187,7 +1187,7 @@
       "id": "terrace-4-1",
       "label": "5B Cedar Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 19,
         "maxX": 22.25,
@@ -1213,7 +1213,7 @@
       "id": "terrace-4-2",
       "label": "5C Cedar Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 32.5,
         "maxX": 35.25,
@@ -1239,7 +1239,7 @@
       "id": "terrace-5-0",
       "label": "6A Cedar Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 3,
         "maxX": 6.25,
@@ -1273,7 +1273,7 @@
       "id": "terrace-5-1",
       "label": "6B Cedar Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 19,
         "maxX": 22.25,
@@ -1303,7 +1303,7 @@
       "id": "terrace-5-2",
       "label": "6C Cedar Terrace",
       "type": "townBuilding",
-      "district": "residential",
+      "district": "Ash / Birch / Cedar",
       "bounds": {
         "minX": 32.5,
         "maxX": 35.25,
@@ -1333,7 +1333,7 @@
       "id": "shop-1",
       "label": "Corner Grocer",
       "type": "townBuilding",
-      "district": "commercial",
+      "district": "Eastbank",
       "bounds": {
         "minX": 62,
         "maxX": 65,
@@ -1359,7 +1359,7 @@
       "id": "shop-2",
       "label": "Pharmacy",
       "type": "townBuilding",
-      "district": "commercial",
+      "district": "Eastbank",
       "bounds": {
         "minX": 68,
         "maxX": 71,
@@ -1385,7 +1385,7 @@
       "id": "shop-3",
       "label": "Hardware",
       "type": "townBuilding",
-      "district": "commercial",
+      "district": "Eastbank",
       "bounds": {
         "minX": 74,
         "maxX": 77,
@@ -1411,7 +1411,7 @@
       "id": "shop-4",
       "label": "Laundrette",
       "type": "townBuilding",
-      "district": "commercial",
+      "district": "Eastbank",
       "bounds": {
         "minX": 80,
         "maxX": 83,
@@ -1437,7 +1437,7 @@
       "id": "east-home-22",
       "label": "22 Ash Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Meridian CBD",
       "bounds": {
         "minX": 78.25,
         "maxX": 82,
@@ -1463,7 +1463,7 @@
       "id": "east-home-23",
       "label": "23 Ash Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 48.25,
         "maxX": 52,
@@ -1493,7 +1493,7 @@
       "id": "east-home-24",
       "label": "24 Ash Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 58.25,
         "maxX": 62,
@@ -1523,7 +1523,7 @@
       "id": "east-home-25",
       "label": "25 Ash Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 68.25,
         "maxX": 72,
@@ -1553,7 +1553,7 @@
       "id": "east-home-26",
       "label": "26 Ash Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 78.25,
         "maxX": 82,
@@ -1583,7 +1583,7 @@
       "id": "infill-ash-29",
       "label": "29 Ash Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Meridian CBD",
       "bounds": {
         "minX": 73.25,
         "maxX": 77,
@@ -1609,7 +1609,7 @@
       "id": "infill-ash-30",
       "label": "30 Ash Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Meridian CBD",
       "bounds": {
         "minX": 83.25,
         "maxX": 87,
@@ -1635,7 +1635,7 @@
       "id": "infill-ash-31",
       "label": "31 Ash Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 53.25,
         "maxX": 57,
@@ -1665,7 +1665,7 @@
       "id": "infill-ash-32",
       "label": "32 Ash Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 63.25,
         "maxX": 67,
@@ -1695,7 +1695,7 @@
       "id": "infill-ash-33",
       "label": "33 Ash Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 73.25,
         "maxX": 77,
@@ -1725,7 +1725,7 @@
       "id": "infill-ash-34",
       "label": "34 Ash Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 83.25,
         "maxX": 87,
@@ -1755,7 +1755,7 @@
       "id": "infill-birch-35",
       "label": "35 East Birch Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 63.25,
         "maxX": 67,
@@ -1781,7 +1781,7 @@
       "id": "infill-birch-36",
       "label": "36 East Birch Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 69.25,
         "maxX": 73,
@@ -1807,7 +1807,7 @@
       "id": "infill-birch-37",
       "label": "37 East Birch Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 75.25,
         "maxX": 79,
@@ -1833,7 +1833,7 @@
       "id": "infill-birch-38",
       "label": "38 East Birch Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 81.25,
         "maxX": 85,
@@ -1859,7 +1859,7 @@
       "id": "infill-birch-39",
       "label": "39 East Birch Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 86.25,
         "maxX": 90,
@@ -1885,7 +1885,7 @@
       "id": "infill-birch-40",
       "label": "40 East Birch Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 66.25,
         "maxX": 70,
@@ -1915,7 +1915,7 @@
       "id": "infill-birch-41",
       "label": "41 East Birch Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 72.25,
         "maxX": 76,
@@ -1945,7 +1945,7 @@
       "id": "infill-birch-42",
       "label": "42 East Birch Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 78.25,
         "maxX": 82,
@@ -1975,7 +1975,7 @@
       "id": "infill-birch-43",
       "label": "43 East Birch Street",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 84.25,
         "maxX": 88,
@@ -2005,7 +2005,7 @@
       "id": "birch-provisions",
       "label": "Birch Provisions",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 48.5,
         "maxX": 52,
@@ -2035,7 +2035,7 @@
       "id": "birch-repairs",
       "label": "Birch Repair Shop",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 54.5,
         "maxX": 58,
@@ -2065,7 +2065,7 @@
       "id": "market-east-wash",
       "label": "East Avenue Laundry",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 86,
         "maxX": 89,
@@ -2091,7 +2091,7 @@
       "id": "clinic",
       "label": "Eastbank Clinic",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "Eastbank",
       "bounds": {
         "minX": 83.5,
         "maxX": 89,
@@ -2121,7 +2121,7 @@
       "id": "school",
       "label": "Municipal School",
       "type": "civicLandmark",
-      "district": "chapter",
+      "district": "Market / Roxy Parade",
       "bounds": {
         "minX": 90,
         "maxX": 95,
@@ -2155,7 +2155,7 @@
       "id": "school-annex",
       "label": "School Workshop",
       "type": "townBuilding",
-      "district": "chapter",
+      "district": "South Row / Rail Ward",
       "bounds": {
         "minX": 91,
         "maxX": 95,
@@ -2776,7 +2776,7 @@
       "id": "lantern-pier",
       "label": "Lantern Pier Amusement Park",
       "type": "civicLandmark",
-      "district": "urban",
+      "district": "Reservoir Quarter",
       "bounds": {
         "minX": 4,
         "maxX": 12,
@@ -2793,7 +2793,7 @@
       "id": "police-station",
       "label": "West Gate Police Station",
       "type": "civicLandmark",
-      "district": "urban",
+      "district": "Civic outskirts",
       "bounds": {
         "minX": 4,
         "maxX": 12,
@@ -2810,7 +2810,7 @@
       "id": "firehouse",
       "label": "South Row Firehouse",
       "type": "civicLandmark",
-      "district": "urban",
+      "district": "South Row / Rail Ward",
       "bounds": {
         "minX": 4,
         "maxX": 12,
@@ -2827,7 +2827,7 @@
       "id": "meridian-tower",
       "label": "Meridian House",
       "type": "cityAtlasBuilding",
-      "district": "urban",
+      "district": "Meridian CBD",
       "bounds": {
         "minX": 49,
         "maxX": 58,
@@ -2844,7 +2844,7 @@
       "id": "meridian-annex",
       "label": "Meridian Exchange",
       "type": "cityAtlasBuilding",
-      "district": "urban",
+      "district": "Meridian CBD",
       "bounds": {
         "minX": 60,
         "maxX": 69,
@@ -2861,7 +2861,7 @@
       "id": "westgate-lodgings",
       "label": "West Gate Lodgings",
       "type": "townBuilding",
-      "district": "finished",
+      "district": "South Row / Rail Ward",
       "bounds": {
         "minX": 5,
         "maxX": 12,
@@ -2891,7 +2891,7 @@
       "id": "reservoir-mews-0",
       "label": "1 Reservoir Mews",
       "type": "townBuilding",
-      "district": "finished",
+      "district": "Meridian CBD",
       "bounds": {
         "minX": 73.25,
         "maxX": 77,
@@ -2929,7 +2929,7 @@
       "id": "reservoir-mews-1",
       "label": "2 Reservoir Mews",
       "type": "townBuilding",
-      "district": "finished",
+      "district": "Meridian CBD",
       "bounds": {
         "minX": 78.25,
         "maxX": 82,
@@ -2959,7 +2959,7 @@
       "id": "reservoir-mews-2",
       "label": "3 Reservoir Mews",
       "type": "townBuilding",
-      "district": "finished",
+      "district": "Meridian CBD",
       "bounds": {
         "minX": 83.25,
         "maxX": 87,
@@ -2989,7 +2989,7 @@
       "id": "birch-cottage-0",
       "label": "1 Birch Cottages",
       "type": "townBuilding",
-      "district": "finished",
+      "district": "Eastbank",
       "bounds": {
         "minX": 46.5,
         "maxX": 50,
@@ -3019,7 +3019,7 @@
       "id": "birch-cottage-1",
       "label": "2 Birch Cottages",
       "type": "townBuilding",
-      "district": "finished",
+      "district": "Eastbank",
       "bounds": {
         "minX": 52.5,
         "maxX": 56,
@@ -3049,7 +3049,7 @@
       "id": "birch-cottage-2",
       "label": "3 Birch Cottages",
       "type": "townBuilding",
-      "district": "finished",
+      "district": "Eastbank",
       "bounds": {
         "minX": 58.5,
         "maxX": 62,

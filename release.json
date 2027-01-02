@@ -73,7 +73,7 @@
     "maximum_monster_voices": 3,
     "map": "world-map.html",
     "map_key": "M",
-    "tested_unit_count": 252
+    "tested_unit_count": 253
   },
   "qualification_limits": [
     "Native scripted campaign is not uninterrupted manual play",

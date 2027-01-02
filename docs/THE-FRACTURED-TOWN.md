@@ -42,7 +42,7 @@ Gun hits do not kill a fresh institutional enemy in one shot. Poise, committed a
 
 ## Evidence and limits
 
-- 252 unit/regression tests passed before final release metadata changes.
+- 253 unit/regression tests passed, including human-readable map district labels.
 - A native initialized-world check reached all nine quest markers from the Holdfast on a half-tile grid with body-clearance samples; new facade approaches were checked independently.
 - The scripted campaign completed all five quest institutions, their mechanisms/cards, the Warden's three patterns, ending and death recovery, with zero recorded engine errors. It uses staged positioning and is not an uninterrupted manual playthrough.
 - Indoor/outdoor map pause, distinct monster families, actual attack frames and surface budgets were checked in the native engine.
