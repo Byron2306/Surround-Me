@@ -1,11 +1,11 @@
-import {arsenalState} from './arsenal.mjs?v=20270102-institution-bosses-1';
-import {loadoutFor} from './specialist-skills.mjs?v=20270102-institution-bosses-1';
-import {directorSave} from './encounter-director.mjs?v=20270102-institution-bosses-1';
-import {fieldState} from './field-evidence.mjs?v=20270102-institution-bosses-1';
-import {sanitizeInteriors} from './interior-model.mjs?v=20270102-institution-bosses-1';
-import {validStoryIds,TOWN_STORIES,discoveredConnections} from './town-stories.mjs?v=20270102-institution-bosses-1';
-import {FIRST_WALK_OBJECTIVES,openingAllows} from './first-walk.mjs?v=20270102-institution-bosses-1';
-import {CHAPTER_START} from './town-chapter.mjs?v=20270102-institution-bosses-1';
+import {arsenalState} from './arsenal.mjs?v=20270102-street-perspective-1';
+import {loadoutFor} from './specialist-skills.mjs?v=20270102-street-perspective-1';
+import {directorSave} from './encounter-director.mjs?v=20270102-street-perspective-1';
+import {fieldState} from './field-evidence.mjs?v=20270102-street-perspective-1';
+import {sanitizeInteriors} from './interior-model.mjs?v=20270102-street-perspective-1';
+import {validStoryIds,TOWN_STORIES,discoveredConnections} from './town-stories.mjs?v=20270102-street-perspective-1';
+import {FIRST_WALK_OBJECTIVES,openingAllows} from './first-walk.mjs?v=20270102-street-perspective-1';
+import {CHAPTER_START} from './town-chapter.mjs?v=20270102-street-perspective-1';
 export const JOURNEY_KEY='surround-me:unfinished-circuit:v1';
 export const OBJECTIVES=[
  {id:'briefing',title:'The unfinished circuit',x:50,y:60,requires:[],action:'Read the Keeper’s field note',note:'You came to Eastbank because Iris Vale stopped answering. Her envelope named the clinic. The Keeper will help you read its old records if you bring back the medical parcel left for the Holdfast. He will not say how he knew you were coming. Keep Iris’s photograph. Keep the first copy.',reward:{insight:10}},

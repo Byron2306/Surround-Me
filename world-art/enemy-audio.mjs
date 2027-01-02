@@ -1,4 +1,4 @@
-import {ENEMY_IDENTITIES} from './enemy-presence.mjs?v=20270102-institution-bosses-1';
+import {ENEMY_IDENTITIES} from './enemy-presence.mjs?v=20270102-street-perspective-1';
 export const ENEMY_SOUNDS=Object.freeze({...Object.fromEntries(Object.keys(ENEMY_IDENTITIES).map(type=>[type,'./assets/audio/enemy-'+type+'.mp3'])), 'boss-clinic':'./assets/audio/enemy-deferred.mp3',...Object.fromEntries(['school','police','firehouse','park'].map(id=>['boss-'+id,'./assets/audio/boss-'+id+'.mp3']))});
 export const ENEMY_FOLEY='./assets/audio/enemy-foley.mp3';
 export const FOLEY_CUES=Object.freeze({paper:[0,1.8],stamp:[0,1.8],bellows:[0,1.8],punch:[0,1.8],breath:[1.4,2.1],heels:[7,1.1],buckle:[9.1,2.2],skid:[12.2,1.8],echo:[3.2,2.2],glass:[7.8,1.3],cloth:[6.3,1.8],chain:[15.7,2.2],transform:[8.6,3.1]});

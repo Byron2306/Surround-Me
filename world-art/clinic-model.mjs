@@ -1,4 +1,4 @@
-import {interiorEnemy} from './interior-combat.mjs?v=20270102-institution-bosses-1';
+import {interiorEnemy} from './interior-combat.mjs?v=20270102-street-perspective-1';
 // The clinic shares a bounded 32 × 25 shell, but each service has its own plan.
 const room=(x,y,w,h,dx,dy,label,prop,text)=>({x,y,w,h,door:{x:dx,y:dy},label,prop,text});
 const plans=[

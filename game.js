@@ -1,57 +1,57 @@
-import {createArsenal,WEAPONS,weaponHits,moveSwept,aimWorld,drawHeldWeapon} from './world-art/arsenal.mjs?v=20270102-institution-bosses-1';
-import {compositeTownGround} from './world-art/ground-composite.mjs?v=20270102-institution-bosses-1';
-import {createTitleRecording} from './world-art/title-recording.mjs?v=20270102-institution-bosses-1';
-import {drawStreetProp,streetPropStats,warmStreetProps,drawGatePier} from './world-art/street-props.mjs?v=20270102-institution-bosses-1';
-import {intactBuildingStats} from './world-art/intact-buildings.mjs?v=20270102-institution-bosses-1';
-import {unifyTownGround} from './world-art/town-surface.mjs?v=20270102-institution-bosses-1';
-import {mountReturnIntro,shouldPlayReturn} from './world-art/the-return.mjs?v=20270102-institution-bosses-1';
-import {createFrameAudit} from './world-art/frame-audit.mjs?v=20270102-institution-bosses-1';
-import {prepareHoldfastWalls} from './world-art/holdfast-walls.mjs?v=20270102-institution-bosses-1';
-import {cityMapSnapshot,mountCityMap} from './world-art/world-map.mjs?v=20270102-institution-bosses-1';
-import {completeCity,completedCityGround,drawCityAtlasBuilding,cityAtlasBuildingBounds} from './world-art/completed-city.mjs?v=20270102-institution-bosses-1';
-import {inCityFracture,drawCityFractures} from './world-art/city-fractures.mjs?v=20270102-institution-bosses-1';
-import {expandProgression,loadoutFor,bindTechnique,createSpecialistTechniques,BASE_TECHNIQUES,weaponSkillMultiplier,careMultiplier} from './world-art/specialist-skills.mjs?v=20270102-institution-bosses-1';
-import {ANIMATION_ASSETS,drawAnimatedEnemy} from './world-art/enemy-animation.mjs?v=20270102-institution-bosses-1';
-import {mountCasebook,paintCaseHUD} from './world-art/casebook-ui.mjs?v=20270102-institution-bosses-1';
-import {improvedKnobs,canImproveSkill,mountInsightTree} from './world-art/insight-tree.mjs?v=20270102-institution-bosses-1';
-import {drawEnemyPresence} from './world-art/enemy-presence.mjs?v=20270102-institution-bosses-1';
-import {finishTown,finishGround,outsideTown,drawBoundaryTerrain,drawEdgeScenery} from './world-art/town-finish.mjs?v=20270102-institution-bosses-1';
-import {createTownFog} from './world-art/town-fog.mjs?v=20270102-institution-bosses-1';
-import {mapAimPointer} from './world-art/pointer-aim.mjs?v=20270102-institution-bosses-1';
-import {opaqueTerrainCoverage,compactVisible} from './world-art/town-render-budget.mjs?v=20270102-institution-bosses-1';
-import {canvasGrade} from './world-art/canvas-grade.mjs?v=20270102-institution-bosses-1';
-import {FIELD_FINDS,drawEvidence} from './world-art/field-evidence.mjs?v=20270102-institution-bosses-1';
-import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs?v=20270102-institution-bosses-1';
-import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270102-institution-bosses-1';
-import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs?v=20270102-institution-bosses-1';
-import {createTownAudio} from './world-art/town-audio.mjs?v=20270102-institution-bosses-1';
-import {modernAssetPaths} from './world-art/modern-asset-paths.mjs?v=20270102-institution-bosses-1';
-import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs?v=20270102-institution-bosses-1';
-import {buildCityPlan,prepareCityBlocks,buildCityGround,inCityArea} from './world-art/city-blocks.mjs?v=20270102-institution-bosses-1';
-import {warmGroundChunks,prepareFringeGround,groundCacheStats} from './world-art/validation/fringe-street.mjs?v=20270102-institution-bosses-1';
-import {buildTownScenes,buildSceneGround,drawTownDetail} from './world-art/town-scenes.mjs?v=20270102-institution-bosses-1';
-import {firstWalkSaveKey} from './world-art/first-walk.mjs?v=20270102-institution-bosses-1';
-import {indexTownCollision} from './world-art/town-collision.mjs?v=20270102-institution-bosses-1';
-import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=20270102-institution-bosses-1';
-import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270102-institution-bosses-1';
-import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270102-institution-bosses-1';
-import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, buildingCacheBounds, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=20270102-institution-bosses-1';
-import { createGroundAtlas } from './verge-ground.mjs?v=20270102-institution-bosses-1';
+import {createArsenal,WEAPONS,weaponHits,moveSwept,aimWorld,drawHeldWeapon} from './world-art/arsenal.mjs?v=20270102-street-perspective-1';
+import {compositeTownGround} from './world-art/ground-composite.mjs?v=20270102-street-perspective-1';
+import {createTitleRecording} from './world-art/title-recording.mjs?v=20270102-street-perspective-1';
+import {drawStreetProp,streetPropStats,warmStreetProps,drawGatePier} from './world-art/street-props.mjs?v=20270102-street-perspective-1';
+import {intactBuildingStats} from './world-art/intact-buildings.mjs?v=20270102-street-perspective-1';
+import {unifyTownGround} from './world-art/town-surface.mjs?v=20270102-street-perspective-1';
+import {mountReturnIntro,shouldPlayReturn} from './world-art/the-return.mjs?v=20270102-street-perspective-1';
+import {createFrameAudit} from './world-art/frame-audit.mjs?v=20270102-street-perspective-1';
+import {prepareHoldfastWalls} from './world-art/holdfast-walls.mjs?v=20270102-street-perspective-1';
+import {cityMapSnapshot,mountCityMap} from './world-art/world-map.mjs?v=20270102-street-perspective-1';
+import {completeCity,completedCityGround,drawCityAtlasBuilding,cityAtlasBuildingBounds} from './world-art/completed-city.mjs?v=20270102-street-perspective-1';
+import {inCityFracture,drawCityFractures} from './world-art/city-fractures.mjs?v=20270102-street-perspective-1';
+import {expandProgression,loadoutFor,bindTechnique,createSpecialistTechniques,BASE_TECHNIQUES,weaponSkillMultiplier,careMultiplier} from './world-art/specialist-skills.mjs?v=20270102-street-perspective-1';
+import {ANIMATION_ASSETS,drawAnimatedEnemy} from './world-art/enemy-animation.mjs?v=20270102-street-perspective-1';
+import {mountCasebook,paintCaseHUD} from './world-art/casebook-ui.mjs?v=20270102-street-perspective-1';
+import {improvedKnobs,canImproveSkill,mountInsightTree} from './world-art/insight-tree.mjs?v=20270102-street-perspective-1';
+import {drawEnemyPresence} from './world-art/enemy-presence.mjs?v=20270102-street-perspective-1';
+import {finishTown,finishGround,outsideTown,drawBoundaryTerrain,drawEdgeScenery} from './world-art/town-finish.mjs?v=20270102-street-perspective-1';
+import {createTownFog} from './world-art/town-fog.mjs?v=20270102-street-perspective-1';
+import {mapAimPointer} from './world-art/pointer-aim.mjs?v=20270102-street-perspective-1';
+import {opaqueTerrainCoverage,compactVisible} from './world-art/town-render-budget.mjs?v=20270102-street-perspective-1';
+import {canvasGrade} from './world-art/canvas-grade.mjs?v=20270102-street-perspective-1';
+import {FIELD_FINDS,drawEvidence} from './world-art/field-evidence.mjs?v=20270102-street-perspective-1';
+import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs?v=20270102-street-perspective-1';
+import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270102-street-perspective-1';
+import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs?v=20270102-street-perspective-1';
+import {createTownAudio} from './world-art/town-audio.mjs?v=20270102-street-perspective-1';
+import {modernAssetPaths} from './world-art/modern-asset-paths.mjs?v=20270102-street-perspective-1';
+import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs?v=20270102-street-perspective-1';
+import {buildCityPlan,prepareCityBlocks,buildCityGround,inCityArea} from './world-art/city-blocks.mjs?v=20270102-street-perspective-1';
+import {warmGroundChunks,prepareFringeGround,groundCacheStats} from './world-art/validation/fringe-street.mjs?v=20270102-street-perspective-1';
+import {buildTownScenes,buildSceneGround,drawTownDetail} from './world-art/town-scenes.mjs?v=20270102-street-perspective-1';
+import {firstWalkSaveKey} from './world-art/first-walk.mjs?v=20270102-street-perspective-1';
+import {indexTownCollision} from './world-art/town-collision.mjs?v=20270102-street-perspective-1';
+import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=20270102-street-perspective-1';
+import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270102-street-perspective-1';
+import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270102-street-perspective-1';
+import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, buildingCacheBounds, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=20270102-street-perspective-1';
+import { createGroundAtlas } from './verge-ground.mjs?v=20270102-street-perspective-1';
 import { civicStart, civicAssetIds, civicLocation, civicExposure, civicHazePools, civicDressingSites,
     civicSigns, civicStreetCells, huddledPositions, prepareCivicTown, buildCivicGround, drawCivicGround,
-    drawCivicLandmark, drawCivicSign, civicHuddledPose, civicStrikeClear } from './world-art/civic-town.mjs?v=20270102-institution-bosses-1';
-import { createFringeArtKit } from './world-art/fringe-art-kit-v1/kit-runtime.mjs?v=20270102-institution-bosses-1';
-import { advanceSamsarraDepth, createSamsarraEvent, samsarraEnemyForm } from './world-art/samsarra-event.mjs?v=20270102-institution-bosses-1';
-import { createGreylineSonorisDirector, greylinePulseBpm } from './world-art/greyline-sonoris-director.mjs?v=20270102-institution-bosses-1';
-import { drawRestraintSamsarraVeil } from './world-art/restraint-samsarra-veil.mjs?v=20270102-institution-bosses-1';
-import { createHazeRenderer } from './world-art/haze-renderer.mjs?v=20270102-institution-bosses-1';
-import { enemyTellScale } from './world-art/enemy-greyline.mjs?v=20270102-institution-bosses-1';
-import { buildFringeDressing, drawFringeDressing, drawFringeLamp, loadFringeCraftArt } from './world-art/fringe-craft-art.mjs?v=20270102-institution-bosses-1';
-import { clearLingeringStrike, drawEnemyCraftForm, drawEnemyCraftFrame, enemyCraftPose, lingeringWindup } from './world-art/fringe-craft-motion.mjs?v=20270102-institution-bosses-1';
-import { basicHitDamage, dashDuration, dashFrame, walkVelocity } from './world-art/combat-motion.mjs?v=20270102-institution-bosses-1';
-import { variantStructure, loadVariant, reviewLayout } from './world-art/house-variant-runtime.mjs?v=20270102-institution-bosses-1';
-import { prepareHouseRuntime } from './world-art/house-runtime-alpha.mjs?v=20270102-institution-bosses-1';
-import { structureAnchor, structureBounds, actorHeight, viewportSize, placementClear, wallFace, buildingOccludesPlayer } from './world-art/live-world-spatial.mjs?v=20270102-institution-bosses-1';
+    drawCivicLandmark, civicLandmarkBounds, drawCivicSign, civicHuddledPose, civicStrikeClear } from './world-art/civic-town.mjs?v=20270102-street-perspective-1';
+import { createFringeArtKit } from './world-art/fringe-art-kit-v1/kit-runtime.mjs?v=20270102-street-perspective-1';
+import { advanceSamsarraDepth, createSamsarraEvent, samsarraEnemyForm } from './world-art/samsarra-event.mjs?v=20270102-street-perspective-1';
+import { createGreylineSonorisDirector, greylinePulseBpm } from './world-art/greyline-sonoris-director.mjs?v=20270102-street-perspective-1';
+import { drawRestraintSamsarraVeil } from './world-art/restraint-samsarra-veil.mjs?v=20270102-street-perspective-1';
+import { createHazeRenderer } from './world-art/haze-renderer.mjs?v=20270102-street-perspective-1';
+import { enemyTellScale } from './world-art/enemy-greyline.mjs?v=20270102-street-perspective-1';
+import { buildFringeDressing, drawFringeDressing, drawFringeLamp, loadFringeCraftArt } from './world-art/fringe-craft-art.mjs?v=20270102-street-perspective-1';
+import { clearLingeringStrike, drawEnemyCraftForm, drawEnemyCraftFrame, enemyCraftPose, lingeringWindup } from './world-art/fringe-craft-motion.mjs?v=20270102-street-perspective-1';
+import { basicHitDamage, dashDuration, dashFrame, walkVelocity } from './world-art/combat-motion.mjs?v=20270102-street-perspective-1';
+import { variantStructure, loadVariant, reviewLayout } from './world-art/house-variant-runtime.mjs?v=20270102-street-perspective-1';
+import { prepareHouseRuntime } from './world-art/house-runtime-alpha.mjs?v=20270102-street-perspective-1';
+import { structureAnchor, structureBounds, actorHeight, viewportSize, placementClear, wallFace, buildingOccludesPlayer } from './world-art/live-world-spatial.mjs?v=20270102-street-perspective-1';
 // SURROUND ME — The Verge (Area 1)
 // An isometric dark fantasy action RPG that asks whether the player can remain present
 // ============================================================
@@ -2842,7 +2842,7 @@ resize();
 import {
     ALIZA_GUN_DURATION, advanceAlizaMotion, alizaDirection, alizaFrame, alizaPose,
     alizaWorldDirection, createAlizaMotion, drawAlizaFrame, loadAlizaAtlas,
-} from './world-art/aliza-animation.mjs?v=20270102-institution-bosses-1';
+} from './world-art/aliza-animation.mjs?v=20270102-street-perspective-1';
 let alizaAtlas = null;
 
 // ISOMETRIC HELPERS
@@ -9519,7 +9519,7 @@ function render() {
             case 'structure': {
                 if(TOWN_REVIEW&&['townBuilding','civicLandmark','cityAtlasBuilding'].includes(r.data.type)){
                     const b=r.data;let extent;
-                    if(b.type==='townBuilding')extent=buildingCacheBounds(b);else if(b.type==='cityAtlasBuilding')extent=cityAtlasBuildingBounds(b,loadedImages.cityBuildings);else{const image=loadedImages[b.id],width=(b.w+b.d)*32;extent={left:width*b.anchor,right:width*(1-b.anchor),top:image?width*image.height/image.width:512};}
+                    if(b.type==='townBuilding')extent=buildingCacheBounds(b);else if(b.type==='cityAtlasBuilding')extent=cityAtlasBuildingBounds(b,loadedImages.cityBuildings);else extent=civicLandmarkBounds(b,loadedImages[b.id]);
                     if(buildingOccludesPlayer(r.pos,playerPos,extent,Math.hypot(b.x-player.x,b.y-player.y)))ctx.globalAlpha*=.42;
                 }
                 if (!(SUBURB_REVIEW && fringeArtKit.drawBuilding(ctx,sx,sy,r.data,event)))drawStructure(ctx,sx,sy,r.data);break;
@@ -15233,7 +15233,7 @@ async function init() {
         panel.style.cssText='position:fixed;bottom:10px;left:10px;z-index:99999;background:#211d16;color:#eee;padding:10px;font:14px system-ui';
         document.body.appendChild(panel);
         try {
-            const suburb=await import('./world-art/validation/suburb-playtest.mjs?v=20270102-institution-bosses-1');
+            const suburb=await import('./world-art/validation/suburb-playtest.mjs?v=20270102-street-perspective-1');
             const variant=await loadVariant();
             suburbReview=await suburb.installSuburbPlaytest({
                 world,structureBounds,variant,variantStructure,loadedImages,isBlockedAt,
@@ -15271,6 +15271,7 @@ async function init() {
                     if(suburbReview?.ground)prepareFringeGround(suburbReview.ground,worldToScreen,loadedImages);
                     const warmCanvas=document.createElement('canvas');warmCanvas.width=1;warmCanvas.height=1;const warmCtx=warmCanvas.getContext('2d');
                     for(const s of world.structures)if(s.type==='cityAtlasBuilding'){s.renderBounds=cityAtlasBuildingBounds(s,loadedImages.cityBuildings);drawCityAtlasBuilding(warmCtx,0,0,s,loadedImages.cityBuildings,{intensity:0});}
+                    for(const s of world.structures)if(s.type==='civicLandmark'){s.renderBounds=civicLandmarkBounds(s,loadedImages[s.id]);s.renderHeight=s.renderBounds.top;drawCivicLandmark(warmCtx,0,0,s,loadedImages[s.id],{intensity:0});}
                     for(const s of world.structures)if(s.type==='townBuilding'){s.renderBounds=buildingCacheBounds(s);s.renderHeight=s.renderBounds.top;drawTownBuilding(warmCtx,0,0,s,loadedImages[s.asset],{intensity:0});}
                     warmStreetProps(loadedImages);
                     for(const w of world.wallSegments)drawPerimeterMasonry(warmCtx,0,0,w,worldToScreen,loadedImages.architectureMaterials);

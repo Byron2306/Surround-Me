@@ -1,5 +1,6 @@
-import { compileStreetLayout } from './street-layout.mjs?v=20270102-institution-bosses-1';
-import { alteredFringeGround, drawFringeGround, fringeStreetGround } from './validation/fringe-street.mjs?v=20270102-institution-bosses-1';
+import {CIVIC_PERSPECTIVE,projectedGeometry,drawProjectedCutout} from './town-perspective.mjs?v=20270102-street-perspective-1';
+import { compileStreetLayout } from './street-layout.mjs?v=20270102-street-perspective-1';
+import { alteredFringeGround, drawFringeGround, fringeStreetGround } from './validation/fringe-street.mjs?v=20270102-street-perspective-1';
 
 export const civicAssetIds = ['roxy','hall','rail','pump','huddled-ordinary','huddled-restraint','huddled-compulsion'];
 export const civicStart = {x:44,y:71};
@@ -225,15 +226,17 @@ export function drawCivicGround(ctx,chunks,project,cam,images,event,view) {
     }
 }
 
+const civicGeometries=new WeakMap();
+function civicLandmarkGeometry(s,image){if(!image)return{left:256,right:256,top:512,bottom:0};let old=civicGeometries.get(s);if(old?.image===image&&old.w===s.w&&old.d===s.d&&old.anchor===s.anchor)return old.q;const width=(s.w+s.d)*32,p={x:0,y:0,w:image.width,h:image.height,pinX:image.width*s.anchor,pinY:image.height},q=projectedGeometry(p,CIVIC_PERSPECTIVE[s.id],width/image.width);civicGeometries.set(s,{image,w:s.w,d:s.d,anchor:s.anchor,q});return q;}
 export function drawCivicLandmark(ctx,sx,sy,s,image,event) {
     if (!image) return;
-    const width=(s.w+s.d)*32,height=width*image.height/image.width,i=event.intensity;
+    const q=civicLandmarkGeometry(s,image),i=event.intensity;
     ctx.save();
     if (i>.001&&event.polarity==='restraint') ctx.filter=`saturate(${1-.8*i}) brightness(${1-.26*i})`;
     else if (i>.001&&event.polarity==='compulsion') {
         ctx.filter=`sepia(${.46*i}) hue-rotate(${-24*i}deg) saturate(${1+.5*i}) brightness(${1-.11*i})`;
     }
-    ctx.drawImage(image,sx-width*s.anchor,sy-height,width,height);
+    drawProjectedCutout(ctx,sx,sy,image,q,'civic:'+s.id+':'+q.scale);
     ctx.restore();
 }
 
@@ -271,3 +274,5 @@ export function civicHuddledPose(huddle,time,phase) {
     }
     return {x:0,y:0,lean:Math.sin(time*1.2+phase)*.021,width:1,height:1};
 }
+
+export function civicLandmarkBounds(s,image){const q=civicLandmarkGeometry(s,image);return{left:q.left,right:q.right,top:q.top,bottom:q.bottom};}

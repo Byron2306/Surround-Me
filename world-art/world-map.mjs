@@ -1,11 +1,11 @@
-import {URBAN_STREETS} from './urban-district.mjs?v=20270102-institution-bosses-1';
-import {buildTownPlan} from './town-expansion.mjs?v=20270102-institution-bosses-1';
-import {buildChapterPlan} from './town-chapter.mjs?v=20270102-institution-bosses-1';
-import {buildCityPlan} from './city-blocks.mjs?v=20270102-institution-bosses-1';
-import {CIVIC_STREETS} from './civic-town.mjs?v=20270102-institution-bosses-1';
-import {CITY_STREETS,CITY_DISTRICTS} from './completed-city.mjs?v=20270102-institution-bosses-1';
-import {FRACTURE_PANELS,FRACTURE_EXITS} from './city-fractures.mjs?v=20270102-institution-bosses-1';
-import {structureBounds} from './live-world-spatial.mjs?v=20270102-institution-bosses-1';
+import {URBAN_STREETS} from './urban-district.mjs?v=20270102-street-perspective-1';
+import {buildTownPlan} from './town-expansion.mjs?v=20270102-street-perspective-1';
+import {buildChapterPlan} from './town-chapter.mjs?v=20270102-street-perspective-1';
+import {buildCityPlan} from './city-blocks.mjs?v=20270102-street-perspective-1';
+import {CIVIC_STREETS} from './civic-town.mjs?v=20270102-street-perspective-1';
+import {CITY_STREETS,CITY_DISTRICTS} from './completed-city.mjs?v=20270102-street-perspective-1';
+import {FRACTURE_PANELS,FRACTURE_EXITS} from './city-fractures.mjs?v=20270102-street-perspective-1';
+import {structureBounds} from './live-world-spatial.mjs?v=20270102-street-perspective-1';
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const MAP_STOPS=[{name:'Holdfast',x:50,y:60,id:'briefing'},{name:'Eastbank Clinic',x:86.25,y:48.5,id:'clinic'},{name:'Municipal School',x:92.5,y:79.5,id:'school'},{name:'West Gate Police',x:8,y:76.7,id:'police'},{name:'South Row Firehouse',x:8,y:93.7,id:'firehouse'},{name:'Lantern Pier',x:8,y:10.7,id:'park'},{name:'Waterworks',x:88,y:88,id:'water'},{name:'Rail Signal',x:64,y:89.5,id:'signal'},{name:'Warden / Old Crossing',x:78,y:95,id:'warden'}];
 export function humanMapDistrict(s){if(s.neighbourhood)return s.neighbourhood;const b=s.bounds??structureBounds(s),x=(b.minX+b.maxX)/2,y=(b.minY+b.maxY)/2;if(Math.hypot(x-50,y-50)<12)return 'The Holdfast';return CITY_DISTRICTS.find(d=>x>=d.box[0]&&x<=d.box[2]&&y>=d.box[1]&&y<=d.box[3])?.name??'Civic outskirts';}

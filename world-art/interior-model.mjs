@@ -1,10 +1,10 @@
-import {BOSSES,bossFloor,bossState} from './institution-bosses.mjs?v=20270102-institution-bosses-1';
-import {civicCaseFloor,civicState} from './civic-case-model.mjs?v=20270102-institution-bosses-1';
-import {propBlocks} from './interior-scene.mjs?v=20270102-institution-bosses-1';
-import {doorBlocks,sanitizeDoorRecord} from './hospital-doors.mjs?v=20270102-institution-bosses-1';
-import {interiorEnemy} from './interior-combat.mjs?v=20270102-institution-bosses-1';
-import {schoolFloor,schoolState} from './school-model.mjs?v=20270102-institution-bosses-1';
-import {clinicFloor,clinicState} from './clinic-model.mjs?v=20270102-institution-bosses-1';
+import {BOSSES,bossFloor,bossState} from './institution-bosses.mjs?v=20270102-street-perspective-1';
+import {civicCaseFloor,civicState} from './civic-case-model.mjs?v=20270102-street-perspective-1';
+import {propBlocks} from './interior-scene.mjs?v=20270102-street-perspective-1';
+import {doorBlocks,sanitizeDoorRecord} from './hospital-doors.mjs?v=20270102-street-perspective-1';
+import {interiorEnemy} from './interior-combat.mjs?v=20270102-street-perspective-1';
+import {schoolFloor,schoolState} from './school-model.mjs?v=20270102-street-perspective-1';
+import {clinicFloor,clinicState} from './clinic-model.mjs?v=20270102-street-perspective-1';
 const def=(id,title,floors,entrance,props,words,riddle,reward=null)=>({id,title,floors,entrance,props,words,riddle,reward});
 export const INTERIORS=Object.freeze({
  clinic:def('clinic','Eastbank Clinic',3,{x:86.25,y:50},[0,1,2,3,10,11],['DAWN','ROUND','REST'],'The ward wakes with dawn. The round follows waking. Rest comes after the last round. Arrange the cards as the ward once lived.','medicine'),

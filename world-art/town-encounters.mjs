@@ -1,4 +1,4 @@
-import {enemyTellScale} from './enemy-greyline.mjs?v=20270102-institution-bosses-1';
+import {enemyTellScale} from './enemy-greyline.mjs?v=20270102-street-perspective-1';
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 export const hubSafe=p=>Math.hypot(p.x-50,p.y-50)<16.5;
 const spawn=(id,type,x,y,requires=[],route=null)=>({id,type,x,y,requires,route:route??[{x,y}],leash:type==='hollow_warden'?12:11});

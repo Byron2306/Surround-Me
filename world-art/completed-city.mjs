@@ -1,17 +1,18 @@
-import {URBAN_STREETS} from './urban-district.mjs?v=20270102-institution-bosses-1';
-import {refreshGateHomes} from './town-surface.mjs?v=20270102-institution-bosses-1';
-import {broadenTownFrontages,westernCourtSlabs} from './street-polish.mjs?v=20270102-institution-bosses-1';
-import {PARKED_VEHICLES} from './town-scenes.mjs?v=20270102-institution-bosses-1';
-import {civicRoutes,CIVIC_STREETS} from './civic-town.mjs?v=20270102-institution-bosses-1';
-import {compileStreetLayout} from './street-layout.mjs?v=20270102-institution-bosses-1';
-import {fringeStreetGround,alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-institution-bosses-1';
-import {buildTownPlan,buildingCacheBounds} from './town-expansion.mjs?v=20270102-institution-bosses-1';
-import {buildChapterPlan} from './town-chapter.mjs?v=20270102-institution-bosses-1';
-import {buildCityPlan} from './city-blocks.mjs?v=20270102-institution-bosses-1';
-import {FIRST_WALK_ROUTE} from './first-walk.mjs?v=20270102-institution-bosses-1';
-import {OBJECTIVES} from './town-journey.mjs?v=20270102-institution-bosses-1';
-import {TOWN_STORIES} from './town-stories.mjs?v=20270102-institution-bosses-1';
-import {FIELD_FINDS} from './field-evidence.mjs?v=20270102-institution-bosses-1';
+import {CITY_PERSPECTIVE,projectedGeometry,drawProjectedCutout} from './town-perspective.mjs?v=20270102-street-perspective-1';
+import {URBAN_STREETS} from './urban-district.mjs?v=20270102-street-perspective-1';
+import {refreshGateHomes} from './town-surface.mjs?v=20270102-street-perspective-1';
+import {broadenTownFrontages,westernCourtSlabs} from './street-polish.mjs?v=20270102-street-perspective-1';
+import {PARKED_VEHICLES} from './town-scenes.mjs?v=20270102-street-perspective-1';
+import {civicRoutes,CIVIC_STREETS} from './civic-town.mjs?v=20270102-street-perspective-1';
+import {compileStreetLayout} from './street-layout.mjs?v=20270102-street-perspective-1';
+import {fringeStreetGround,alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-street-perspective-1';
+import {buildTownPlan,buildingCacheBounds} from './town-expansion.mjs?v=20270102-street-perspective-1';
+import {buildChapterPlan} from './town-chapter.mjs?v=20270102-street-perspective-1';
+import {buildCityPlan} from './city-blocks.mjs?v=20270102-street-perspective-1';
+import {FIRST_WALK_ROUTE} from './first-walk.mjs?v=20270102-street-perspective-1';
+import {OBJECTIVES} from './town-journey.mjs?v=20270102-street-perspective-1';
+import {TOWN_STORIES} from './town-stories.mjs?v=20270102-street-perspective-1';
+import {FIELD_FINDS} from './field-evidence.mjs?v=20270102-street-perspective-1';
 export const CITY_DISTRICTS=[
 {id:'north',name:'Reservoir Quarter',box:[3,5,44,20],text:'Boarding houses and the north road, severed above the reservoir.'},
 {id:'residential',name:'Ash / Birch / Cedar',box:[3,20,43,60],text:'Dense residential streets. Deliveries wait at doors that never answer.'},
@@ -100,5 +101,8 @@ function atlasFrames(image){
  frames.push({canvas:c,x:x0,y:y0,w:x1-x0+1,h:y1-y0+1,pin:count?sum/count:(x0+x1)/2});
  }atlasCache.set(image,frames);return frames;
 }
-export function cityAtlasBuildingBounds(s,image){if(!image)return{left:s.w*32,right:s.d*32,top:512};const p=atlasFrames(image)[s.cityArt??0],scale=(s.w+s.d)*32/p.w,left=(p.pin-p.x)*scale;return{left,right:p.w*scale-left,top:p.h*scale};}
-export function drawCityAtlasBuilding(g,x,y,s,image,event={}){if(!image)return;const p=atlasFrames(image)[s.cityArt??0],scale=(s.w+s.d)*32/p.w,left=(p.pin-p.x)*scale;g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';if(event.intensity>.001)g.globalAlpha*=1-event.intensity*.1;g.drawImage(p.canvas,p.x,p.y,p.w,p.h,x-left,y-p.h*scale,p.w*scale,p.h*scale);g.restore();}
+const cityGeometry=new WeakMap();
+function cityAtlasBuildingGeometry(s,image){if(!image)return{left:s.w*32,right:s.d*32,top:512,bottom:0};const old=cityGeometry.get(s);if(old?.image===image&&old.w===s.w&&old.d===s.d&&old.art===s.cityArt)return old.q;const p=atlasFrames(image)[s.cityArt??0],scale=(s.w+s.d)*32/p.w,q=projectedGeometry(p,CITY_PERSPECTIVE[s.cityArt??0],scale,p.pin,p.y+p.h);cityGeometry.set(s,{image,w:s.w,d:s.d,art:s.cityArt,q});return q;}
+export function drawCityAtlasBuilding(g,x,y,s,image,event={}){if(!image)return;const q=cityAtlasBuildingGeometry(s,image);g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';if(event.intensity>.001)g.globalAlpha*=1-event.intensity*.1;drawProjectedCutout(g,x,y,q.profile.canvas,q,'city:'+s.cityArt+':'+q.scale);g.restore();}
+
+export function cityAtlasBuildingBounds(s,image){const q=cityAtlasBuildingGeometry(s,image);return{left:q.left,right:q.right,top:q.top,bottom:q.bottom};}

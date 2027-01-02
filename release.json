@@ -1,6 +1,6 @@
 {
-  "release": "institution-bosses-and-town-balance-2027-01-02",
-  "content_base_commit": "b3fe394b2b3a70d7230156589b3196ebce2cd4a0",
+  "release": "street-perspective-2027-01-02",
+  "content_base_commit": "8cdb005c9db0c73cc2e882928217b8aa032faecc",
   "development_branch": "main",
   "entry": "?district=town&first-walk=1",
   "includes": [
@@ -59,7 +59,8 @@
     "four original boss creature recordings; clinic retains existing audio after a blocked Sound take",
     "original Surround Me title recording restored with gesture fallback and transparent Begin button states",
     "whole-building height families, shared raster bands and tight visible bounds",
-    "170 composited ground caches and 18 shared building rasters; fog and material art preserved"
+    "170 composited ground caches and 18 shared building rasters; fog and material art preserved",
+    "calibrated street-aligned whole-building projection with preserved vertical wall scale, anchored entrances and prewarmed shared rasters"
   ],
   "known_limits": [
     "scripted native runs use staged positions and probe defeats; not a manual uninterrupted playthrough",
@@ -105,5 +106,17 @@
     "ground_bytes": 82915848,
     "building_raster_bytes": 29494992,
     "qualification": "scripted native checks; human combat balance and browser GPU performance pending"
+  },
+  "street_perspective": {
+    "cache_tag": "20270102-street-perspective-1",
+    "unit_tests": 295,
+    "town_views": 17,
+    "primary_families": 13,
+    "architecture_entries": 25,
+    "architecture_bytes": 44493104,
+    "ground_bakes": 170,
+    "ground_bytes": 82915848,
+    "source_art_replaced": false,
+    "collision_changes": false
   }
 }
