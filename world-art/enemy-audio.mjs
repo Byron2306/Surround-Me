@@ -1,4 +1,4 @@
-import {ENEMY_IDENTITIES} from './enemy-presence.mjs?v=20270102-playthrough-polish-1';
+import {ENEMY_IDENTITIES} from './enemy-presence.mjs?v=20270102-the-return-1';
 export const ENEMY_SOUNDS=Object.freeze(Object.fromEntries(Object.keys(ENEMY_IDENTITIES).map(type=>[type,'./assets/audio/enemy-'+type+'.mp3'])));
 export const ENEMY_FOLEY='./assets/audio/enemy-foley.mp3';
 export const FOLEY_CUES=Object.freeze({paper:[0,1.8],stamp:[0,1.8],bellows:[0,1.8],punch:[0,1.8],breath:[1.4,2.1],heels:[7,1.1],buckle:[9.1,2.2],skid:[12.2,1.8],echo:[3.2,2.2],glass:[7.8,1.3],cloth:[6.3,1.8],chain:[15.7,2.2],transform:[8.6,3.1]});
@@ -20,15 +20,15 @@ export function createEnemyAudio(document,settings,options={}){
  function stop(){for(const item of active){try{item.source.stop();}catch{}}active.clear();}
  function cue(e,kind,listener,occluded=false){
   const buffer=buffers.get(e.type);if(!buffer||!context||document.hidden||!enabled()||context.state==='suspended')return false;
-  const now=context.currentTime,mix=enemyMix(e,listener,kind,occluded);if(!mix||now-last<.55&&(kind==='presence'||lastKind!=='presence'))return false;
+  const now=context.currentTime,mix=enemyMix(e,listener,kind,occluded);if(!mix||kind!=='warning'&&now-last<.55&&(kind==='presence'||lastKind!=='presence'))return false;
   const old=cooldowns.get(e)??-100;if(kind==='presence'&&now-old<9)return false;
-  if(active.size>=3){if(kind==='presence')return false;const item=[...active].find(a=>a.kind==='presence')??active.values().next().value;try{item.source.stop();}catch{}active.delete(item);}
+  if(active.size>=3){if(kind==='presence')return false;const item=[...active].find(a=>a.kind==='presence')??[...active].find(a=>a.kind!=='warning');if(!item)return false;try{item.source.stop();}catch{}active.delete(item);}
   const bespoke=['absentee','redactor','backdraft','usher'].includes(e.type),offset=bespoke?(kind==='presence'?0:kind==='hurt'?4:kind==='transform'?5.5:2):kind==='presence'?0:Math.max(0,Math.min(2.7,(FAMILY_PEAKS[e.type]??1)-.6)),length=Math.min(kind==='presence'?1.8:2.3,Math.max(.1,(buffer.duration??5)-offset)),source=context.createBufferSource(),gain=context.createGain(),volume=context.createGain(),filter=context.createBiquadFilter(),pan=context.createStereoPanner?.();
   source.buffer=buffer;source.playbackRate.value=mix.rate;filter.type='lowpass';filter.frequency.value=mix.cutoff;
   gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(mix.gain,now+.04);gain.gain.setValueAtTime(mix.gain,now+Math.max(.05,length/mix.rate-.18));gain.gain.linearRampToValueAtTime(0,now+length/mix.rate);
   source.connect(filter);filter.connect(gain);gain.connect(volume);volume.gain.value=settings.master*settings.sfx;if(pan){pan.pan.value=mix.pan;volume.connect(pan);pan.connect(context.destination);}else volume.connect(context.destination);
   const item={source,volume,kind};active.add(item);source.onended=()=>{active.delete(item);source.disconnect();filter.disconnect();gain.disconnect();volume.disconnect();pan?.disconnect();};
-  source.start(now,offset,length);last=now;lastKind=kind;cooldowns.set(e,now);if(kind==='attack'||kind==='transform')quiet=Math.max(quiet,3.5);return true;
+  source.start(now,offset,length);last=now;lastKind=kind;cooldowns.set(e,now);if(kind==='attack'||kind==='transform'||kind==='warning')quiet=Math.max(quiet,3.5);return true;
  }
  const api={cue,stop,get stats(){return{active:active.size,buffers:buffers.size,bytes:[...buffers.values()].reduce((sum,b)=>sum+b.length*b.numberOfChannels*4,0),ready:buffers.size===Object.keys(ENEMY_SOUNDS).length};},update(dt,{paused=false,duck=1}={}){
   quiet=Math.max(0,quiet-dt);if(document.hidden||!enabled()||paused){stop();return quiet>0?.2:1;}

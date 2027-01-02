@@ -1,10 +1,10 @@
 // Floor topology stays authoritative. Rendering panels and object footprints share it.
-import {interiorWallRuns,wallCutaway,wallOccludes} from './architectural-walls.mjs?v=20270102-playthrough-polish-1';
+import {interiorWallRuns,wallCutaway,wallOccludes} from './architectural-walls.mjs?v=20270102-the-return-1';
 export const iso=(x,y)=>({x:(x-y)*32,y:(x+y)*16});
 export function wallPanels(floor,maxLength=2){return interiorWallRuns(floor).flatMap(run=>{const panels=[];for(let from=run.from;from<run.to;from+=maxLength){const to=Math.min(run.to,from+maxLength);panels.push({...run,parent:run,id:run.id+':'+from,from,to,a:run.axis==='x'?{x:from,y:run.fixed}:{x:run.fixed,y:from},b:run.axis==='x'?{x:to,y:run.fixed}:{x:run.fixed,y:to}});}return panels;});}
 const baseFootprints=[[1.15,.72],[1.15,.85],[.7,.65],[.72,.55],[.7,.72],[1.05,.4],[.85,.55],[1.05,.7],[1.1,.36],[.6,.45],[.7,.5],[1.1,.9]];
 const clinicFootprints=[[.65,.45],[.62,.75],[.4,.4],[.65,.55],[1.1,.7],[.7,.6]];
-export function propFootprint(p){const pair=Number.isInteger(p.clinicProp)?clinicFootprints[p.clinicProp]:Number.isInteger(p.parkProp)?[[.85,.65],[.7,.6],[.85,.55],[.6,.4],[.85,.65],[.9,.65]][p.parkProp]:baseFootprints[p.prop??p.schoolProp??1];return pair??[.65,.65];}
+export function propFootprint(p){const pair=Number.isInteger(p.civicProp)?baseFootprints[p.civicProp]:Number.isInteger(p.clinicProp)?clinicFootprints[p.clinicProp]:Number.isInteger(p.parkProp)?[[.85,.65],[.7,.6],[.85,.55],[.6,.4],[.85,.65],[.9,.65]][p.parkProp]:baseFootprints[p.prop??p.schoolProp??1];return pair??[.65,.65];}
 export function propBlocks(p,x,y,pad=.14){const [w,d]=p.footprint??propFootprint(p);return Math.abs(x-p.x)<w+pad&&Math.abs(y-p.y)<d+pad;}
 const inRoom=(r,p)=>p.x>=r.x&&p.x<r.x+r.w&&p.y>=r.y&&p.y<r.y+r.h;
 export function prepareFurniture(f){if(f.furniturePrepared)return f;f.furniturePrepared=true;const important=[...f.clues,f.station,f.secret,f.cabinet,...(f.looseKeys??[])].filter(Boolean),placed=[];
@@ -30,3 +30,5 @@ export function preparePropSprite(document,image,index,columns,rows){const c=doc
 }
 export function propDrawRect(sprite,x,y){const r=sprite.rect,scale=112/192;return{x:x-r.w*scale/2,y:y-r.h*scale,w:r.w*scale,h:r.h*scale};}
 export function wallLightFaces(f,p,walls){const doors=(f.doors??[]).filter(d=>d.state!=='open').map(d=>({door:true,axis:'x',fixed:d.y+.5,a:{x:d.x,y:d.y+.5},b:{x:d.x+2,y:d.y+.5}}));return [...walls,...doors].filter(w=>Math.hypot((w.a.x+w.b.x)/2-p.x,(w.a.y+w.b.y)/2-p.y)<9&&faceVisible(f,p,w)).sort((a,b)=>Math.hypot((a.a.x+a.b.x)/2-p.x,(a.a.y+a.b.y)/2-p.y)-Math.hypot((b.a.x+b.b.x)/2-p.x,(b.a.y+b.b.y)/2-p.y)).slice(0,32).map(w=>({...w,height:w.door?(wallOccludes(w,p,132)?62:132):wallCutaway(w.parent??w,p,f.rooms)?62:140}));}
+// Only nearby foreground furniture fades; collision and light obstruction remain authoritative.
+export function propOccludesPlayer(q,rect,player,screen){return q.x+q.y>player.x+player.y&&Math.hypot(q.x-player.x,q.y-player.y)<3.5&&screen.x>rect.x&&screen.x<rect.x+rect.w&&screen.y-30>rect.y&&screen.y-30<rect.y+rect.h;}

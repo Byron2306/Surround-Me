@@ -1,5 +1,5 @@
-import {INSTITUTION_FRAMES} from './institution-frames.mjs?v=20270102-playthrough-polish-1';
-import {ENEMY_FRAMES} from './enemy-frame-data.mjs?v=20270102-playthrough-polish-1';
+import {INSTITUTION_FRAMES} from './institution-frames.mjs?v=20270102-the-return-1';
+import {ENEMY_FRAMES} from './enemy-frame-data.mjs?v=20270102-the-return-1';
 export const ANIMATION_ASSETS={institutionHaunts:'./assets/animation/institution-haunts.png',hauntCouriers:'./assets/animation/haunt-couriers.png',hauntWanderers:'./assets/animation/haunt-wanderers.png',hauntPatients:'./assets/animation/haunt-patients.png'};
 export function enemyFrame(e,time=0){if(e.dead||e.hp<=0)return 7;if(e.hitFlash>0)return 6;const mode=e.town?.mode??e.mode??e.state,timer=e.town?.timer??e.timer??0,tell=e.town?.windup??e.windup??e.tell??1;
  if(mode==='charge'||(e.attackPulse??0)>.035)return 5;if(mode==='windup')return timer/tell>.48?3:4;if(mode==='recover'&&timer>.1)return 6;

@@ -32,6 +32,7 @@ export const ALIZA_OBSERVATIONS=Object.freeze({
 });
 export function reactionFor(result){if(!result?.ok)return null;if(result.storyId)return result.fresh?ALIZA_OBSERVATIONS[result.storyId]??null:null;return ALIZA_REACTIONS[result.id]??null;}
 export function npcExchange(id,flags,index=0){
+ if(id==='keeper'&&!flags?.has('medicine')&&index%3===2)return{npc:'Iris asked me to keep a place for somebody. She never said a name. Then you arrived with her envelope. The clinic kept the arrival book. Bring the parcel back and we will open it together.',aliza:'I promised I would answer if she needed me. I am here now. Please do not make me ask everything twice.',audio:null};
  const returned=flags?.has('first-return'),ended=flags?.has('return');
  const phase=flags?.has('park')?'pier-return':flags?.has('firehouse')?'fire-lead':flags?.has('police')?'police-lead':flags?.has('records')?'school-lead':null;
  const keeperLeads={

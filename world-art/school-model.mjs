@@ -1,4 +1,4 @@
-import {interiorEnemy} from './interior-combat.mjs?v=20270102-playthrough-polish-1';
+import {interiorEnemy} from './interior-combat.mjs?v=20270102-the-return-1';
 const room=(x,y,w,h,dx,dy,label,prop,text)=>({x,y,w,h,door:{x:dx,y:dy},label,prop,text});
 const plans=[
  {title:'Admissions & the last timetable',rooms:[
@@ -20,7 +20,7 @@ const plans=[
  room(1,1,11,8,5,9,'Headteacher’s office',1,'A letter from Harren asks the school to stop sending revised rolls. Beneath it, an unsigned reply: we cannot close while somebody is still expected.'),
  room(13,1,18,8,25,9,'Attendance archive',6,'The same class is entered once for each day since closure. The names change. The total does not. The last entry is in the same hand as your delivery slip.'),
  room(1,15,20,9,6,14,'Assembly hall',4,'Rows face a lectern with no speaker. Twenty-four applause marks are pencilled on the floor. A twenty-fifth waits beyond the exit. The final instruction: bell, lesson, then home.'),
- room(22,15,9,9,26,14,'Projection / dispatch',10,'The school register is sealed for collection. Three routine cards fit its lock. Nobody signed the final dismissal.')],
+ room(22,15,9,9,26,14,'Projection / dispatch',10,'The school register is sealed for collection. The bell record, lesson roll and dismissal entry belong in one file. Nobody signed the final dismissal. Keep all three originals.')],
  clue:{x:8,y:20,index:2},station:null}
 ];
 export const SCHOOL_STAGES=['bell','place'];

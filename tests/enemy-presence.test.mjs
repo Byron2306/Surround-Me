@@ -75,3 +75,5 @@ test('a committed attack tell can supersede an incidental presence cue immediate
 });
 
 test('an already loaded creature context resumes on the next gesture without decoding again',async()=>{const f=audioFixture();await f.events.pointerdown[0]();f.Context.instance.state='suspended';f.Context.instance.resume=function(){this.state='running';return Promise.resolve();};await f.events.keydown[0]();assert.equal(f.Context.instance.state,'running');assert.equal(f.requests,13);});
+
+test('an immediate attack warning takes a bounded voice slot and quiets the mix without decorative theft',async()=>{const f=audioFixture();await f.events.pointerdown[0]();const p={x:0,y:0};for(let i=0;i<3;i++){f.Context.instance.currentTime+=.6;assert.ok(f.api.cue({x:2,y:0,type:'redactor'},'attack',p));}assert.equal(f.api.stats.active,3);assert.ok(f.api.cue({x:1,y:0,type:'backdraft'},'warning',p));assert.equal(f.api.stats.active,3);assert.equal(f.api.update(.1),.2);assert.equal(f.api.cue({x:2,y:0,type:'lingering'},'presence',p),false);assert.equal(f.requests,13);});

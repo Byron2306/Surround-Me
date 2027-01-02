@@ -1,4 +1,4 @@
-import {loadoutFor,abilityArtIndex,abilityName} from './specialist-skills.mjs?v=20270102-playthrough-polish-1';
+import {loadoutFor,abilityArtIndex,abilityName} from './specialist-skills.mjs?v=20270102-the-return-1';
 export function mountCasebook(document,window,settings,{onAudio}={}){
  for(const el of document.querySelectorAll('.control-key'))if(/^[1-6] \//.test(el.textContent))el.textContent=el.textContent.trim()[0];
  document.body.classList.add('casebook');const nav=document.createElement('nav');nav.id='casebook-nav';nav.setAttribute('aria-label','Aliza’s field records');

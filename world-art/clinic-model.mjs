@@ -1,10 +1,10 @@
-import {interiorEnemy} from './interior-combat.mjs?v=20270102-playthrough-polish-1';
+import {interiorEnemy} from './interior-combat.mjs?v=20270102-the-return-1';
 // The clinic shares a bounded 32 × 25 shell, but each service has its own plan.
 const room=(x,y,w,h,dx,dy,label,prop,text)=>({x,y,w,h,door:{x:dx,y:dy},label,prop,text});
 const plans=[
  {title:'Admissions & emergency',rooms:[
  room(1,2,12,7,6,9,'Reception / triage',1,'A carbon admission slip names Aliza as both patient and next of kin. The time is tomorrow, 06:17.'),
- room(14,1,7,8,16,9,'Consulting',1,'The doctor has written: do not ask her to remember. Ask her who benefits when she forgets.'),
+ room(14,1,7,8,16,9,'Consulting',1,'A photograph corner is caught beneath the chart. The coat sleeve matches Iris’s photograph. Aliza: “She sat here. Somebody spoke to her.” The doctor has written: do not ask her to remember. Ask her who benefits when she forgets.'),
  room(22,3,9,6,26,9,'Emergency treatment',0,'A trolley has worn two grooves in the floor. Both tracks stop at the wall. The crash sheet reads: WARD supply only; CONSULT and THEATRE are condemned.'),
  room(1,15,19,9,6,14,'Public waiting hall',3,'The clock has no hands; every appointment is marked RETURN. Seventeen numbered tickets. Eighteen warm seats. The loudspeaker has called the same number since the evacuation.'),
  room(21,15,10,9,25,14,'Patient records',2,'The transfer ledger says: the patient without a bed was never discharged. A sealed carbon drawer is addressed to the person collecting her.')],
@@ -19,7 +19,7 @@ const plans=[
  room(21,15,10,9,25,14,'Chart release',2,'Four charts hang from three hooks. The extra chart has a discharge signature in your handwriting.')],
  clue:{x:28,y:5,index:1},station:{id:'release',x:27,y:20,label:'Night discharge board',text:'The nurse says: release only the chart with no bed. Check the ward charts and observation book. Whose entry can safely leave?',options:['REST','RETURN','DAWN'],answer:1,success:'RETURN slides free. The service stair unlocks. Three bells stop. The fourth continues, somewhere below.'}},
  {title:'Archive & sealed dispensary',rooms:[
- room(1,1,19,8,7,9,'Closed archive',6,'The first delivery was marked medicine. Each subsequent slip corrected the word to reminder. The final slip reads: do not let her collect herself.'),
+ room(1,1,19,8,7,9,'Closed archive',6,'In the margin, Iris has written: ALIZA — keep the original; I will meet you where the road returns. The first delivery was marked medicine. Each subsequent slip corrected the word to reminder. The final slip reads: do not let her collect herself.'),
  room(21,4,10,5,25,9,'Plant / sterilisation',10,'The steriliser is cold. Fresh condensation spells OUT on the inside of its inspection window.'),
  room(1,15,12,9,5,14,'Staff changing room',3,'All the uniforms fit you. A photograph has been cut around the same missing face eighteen times.'),
  room(14,15,17,9,25,14,'Sealed dispensary',2,'The cupboard breathes between the ticks of a stopped clock. Its shift cards must be returned to the order in which the ward lived.')],
@@ -41,5 +41,5 @@ export function clinicFloor(n){
  ][n];for(const [x,y,clinicProp]of dressing)furniture.push({x,y,clinicProp});
  return {n,stairRequires:CLINIC_STAGES[n],stairHint:n===0?'Emergency power has failed. Find the treatment-room crash sheet and restore the correct circuit.':'The night discharge board holds the service stair shut. Find the chart without a bed.',title:plan.title,cells,rooms:plan.rooms,furniture,clues:[plan.clue],station:plan.station,secret:n===0?{id:'carbon',x:28,y:21,label:'Sealed carbon drawer'}:null,
  stairsUp:n<2?{x:29,y:12}:null,stairsDown:n>0?{x:2,y:12}:null,exit:n===0?{x:2,y:12}:null,cabinet:n===2?{x:26,y:20}:null,
- enemies:[interiorEnemy(n===1?'deferred':'rehearsed',`${n}-hall`,18,12,n),...(n>0?[interiorEnemy('drifting',`${n}-ward`,26,18,n)]:[])]};
+ enemies:[Object.assign(interiorEnemy(n===1?'deferred':'rehearsed',`${n}-hall`,18,12,n),n===0?{tell:1.4,recover:1.7}:{}),...(n>0?[interiorEnemy('drifting',`${n}-ward`,26,18,n)]:[])]};
 }

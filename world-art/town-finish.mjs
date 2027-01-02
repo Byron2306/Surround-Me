@@ -1,4 +1,4 @@
-import {alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-playthrough-polish-1';
+import {alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-the-return-1';
 export const TOWN_LIMITS={west:1.6,east:98.3,north:4.2,south:98.3};
 export function outsideTown(x,y){const b=TOWN_LIMITS;return x<b.west||x>b.east||y<b.north||y>b.south;}
 const home=(id,label,x,y,w,d,path,asset='townHouseBrick')=>({id,label,x,y,w,d,path,door:path.at(-1),asset,type:'townBuilding',district:'finished',collisionBounds:{minX:-w,maxX:0,minY:-d,maxY:0}});

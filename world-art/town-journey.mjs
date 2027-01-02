@@ -1,13 +1,13 @@
-import {loadoutFor} from './specialist-skills.mjs?v=20270102-playthrough-polish-1';
-import {directorSave} from './encounter-director.mjs?v=20270102-playthrough-polish-1';
-import {fieldState} from './field-evidence.mjs?v=20270102-playthrough-polish-1';
-import {sanitizeInteriors} from './interior-model.mjs?v=20270102-playthrough-polish-1';
-import {validStoryIds,TOWN_STORIES,discoveredConnections} from './town-stories.mjs?v=20270102-playthrough-polish-1';
-import {FIRST_WALK_OBJECTIVES,openingAllows} from './first-walk.mjs?v=20270102-playthrough-polish-1';
-import {CHAPTER_START} from './town-chapter.mjs?v=20270102-playthrough-polish-1';
+import {loadoutFor} from './specialist-skills.mjs?v=20270102-the-return-1';
+import {directorSave} from './encounter-director.mjs?v=20270102-the-return-1';
+import {fieldState} from './field-evidence.mjs?v=20270102-the-return-1';
+import {sanitizeInteriors} from './interior-model.mjs?v=20270102-the-return-1';
+import {validStoryIds,TOWN_STORIES,discoveredConnections} from './town-stories.mjs?v=20270102-the-return-1';
+import {FIRST_WALK_OBJECTIVES,openingAllows} from './first-walk.mjs?v=20270102-the-return-1';
+import {CHAPTER_START} from './town-chapter.mjs?v=20270102-the-return-1';
 export const JOURNEY_KEY='surround-me:unfinished-circuit:v1';
 export const OBJECTIVES=[
- {id:'briefing',title:'The unfinished circuit',x:50,y:60,requires:[],action:'Read the Keeper’s field note',note:'The clinic kept supplies. The school kept names. Bring back something that was not counted as a victory.',reward:{insight:10}},
+ {id:'briefing',title:'The unfinished circuit',x:50,y:60,requires:[],action:'Read the Keeper’s field note',note:'You came to Eastbank because Iris Vale stopped answering. Her envelope named the clinic. The Keeper will help you read its old records if you bring back the medical parcel left for the Holdfast. He will not say how he knew you were coming. Keep Iris’s photograph. Keep the first copy.',reward:{insight:10}},
  {id:'medicine',title:'What was left for someone',x:86.25,y:50,requires:['briefing'],action:'Enter the clinic and search the upper dispensary',note:'The shelves were not empty. Someone kept leaving enough for the next person.',reward:{insight:20,skillPoints:1}},
  {id:'records',title:'A name without a number',x:92.5,y:80.5,requires:['medicine'],action:'Enter the school and find the register upstairs',note:'A school excursion list names Iris Vale as escort. Someone changed her name to yours on the clinic carbon. Aliza: “If this was a school trip, where is the return list?” The transfer stamp belongs to West Gate Police. Take the original register to the station; do not surrender your only copy.',reward:{insight:20,skillPoints:1}},
  {id:'police',interior:'police',title:'The report that would not close',x:8,y:76.7,requires:['records'],action:'Investigate the original custody file at West Gate Police',note:'The original file calls Iris MISSING. The corrected copy calls her HOUSED, without an address. Officer Ward refused the correction. A radio transcript diverts engine two to the pier before any fire was reported. The firehouse dispatch ledger is the next original record.',reward:{insight:35,skillPoints:1}},

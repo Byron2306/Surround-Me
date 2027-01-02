@@ -1,11 +1,11 @@
-import {drawEvidence} from './field-evidence.mjs?v=20270102-playthrough-polish-1';
+import {drawEvidence} from './field-evidence.mjs?v=20270102-the-return-1';
 // Opening direction is flag-driven, never a wall-clock wait or a global slow-motion rule.
 export const FIRST_WALK_OBJECTIVES=[
- {id:'holdfast-gate',title:'Through the Holdfast gate',x:41,y:63,requires:['briefing'],opening:true,automatic:true,action:'Leave through the stone gate toward Chapel Road',note:'The gate falls quiet behind you. Keep to the road around the south wall.',reward:{}},
+ {id:'holdfast-gate',title:'Through the Holdfast gate',x:41,y:63,requires:['briefing'],opening:true,automatic:true,action:'Leave through the stone gate toward Chapel Road',note:'The gate falls quiet behind you. The photograph rests against your ribs. Iris asked you to come; somebody here expected you. Keep to the road around the south wall.',reward:{}},
  {id:'chapel-road',title:'Around the south wall',x:44,y:67,requires:['holdfast-gate'],opening:true,automatic:true,action:'Join Chapel Road outside the wall',note:'Chapel Road follows the outside of the wall. Market Street lies beyond its eastern turn.',reward:{}},
  {id:'market-turn',title:'The turn onto Market Street',x:72,y:67,requires:['chapel-road'],opening:true,automatic:true,action:'Follow Chapel Road east to the Market Street turn',note:'Turn north onto Market Street. A bag lies beyond the corner.',reward:{}},
  {id:'delivery-bag',title:'A delivery already collected',x:74,y:61,requires:['market-turn'],opening:true,action:'Examine the delivery bag on Market Street',
- note:'The canvas is damp. Inside: one clinic delivery slip. ALIZA — COLLECTED. Beneath it is your signature, pressed hard enough to tear the paper. You have not been to the clinic. A second line reads: IF SHE ASKS, SEND HER BACK.',reward:{}},
+ note:'The canvas is damp. Inside: one clinic delivery slip. ALIZA — COLLECTED. Beneath it is your signature, pressed hard enough to tear the paper. You cannot remember signing this. A water stain matches the one on Iris’s envelope. A second line reads: IF SHE ASKS, SEND HER BACK.',reward:{}},
  {id:'clinic-threshold',title:'The second set of footprints',x:90,y:52,requires:['delivery-bag'],opening:true,action:'Examine the clinic entrance from the east approach',
  note:'Wet footprints lead toward the clinic. Halfway along the path, a second set begins inside the first. Both pairs face the door. The intake slate reads: ONE ARRIVAL. TWO RETURNS. Something shifts beyond the entrance. You can draw it into the avenue; you do not have to stand your ground.',reward:{}},
  {id:'first-return',title:'Ask who sent the delivery',x:50,y:60,requires:['medicine'],opening:true,action:'Bring the supplies and signed delivery slip back to the Keeper',
