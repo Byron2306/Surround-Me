@@ -1,8 +1,8 @@
 import {compileStreetLayout} from '../street-layout.mjs';
-import {fringeStreetGround,alteredFringeGround,drawFringeGround} from './fringe-street.mjs?v=20270102-the-return-1';
+import {fringeStreetGround,alteredFringeGround,drawFringeGround} from './fringe-street.mjs?v=20270102-western-polish-1';
 import {residentialCrossroadSpec,streetReviewLayout,reviewHousePlacements} from '../street-layout-review.mjs';
-import {buildAccessReview} from './residential-access-v9.mjs?v=20270102-the-return-1';
-import {checkStructure,structureFootprint,nominalParcelBounds} from './residential-admission-v7.mjs?v=20270102-the-return-1';
+import {buildAccessReview} from './residential-access-v9.mjs?v=20270102-western-polish-1';
+import {checkStructure,structureFootprint,nominalParcelBounds} from './residential-admission-v7.mjs?v=20270102-western-polish-1';
 
 const A01_IMAGE='./world-art/hd-iso-v1/calibration/house-a01-provisional-2048.png';
 const overlaps=(a,b)=>a.minX<=b.maxX && a.maxX>=b.minX && a.minY<=b.maxY && a.maxY>=b.minY;

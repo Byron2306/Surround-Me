@@ -1,0 +1,77 @@
+{
+  "actor": "Existing Aliza actor from cast.json",
+  "recordings": [
+    {
+      "title": "The envelope",
+      "text": "Iris Vale had stopped answering. Then her photograph arrived without a return address. On the back: “Aliza. Come to Eastbank. Ask at the clinic. Keep the first copy.” I knew her handwriting. I did not remember standing beside her.",
+      "file": "assets/audio/intro-aliza-0.mp3",
+      "duration": 24.048,
+      "peakDb": -7.3,
+      "channels": 1,
+      "sampleRate": "24000",
+      "silenceSegments": [
+        0.94725,
+        0.867125,
+        0.719833,
+        1.105333,
+        1.229,
+        1.558208
+      ],
+      "decodes": true
+    },
+    {
+      "title": "The last service",
+      "text": "I had promised Iris I would answer if she ever needed me. The driver recognised the address. He would take me as far as the old turnoff. When I asked about the return service, he watched the road.",
+      "file": "assets/audio/intro-aliza-1.mp3",
+      "duration": 24.048,
+      "peakDb": -7.4,
+      "channels": 1,
+      "sampleRate": "24000",
+      "silenceSegments": [
+        0.910125,
+        1.461667,
+        1.987458,
+        0.99,
+        0.987208,
+        0.884667,
+        1.546792
+      ],
+      "decodes": true
+    },
+    {
+      "title": "A road with no other end",
+      "text": "The bus was gone before the fog lifted. The road ended in open earth. Across the gap, windows caught a light I could not see. There was still a footpath into town. I kept the photograph inside my coat.",
+      "file": "assets/audio/intro-aliza-2.mp3",
+      "duration": 17.952,
+      "peakDb": -7.3,
+      "channels": 1,
+      "sampleRate": "24000",
+      "silenceSegments": [
+        0.804292,
+        1.718708,
+        0.903167,
+        1.544833
+      ],
+      "decodes": true
+    },
+    {
+      "title": "The second cup",
+      "text": "The man behind the barricade let me in before I gave my name. “Clinic first,” he said. “Bring back something useful.” Two cups waited on his desk. I asked whether Iris had been here. He took one cup away.",
+      "file": "assets/audio/intro-aliza-3.mp3",
+      "duration": 24.048,
+      "peakDb": -7.4,
+      "channels": 1,
+      "sampleRate": "24000",
+      "silenceSegments": [
+        1.26425,
+        0.823292,
+        1.013458,
+        1.469792
+      ],
+      "decodes": true
+    }
+  ],
+  "mix": "Dry narration; music ducks during each line; MP3 exports normalized, limited and attenuated for codec headroom.",
+  "edit": "Third scene: removed 6.1 seconds wholly inside a measured 6.9-second silent interval; original WAV/DAT retained.",
+  "listeningReview": "Unavailable; words, pronunciation and performance have not been verified by ear."
+}

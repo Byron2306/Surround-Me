@@ -1,7 +1,7 @@
-import {houseRoofGeometry, roofGeometryFor, roofWallPolygon, polygon, drawContinuousRoof} from './town-roofs.mjs?v=20270102-the-return-1';
+import {houseRoofGeometry, roofGeometryFor, roofWallPolygon, polygon, drawContinuousRoof} from './town-roofs.mjs?v=20270102-western-polish-1';
 export {houseRoofGeometry};
-import {compileStreetLayout} from './street-layout.mjs?v=20270102-the-return-1';
-import {fringeStreetGround, alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-the-return-1';
+import {compileStreetLayout} from './street-layout.mjs?v=20270102-western-polish-1';
+import {fringeStreetGround, alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-western-polish-1';
 
 export const townAssetPaths = {
     townStoryProps:'./assets/town/story-props-v1.webp',
@@ -131,8 +131,8 @@ export function buildingFaceTransforms(asset,w,d) {
  const points=CONTACTS[asset];
  if(!points)throw new Error('Uncalibrated building asset: '+asset);
  const eave={townHouseBrick:.570,townHousePlaster:.600,townCornerShop:.375,townPharmacy:.290,townHardware:.295,townLaundrette:.320}[asset];
- const minimum=['townHouseBrick','townHousePlaster'].includes(asset)?96:eave?128:0;
- const vertical=Math.max((w+d)*32,eave?minimum/(points.contact.y-eave):0);
+ const roof=roofGeometryFor({asset,w,d,spriteContactY:points.contact.y});
+ const vertical=roof&&eave?roof.wallHeight/(points.contact.y-eave):(w+d)*32;
  const face=(source,x,y)=>({source,a:x/(source.x-points.contact.x),
   b:(y-vertical*(source.y-points.contact.y))/(source.x-points.contact.x),c:0,d:vertical});
  return {contact:points.contact,left:face(points.left,-w*32,-w*16),right:face(points.right,d*32,-d*16)};

@@ -49,13 +49,15 @@ export function fringeStreetGround(layout,review,area,footprints=[]) {
     } else if(role==='sidewalk'){
       rect(x-.5,y-.5,x+.5,y+.5,'#625e57');
       rect(x-.487,y-.487,x+.487,y+.487,noise(x,y,5)>.5?'#858681':'#7c7f7c','concrete');
+      rect(x-.49,y-.49,x+.49,y-.475,'#a3a69b');
+      if(noise(x,y,57)>.76){rect(x+.3,y-.44,x+.34,y-.05,'#535d55');rect(x+.31,y-.44,x+.325,y-.05,'#777e70');}
     } else if(role==='curb'){
       rect(x-.5,y-.5,x+.5,y+.5,module==='curb-driveway'?'#70746f':'#545955','curb');
       if(module!=='curb-driveway'){
         for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
           if(surfaces.get(key(x+dx,y+dy))?.role!=='road') continue;
-          if(dx) rect(x+dx*.46-.035,y-.5,x+dx*.46+.035,y+.5,'#979a92');
-          else rect(x-.5,y+dy*.46-.035,x+.5,y+dy*.46+.035,'#979a92');
+          if(dx){rect(x+dx*.42-.065,y-.5,x+dx*.42+.065,y+.5,'#303c3a');rect(x+dx*.36-.035,y-.5,x+dx*.36+.035,y+.5,'#aaa99b');for(let k=0;k<3;k++)rect(x+dx*.36-.035,y-.48+k*.34,x+dx*.36+.035,y-.465+k*.34,'#59625a');}
+          else{rect(x-.5,y+dy*.42-.065,x+.5,y+dy*.42+.065,'#303c3a');rect(x-.5,y+dy*.36-.035,x+.5,y+dy*.36+.035,'#aaa99b');for(let k=0;k<3;k++)rect(x-.48+k*.34,y+dy*.36-.035,x-.465+k*.34,y+dy*.36+.035,'#59625a');}
         }
       }
       if (stormDrain && gutterEdge) {
@@ -153,7 +155,7 @@ function paintSlabs(ctx,slabs,project,cam,images){
   ctx.save();
   const patterns={};
   const origin=project(0,0);
-  for (const [key,image,span] of [['asphalt',images.groundAsphalt,3],['concrete',images.groundConcrete,4],['curb',images.groundCurb,3],['dead_grass',images.townGrass,2],['dirt',images.townDirt,2]]) {
+  for (const [key,image,span] of [['asphalt',images.groundAsphalt,4],['concrete',images.groundConcrete,4],['service_brick',images.groundService,3],['curb',images.groundCurb,3],['dead_grass',images.townGrass,2],['dirt',images.townDirt,2]]) {
     if (!image) continue;
     const pattern=ctx.createPattern(image,'repeat');
     if (!pattern) continue;

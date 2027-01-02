@@ -1,0 +1,69 @@
+{
+  "files": [
+    {
+      "file": "assets/audio/intro-aliza-0.mp3",
+      "duration": 24.048,
+      "peakDb": -7.3,
+      "channels": 1,
+      "sampleRate": "24000",
+      "silenceSegments": [
+        0.94725,
+        0.867125,
+        0.719833,
+        1.105333,
+        1.229,
+        1.558208
+      ],
+      "decodes": true
+    },
+    {
+      "file": "assets/audio/intro-aliza-1.mp3",
+      "duration": 24.048,
+      "peakDb": -7.4,
+      "channels": 1,
+      "sampleRate": "24000",
+      "silenceSegments": [
+        0.910125,
+        1.461667,
+        1.987458,
+        0.99,
+        0.987208,
+        0.884667,
+        1.546792
+      ],
+      "decodes": true
+    },
+    {
+      "file": "assets/audio/intro-aliza-2.mp3",
+      "duration": 17.952,
+      "peakDb": -7.3,
+      "channels": 1,
+      "sampleRate": "24000",
+      "silenceSegments": [
+        0.804292,
+        1.718708,
+        0.903167,
+        1.544833
+      ],
+      "decodes": true
+    },
+    {
+      "file": "assets/audio/intro-aliza-3.mp3",
+      "duration": 24.048,
+      "peakDb": -7.4,
+      "channels": 1,
+      "sampleRate": "24000",
+      "silenceSegments": [
+        1.26425,
+        0.823292,
+        1.013458,
+        1.469792
+      ],
+      "decodes": true
+    }
+  ],
+  "listeningVerified": false,
+  "transcriptVerifiedByEar": false,
+  "originalPairsPreserved": true,
+  "voice": "Existing Aliza actor"
+}

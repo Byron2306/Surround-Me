@@ -1,6 +1,6 @@
 // Roof geometry belongs to the world projection, not to the sprite's facade seam.
 export function houseRoofGeometry({w,d}) {
- const wallHeight=Math.max(96,(w+d)*10.2),rise=w*Math.tan(32*Math.PI/180)*19.6;
+ const wallHeight=Math.max(w>=3.4?112:96,(w+d)*10.2),rise=w*Math.tan(32*Math.PI/180)*19.6;
  const front={x:0,y:-wallHeight},back={x:d*32,y:-d*16-wallHeight};
  const ridge={x:-w*16,y:-w*8-wallHeight-rise};
  const ridgeBack={x:ridge.x+d*32,y:ridge.y-d*16};
@@ -34,7 +34,7 @@ const ROOFS={
 export function roofGeometryFor(s) {
  const source=ROOFS[s.asset];if(!source)return null;
  if(source.ridge)return {...houseRoofGeometry(s),source,kind:'gable'};
- const wallHeight=Math.max(128,(s.w+s.d)*32*(s.spriteContactY-source.eave.y));
+ const wallHeight=Math.max(156,(s.w+s.d)*32*(s.spriteContactY-source.eave.y));
  return {wallHeight,kind:'flat',source,slope:[{x:0,y:-wallHeight},{x:s.d*32,y:-s.d*16-wallHeight},
   {x:s.d*32-s.w*32,y:-s.d*16-s.w*16-wallHeight},{x:-s.w*32,y:-s.w*16-wallHeight}]};
 }

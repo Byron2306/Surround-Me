@@ -1,4 +1,4 @@
-import {interiorEnemy} from './interior-combat.mjs?v=20270102-the-return-1';
+import {interiorEnemy} from './interior-combat.mjs?v=20270102-western-polish-1';
 const room=(x,y,w,h,dx,dy,label,prop,text)=>({x,y,w,h,door:{x:dx,y:dy},label,prop,text});
 const north=(x,w,label,prop,text)=>room(x,1,w,8,x+Math.min(3,w-3),9,label,prop,text),south=(x,w,label,prop,text)=>room(x,15,w,9,x+Math.min(3,w-3),14,label,prop,text);
 const station=(id,x,y,label,text,options,answer,success)=>({id,x,y,label,text,options,answer,success});
