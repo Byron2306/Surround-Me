@@ -10,7 +10,7 @@ export function fringeStreetGround(layout,review,area,footprints=[]) {
   const slabs=[];
   const rect=(x0,y0,x1,y1,fill,material)=>slabs.push({x0,y0,x1,y1,fill,material});
   // Cover incidental procedural roads inside the authored block.
-  if (area) rect(area.minX,area.minY,area.maxX,area.maxY,'#4a4c44');
+  if (area) rect(area.minX,area.minY,area.maxX,area.maxY,'#4a4c44','dead_grass');
   const surfaces=new Map(layout.cells.map(c=>[key(c.x,c.y),c]));
   const lots=layout.lots.slice().sort((a,b)=>a.id.localeCompare(b.id));
   for (const [index,lot] of lots.entries()) {
@@ -18,7 +18,7 @@ export function fringeStreetGround(layout,review,area,footprints=[]) {
     for(let x=b.minX;x<=b.maxX;x++) for(let y=b.minY;y<=b.maxY;y++){
       if(surfaces.has(key(x,y))) continue;
       const soil = noise(x,y,33) > .74;
-      rect(x-.5,y-.5,x+.5,y+.5,soil?'#464841':index%2===0?'#51554a':'#4b5247');
+      rect(x-.5,y-.5,x+.5,y+.5,soil?'#464841':index%2===0?'#51554a':'#4b5247',soil?'dirt':'dead_grass');
       for(let i=0;i<14;i++){
         const px=x-.46+noise(x,y,i)*.88,py=y-.46+noise(x,y,i+15)*.88;
         const width = .026 + noise(x,y,i+40)*.105;
@@ -177,7 +177,7 @@ function paintSlabs(ctx,slabs,project,cam,images){
     ctx.fill();
     if (patterns[material]) {
       ctx.save();
-      ctx.globalAlpha *= material==='dead_grass'||material==='dirt' ? .42 : images.groundCurb ? .84 : .12;
+      ctx.globalAlpha *= material==='dead_grass'||material==='dirt' ? .78 : images.groundCurb ? .84 : .12;
       ctx.fillStyle = patterns[material];
       ctx.fill();
       ctx.restore();

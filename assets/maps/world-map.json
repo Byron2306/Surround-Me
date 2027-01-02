@@ -194,9 +194,9 @@
       "path": []
     },
     {
-      "id": "A-01 · Porch",
+      "id": "gate-home-1",
       "label": "A-01 · Porch",
-      "type": "governedHouseA",
+      "type": "townBuilding",
       "district": "Market / Roxy Parade",
       "bounds": {
         "minX": 21.625,
@@ -204,12 +204,16 @@
         "minY": 64,
         "maxY": 67
       },
-      "path": []
+      "path": [],
+      "door": {
+        "x": 23.5,
+        "y": 67.5
+      }
     },
     {
-      "id": "A-02",
+      "id": "gate-home-2",
       "label": "A-02",
-      "type": "governedHouseA",
+      "type": "townBuilding",
       "district": "Market / Roxy Parade",
       "bounds": {
         "minX": 32.5,
@@ -217,12 +221,16 @@
         "minY": 64,
         "maxY": 67
       },
-      "path": []
+      "path": [],
+      "door": {
+        "x": 33.46,
+        "y": 67.5
+      }
     },
     {
-      "id": "A-03",
+      "id": "gate-home-3",
       "label": "A-03",
-      "type": "governedHouseA",
+      "type": "townBuilding",
       "district": "Market / Roxy Parade",
       "bounds": {
         "minX": 17.7,
@@ -230,12 +238,16 @@
         "minY": 64.25,
         "maxY": 67
       },
-      "path": []
+      "path": [],
+      "door": {
+        "x": 19.52,
+        "y": 67.5
+      }
     },
     {
-      "id": "A-04",
+      "id": "gate-home-4",
       "label": "A-04",
-      "type": "governedHouseA",
+      "type": "townBuilding",
       "district": "Market / Roxy Parade",
       "bounds": {
         "minX": 37.25,
@@ -243,7 +255,11 @@
         "minY": 64.4,
         "maxY": 67
       },
-      "path": []
+      "path": [],
+      "door": {
+        "x": 38.51,
+        "y": 67.5
+      }
     },
     {
       "id": "roxy",
@@ -2826,7 +2842,7 @@
     {
       "id": "meridian-tower",
       "label": "Meridian House",
-      "type": "cityAtlasBuilding",
+      "type": "townBuilding",
       "district": "Meridian CBD",
       "bounds": {
         "minX": 49,
@@ -2843,7 +2859,7 @@
     {
       "id": "meridian-annex",
       "label": "Meridian Exchange",
-      "type": "cityAtlasBuilding",
+      "type": "townBuilding",
       "district": "Meridian CBD",
       "bounds": {
         "minX": 60,
@@ -3338,7 +3354,7 @@
     {
       "id": "market-infill-1",
       "label": "Morrow Bakery",
-      "type": "cityAtlasBuilding",
+      "type": "townBuilding",
       "district": "Market / Roxy Parade",
       "bounds": {
         "minX": 22,
@@ -3390,7 +3406,7 @@
     {
       "id": "market-infill-3",
       "label": "Cedar Records",
-      "type": "cityAtlasBuilding",
+      "type": "townBuilding",
       "district": "Market / Roxy Parade",
       "bounds": {
         "minX": 37,
@@ -3680,7 +3696,7 @@
     {
       "id": "meridian-west",
       "label": "Meridian Records House",
-      "type": "cityAtlasBuilding",
+      "type": "townBuilding",
       "district": "Meridian CBD",
       "bounds": {
         "minX": 45.5,
@@ -4070,6 +4086,19 @@
       "halfWidth": 0
     },
     {
+      "id": "Roxy Parade west",
+      "axis": "x",
+      "from": {
+        "x": 14,
+        "y": 71
+      },
+      "to": {
+        "x": 44,
+        "y": 71
+      },
+      "halfWidth": 1
+    },
+    {
       "id": "Reservoir Road",
       "axis": "x",
       "from": {
@@ -4226,7 +4255,8 @@
       "halfWidth": 0
     },
     {
-      "id": "Main Street",
+      "id": "Main Street 1",
+      "axis": "x",
       "from": {
         "x": 44,
         "y": 71
@@ -4235,10 +4265,11 @@
         "x": 72,
         "y": 71
       },
-      "halfWidth": 0
+      "halfWidth": 1
     },
     {
-      "id": "Chapel Road",
+      "id": "Chapel Road 1",
+      "axis": "y",
       "from": {
         "x": 44,
         "y": 71
@@ -4250,7 +4281,8 @@
       "halfWidth": 0
     },
     {
-      "id": "Chapel Road",
+      "id": "Chapel Road 2",
+      "axis": "x",
       "from": {
         "x": 44,
         "y": 67
@@ -4262,7 +4294,8 @@
       "halfWidth": 0
     },
     {
-      "id": "Chapel Road",
+      "id": "Chapel Road 3",
+      "axis": "y",
       "from": {
         "x": 72,
         "y": 67
@@ -4274,7 +4307,8 @@
       "halfWidth": 0
     },
     {
-      "id": "Rail Approach",
+      "id": "Rail Approach 1",
+      "axis": "y",
       "from": {
         "x": 58,
         "y": 71
@@ -4283,10 +4317,11 @@
         "x": 58,
         "y": 88
       },
-      "halfWidth": 0
+      "halfWidth": 1
     },
     {
-      "id": "Rail Approach",
+      "id": "Rail Approach 2",
+      "axis": "x",
       "from": {
         "x": 58,
         "y": 88
@@ -4295,10 +4330,11 @@
         "x": 64,
         "y": 88
       },
-      "halfWidth": 0
+      "halfWidth": 1
     },
     {
-      "id": "Works Road",
+      "id": "Works Road 1",
+      "axis": "x",
       "from": {
         "x": 64,
         "y": 88
@@ -4307,10 +4343,11 @@
         "x": 82,
         "y": 88
       },
-      "halfWidth": 0
+      "halfWidth": 1
     },
     {
-      "id": "Works Road",
+      "id": "Works Road 2",
+      "axis": "y",
       "from": {
         "x": 82,
         "y": 88
@@ -4319,10 +4356,11 @@
         "x": 82,
         "y": 86
       },
-      "halfWidth": 0
+      "halfWidth": 1
     },
     {
-      "id": "Civic Back Road",
+      "id": "Civic Back Road 1",
+      "axis": "y",
       "from": {
         "x": 82,
         "y": 86
@@ -4331,10 +4369,11 @@
         "x": 82,
         "y": 78
       },
-      "halfWidth": 0
+      "halfWidth": 1
     },
     {
-      "id": "Civic Back Road",
+      "id": "Civic Back Road 2",
+      "axis": "x",
       "from": {
         "x": 82,
         "y": 78
@@ -4343,10 +4382,11 @@
         "x": 72,
         "y": 78
       },
-      "halfWidth": 0
+      "halfWidth": 1
     },
     {
-      "id": "Civic Back Road",
+      "id": "Civic Back Road 3",
+      "axis": "y",
       "from": {
         "x": 72,
         "y": 78
@@ -4355,10 +4395,11 @@
         "x": 72,
         "y": 71
       },
-      "halfWidth": 0
+      "halfWidth": 1
     },
     {
-      "id": "Hospital turnoff",
+      "id": "Hospital turnoff 1",
+      "axis": "x",
       "from": {
         "x": 72,
         "y": 67
@@ -4370,7 +4411,8 @@
       "halfWidth": 0
     },
     {
-      "id": "Hospital turnoff",
+      "id": "Hospital turnoff 2",
+      "axis": "y",
       "from": {
         "x": 76,
         "y": 67
@@ -4382,7 +4424,8 @@
       "halfWidth": 0
     },
     {
-      "id": "School turnoff",
+      "id": "School turnoff 1",
+      "axis": "x",
       "from": {
         "x": 72,
         "y": 71
@@ -4391,10 +4434,11 @@
         "x": 86,
         "y": 71
       },
-      "halfWidth": 0
+      "halfWidth": 1
     },
     {
-      "id": "Memorial turnoff",
+      "id": "Memorial turnoff 1",
+      "axis": "y",
       "from": {
         "x": 72,
         "y": 78
@@ -4406,7 +4450,8 @@
       "halfWidth": 0
     },
     {
-      "id": "Memorial turnoff",
+      "id": "Memorial turnoff 2",
+      "axis": "x",
       "from": {
         "x": 72,
         "y": 82
@@ -4418,7 +4463,8 @@
       "halfWidth": 0
     },
     {
-      "id": "Bridge turnoff",
+      "id": "Bridge turnoff 1",
+      "axis": "y",
       "from": {
         "x": 64,
         "y": 88
@@ -4430,7 +4476,8 @@
       "halfWidth": 0
     },
     {
-      "id": "Bridge turnoff",
+      "id": "Bridge turnoff 2",
+      "axis": "x",
       "from": {
         "x": 64,
         "y": 95
@@ -4442,19 +4489,8 @@
       "halfWidth": 0
     },
     {
-      "id": "West Gate extension",
-      "from": {
-        "x": 14,
-        "y": 83
-      },
-      "to": {
-        "x": 14,
-        "y": 95
-      },
-      "halfWidth": 1
-    },
-    {
       "id": "Lantern Pier approach",
+      "axis": "y",
       "from": {
         "x": 13,
         "y": 11
@@ -4467,6 +4503,7 @@
     },
     {
       "id": "Lantern Pier forecourt",
+      "axis": "x",
       "from": {
         "x": 8,
         "y": 11
@@ -4474,6 +4511,71 @@
       "to": {
         "x": 13,
         "y": 11
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "West Gate extension",
+      "axis": "y",
+      "from": {
+        "x": 14,
+        "y": 83
+      },
+      "to": {
+        "x": 14,
+        "y": 95
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "Civic entrance 77",
+      "axis": "x",
+      "from": {
+        "x": 8,
+        "y": 77
+      },
+      "to": {
+        "x": 14,
+        "y": 77
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Civic entrance 94",
+      "axis": "x",
+      "from": {
+        "x": 8,
+        "y": 94
+      },
+      "to": {
+        "x": 14,
+        "y": 94
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Meridian forecourt 54",
+      "axis": "y",
+      "from": {
+        "x": 54,
+        "y": 16
+      },
+      "to": {
+        "x": 54,
+        "y": 20
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Meridian forecourt 65",
+      "axis": "y",
+      "from": {
+        "x": 65,
+        "y": 16
+      },
+      "to": {
+        "x": 65,
+        "y": 20
       },
       "halfWidth": 0
     }

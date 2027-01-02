@@ -1,4 +1,4 @@
-import {SPECIALISTS,abilityArtIndex} from './specialist-skills.mjs?v=20270102-western-polish-1';
+import {SPECIALISTS,abilityArtIndex} from './specialist-skills.mjs?v=20270102-town-unified-1';
 export const INSIGHT_BRANCHES=Object.freeze([
  {id:'instinct',name:'Instinct',subtitle:'Move. Interrupt. Survive.',skills:['predatory','snare']},
  {id:'witness',name:'Witness',subtitle:'Look closer. Leave a trace.',skills:['attune','reclaim']},

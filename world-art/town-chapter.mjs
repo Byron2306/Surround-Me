@@ -1,5 +1,5 @@
-import {compileStreetLayout} from './street-layout.mjs?v=20270102-western-polish-1';
-import {fringeStreetGround,alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-western-polish-1';
+import {compileStreetLayout} from './street-layout.mjs?v=20270102-town-unified-1';
+import {fringeStreetGround,alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-town-unified-1';
 export const CHAPTER_START={x:50,y:60};
 export const CHAPTER_AREAS=[
  {minX:66,maxX:82,minY:44,maxY:54},

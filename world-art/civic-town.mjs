@@ -1,5 +1,5 @@
-import { compileStreetLayout } from './street-layout.mjs?v=20270102-western-polish-1';
-import { alteredFringeGround, drawFringeGround, fringeStreetGround } from './validation/fringe-street.mjs?v=20270102-western-polish-1';
+import { compileStreetLayout } from './street-layout.mjs?v=20270102-town-unified-1';
+import { alteredFringeGround, drawFringeGround, fringeStreetGround } from './validation/fringe-street.mjs?v=20270102-town-unified-1';
 
 export const civicAssetIds = ['roxy','hall','rail','pump','huddled-ordinary','huddled-restraint','huddled-compulsion'];
 export const civicStart = {x:44,y:71};
@@ -40,12 +40,13 @@ export const huddledPositions = [{x:64.7,y:91.4},{x:66,y:91.9},{x:67.1,y:91.1}];
 export const civicHazePools = landmarks.map(({x,y},i)=>
     ({x:x+.7,y:y+1.4,radius:3.4,density:.27,pulse:1.2+i*.8}));
 
-const segments = Object.entries(civicRoutes).flatMap(([name,path])=>
+export const CIVIC_STREETS = Object.entries(civicRoutes).flatMap(([name,path])=>
     path.slice(1).map(([bx,by],i)=>{
         const [ax,ay]=path[i];
         return {id:`${name} ${i+1}`,axis:ax===bx?'y':'x',from:{x:ax,y:ay},to:{x:bx,y:by},
-            halfWidth:name==='Chapel Road'||name.endsWith('turnoff')?0:1};
+            halfWidth:name==='Chapel Road'||name.endsWith('turnoff')&&name!=='School turnoff'?0:1};
     }));
+const segments=CIVIC_STREETS;
 const yards = [
     {minX:59,maxX:66,minY:73,maxY:78,material:'cinema'},
     {minX:73,maxX:80,minY:73,maxY:77,material:'square'},

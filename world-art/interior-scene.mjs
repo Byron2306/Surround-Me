@@ -1,5 +1,5 @@
 // Floor topology stays authoritative. Rendering panels and object footprints share it.
-import {interiorWallRuns,wallCutaway,wallOccludes} from './architectural-walls.mjs?v=20270102-western-polish-1';
+import {interiorWallRuns,wallCutaway,wallOccludes} from './architectural-walls.mjs?v=20270102-town-unified-1';
 export const iso=(x,y)=>({x:(x-y)*32,y:(x+y)*16});
 export function wallPanels(floor,maxLength=2){return interiorWallRuns(floor).flatMap(run=>{const panels=[];for(let from=run.from;from<run.to;from+=maxLength){const to=Math.min(run.to,from+maxLength);panels.push({...run,parent:run,id:run.id+':'+from,from,to,a:run.axis==='x'?{x:from,y:run.fixed}:{x:run.fixed,y:from},b:run.axis==='x'?{x:to,y:run.fixed}:{x:run.fixed,y:to}});}return panels;});}
 const baseFootprints=[[1.15,.72],[1.15,.85],[.7,.65],[.72,.55],[.7,.72],[1.05,.4],[.85,.55],[1.05,.7],[1.1,.36],[.6,.45],[.7,.5],[1.1,.9]];

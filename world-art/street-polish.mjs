@@ -1,7 +1,7 @@
 const overlaps=(a,b,p=.24)=>a.minX<b.maxX+p&&a.maxX>b.minX-p&&a.minY<b.maxY+p&&a.maxY>b.minY-p;
 const hit=(a,b,r,p=.35)=>{const count=Math.max(1,Math.ceil(Math.hypot(a.x-b.x,a.y-b.y)*6));for(let i=0;i<=count;i++){const t=i/count,x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t;if(x>r.minX-p&&x<r.maxX+p&&y>r.minY-p&&y<r.maxY+p)return true;}return false;};
 export function broadenTownFrontages(world,bounds,roads=[],reserved=[]){const changes=[];
- for(const s of world.structures){if(s.type!=='townBuilding'||!s.id||!s.district||s.w>=3.6)continue;let choice=null;
+ for(const s of world.structures){if(s.type!=='townBuilding'||s.asset?.startsWith('townTower')||!s.id||!s.district||s.w>=3.6)continue;let choice=null;
   for(const w of [3.6,3.4,3.2]){if(w<=s.w+.1)continue;for(const shift of [.5,0,1]){const x=s.x+(w-s.w)*shift,r={minX:x-w,maxX:x,minY:s.y-s.d,maxY:s.y};
    if(r.minX<3||r.maxX>97||world.structures.some(other=>other!==s&&overlaps(r,bounds(other)))||roads.some(road=>hit(road.from,road.to,r,(road.halfWidth??0)+.65))||reserved.some(p=>p.x>r.minX-.3&&p.x<r.maxX+.3&&p.y>r.minY-.3&&p.y<r.maxY+.3)||world.structures.some(other=>other!==s&&(other.path??[]).slice(1).some((p,i)=>hit(other.path[i],p,r,.3))))continue;
    choice={x,w,r};break;}if(choice)break;}

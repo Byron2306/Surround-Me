@@ -1,4 +1,4 @@
-import {interiorEnemy} from './interior-combat.mjs?v=20270102-western-polish-1';
+import {interiorEnemy} from './interior-combat.mjs?v=20270102-town-unified-1';
 const room=(x,y,w,h,dx,dy,label,prop,text)=>({x,y,w,h,door:{x:dx,y:dy},label,prop,text});
 const plans=[
  {title:'Admissions & the last timetable',rooms:[

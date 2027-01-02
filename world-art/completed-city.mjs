@@ -1,15 +1,17 @@
-import {broadenTownFrontages,westernCourtSlabs} from './street-polish.mjs?v=20270102-western-polish-1';
-import {PARKED_VEHICLES} from './town-scenes.mjs?v=20270102-western-polish-1';
-import {civicRoutes} from './civic-town.mjs?v=20270102-western-polish-1';
-import {compileStreetLayout} from './street-layout.mjs?v=20270102-western-polish-1';
-import {fringeStreetGround,alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-western-polish-1';
-import {buildTownPlan} from './town-expansion.mjs?v=20270102-western-polish-1';
-import {buildChapterPlan} from './town-chapter.mjs?v=20270102-western-polish-1';
-import {buildCityPlan} from './city-blocks.mjs?v=20270102-western-polish-1';
-import {FIRST_WALK_ROUTE} from './first-walk.mjs?v=20270102-western-polish-1';
-import {OBJECTIVES} from './town-journey.mjs?v=20270102-western-polish-1';
-import {TOWN_STORIES} from './town-stories.mjs?v=20270102-western-polish-1';
-import {FIELD_FINDS} from './field-evidence.mjs?v=20270102-western-polish-1';
+import {URBAN_STREETS} from './urban-district.mjs?v=20270102-town-unified-1';
+import {refreshGateHomes} from './town-surface.mjs?v=20270102-town-unified-1';
+import {broadenTownFrontages,westernCourtSlabs} from './street-polish.mjs?v=20270102-town-unified-1';
+import {PARKED_VEHICLES} from './town-scenes.mjs?v=20270102-town-unified-1';
+import {civicRoutes,CIVIC_STREETS} from './civic-town.mjs?v=20270102-town-unified-1';
+import {compileStreetLayout} from './street-layout.mjs?v=20270102-town-unified-1';
+import {fringeStreetGround,alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-town-unified-1';
+import {buildTownPlan,buildingCacheBounds} from './town-expansion.mjs?v=20270102-town-unified-1';
+import {buildChapterPlan} from './town-chapter.mjs?v=20270102-town-unified-1';
+import {buildCityPlan} from './city-blocks.mjs?v=20270102-town-unified-1';
+import {FIRST_WALK_ROUTE} from './first-walk.mjs?v=20270102-town-unified-1';
+import {OBJECTIVES} from './town-journey.mjs?v=20270102-town-unified-1';
+import {TOWN_STORIES} from './town-stories.mjs?v=20270102-town-unified-1';
+import {FIELD_FINDS} from './field-evidence.mjs?v=20270102-town-unified-1';
 export const CITY_DISTRICTS=[
 {id:'north',name:'Reservoir Quarter',box:[3,5,44,20],text:'Boarding houses and the north road, severed above the reservoir.'},
 {id:'residential',name:'Ash / Birch / Cedar',box:[3,20,43,60],text:'Dense residential streets. Deliveries wait at doors that never answer.'},
@@ -19,6 +21,7 @@ export const CITY_DISTRICTS=[
 {id:'south',name:'South Row / Rail Ward',box:[3,80,97,98],text:'Firehouse, terraces, workshops and the broken rail embankment.'}
 ];
 export const CITY_STREETS=[
+{id:'Roxy Parade west',axis:'x',from:{x:14,y:71},to:{x:44,y:71},halfWidth:1},
 {id:'Reservoir Road',axis:'x',from:{x:14,y:9},to:{x:44,y:9},halfWidth:0},
 {id:'Reservoir north link',axis:'y',from:{x:29,y:9},to:{x:29,y:20},halfWidth:0},
 {id:'Reservoir east link',axis:'y',from:{x:44,y:9},to:{x:44,y:20},halfWidth:0},
@@ -69,14 +72,15 @@ export function completeCity(world,bounds){
  ['westgate-boarding','West Gate Boarding House',10.5,67.5,7,4,4,71,'Market / Roxy Parade']])add(id,label,x,y,w,d,'townCornerShop',roadY,district,art);
  // Complete the remaining street frontage, preserving each old doorway and story socket.
  for(const [roadY,x0,x1,name]of [[20,15,94,'Ash'],[36,15,91,'Birch'],[52,15,40,'Cedar'],[61,16,91,'Market'],[71,16,91,'Parade'],[83,16,52,'South Row']])for(const side of [-1,1])for(let x=x0;x<=x1;x+=3.8){const y=roadY+(side<0?-2.2:5.1),index=structures.length;add('frontage-'+roadY+'-'+side+'-'+Math.round(x*10),(100+index)+' '+name,x,y,2.8,2.3,roadY===61||roadY===71?['townCornerShop','townHardware','townPharmacy','townLaundrette'][index%4]:index%2?'townHouseBrick':'townHousePlaster',roadY,roadY===61||roadY===71?'Market / Roxy Parade':'Ash / Birch / Cedar');}
- for(const s of world.structures){if(s.id==='meridian-tower'){s.type='cityAtlasBuilding';s.cityArt=0;}if(s.id==='meridian-annex'){s.type='cityAtlasBuilding';s.cityArt=2;}if(['market-infill-1','market-infill-3'].includes(s.id)){s.type='cityAtlasBuilding';s.cityArt=s.id.endsWith('1')?1:3;}}
+ for(const s of world.structures){if(['meridian-tower','meridian-west'].includes(s.id)){s.type='townBuilding';s.asset='townTowerOffice';delete s.cityArt;}if(s.id==='meridian-annex'){s.type='townBuilding';s.asset='townTowerApartments';delete s.cityArt;}if(s.asset==='townTowerOffice'||s.asset==='townTowerApartments')s.renderHeight=buildingCacheBounds(s).top;}
  const frontages=broadenTownFrontages(world,bounds,roads,reserved);
+ const gateHomes=refreshGateHomes(world,bounds);
  const westCourts=westernCourtSlabs(world.structures,bounds,roads);
- const united=compileStreetLayout({streets:roads.map((r,i)=>({...r,id:r.id+':finish:'+i,axis:r.from.x===r.to.x?'y':'x'}))});
+ const united=compileStreetLayout({streets:[...roads,...URBAN_STREETS,...CIVIC_STREETS].map((r,i)=>({...r,id:r.id+':finish:'+i,axis:r.from.x===r.to.x?'y':'x'}))});
  const junctions=[[14,61],[14,71],[14,83],[14,95],[29,61],[10,52]],junctionGround=fringeStreetGround({...united,cells:united.cells.filter(c=>junctions.some(([x,y])=>Math.abs(c.x-x)<=3&&Math.abs(c.y-y)<=3))});
  // Only new parcels and access paths displace old procedural clutter.
  for(const field of ['trees','props','fencePosts'])world[field]=(world[field]??[]).filter(p=>!structures.some(s=>intersects(bounds(s),{minX:p.x-.8,maxX:p.x+.8,minY:p.y-.8,maxY:p.y+.8},.7))&&!paths.some(([a,b])=>segmentHits(a,b,{minX:p.x-.5,maxX:p.x+.5,minY:p.y-.5,maxY:p.y+.5},.6))&&!CITY_STREETS.some(s=>segmentHits(s.from,s.to,{minX:p.x-.4,maxX:p.x+.4,minY:p.y-.4,maxY:p.y+.4},(s.halfWidth??0)+.8)));
- return{structures,rejected,frontages,westCourts,junctionGround,roads:CITY_STREETS,districts:CITY_DISTRICTS,signs:[{x:30,y:10.6,text:'RESERVOIR ROAD · BRIDGE LOST'},{x:20,y:62.8,text:'WEST MARKET'},{x:30,y:96.4,text:'RAIL WARD · NO THROUGH ROAD'},{x:46,y:18.5,text:'MERIDIAN CBD'}]};
+ return{structures,rejected,frontages,gateHomes,streetLayout:united,westCourts,junctionGround,roads:CITY_STREETS,districts:CITY_DISTRICTS,signs:[{x:30,y:10.6,text:'RESERVOIR ROAD · BRIDGE LOST'},{x:20,y:62.8,text:'WEST MARKET'},{x:30,y:96.4,text:'RAIL WARD · NO THROUGH ROAD'},{x:46,y:18.5,text:'MERIDIAN CBD'}]};
 }
 export function completedCityGround(plan){
  const chunks=new Map(),add=(s,stage)=>{const x=Math.floor(s.x0/8)*8,y=Math.floor(s.y0/8)*8,k=stage+':'+x+','+y;if(!chunks.has(k))chunks.set(k,{x,y,stage,cells:[],slabs:[]});chunks.get(k).slabs.push(s);};

@@ -1,0 +1,128 @@
+[
+  {
+    "label": "A-01 \u00b7 Porch",
+    "id": "gate-home-1",
+    "before": {
+      "type": "governedHouseA",
+      "asset": "houseA01Suburb",
+      "cityArt": null
+    },
+    "after": {
+      "type": "townBuilding",
+      "asset": "townHousePlaster",
+      "cityArt": null
+    }
+  },
+  {
+    "label": "A-02",
+    "id": "gate-home-2",
+    "before": {
+      "type": "governedHouseA",
+      "asset": "houseA02",
+      "cityArt": null
+    },
+    "after": {
+      "type": "townBuilding",
+      "asset": "townHouseBrick",
+      "cityArt": null
+    }
+  },
+  {
+    "label": "A-03",
+    "id": "gate-home-3",
+    "before": {
+      "type": "governedHouseA",
+      "asset": "houseA03",
+      "cityArt": null
+    },
+    "after": {
+      "type": "townBuilding",
+      "asset": "townHousePlaster",
+      "cityArt": null
+    }
+  },
+  {
+    "label": "A-04",
+    "id": "gate-home-4",
+    "before": {
+      "type": "governedHouseA",
+      "asset": "houseA04",
+      "cityArt": null
+    },
+    "after": {
+      "type": "townBuilding",
+      "asset": "townHouseBrick",
+      "cityArt": null
+    }
+  },
+  {
+    "label": "Meridian House",
+    "id": "meridian-tower",
+    "before": {
+      "type": "cityAtlasBuilding",
+      "asset": null,
+      "cityArt": 0
+    },
+    "after": {
+      "type": "townBuilding",
+      "asset": "townTowerOffice",
+      "cityArt": null
+    }
+  },
+  {
+    "label": "Meridian Exchange",
+    "id": "meridian-annex",
+    "before": {
+      "type": "cityAtlasBuilding",
+      "asset": null,
+      "cityArt": 2
+    },
+    "after": {
+      "type": "townBuilding",
+      "asset": "townTowerApartments",
+      "cityArt": null
+    }
+  },
+  {
+    "label": "Morrow Bakery",
+    "id": "market-infill-1",
+    "before": {
+      "type": "cityAtlasBuilding",
+      "asset": "townPharmacy",
+      "cityArt": 1
+    },
+    "after": {
+      "type": "townBuilding",
+      "asset": "townPharmacy",
+      "cityArt": null
+    }
+  },
+  {
+    "label": "Cedar Records",
+    "id": "market-infill-3",
+    "before": {
+      "type": "cityAtlasBuilding",
+      "asset": "townHardware",
+      "cityArt": 3
+    },
+    "after": {
+      "type": "townBuilding",
+      "asset": "townHardware",
+      "cityArt": null
+    }
+  },
+  {
+    "label": "Meridian Records House",
+    "id": "meridian-west",
+    "before": {
+      "type": "cityAtlasBuilding",
+      "asset": "townCornerShop",
+      "cityArt": 0
+    },
+    "after": {
+      "type": "townBuilding",
+      "asset": "townTowerOffice",
+      "cityArt": null
+    }
+  }
+]

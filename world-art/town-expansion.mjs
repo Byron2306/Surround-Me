@@ -1,9 +1,11 @@
-import {houseRoofGeometry, roofGeometryFor, roofWallPolygon, polygon, drawContinuousRoof} from './town-roofs.mjs?v=20270102-western-polish-1';
+import {houseRoofGeometry, roofGeometryFor, roofWallPolygon, polygon, drawContinuousRoof} from './town-roofs.mjs?v=20270102-town-unified-1';
 export {houseRoofGeometry};
-import {compileStreetLayout} from './street-layout.mjs?v=20270102-western-polish-1';
-import {fringeStreetGround, alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-western-polish-1';
+import {compileStreetLayout} from './street-layout.mjs?v=20270102-town-unified-1';
+import {fringeStreetGround, alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-town-unified-1';
 
 export const townAssetPaths = {
+    townTowerOffice:'./assets/town/meridian-office-v2.webp',
+    townTowerApartments:'./assets/town/meridian-apartments-v2.webp',
     townStoryProps:'./assets/town/story-props-v1.webp',
     townHousePlaster:'./assets/town/house-plaster-v1.webp',
     townHouseBrick:'./assets/town/house-brick-v1.webp',
@@ -12,8 +14,8 @@ export const townAssetPaths = {
     townHardware:'./assets/town/hardware-v1.webp',
     townLaundrette:'./assets/town/laundrette-v1.webp',
     townChapel:'./assets/town/holdfast-chapel-v1.webp',
-    townGrass:'./world-art/fringe-art-kit-v1/art/ground/dead_grass.png',
-    townDirt:'./world-art/fringe-art-kit-v1/art/ground/dirt.png',
+    townGrass:'./assets/town/materials/verge-v1.webp',
+    townDirt:'./assets/town/materials/soil-v1.webp',
 };
 export const townAreas = [
     {minX:2,maxX:43,minY:8,maxY:61},
@@ -119,6 +121,8 @@ export function townLocation(x,y) {
 // Contact points measured on the immutable source sprites, normalized to their canvas.
 // Each facade is corrected separately; shared vertical corners remain continuous.
 const CONTACTS={
+ townTowerOffice:{contact:{x:476/627,y:1241/1254},left:{x:91/627,y:1224/1254},right:{x:581/627,y:1204/1254}},
+ townTowerApartments:{contact:{x:413/627,y:1241/1254},left:{x:66/627,y:1226/1254},right:{x:528/627,y:1212/1254}},
  townHousePlaster:{contact:{x:.598,y:.933},left:{x:.055,y:.853},right:{x:.958,y:.761}},
  townHouseBrick:{contact:{x:.600,y:.894},left:{x:.040,y:.849},right:{x:.960,y:.747}},
  townCornerShop:{contact:{x:.678,y:.969},left:{x:.035,y:.837},right:{x:.960,y:.815}},
@@ -132,7 +136,7 @@ export function buildingFaceTransforms(asset,w,d) {
  if(!points)throw new Error('Uncalibrated building asset: '+asset);
  const eave={townHouseBrick:.570,townHousePlaster:.600,townCornerShop:.375,townPharmacy:.290,townHardware:.295,townLaundrette:.320}[asset];
  const roof=roofGeometryFor({asset,w,d,spriteContactY:points.contact.y});
- const vertical=roof&&eave?roof.wallHeight/(points.contact.y-eave):(w+d)*32;
+ const vertical=roof&&eave?roof.wallHeight/(points.contact.y-eave):asset==='townTowerOffice'?Math.max(620,(w+d)*48):asset==='townTowerApartments'?Math.max(550,(w+d)*43):(w+d)*32;
  const face=(source,x,y)=>({source,a:x/(source.x-points.contact.x),
   b:(y-vertical*(source.y-points.contact.y))/(source.x-points.contact.x),c:0,d:vertical});
  return {contact:points.contact,left:face(points.left,-w*32,-w*16),right:face(points.right,d*32,-d*16)};
@@ -159,7 +163,7 @@ function paintTownBuilding(ctx,sx,sy,s,image,event) {
 const buildingCache=new WeakMap();
 export function buildingCacheBounds(s){
  const {contact}=buildingFaceTransforms(s.asset,s.w,s.d),roof=roofGeometryFor({...s,spriteContactY:contact.y});
- const height=roof?Math.max(roof.wallHeight+Math.max(s.w,s.d)*16,...roof.slope.map(p=>-p.y),...(roof.gable??[]).map(p=>-p.y))+8:(s.w+s.d)*48+32;
+ const height=roof?Math.max(roof.wallHeight+Math.max(s.w,s.d)*16,...roof.slope.map(p=>-p.y),...(roof.gable??[]).map(p=>-p.y))+8:Math.max((s.w+s.d)*48+32,...Object.values(buildingFaceTransforms(s.asset,s.w,s.d)).filter(m=>m.d).map(m=>m.d*contact.y+Math.abs(m.b)+16));
  return {left:Math.ceil(s.w*32+8),right:Math.ceil(s.d*32+8),top:Math.ceil(height),bottom:16};
 }
 export function drawTownBuilding(ctx,sx,sy,s,image,event) {
