@@ -1,5 +1,5 @@
-import {compileStreetLayout} from './street-layout.mjs';
-import {fringeStreetGround,alteredFringeGround} from './validation/fringe-street.mjs';
+import {compileStreetLayout} from './street-layout.mjs?v=20270102-fractured-city-1';
+import {fringeStreetGround,alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-fractured-city-1';
 export const CITY_AREAS=[{minX:10,maxX:55,minY:75,maxY:95},{minX:10,maxX:17,minY:69,maxY:85},{minX:44,maxX:95,minY:62.5,maxY:80}];
 export const inCityArea=(x,y)=>CITY_AREAS.some(b=>x>=b.minX&&x<=b.maxX&&y>=b.minY&&y<=b.maxY);
 const streets=[

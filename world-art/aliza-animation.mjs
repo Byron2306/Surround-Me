@@ -1,4 +1,4 @@
-import { atlasFrames, muzzlePivots } from './aliza-frames.mjs?v=continuous-run-1';
+import { atlasFrames, muzzlePivots } from './aliza-frames.mjs?v=20270102-fractured-city-1';
 
 export const ALIZA_GUN_DURATION = 0.18;
 const cycle = value => value - Math.floor(value);

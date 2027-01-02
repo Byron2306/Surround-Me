@@ -2,7 +2,7 @@
 import {
   checkStructure,
   structureFootprint
-} from './residential-admission-v7.mjs';
+} from './residential-admission-v7.mjs?v=20270102-fractured-city-1';
 
 const EPS=1e-9;
 

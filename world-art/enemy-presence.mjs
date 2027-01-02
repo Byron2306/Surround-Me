@@ -1,6 +1,6 @@
-import {enemyTellScale} from './enemy-greyline.mjs';
+import {enemyTellScale} from './enemy-greyline.mjs?v=20270102-fractured-city-1';
 // Shared, bounded presentation state. Greyline changes identity, never health.
-export const ENEMY_IDENTITIES=Object.freeze({
+export const ENEMY_IDENTITIES=Object.freeze({absentee:{cue:'paper',name:'The Absentee'},redactor:{cue:'stamp',name:'The Redactor'},backdraft:{cue:'bellows',name:'The Backdraft'},usher:{cue:'punch',name:'The Usher'},
  lingering:{cue:'breath',name:'The hesitant follower'},rehearsed:{cue:'heels',name:'The rehearsed lunge'},
  deferred:{cue:'buckle',name:'The folded ambush'},drifting:{cue:'skid',name:'The circling presence'},
  remembered:{cue:'echo',name:'The late reflection'},watchful:{cue:'glass',name:'The rooted observer'},
@@ -35,6 +35,10 @@ export function torchSees(e,p,angle,on){if(!on)return false;const dx=e.x-p.x,dy=
 }
 export function interiorIntent(e,p,{moving=false,lit=false,time=0}={}){
  const d=Math.hypot(p.x-e.x,p.y-e.y),type=e.type;let x=p.x,y=p.y,pace=1,reach=1.2,notice=8;
+ if(type==='absentee'){pace=lit&&d>1.8?.06:moving?1.2:.65;notice=9;reach=1.35;}
+ if(type==='redactor'){const vx=p.x-(e.targetX??p.x),vy=p.y-(e.targetY??p.y);e.targetX=p.x;e.targetY=p.y;if(d>2.5){const len=Math.hypot(vx,vy)||1;x+=vx/len*1.2;y+=vy/len*1.2;}pace=moving?1.1:.55;reach=1.55;}
+ if(type==='backdraft'){pace=.8;notice=7;reach=2.6;}
+ if(type==='usher'){notice=9;reach=1.7;if(d>2.2){const side=e.presence?.form==='compulsion'?-1:1;x+=-(p.y-e.y)/(d||1)*1.7*side;y+=(p.x-e.x)/(d||1)*1.7*side;}pace=lit?.72:1.25;}
  if(type==='deferred'){notice=3.8;reach=1.9;pace=.7;}
  if(type==='lingering'&&lit&&d>1.8)pace=.08;
  if(type==='drifting'&&d>2.2){const side=e.presence?.form==='restraint'?-1:1;x+=-(p.y-e.y)/d*1.5*side;y+=(p.x-e.x)/d*1.5*side;pace=1.12;}

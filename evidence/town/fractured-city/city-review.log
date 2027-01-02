@@ -1,0 +1,13 @@
+(node:9) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ENGINE_START {"structures":144,"enemies":11,"chapterFlags":[],"player":{"x":50,"y":60}}
+INTERIOR_ENTRANCES_PASS
+FIRST_WALK_FULL_WORLD_ROUTE_PASS
+CITY_CONNECTIVITY_PASS {"buildings":144,"newBuildings":27,"reachable":26213,"stops":9}
+CITY_MAP_EXTERIOR_PAUSE_PASS
+INSTITUTION_MONSTER_PASS {"id":"school","type":"absentee","hp":108,"bytes":61851424}
+INSTITUTION_MONSTER_PASS {"id":"police","type":"redactor","hp":124,"bytes":73146928}
+INSTITUTION_MONSTER_PASS {"id":"firehouse","type":"backdraft","hp":164,"bytes":72849952}
+INSTITUTION_MONSTER_PASS {"id":"park","type":"usher","hp":116,"bytes":72611760}
+CITY_REVIEW_ERRORS []
+CITY_REVIEW_PASS

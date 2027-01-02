@@ -1,4 +1,4 @@
-import {publishedDemoUrl} from './world-art/published-demo.mjs';
+import {publishedDemoUrl} from './world-art/published-demo.mjs?v=20270102-fractured-city-1';
 const canonical=publishedDemoUrl(location.href);
 if(canonical!==location.href)history.replaceState(null,'',canonical);
-await import('./game.js?v=published-town-20270102-uncorrected-list-1');
+await import('./game.js?v=20270102-fractured-city-1');

@@ -1,0 +1,9507 @@
+{
+  "schema": 1,
+  "title": "Surround Me · The Fractured Town",
+  "extent": [
+    0,
+    0,
+    100,
+    103
+  ],
+  "districts": [
+    {
+      "id": "north",
+      "name": "Reservoir Quarter",
+      "box": [
+        3,
+        5,
+        44,
+        20
+      ],
+      "text": "Boarding houses and the north road, severed above the reservoir."
+    },
+    {
+      "id": "residential",
+      "name": "Ash / Birch / Cedar",
+      "box": [
+        3,
+        20,
+        43,
+        60
+      ],
+      "text": "Dense residential streets. Deliveries wait at doors that never answer."
+    },
+    {
+      "id": "cbd",
+      "name": "Meridian CBD",
+      "box": [
+        44,
+        5,
+        96,
+        20
+      ],
+      "text": "Office blocks, municipal apartments and exchange buildings."
+    },
+    {
+      "id": "east",
+      "name": "Eastbank",
+      "box": [
+        44,
+        20,
+        97,
+        60
+      ],
+      "text": "The clinic, service yards and the eastern residential blocks."
+    },
+    {
+      "id": "civic",
+      "name": "Market / Roxy Parade",
+      "box": [
+        16,
+        60,
+        97,
+        81
+      ],
+      "text": "Commercial frontage joins the cinema, civic square and school road."
+    },
+    {
+      "id": "south",
+      "name": "South Row / Rail Ward",
+      "box": [
+        3,
+        80,
+        97,
+        98
+      ],
+      "text": "Firehouse, terraces, workshops and the broken rail embankment."
+    }
+  ],
+  "buildings": [
+    {
+      "id": "The Holdfast",
+      "label": "The Holdfast",
+      "type": "townBuilding",
+      "district": "holdfast",
+      "bounds": {
+        "minX": 48.5,
+        "maxX": 54.5,
+        "minY": 46.5,
+        "maxY": 51.5
+      },
+      "path": []
+    },
+    {
+      "id": "Dwelling",
+      "label": "Dwelling",
+      "type": "townBuilding",
+      "district": "holdfast",
+      "bounds": {
+        "minX": 41.24,
+        "maxX": 45.24,
+        "minY": 51.86,
+        "maxY": 54.86
+      },
+      "path": []
+    },
+    {
+      "id": "Storehouse",
+      "label": "Storehouse",
+      "type": "townBuilding",
+      "district": "holdfast",
+      "bounds": {
+        "minX": 54.5,
+        "maxX": 58.5,
+        "minY": 45.5,
+        "maxY": 49.5
+      },
+      "path": []
+    },
+    {
+      "id": "Archive",
+      "label": "Archive",
+      "type": "townBuilding",
+      "district": "holdfast",
+      "bounds": {
+        "minX": 44.5,
+        "maxX": 48.5,
+        "minY": 43.5,
+        "maxY": 47.5
+      },
+      "path": []
+    },
+    {
+      "id": "Workshop",
+      "label": "Workshop",
+      "type": "townBuilding",
+      "district": "holdfast",
+      "bounds": {
+        "minX": 56.58,
+        "maxX": 59.58,
+        "minY": 53.04,
+        "maxY": 56.04
+      },
+      "path": []
+    },
+    {
+      "id": "Hut",
+      "label": "Hut",
+      "type": "townBuilding",
+      "district": "holdfast",
+      "bounds": {
+        "minX": 40.06,
+        "maxX": 43.06,
+        "minY": 45.96,
+        "maxY": 48.96
+      },
+      "path": []
+    },
+    {
+      "id": "Quarters",
+      "label": "Quarters",
+      "type": "townBuilding",
+      "district": "holdfast",
+      "bounds": {
+        "minX": 52.5,
+        "maxX": 56.5,
+        "minY": 55.5,
+        "maxY": 58.5
+      },
+      "path": []
+    },
+    {
+      "id": "Dwelling",
+      "label": "Dwelling",
+      "type": "townBuilding",
+      "district": "holdfast",
+      "bounds": {
+        "minX": 45.96,
+        "maxX": 48.96,
+        "minY": 56.58,
+        "maxY": 59.58
+      },
+      "path": []
+    },
+    {
+      "id": "Armory",
+      "label": "Armory",
+      "type": "townBuilding",
+      "district": "holdfast",
+      "bounds": {
+        "minX": 57.5,
+        "maxX": 60.5,
+        "minY": 48.5,
+        "maxY": 52.5
+      },
+      "path": []
+    },
+    {
+      "id": "A-01 · Porch",
+      "label": "A-01 · Porch",
+      "type": "governedHouseA",
+      "district": "civic",
+      "bounds": {
+        "minX": 21.625,
+        "maxX": 25.375,
+        "minY": 64,
+        "maxY": 67
+      },
+      "path": []
+    },
+    {
+      "id": "A-02",
+      "label": "A-02",
+      "type": "governedHouseA",
+      "district": "civic",
+      "bounds": {
+        "minX": 32.5,
+        "maxX": 35.5,
+        "minY": 64,
+        "maxY": 67
+      },
+      "path": []
+    },
+    {
+      "id": "A-03",
+      "label": "A-03",
+      "type": "governedHouseA",
+      "district": "civic",
+      "bounds": {
+        "minX": 17.7,
+        "maxX": 20.3,
+        "minY": 64.25,
+        "maxY": 67
+      },
+      "path": []
+    },
+    {
+      "id": "A-04",
+      "label": "A-04",
+      "type": "governedHouseA",
+      "district": "civic",
+      "bounds": {
+        "minX": 37.25,
+        "maxX": 40.75,
+        "minY": 64.4,
+        "maxY": 67
+      },
+      "path": []
+    },
+    {
+      "id": "roxy",
+      "label": "Roxy Theatre",
+      "type": "civicLandmark",
+      "district": "civic",
+      "bounds": {
+        "minX": 60.150000000000006,
+        "maxX": 64.65,
+        "minY": 74.2,
+        "maxY": 77
+      },
+      "path": []
+    },
+    {
+      "id": "hall",
+      "label": "Town Hall",
+      "type": "civicLandmark",
+      "district": "civic",
+      "bounds": {
+        "minX": 74.1,
+        "maxX": 79.3,
+        "minY": 74.05,
+        "maxY": 76.95
+      },
+      "path": []
+    },
+    {
+      "id": "rail",
+      "label": "Rail Depot",
+      "type": "civicLandmark",
+      "district": "civic",
+      "bounds": {
+        "minX": 62.60000000000001,
+        "maxX": 67.4,
+        "minY": 83.35,
+        "maxY": 85.25
+      },
+      "path": []
+    },
+    {
+      "id": "pump",
+      "label": "Waterworks",
+      "type": "civicLandmark",
+      "district": "civic",
+      "bounds": {
+        "minX": 84.00000000000001,
+        "maxX": 87.80000000000001,
+        "minY": 82.15,
+        "maxY": 85.25
+      },
+      "path": []
+    },
+    {
+      "id": "home-1",
+      "label": "1 Ash Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 15.25,
+        "maxX": 19,
+        "minY": 11,
+        "maxY": 14
+      },
+      "path": [
+        {
+          "x": 17.2,
+          "y": 20
+        },
+        {
+          "x": 17.2,
+          "y": 14.45
+        }
+      ],
+      "door": {
+        "x": 17.2,
+        "y": 14.45
+      }
+    },
+    {
+      "id": "home-2",
+      "label": "2 Ash Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 22.25,
+        "maxX": 26,
+        "minY": 11,
+        "maxY": 14
+      },
+      "path": [
+        {
+          "x": 24.2,
+          "y": 20
+        },
+        {
+          "x": 24.2,
+          "y": 14.45
+        }
+      ],
+      "door": {
+        "x": 24.2,
+        "y": 14.45
+      }
+    },
+    {
+      "id": "home-3",
+      "label": "3 Ash Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 35.25,
+        "maxX": 39,
+        "minY": 11,
+        "maxY": 14
+      },
+      "path": [
+        {
+          "x": 37.2,
+          "y": 20
+        },
+        {
+          "x": 37.2,
+          "y": 14.45
+        }
+      ],
+      "door": {
+        "x": 37.2,
+        "y": 14.45
+      }
+    },
+    {
+      "id": "home-4",
+      "label": "4 Ash Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 15.25,
+        "maxX": 19,
+        "minY": 23,
+        "maxY": 26
+      },
+      "path": [
+        {
+          "x": 26.65,
+          "y": 20
+        },
+        {
+          "x": 26.65,
+          "y": 26.45
+        },
+        {
+          "x": 17.2,
+          "y": 26.45
+        }
+      ],
+      "door": {
+        "x": 17.2,
+        "y": 26.45
+      }
+    },
+    {
+      "id": "home-5",
+      "label": "5 Ash Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 22.25,
+        "maxX": 26,
+        "minY": 23,
+        "maxY": 26
+      },
+      "path": [
+        {
+          "x": 26.65,
+          "y": 20
+        },
+        {
+          "x": 26.65,
+          "y": 26.45
+        },
+        {
+          "x": 24.2,
+          "y": 26.45
+        }
+      ],
+      "door": {
+        "x": 24.2,
+        "y": 26.45
+      }
+    },
+    {
+      "id": "home-6",
+      "label": "6 Ash Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 35.25,
+        "maxX": 39,
+        "minY": 23,
+        "maxY": 26
+      },
+      "path": [
+        {
+          "x": 39.65,
+          "y": 20
+        },
+        {
+          "x": 39.65,
+          "y": 26.45
+        },
+        {
+          "x": 37.2,
+          "y": 26.45
+        }
+      ],
+      "door": {
+        "x": 37.2,
+        "y": 26.45
+      }
+    },
+    {
+      "id": "home-7",
+      "label": "7 Birch Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 15.25,
+        "maxX": 19,
+        "minY": 27,
+        "maxY": 30
+      },
+      "path": [
+        {
+          "x": 17.2,
+          "y": 36
+        },
+        {
+          "x": 17.2,
+          "y": 30.45
+        }
+      ],
+      "door": {
+        "x": 17.2,
+        "y": 30.45
+      }
+    },
+    {
+      "id": "home-8",
+      "label": "8 Birch Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 22.25,
+        "maxX": 26,
+        "minY": 27,
+        "maxY": 30
+      },
+      "path": [
+        {
+          "x": 24.2,
+          "y": 36
+        },
+        {
+          "x": 24.2,
+          "y": 30.45
+        }
+      ],
+      "door": {
+        "x": 24.2,
+        "y": 30.45
+      }
+    },
+    {
+      "id": "home-9",
+      "label": "9 Birch Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 35.25,
+        "maxX": 39,
+        "minY": 27,
+        "maxY": 30
+      },
+      "path": [
+        {
+          "x": 37.2,
+          "y": 36
+        },
+        {
+          "x": 37.2,
+          "y": 30.45
+        }
+      ],
+      "door": {
+        "x": 37.2,
+        "y": 30.45
+      }
+    },
+    {
+      "id": "home-10",
+      "label": "10 Birch Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 15.25,
+        "maxX": 19,
+        "minY": 39,
+        "maxY": 42
+      },
+      "path": [
+        {
+          "x": 26.65,
+          "y": 36
+        },
+        {
+          "x": 26.65,
+          "y": 42.45
+        },
+        {
+          "x": 17.2,
+          "y": 42.45
+        }
+      ],
+      "door": {
+        "x": 17.2,
+        "y": 42.45
+      }
+    },
+    {
+      "id": "home-11",
+      "label": "11 Birch Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 22.25,
+        "maxX": 26,
+        "minY": 39,
+        "maxY": 42
+      },
+      "path": [
+        {
+          "x": 26.65,
+          "y": 36
+        },
+        {
+          "x": 26.65,
+          "y": 42.45
+        },
+        {
+          "x": 24.2,
+          "y": 42.45
+        }
+      ],
+      "door": {
+        "x": 24.2,
+        "y": 42.45
+      }
+    },
+    {
+      "id": "home-12",
+      "label": "12 Birch Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 35.25,
+        "maxX": 39,
+        "minY": 39,
+        "maxY": 42
+      },
+      "path": [
+        {
+          "x": 39.65,
+          "y": 36
+        },
+        {
+          "x": 39.65,
+          "y": 42.45
+        },
+        {
+          "x": 37.2,
+          "y": 42.45
+        }
+      ],
+      "door": {
+        "x": 37.2,
+        "y": 42.45
+      }
+    },
+    {
+      "id": "home-13",
+      "label": "13 Cedar Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 15.25,
+        "maxX": 19,
+        "minY": 43,
+        "maxY": 46
+      },
+      "path": [
+        {
+          "x": 17.2,
+          "y": 52
+        },
+        {
+          "x": 17.2,
+          "y": 46.45
+        }
+      ],
+      "door": {
+        "x": 17.2,
+        "y": 46.45
+      }
+    },
+    {
+      "id": "home-14",
+      "label": "14 Cedar Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 22.25,
+        "maxX": 26,
+        "minY": 43,
+        "maxY": 46
+      },
+      "path": [
+        {
+          "x": 24.2,
+          "y": 52
+        },
+        {
+          "x": 24.2,
+          "y": 46.45
+        }
+      ],
+      "door": {
+        "x": 24.2,
+        "y": 46.45
+      }
+    },
+    {
+      "id": "home-15",
+      "label": "15 Cedar Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 35.25,
+        "maxX": 39,
+        "minY": 43,
+        "maxY": 46
+      },
+      "path": [
+        {
+          "x": 37.2,
+          "y": 52
+        },
+        {
+          "x": 37.2,
+          "y": 46.45
+        }
+      ],
+      "door": {
+        "x": 37.2,
+        "y": 46.45
+      }
+    },
+    {
+      "id": "home-16",
+      "label": "16 Cedar Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 15.25,
+        "maxX": 19,
+        "minY": 55,
+        "maxY": 58
+      },
+      "path": [
+        {
+          "x": 26.65,
+          "y": 52
+        },
+        {
+          "x": 26.65,
+          "y": 58.45
+        },
+        {
+          "x": 17.2,
+          "y": 58.45
+        }
+      ],
+      "door": {
+        "x": 17.2,
+        "y": 58.45
+      }
+    },
+    {
+      "id": "home-17",
+      "label": "17 Cedar Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 22.25,
+        "maxX": 26,
+        "minY": 55,
+        "maxY": 58
+      },
+      "path": [
+        {
+          "x": 26.65,
+          "y": 52
+        },
+        {
+          "x": 26.65,
+          "y": 58.45
+        },
+        {
+          "x": 24.2,
+          "y": 58.45
+        }
+      ],
+      "door": {
+        "x": 24.2,
+        "y": 58.45
+      }
+    },
+    {
+      "id": "home-18",
+      "label": "18 Cedar Street",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 35.25,
+        "maxX": 39,
+        "minY": 55,
+        "maxY": 58
+      },
+      "path": [
+        {
+          "x": 39.65,
+          "y": 52
+        },
+        {
+          "x": 39.65,
+          "y": 58.45
+        },
+        {
+          "x": 37.2,
+          "y": 58.45
+        }
+      ],
+      "door": {
+        "x": 37.2,
+        "y": 58.45
+      }
+    },
+    {
+      "id": "terrace-0-0",
+      "label": "1A Ash Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 3,
+        "maxX": 6.25,
+        "minY": 11,
+        "maxY": 14
+      },
+      "path": [
+        {
+          "x": 10,
+          "y": 20
+        },
+        {
+          "x": 4.625,
+          "y": 20
+        },
+        {
+          "x": 4.625,
+          "y": 14.45
+        }
+      ],
+      "door": {
+        "x": 4.625,
+        "y": 14.45
+      }
+    },
+    {
+      "id": "terrace-0-1",
+      "label": "1B Ash Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 19,
+        "maxX": 22.25,
+        "minY": 11,
+        "maxY": 14
+      },
+      "path": [
+        {
+          "x": 20.625,
+          "y": 20
+        },
+        {
+          "x": 20.625,
+          "y": 14.45
+        }
+      ],
+      "door": {
+        "x": 20.625,
+        "y": 14.45
+      }
+    },
+    {
+      "id": "terrace-0-2",
+      "label": "1C Ash Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 32.5,
+        "maxX": 35.25,
+        "minY": 11,
+        "maxY": 14
+      },
+      "path": [
+        {
+          "x": 33.875,
+          "y": 20
+        },
+        {
+          "x": 33.875,
+          "y": 14.45
+        }
+      ],
+      "door": {
+        "x": 33.875,
+        "y": 14.45
+      }
+    },
+    {
+      "id": "terrace-1-0",
+      "label": "2A Ash Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 3,
+        "maxX": 6.25,
+        "minY": 23,
+        "maxY": 26
+      },
+      "path": [
+        {
+          "x": 10,
+          "y": 20
+        },
+        {
+          "x": 7,
+          "y": 20
+        },
+        {
+          "x": 7,
+          "y": 26.45
+        },
+        {
+          "x": 4.625,
+          "y": 26.45
+        }
+      ],
+      "door": {
+        "x": 4.625,
+        "y": 26.45
+      }
+    },
+    {
+      "id": "terrace-1-1",
+      "label": "2B Ash Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 19,
+        "maxX": 22.25,
+        "minY": 23,
+        "maxY": 26
+      },
+      "path": [
+        {
+          "x": 26.65,
+          "y": 20
+        },
+        {
+          "x": 26.65,
+          "y": 26.45
+        },
+        {
+          "x": 20.625,
+          "y": 26.45
+        }
+      ],
+      "door": {
+        "x": 20.625,
+        "y": 26.45
+      }
+    },
+    {
+      "id": "terrace-1-2",
+      "label": "2C Ash Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 32.5,
+        "maxX": 35.25,
+        "minY": 23,
+        "maxY": 26
+      },
+      "path": [
+        {
+          "x": 32,
+          "y": 20
+        },
+        {
+          "x": 32,
+          "y": 26.45
+        },
+        {
+          "x": 33.875,
+          "y": 26.45
+        }
+      ],
+      "door": {
+        "x": 33.875,
+        "y": 26.45
+      }
+    },
+    {
+      "id": "terrace-2-0",
+      "label": "3A Birch Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 3,
+        "maxX": 6.25,
+        "minY": 27,
+        "maxY": 30
+      },
+      "path": [
+        {
+          "x": 10,
+          "y": 36
+        },
+        {
+          "x": 4.625,
+          "y": 36
+        },
+        {
+          "x": 4.625,
+          "y": 30.45
+        }
+      ],
+      "door": {
+        "x": 4.625,
+        "y": 30.45
+      }
+    },
+    {
+      "id": "terrace-2-1",
+      "label": "3B Birch Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 19,
+        "maxX": 22.25,
+        "minY": 27,
+        "maxY": 30
+      },
+      "path": [
+        {
+          "x": 20.625,
+          "y": 36
+        },
+        {
+          "x": 20.625,
+          "y": 30.45
+        }
+      ],
+      "door": {
+        "x": 20.625,
+        "y": 30.45
+      }
+    },
+    {
+      "id": "terrace-2-2",
+      "label": "3C Birch Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 32.5,
+        "maxX": 35.25,
+        "minY": 27,
+        "maxY": 30
+      },
+      "path": [
+        {
+          "x": 33.875,
+          "y": 36
+        },
+        {
+          "x": 33.875,
+          "y": 30.45
+        }
+      ],
+      "door": {
+        "x": 33.875,
+        "y": 30.45
+      }
+    },
+    {
+      "id": "terrace-3-0",
+      "label": "4A Birch Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 3,
+        "maxX": 6.25,
+        "minY": 39,
+        "maxY": 42
+      },
+      "path": [
+        {
+          "x": 10,
+          "y": 36
+        },
+        {
+          "x": 7,
+          "y": 36
+        },
+        {
+          "x": 7,
+          "y": 42.45
+        },
+        {
+          "x": 4.625,
+          "y": 42.45
+        }
+      ],
+      "door": {
+        "x": 4.625,
+        "y": 42.45
+      }
+    },
+    {
+      "id": "terrace-3-1",
+      "label": "4B Birch Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 19,
+        "maxX": 22.25,
+        "minY": 39,
+        "maxY": 42
+      },
+      "path": [
+        {
+          "x": 26.65,
+          "y": 36
+        },
+        {
+          "x": 26.65,
+          "y": 42.45
+        },
+        {
+          "x": 20.625,
+          "y": 42.45
+        }
+      ],
+      "door": {
+        "x": 20.625,
+        "y": 42.45
+      }
+    },
+    {
+      "id": "terrace-3-2",
+      "label": "4C Birch Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 32.5,
+        "maxX": 35.25,
+        "minY": 39,
+        "maxY": 42
+      },
+      "path": [
+        {
+          "x": 32,
+          "y": 36
+        },
+        {
+          "x": 32,
+          "y": 42.45
+        },
+        {
+          "x": 33.875,
+          "y": 42.45
+        }
+      ],
+      "door": {
+        "x": 33.875,
+        "y": 42.45
+      }
+    },
+    {
+      "id": "terrace-4-0",
+      "label": "5A Cedar Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 3,
+        "maxX": 6.25,
+        "minY": 43,
+        "maxY": 46
+      },
+      "path": [
+        {
+          "x": 10,
+          "y": 52
+        },
+        {
+          "x": 4.625,
+          "y": 52
+        },
+        {
+          "x": 4.625,
+          "y": 46.45
+        }
+      ],
+      "door": {
+        "x": 4.625,
+        "y": 46.45
+      }
+    },
+    {
+      "id": "terrace-4-1",
+      "label": "5B Cedar Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 19,
+        "maxX": 22.25,
+        "minY": 43,
+        "maxY": 46
+      },
+      "path": [
+        {
+          "x": 20.625,
+          "y": 52
+        },
+        {
+          "x": 20.625,
+          "y": 46.45
+        }
+      ],
+      "door": {
+        "x": 20.625,
+        "y": 46.45
+      }
+    },
+    {
+      "id": "terrace-4-2",
+      "label": "5C Cedar Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 32.5,
+        "maxX": 35.25,
+        "minY": 43,
+        "maxY": 46
+      },
+      "path": [
+        {
+          "x": 33.875,
+          "y": 52
+        },
+        {
+          "x": 33.875,
+          "y": 46.45
+        }
+      ],
+      "door": {
+        "x": 33.875,
+        "y": 46.45
+      }
+    },
+    {
+      "id": "terrace-5-0",
+      "label": "6A Cedar Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 3,
+        "maxX": 6.25,
+        "minY": 55,
+        "maxY": 58
+      },
+      "path": [
+        {
+          "x": 10,
+          "y": 52
+        },
+        {
+          "x": 7,
+          "y": 52
+        },
+        {
+          "x": 7,
+          "y": 58.45
+        },
+        {
+          "x": 4.625,
+          "y": 58.45
+        }
+      ],
+      "door": {
+        "x": 4.625,
+        "y": 58.45
+      }
+    },
+    {
+      "id": "terrace-5-1",
+      "label": "6B Cedar Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 19,
+        "maxX": 22.25,
+        "minY": 55,
+        "maxY": 58
+      },
+      "path": [
+        {
+          "x": 26.65,
+          "y": 52
+        },
+        {
+          "x": 26.65,
+          "y": 58.45
+        },
+        {
+          "x": 20.625,
+          "y": 58.45
+        }
+      ],
+      "door": {
+        "x": 20.625,
+        "y": 58.45
+      }
+    },
+    {
+      "id": "terrace-5-2",
+      "label": "6C Cedar Terrace",
+      "type": "townBuilding",
+      "district": "residential",
+      "bounds": {
+        "minX": 32.5,
+        "maxX": 35.25,
+        "minY": 55,
+        "maxY": 58
+      },
+      "path": [
+        {
+          "x": 32,
+          "y": 52
+        },
+        {
+          "x": 32,
+          "y": 58.45
+        },
+        {
+          "x": 33.875,
+          "y": 58.45
+        }
+      ],
+      "door": {
+        "x": 33.875,
+        "y": 58.45
+      }
+    },
+    {
+      "id": "shop-1",
+      "label": "Corner Grocer",
+      "type": "townBuilding",
+      "district": "commercial",
+      "bounds": {
+        "minX": 62,
+        "maxX": 65,
+        "minY": 55.5,
+        "maxY": 57.5
+      },
+      "path": [
+        {
+          "x": 63.5,
+          "y": 61
+        },
+        {
+          "x": 63.5,
+          "y": 58
+        }
+      ],
+      "door": {
+        "x": 63.5,
+        "y": 58
+      }
+    },
+    {
+      "id": "shop-2",
+      "label": "Pharmacy",
+      "type": "townBuilding",
+      "district": "commercial",
+      "bounds": {
+        "minX": 68,
+        "maxX": 71,
+        "minY": 55.5,
+        "maxY": 57.5
+      },
+      "path": [
+        {
+          "x": 69.5,
+          "y": 61
+        },
+        {
+          "x": 69.5,
+          "y": 58
+        }
+      ],
+      "door": {
+        "x": 69.5,
+        "y": 58
+      }
+    },
+    {
+      "id": "shop-3",
+      "label": "Hardware",
+      "type": "townBuilding",
+      "district": "commercial",
+      "bounds": {
+        "minX": 74,
+        "maxX": 77,
+        "minY": 55.5,
+        "maxY": 57.5
+      },
+      "path": [
+        {
+          "x": 75.5,
+          "y": 61
+        },
+        {
+          "x": 75.5,
+          "y": 58
+        }
+      ],
+      "door": {
+        "x": 75.5,
+        "y": 58
+      }
+    },
+    {
+      "id": "shop-4",
+      "label": "Laundrette",
+      "type": "townBuilding",
+      "district": "commercial",
+      "bounds": {
+        "minX": 80,
+        "maxX": 83,
+        "minY": 55.5,
+        "maxY": 57.5
+      },
+      "path": [
+        {
+          "x": 81.5,
+          "y": 61
+        },
+        {
+          "x": 81.5,
+          "y": 58
+        }
+      ],
+      "door": {
+        "x": 81.5,
+        "y": 58
+      }
+    },
+    {
+      "id": "east-home-22",
+      "label": "22 Ash Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 78.25,
+        "maxX": 82,
+        "minY": 11,
+        "maxY": 14
+      },
+      "path": [
+        {
+          "x": 80.2,
+          "y": 20
+        },
+        {
+          "x": 80.2,
+          "y": 14.5
+        }
+      ],
+      "door": {
+        "x": 80.2,
+        "y": 14.5
+      }
+    },
+    {
+      "id": "east-home-23",
+      "label": "23 Ash Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 48.25,
+        "maxX": 52,
+        "minY": 23,
+        "maxY": 26
+      },
+      "path": [
+        {
+          "x": 52.7,
+          "y": 20
+        },
+        {
+          "x": 52.7,
+          "y": 26.5
+        },
+        {
+          "x": 50.2,
+          "y": 26.5
+        }
+      ],
+      "door": {
+        "x": 50.2,
+        "y": 26.5
+      }
+    },
+    {
+      "id": "east-home-24",
+      "label": "24 Ash Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 58.25,
+        "maxX": 62,
+        "minY": 23,
+        "maxY": 26
+      },
+      "path": [
+        {
+          "x": 62.7,
+          "y": 20
+        },
+        {
+          "x": 62.7,
+          "y": 26.5
+        },
+        {
+          "x": 60.2,
+          "y": 26.5
+        }
+      ],
+      "door": {
+        "x": 60.2,
+        "y": 26.5
+      }
+    },
+    {
+      "id": "east-home-25",
+      "label": "25 Ash Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 68.25,
+        "maxX": 72,
+        "minY": 23,
+        "maxY": 26
+      },
+      "path": [
+        {
+          "x": 72.7,
+          "y": 20
+        },
+        {
+          "x": 72.7,
+          "y": 26.5
+        },
+        {
+          "x": 70.2,
+          "y": 26.5
+        }
+      ],
+      "door": {
+        "x": 70.2,
+        "y": 26.5
+      }
+    },
+    {
+      "id": "east-home-26",
+      "label": "26 Ash Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 78.25,
+        "maxX": 82,
+        "minY": 23,
+        "maxY": 26
+      },
+      "path": [
+        {
+          "x": 82.7,
+          "y": 20
+        },
+        {
+          "x": 82.7,
+          "y": 26.5
+        },
+        {
+          "x": 80.2,
+          "y": 26.5
+        }
+      ],
+      "door": {
+        "x": 80.2,
+        "y": 26.5
+      }
+    },
+    {
+      "id": "infill-ash-29",
+      "label": "29 Ash Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 73.25,
+        "maxX": 77,
+        "minY": 11,
+        "maxY": 14
+      },
+      "path": [
+        {
+          "x": 75.2,
+          "y": 20
+        },
+        {
+          "x": 75.2,
+          "y": 14.5
+        }
+      ],
+      "door": {
+        "x": 75.2,
+        "y": 14.5
+      }
+    },
+    {
+      "id": "infill-ash-30",
+      "label": "30 Ash Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 83.25,
+        "maxX": 87,
+        "minY": 11,
+        "maxY": 14
+      },
+      "path": [
+        {
+          "x": 85.2,
+          "y": 20
+        },
+        {
+          "x": 85.2,
+          "y": 14.5
+        }
+      ],
+      "door": {
+        "x": 85.2,
+        "y": 14.5
+      }
+    },
+    {
+      "id": "infill-ash-31",
+      "label": "31 Ash Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 53.25,
+        "maxX": 57,
+        "minY": 23,
+        "maxY": 26
+      },
+      "path": [
+        {
+          "x": 57.7,
+          "y": 20
+        },
+        {
+          "x": 57.7,
+          "y": 26.5
+        },
+        {
+          "x": 55.2,
+          "y": 26.5
+        }
+      ],
+      "door": {
+        "x": 55.2,
+        "y": 26.5
+      }
+    },
+    {
+      "id": "infill-ash-32",
+      "label": "32 Ash Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 63.25,
+        "maxX": 67,
+        "minY": 23,
+        "maxY": 26
+      },
+      "path": [
+        {
+          "x": 67.7,
+          "y": 20
+        },
+        {
+          "x": 67.7,
+          "y": 26.5
+        },
+        {
+          "x": 65.2,
+          "y": 26.5
+        }
+      ],
+      "door": {
+        "x": 65.2,
+        "y": 26.5
+      }
+    },
+    {
+      "id": "infill-ash-33",
+      "label": "33 Ash Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 73.25,
+        "maxX": 77,
+        "minY": 23,
+        "maxY": 26
+      },
+      "path": [
+        {
+          "x": 77.7,
+          "y": 20
+        },
+        {
+          "x": 77.7,
+          "y": 26.5
+        },
+        {
+          "x": 75.2,
+          "y": 26.5
+        }
+      ],
+      "door": {
+        "x": 75.2,
+        "y": 26.5
+      }
+    },
+    {
+      "id": "infill-ash-34",
+      "label": "34 Ash Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 83.25,
+        "maxX": 87,
+        "minY": 23,
+        "maxY": 26
+      },
+      "path": [
+        {
+          "x": 87.7,
+          "y": 20
+        },
+        {
+          "x": 87.7,
+          "y": 26.5
+        },
+        {
+          "x": 85.2,
+          "y": 26.5
+        }
+      ],
+      "door": {
+        "x": 85.2,
+        "y": 26.5
+      }
+    },
+    {
+      "id": "infill-birch-35",
+      "label": "35 East Birch Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 63.25,
+        "maxX": 67,
+        "minY": 27,
+        "maxY": 30
+      },
+      "path": [
+        {
+          "x": 65.2,
+          "y": 36
+        },
+        {
+          "x": 65.2,
+          "y": 30.5
+        }
+      ],
+      "door": {
+        "x": 65.2,
+        "y": 30.5
+      }
+    },
+    {
+      "id": "infill-birch-36",
+      "label": "36 East Birch Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 69.25,
+        "maxX": 73,
+        "minY": 27,
+        "maxY": 30
+      },
+      "path": [
+        {
+          "x": 71.2,
+          "y": 36
+        },
+        {
+          "x": 71.2,
+          "y": 30.5
+        }
+      ],
+      "door": {
+        "x": 71.2,
+        "y": 30.5
+      }
+    },
+    {
+      "id": "infill-birch-37",
+      "label": "37 East Birch Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 75.25,
+        "maxX": 79,
+        "minY": 27,
+        "maxY": 30
+      },
+      "path": [
+        {
+          "x": 77.2,
+          "y": 36
+        },
+        {
+          "x": 77.2,
+          "y": 30.5
+        }
+      ],
+      "door": {
+        "x": 77.2,
+        "y": 30.5
+      }
+    },
+    {
+      "id": "infill-birch-38",
+      "label": "38 East Birch Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 81.25,
+        "maxX": 85,
+        "minY": 27,
+        "maxY": 30
+      },
+      "path": [
+        {
+          "x": 83.2,
+          "y": 36
+        },
+        {
+          "x": 83.2,
+          "y": 30.5
+        }
+      ],
+      "door": {
+        "x": 83.2,
+        "y": 30.5
+      }
+    },
+    {
+      "id": "infill-birch-39",
+      "label": "39 East Birch Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 86.25,
+        "maxX": 90,
+        "minY": 27,
+        "maxY": 30
+      },
+      "path": [
+        {
+          "x": 88.2,
+          "y": 36
+        },
+        {
+          "x": 88.2,
+          "y": 30.5
+        }
+      ],
+      "door": {
+        "x": 88.2,
+        "y": 30.5
+      }
+    },
+    {
+      "id": "infill-birch-40",
+      "label": "40 East Birch Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 66.25,
+        "maxX": 70,
+        "minY": 40,
+        "maxY": 43
+      },
+      "path": [
+        {
+          "x": 70.7,
+          "y": 36
+        },
+        {
+          "x": 70.7,
+          "y": 43.5
+        },
+        {
+          "x": 68.2,
+          "y": 43.5
+        }
+      ],
+      "door": {
+        "x": 68.2,
+        "y": 43.5
+      }
+    },
+    {
+      "id": "infill-birch-41",
+      "label": "41 East Birch Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 72.25,
+        "maxX": 76,
+        "minY": 40,
+        "maxY": 43
+      },
+      "path": [
+        {
+          "x": 76.7,
+          "y": 36
+        },
+        {
+          "x": 76.7,
+          "y": 43.5
+        },
+        {
+          "x": 74.2,
+          "y": 43.5
+        }
+      ],
+      "door": {
+        "x": 74.2,
+        "y": 43.5
+      }
+    },
+    {
+      "id": "infill-birch-42",
+      "label": "42 East Birch Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 78.25,
+        "maxX": 82,
+        "minY": 40,
+        "maxY": 43
+      },
+      "path": [
+        {
+          "x": 82.7,
+          "y": 36
+        },
+        {
+          "x": 82.7,
+          "y": 43.5
+        },
+        {
+          "x": 80.2,
+          "y": 43.5
+        }
+      ],
+      "door": {
+        "x": 80.2,
+        "y": 43.5
+      }
+    },
+    {
+      "id": "infill-birch-43",
+      "label": "43 East Birch Street",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 84.25,
+        "maxX": 88,
+        "minY": 40,
+        "maxY": 43
+      },
+      "path": [
+        {
+          "x": 88.7,
+          "y": 36
+        },
+        {
+          "x": 88.7,
+          "y": 43.5
+        },
+        {
+          "x": 86.2,
+          "y": 43.5
+        }
+      ],
+      "door": {
+        "x": 86.2,
+        "y": 43.5
+      }
+    },
+    {
+      "id": "birch-provisions",
+      "label": "Birch Provisions",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 48.5,
+        "maxX": 52,
+        "minY": 30,
+        "maxY": 32.5
+      },
+      "path": [
+        {
+          "x": 46,
+          "y": 20
+        },
+        {
+          "x": 46,
+          "y": 33
+        },
+        {
+          "x": 50.25,
+          "y": 33
+        }
+      ],
+      "door": {
+        "x": 50.25,
+        "y": 33
+      }
+    },
+    {
+      "id": "birch-repairs",
+      "label": "Birch Repair Shop",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 54.5,
+        "maxX": 58,
+        "minY": 30,
+        "maxY": 32.5
+      },
+      "path": [
+        {
+          "x": 62.7,
+          "y": 20
+        },
+        {
+          "x": 62.7,
+          "y": 33
+        },
+        {
+          "x": 56.25,
+          "y": 33
+        }
+      ],
+      "door": {
+        "x": 56.25,
+        "y": 33
+      }
+    },
+    {
+      "id": "market-east-wash",
+      "label": "East Avenue Laundry",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 86,
+        "maxX": 89,
+        "minY": 55.5,
+        "maxY": 57.5
+      },
+      "path": [
+        {
+          "x": 87.5,
+          "y": 61
+        },
+        {
+          "x": 87.5,
+          "y": 58
+        }
+      ],
+      "door": {
+        "x": 87.5,
+        "y": 58
+      }
+    },
+    {
+      "id": "clinic",
+      "label": "Eastbank Clinic",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 83.5,
+        "maxX": 89,
+        "minY": 44,
+        "maxY": 48
+      },
+      "path": [
+        {
+          "x": 94,
+          "y": 52
+        },
+        {
+          "x": 86.25,
+          "y": 52
+        },
+        {
+          "x": 86.25,
+          "y": 48.5
+        }
+      ],
+      "door": {
+        "x": 86.25,
+        "y": 48.5
+      }
+    },
+    {
+      "id": "school",
+      "label": "Municipal School",
+      "type": "civicLandmark",
+      "district": "chapter",
+      "bounds": {
+        "minX": 90,
+        "maxX": 95,
+        "minY": 75.5,
+        "maxY": 79
+      },
+      "path": [
+        {
+          "x": 94,
+          "y": 71
+        },
+        {
+          "x": 96,
+          "y": 71
+        },
+        {
+          "x": 96,
+          "y": 79.5
+        },
+        {
+          "x": 92.5,
+          "y": 79.5
+        }
+      ],
+      "door": {
+        "x": 92.5,
+        "y": 79.5
+      }
+    },
+    {
+      "id": "school-annex",
+      "label": "School Workshop",
+      "type": "townBuilding",
+      "district": "chapter",
+      "bounds": {
+        "minX": 91,
+        "maxX": 95,
+        "minY": 84,
+        "maxY": 87
+      },
+      "path": []
+    },
+    {
+      "id": "south-row-0-0",
+      "label": "1 South Row",
+      "type": "townBuilding",
+      "district": "South Row",
+      "bounds": {
+        "minX": 15.5,
+        "maxX": 20,
+        "minY": 75.5,
+        "maxY": 79
+      },
+      "path": [
+        {
+          "x": 17.75,
+          "y": 83
+        },
+        {
+          "x": 17.75,
+          "y": 79.5
+        }
+      ],
+      "door": {
+        "x": 17.75,
+        "y": 79.5
+      }
+    },
+    {
+      "id": "south-row-0-1",
+      "label": "3 South Row",
+      "type": "townBuilding",
+      "district": "South Row",
+      "bounds": {
+        "minX": 21.5,
+        "maxX": 26,
+        "minY": 75.5,
+        "maxY": 79
+      },
+      "path": [
+        {
+          "x": 23.75,
+          "y": 83
+        },
+        {
+          "x": 23.75,
+          "y": 79.5
+        }
+      ],
+      "door": {
+        "x": 23.75,
+        "y": 79.5
+      }
+    },
+    {
+      "id": "south-row-0-2",
+      "label": "5 South Row",
+      "type": "townBuilding",
+      "district": "South Row",
+      "bounds": {
+        "minX": 27.5,
+        "maxX": 32,
+        "minY": 75.5,
+        "maxY": 79
+      },
+      "path": [
+        {
+          "x": 29.75,
+          "y": 83
+        },
+        {
+          "x": 29.75,
+          "y": 79.5
+        }
+      ],
+      "door": {
+        "x": 29.75,
+        "y": 79.5
+      }
+    },
+    {
+      "id": "south-row-0-3",
+      "label": "7 South Row",
+      "type": "townBuilding",
+      "district": "South Row",
+      "bounds": {
+        "minX": 33.5,
+        "maxX": 38,
+        "minY": 75.5,
+        "maxY": 79
+      },
+      "path": [
+        {
+          "x": 35.75,
+          "y": 83
+        },
+        {
+          "x": 35.75,
+          "y": 79.5
+        }
+      ],
+      "door": {
+        "x": 35.75,
+        "y": 79.5
+      }
+    },
+    {
+      "id": "south-row-0-4",
+      "label": "9 South Row",
+      "type": "townBuilding",
+      "district": "South Row",
+      "bounds": {
+        "minX": 39.5,
+        "maxX": 44,
+        "minY": 75.5,
+        "maxY": 79
+      },
+      "path": [
+        {
+          "x": 41.75,
+          "y": 83
+        },
+        {
+          "x": 41.75,
+          "y": 79.5
+        }
+      ],
+      "door": {
+        "x": 41.75,
+        "y": 79.5
+      }
+    },
+    {
+      "id": "south-row-0-5",
+      "label": "11 South Row",
+      "type": "townBuilding",
+      "district": "South Row",
+      "bounds": {
+        "minX": 45.5,
+        "maxX": 50,
+        "minY": 75.5,
+        "maxY": 79
+      },
+      "path": [
+        {
+          "x": 47.75,
+          "y": 83
+        },
+        {
+          "x": 47.75,
+          "y": 79.5
+        }
+      ],
+      "door": {
+        "x": 47.75,
+        "y": 79.5
+      }
+    },
+    {
+      "id": "south-row-1-0",
+      "label": "2 South Row",
+      "type": "townBuilding",
+      "district": "South Row",
+      "bounds": {
+        "minX": 15.5,
+        "maxX": 20,
+        "minY": 87,
+        "maxY": 90.5
+      },
+      "path": [
+        {
+          "x": 20.65,
+          "y": 83
+        },
+        {
+          "x": 20.65,
+          "y": 91
+        },
+        {
+          "x": 17.75,
+          "y": 91
+        }
+      ],
+      "door": {
+        "x": 17.75,
+        "y": 91
+      }
+    },
+    {
+      "id": "south-row-1-1",
+      "label": "4 South Row",
+      "type": "townBuilding",
+      "district": "South Row",
+      "bounds": {
+        "minX": 21.5,
+        "maxX": 26,
+        "minY": 87,
+        "maxY": 90.5
+      },
+      "path": [
+        {
+          "x": 26.65,
+          "y": 83
+        },
+        {
+          "x": 26.65,
+          "y": 91
+        },
+        {
+          "x": 23.75,
+          "y": 91
+        }
+      ],
+      "door": {
+        "x": 23.75,
+        "y": 91
+      }
+    },
+    {
+      "id": "south-row-1-2",
+      "label": "6 South Row",
+      "type": "townBuilding",
+      "district": "South Row",
+      "bounds": {
+        "minX": 27.5,
+        "maxX": 32,
+        "minY": 87,
+        "maxY": 90.5
+      },
+      "path": [
+        {
+          "x": 32.65,
+          "y": 83
+        },
+        {
+          "x": 32.65,
+          "y": 91
+        },
+        {
+          "x": 29.75,
+          "y": 91
+        }
+      ],
+      "door": {
+        "x": 29.75,
+        "y": 91
+      }
+    },
+    {
+      "id": "south-row-1-3",
+      "label": "8 South Row",
+      "type": "townBuilding",
+      "district": "South Row",
+      "bounds": {
+        "minX": 33.5,
+        "maxX": 38,
+        "minY": 87,
+        "maxY": 90.5
+      },
+      "path": [
+        {
+          "x": 38.65,
+          "y": 83
+        },
+        {
+          "x": 38.65,
+          "y": 91
+        },
+        {
+          "x": 35.75,
+          "y": 91
+        }
+      ],
+      "door": {
+        "x": 35.75,
+        "y": 91
+      }
+    },
+    {
+      "id": "south-row-1-4",
+      "label": "10 South Row",
+      "type": "townBuilding",
+      "district": "South Row",
+      "bounds": {
+        "minX": 39.5,
+        "maxX": 44,
+        "minY": 87,
+        "maxY": 90.5
+      },
+      "path": [
+        {
+          "x": 44.65,
+          "y": 83
+        },
+        {
+          "x": 44.65,
+          "y": 91
+        },
+        {
+          "x": 41.75,
+          "y": 91
+        }
+      ],
+      "door": {
+        "x": 41.75,
+        "y": 91
+      }
+    },
+    {
+      "id": "south-row-1-5",
+      "label": "12 South Row",
+      "type": "townBuilding",
+      "district": "South Row",
+      "bounds": {
+        "minX": 45.5,
+        "maxX": 50,
+        "minY": 87,
+        "maxY": 90.5
+      },
+      "path": [
+        {
+          "x": 50.65,
+          "y": 83
+        },
+        {
+          "x": 50.65,
+          "y": 91
+        },
+        {
+          "x": 47.75,
+          "y": 91
+        }
+      ],
+      "door": {
+        "x": 47.75,
+        "y": 91
+      }
+    },
+    {
+      "id": "chapel-arcade-0",
+      "label": "Chapel Grocer",
+      "type": "townBuilding",
+      "district": "Chapel Arcade",
+      "bounds": {
+        "minX": 59.8,
+        "maxX": 64,
+        "minY": 63.300000000000004,
+        "maxY": 65.7
+      },
+      "path": [
+        {
+          "x": 61.9,
+          "y": 67
+        },
+        {
+          "x": 61.9,
+          "y": 66.2
+        }
+      ],
+      "door": {
+        "x": 61.9,
+        "y": 66.2
+      }
+    },
+    {
+      "id": "chapel-arcade-1",
+      "label": "Chapel Pharmacy",
+      "type": "townBuilding",
+      "district": "Chapel Arcade",
+      "bounds": {
+        "minX": 64.8,
+        "maxX": 69,
+        "minY": 63.300000000000004,
+        "maxY": 65.7
+      },
+      "path": [
+        {
+          "x": 66.9,
+          "y": 67
+        },
+        {
+          "x": 66.9,
+          "y": 66.2
+        }
+      ],
+      "door": {
+        "x": 66.9,
+        "y": 66.2
+      }
+    },
+    {
+      "id": "chapel-arcade-2",
+      "label": "Arcade Hardware",
+      "type": "townBuilding",
+      "district": "Chapel Arcade",
+      "bounds": {
+        "minX": 76.8,
+        "maxX": 81,
+        "minY": 63.300000000000004,
+        "maxY": 65.7
+      },
+      "path": [
+        {
+          "x": 78.9,
+          "y": 67
+        },
+        {
+          "x": 78.9,
+          "y": 66.2
+        }
+      ],
+      "door": {
+        "x": 78.9,
+        "y": 66.2
+      }
+    },
+    {
+      "id": "chapel-arcade-3",
+      "label": "Arcade Laundry",
+      "type": "townBuilding",
+      "district": "Chapel Arcade",
+      "bounds": {
+        "minX": 81.8,
+        "maxX": 86,
+        "minY": 63.300000000000004,
+        "maxY": 65.7
+      },
+      "path": [
+        {
+          "x": 83.9,
+          "y": 67
+        },
+        {
+          "x": 83.9,
+          "y": 66.2
+        }
+      ],
+      "door": {
+        "x": 83.9,
+        "y": 66.2
+      }
+    },
+    {
+      "id": "chapel-arcade-4",
+      "label": "Arcade Provisions",
+      "type": "townBuilding",
+      "district": "Chapel Arcade",
+      "bounds": {
+        "minX": 86.8,
+        "maxX": 91,
+        "minY": 63.300000000000004,
+        "maxY": 65.7
+      },
+      "path": [
+        {
+          "x": 88.9,
+          "y": 67
+        },
+        {
+          "x": 88.9,
+          "y": 66.2
+        }
+      ],
+      "door": {
+        "x": 88.9,
+        "y": 66.2
+      }
+    },
+    {
+      "id": "main-frontage-0",
+      "label": "Roxy Repair Shop",
+      "type": "townBuilding",
+      "district": "Main Street",
+      "bounds": {
+        "minX": 65,
+        "maxX": 69,
+        "minY": 74.3,
+        "maxY": 77.8
+      },
+      "path": [
+        {
+          "x": 69.65,
+          "y": 71
+        },
+        {
+          "x": 69.65,
+          "y": 78.3
+        },
+        {
+          "x": 67,
+          "y": 78.3
+        }
+      ],
+      "door": {
+        "x": 67,
+        "y": 78.3
+      }
+    },
+    {
+      "id": "main-frontage-1",
+      "label": "Civic Laundry",
+      "type": "townBuilding",
+      "district": "Main Street",
+      "bounds": {
+        "minX": 80.2,
+        "maxX": 85,
+        "minY": 74.3,
+        "maxY": 77.8
+      },
+      "path": [
+        {
+          "x": 85.65,
+          "y": 71
+        },
+        {
+          "x": 85.65,
+          "y": 78.3
+        },
+        {
+          "x": 82.6,
+          "y": 78.3
+        }
+      ],
+      "door": {
+        "x": 82.6,
+        "y": 78.3
+      }
+    },
+    {
+      "id": "main-frontage-2",
+      "label": "School Road Store",
+      "type": "townBuilding",
+      "district": "Main Street",
+      "bounds": {
+        "minX": 86.1,
+        "maxX": 89.5,
+        "minY": 74.3,
+        "maxY": 77.8
+      },
+      "path": [
+        {
+          "x": 85.6,
+          "y": 71
+        },
+        {
+          "x": 85.6,
+          "y": 78.3
+        },
+        {
+          "x": 87.8,
+          "y": 78.3
+        }
+      ],
+      "door": {
+        "x": 87.8,
+        "y": 78.3
+      }
+    },
+    {
+      "id": "main-kiosk-0",
+      "label": "Chapel Ticket Office",
+      "type": "townBuilding",
+      "district": "Main Street",
+      "bounds": {
+        "minX": 46.9,
+        "maxX": 50.5,
+        "minY": 68,
+        "maxY": 69
+      },
+      "path": [
+        {
+          "x": 48.7,
+          "y": 71
+        },
+        {
+          "x": 48.7,
+          "y": 69.5
+        }
+      ],
+      "door": {
+        "x": 48.7,
+        "y": 69.5
+      }
+    },
+    {
+      "id": "main-kiosk-1",
+      "label": "Municipal Collection Office",
+      "type": "townBuilding",
+      "district": "Main Street",
+      "bounds": {
+        "minX": 51.4,
+        "maxX": 55,
+        "minY": 68,
+        "maxY": 69
+      },
+      "path": [
+        {
+          "x": 53.2,
+          "y": 71
+        },
+        {
+          "x": 53.2,
+          "y": 69.5
+        }
+      ],
+      "door": {
+        "x": 53.2,
+        "y": 69.5
+      }
+    },
+    {
+      "id": "lantern-pier",
+      "label": "Lantern Pier Amusement Park",
+      "type": "civicLandmark",
+      "district": "urban",
+      "bounds": {
+        "minX": 4,
+        "maxX": 12,
+        "minY": 6,
+        "maxY": 10
+      },
+      "path": [],
+      "door": {
+        "x": 8,
+        "y": 10.7
+      }
+    },
+    {
+      "id": "police-station",
+      "label": "West Gate Police Station",
+      "type": "civicLandmark",
+      "district": "urban",
+      "bounds": {
+        "minX": 4,
+        "maxX": 12,
+        "minY": 71,
+        "maxY": 76
+      },
+      "path": [],
+      "door": {
+        "x": 8,
+        "y": 76.7
+      }
+    },
+    {
+      "id": "firehouse",
+      "label": "South Row Firehouse",
+      "type": "civicLandmark",
+      "district": "urban",
+      "bounds": {
+        "minX": 4,
+        "maxX": 12,
+        "minY": 87,
+        "maxY": 93
+      },
+      "path": [],
+      "door": {
+        "x": 8,
+        "y": 93.7
+      }
+    },
+    {
+      "id": "meridian-tower",
+      "label": "Meridian House",
+      "type": "cityAtlasBuilding",
+      "district": "urban",
+      "bounds": {
+        "minX": 49,
+        "maxX": 58,
+        "minY": 8,
+        "maxY": 15
+      },
+      "path": [],
+      "door": {
+        "x": 53.5,
+        "y": 16
+      }
+    },
+    {
+      "id": "meridian-annex",
+      "label": "Meridian Exchange",
+      "type": "cityAtlasBuilding",
+      "district": "urban",
+      "bounds": {
+        "minX": 60,
+        "maxX": 69,
+        "minY": 8,
+        "maxY": 15
+      },
+      "path": [],
+      "door": {
+        "x": 64.5,
+        "y": 16
+      }
+    },
+    {
+      "id": "westgate-lodgings",
+      "label": "West Gate Lodgings",
+      "type": "townBuilding",
+      "district": "finished",
+      "bounds": {
+        "minX": 5,
+        "maxX": 12,
+        "minY": 79,
+        "maxY": 83
+      },
+      "path": [
+        {
+          "x": 14,
+          "y": 84.5
+        },
+        {
+          "x": 8.5,
+          "y": 84.5
+        },
+        {
+          "x": 8.5,
+          "y": 83.6
+        }
+      ],
+      "door": {
+        "x": 8.5,
+        "y": 83.6
+      }
+    },
+    {
+      "id": "reservoir-mews-0",
+      "label": "1 Reservoir Mews",
+      "type": "townBuilding",
+      "district": "finished",
+      "bounds": {
+        "minX": 73.25,
+        "maxX": 77,
+        "minY": 6.5,
+        "maxY": 9.5
+      },
+      "path": [
+        {
+          "x": 75.8,
+          "y": 20
+        },
+        {
+          "x": 75.8,
+          "y": 16.8
+        },
+        {
+          "x": 77.7,
+          "y": 16.8
+        },
+        {
+          "x": 77.7,
+          "y": 10
+        },
+        {
+          "x": 75.2,
+          "y": 10
+        }
+      ],
+      "door": {
+        "x": 75.2,
+        "y": 10
+      }
+    },
+    {
+      "id": "reservoir-mews-1",
+      "label": "2 Reservoir Mews",
+      "type": "townBuilding",
+      "district": "finished",
+      "bounds": {
+        "minX": 78.25,
+        "maxX": 82,
+        "minY": 6.5,
+        "maxY": 9.5
+      },
+      "path": [
+        {
+          "x": 82.7,
+          "y": 20
+        },
+        {
+          "x": 82.7,
+          "y": 10
+        },
+        {
+          "x": 80.2,
+          "y": 10
+        }
+      ],
+      "door": {
+        "x": 80.2,
+        "y": 10
+      }
+    },
+    {
+      "id": "reservoir-mews-2",
+      "label": "3 Reservoir Mews",
+      "type": "townBuilding",
+      "district": "finished",
+      "bounds": {
+        "minX": 83.25,
+        "maxX": 87,
+        "minY": 6.5,
+        "maxY": 9.5
+      },
+      "path": [
+        {
+          "x": 87.7,
+          "y": 20
+        },
+        {
+          "x": 87.7,
+          "y": 10
+        },
+        {
+          "x": 85.2,
+          "y": 10
+        }
+      ],
+      "door": {
+        "x": 85.2,
+        "y": 10
+      }
+    },
+    {
+      "id": "birch-cottage-0",
+      "label": "1 Birch Cottages",
+      "type": "townBuilding",
+      "district": "finished",
+      "bounds": {
+        "minX": 46.5,
+        "maxX": 50,
+        "minY": 27.099999999999998,
+        "maxY": 29.2
+      },
+      "path": [
+        {
+          "x": 46,
+          "y": 20
+        },
+        {
+          "x": 46,
+          "y": 29.65
+        },
+        {
+          "x": 48.25,
+          "y": 29.65
+        }
+      ],
+      "door": {
+        "x": 48.25,
+        "y": 29.65
+      }
+    },
+    {
+      "id": "birch-cottage-1",
+      "label": "2 Birch Cottages",
+      "type": "townBuilding",
+      "district": "finished",
+      "bounds": {
+        "minX": 52.5,
+        "maxX": 56,
+        "minY": 27.099999999999998,
+        "maxY": 29.2
+      },
+      "path": [
+        {
+          "x": 57.7,
+          "y": 20
+        },
+        {
+          "x": 57.7,
+          "y": 29.65
+        },
+        {
+          "x": 54.25,
+          "y": 29.65
+        }
+      ],
+      "door": {
+        "x": 54.25,
+        "y": 29.65
+      }
+    },
+    {
+      "id": "birch-cottage-2",
+      "label": "3 Birch Cottages",
+      "type": "townBuilding",
+      "district": "finished",
+      "bounds": {
+        "minX": 58.5,
+        "maxX": 62,
+        "minY": 27.099999999999998,
+        "maxY": 29.2
+      },
+      "path": [
+        {
+          "x": 62.7,
+          "y": 20
+        },
+        {
+          "x": 62.7,
+          "y": 29.65
+        },
+        {
+          "x": 60.25,
+          "y": 29.65
+        }
+      ],
+      "door": {
+        "x": 60.25,
+        "y": 29.65
+      }
+    },
+    {
+      "id": "reservoir-front-0",
+      "label": "1 Reservoir Road",
+      "type": "townBuilding",
+      "district": "Reservoir Quarter",
+      "bounds": {
+        "minX": 14.8,
+        "maxX": 19,
+        "minY": 5.1,
+        "maxY": 7.8
+      },
+      "path": [
+        {
+          "x": 16.9,
+          "y": 9
+        },
+        {
+          "x": 16.9,
+          "y": 8.4
+        }
+      ],
+      "door": {
+        "x": 16.9,
+        "y": 8.4
+      }
+    },
+    {
+      "id": "reservoir-front-1",
+      "label": "2 Reservoir Road",
+      "type": "townBuilding",
+      "district": "Reservoir Quarter",
+      "bounds": {
+        "minX": 20.8,
+        "maxX": 25,
+        "minY": 5.1,
+        "maxY": 7.8
+      },
+      "path": [
+        {
+          "x": 22.9,
+          "y": 9
+        },
+        {
+          "x": 22.9,
+          "y": 8.4
+        }
+      ],
+      "door": {
+        "x": 22.9,
+        "y": 8.4
+      }
+    },
+    {
+      "id": "reservoir-front-2",
+      "label": "3 Reservoir Road",
+      "type": "townBuilding",
+      "district": "Reservoir Quarter",
+      "bounds": {
+        "minX": 31.8,
+        "maxX": 36,
+        "minY": 5.1,
+        "maxY": 7.8
+      },
+      "path": [
+        {
+          "x": 33.9,
+          "y": 9
+        },
+        {
+          "x": 33.9,
+          "y": 8.4
+        }
+      ],
+      "door": {
+        "x": 33.9,
+        "y": 8.4
+      }
+    },
+    {
+      "id": "reservoir-front-3",
+      "label": "4 Reservoir Road",
+      "type": "townBuilding",
+      "district": "Reservoir Quarter",
+      "bounds": {
+        "minX": 37.8,
+        "maxX": 42,
+        "minY": 5.1,
+        "maxY": 7.8
+      },
+      "path": [
+        {
+          "x": 39.9,
+          "y": 9
+        },
+        {
+          "x": 39.9,
+          "y": 8.4
+        }
+      ],
+      "door": {
+        "x": 39.9,
+        "y": 8.4
+      }
+    },
+    {
+      "id": "west-residential-0",
+      "label": "71 North Link",
+      "type": "townBuilding",
+      "district": "Ash / Birch / Cedar",
+      "bounds": {
+        "minX": 12.2,
+        "maxX": 14.6,
+        "minY": 11,
+        "maxY": 14
+      },
+      "path": [
+        {
+          "x": 13.4,
+          "y": 20
+        },
+        {
+          "x": 13.4,
+          "y": 14.6
+        }
+      ],
+      "door": {
+        "x": 13.4,
+        "y": 14.6
+      }
+    },
+    {
+      "id": "west-residential-2",
+      "label": "73 North Link",
+      "type": "townBuilding",
+      "district": "Ash / Birch / Cedar",
+      "bounds": {
+        "minX": 12.2,
+        "maxX": 14.6,
+        "minY": 27,
+        "maxY": 30
+      },
+      "path": [
+        {
+          "x": 13.4,
+          "y": 36
+        },
+        {
+          "x": 13.4,
+          "y": 30.6
+        }
+      ],
+      "door": {
+        "x": 13.4,
+        "y": 30.6
+      }
+    },
+    {
+      "id": "west-residential-4",
+      "label": "75 North Link",
+      "type": "townBuilding",
+      "district": "Ash / Birch / Cedar",
+      "bounds": {
+        "minX": 12.2,
+        "maxX": 14.6,
+        "minY": 43,
+        "maxY": 46
+      },
+      "path": [
+        {
+          "x": 13.4,
+          "y": 52
+        },
+        {
+          "x": 13.4,
+          "y": 46.6
+        }
+      ],
+      "door": {
+        "x": 13.4,
+        "y": 46.6
+      }
+    },
+    {
+      "id": "terrace-infill-0-3",
+      "label": "23 Terrace",
+      "type": "townBuilding",
+      "district": "Ash / Birch / Cedar",
+      "bounds": {
+        "minX": 38.9,
+        "maxX": 42,
+        "minY": 15.6,
+        "maxY": 18
+      },
+      "path": [
+        {
+          "x": 40.45,
+          "y": 20
+        },
+        {
+          "x": 40.45,
+          "y": 18.6
+        }
+      ],
+      "door": {
+        "x": 40.45,
+        "y": 18.6
+      }
+    },
+    {
+      "id": "terrace-infill-1-3",
+      "label": "27 Terrace",
+      "type": "townBuilding",
+      "district": "Ash / Birch / Cedar",
+      "bounds": {
+        "minX": 38.9,
+        "maxX": 42,
+        "minY": 31.6,
+        "maxY": 34
+      },
+      "path": [
+        {
+          "x": 40.45,
+          "y": 36
+        },
+        {
+          "x": 40.45,
+          "y": 34.6
+        }
+      ],
+      "door": {
+        "x": 40.45,
+        "y": 34.6
+      }
+    },
+    {
+      "id": "market-infill-0",
+      "label": "West Market Books",
+      "type": "townBuilding",
+      "district": "Market / Roxy Parade",
+      "bounds": {
+        "minX": 16,
+        "maxX": 20,
+        "minY": 67.85,
+        "maxY": 69
+      },
+      "path": [
+        {
+          "x": 18,
+          "y": 71
+        },
+        {
+          "x": 18,
+          "y": 69.6
+        }
+      ],
+      "door": {
+        "x": 18,
+        "y": 69.6
+      }
+    },
+    {
+      "id": "market-infill-1",
+      "label": "Morrow Bakery",
+      "type": "cityAtlasBuilding",
+      "district": "Market / Roxy Parade",
+      "bounds": {
+        "minX": 22,
+        "maxX": 26,
+        "minY": 67.85,
+        "maxY": 69
+      },
+      "path": [
+        {
+          "x": 24,
+          "y": 71
+        },
+        {
+          "x": 24,
+          "y": 69.6
+        }
+      ],
+      "door": {
+        "x": 24,
+        "y": 69.6
+      }
+    },
+    {
+      "id": "market-infill-2",
+      "label": "Needle & Thread",
+      "type": "townBuilding",
+      "district": "Market / Roxy Parade",
+      "bounds": {
+        "minX": 31,
+        "maxX": 35,
+        "minY": 67.85,
+        "maxY": 69
+      },
+      "path": [
+        {
+          "x": 33,
+          "y": 71
+        },
+        {
+          "x": 33,
+          "y": 69.6
+        }
+      ],
+      "door": {
+        "x": 33,
+        "y": 69.6
+      }
+    },
+    {
+      "id": "market-infill-3",
+      "label": "Cedar Records",
+      "type": "cityAtlasBuilding",
+      "district": "Market / Roxy Parade",
+      "bounds": {
+        "minX": 37,
+        "maxX": 41,
+        "minY": 67.85,
+        "maxY": 69
+      },
+      "path": [
+        {
+          "x": 39,
+          "y": 71
+        },
+        {
+          "x": 39,
+          "y": 69.6
+        }
+      ],
+      "door": {
+        "x": 39,
+        "y": 69.6
+      }
+    },
+    {
+      "id": "rail-warehouse-0",
+      "label": "Parcel Depot",
+      "type": "cityAtlasBuilding",
+      "district": "South Row / Rail Ward",
+      "bounds": {
+        "minX": 15.3,
+        "maxX": 20,
+        "minY": 91.7,
+        "maxY": 93.8
+      },
+      "path": [
+        {
+          "x": 17.65,
+          "y": 95
+        },
+        {
+          "x": 17.65,
+          "y": 94.39999999999999
+        }
+      ],
+      "door": {
+        "x": 17.65,
+        "y": 94.39999999999999
+      }
+    },
+    {
+      "id": "rail-warehouse-1",
+      "label": "Signal Stores",
+      "type": "cityAtlasBuilding",
+      "district": "South Row / Rail Ward",
+      "bounds": {
+        "minX": 21.3,
+        "maxX": 26,
+        "minY": 91.7,
+        "maxY": 93.8
+      },
+      "path": [
+        {
+          "x": 23.65,
+          "y": 95
+        },
+        {
+          "x": 23.65,
+          "y": 94.39999999999999
+        }
+      ],
+      "door": {
+        "x": 23.65,
+        "y": 94.39999999999999
+      }
+    },
+    {
+      "id": "rail-warehouse-2",
+      "label": "Engine Workshop",
+      "type": "cityAtlasBuilding",
+      "district": "South Row / Rail Ward",
+      "bounds": {
+        "minX": 27.3,
+        "maxX": 32,
+        "minY": 91.7,
+        "maxY": 93.8
+      },
+      "path": [
+        {
+          "x": 29.65,
+          "y": 95
+        },
+        {
+          "x": 29.65,
+          "y": 94.39999999999999
+        }
+      ],
+      "door": {
+        "x": 29.65,
+        "y": 94.39999999999999
+      }
+    },
+    {
+      "id": "rail-warehouse-3",
+      "label": "Rail Supply",
+      "type": "cityAtlasBuilding",
+      "district": "South Row / Rail Ward",
+      "bounds": {
+        "minX": 33.3,
+        "maxX": 38,
+        "minY": 91.7,
+        "maxY": 93.8
+      },
+      "path": [
+        {
+          "x": 35.65,
+          "y": 95
+        },
+        {
+          "x": 35.65,
+          "y": 94.39999999999999
+        }
+      ],
+      "door": {
+        "x": 35.65,
+        "y": 94.39999999999999
+      }
+    },
+    {
+      "id": "rail-warehouse-4",
+      "label": "Old Cold Store",
+      "type": "cityAtlasBuilding",
+      "district": "South Row / Rail Ward",
+      "bounds": {
+        "minX": 39.3,
+        "maxX": 44,
+        "minY": 91.7,
+        "maxY": 93.8
+      },
+      "path": [
+        {
+          "x": 41.65,
+          "y": 95
+        },
+        {
+          "x": 41.65,
+          "y": 94.39999999999999
+        }
+      ],
+      "door": {
+        "x": 41.65,
+        "y": 94.39999999999999
+      }
+    },
+    {
+      "id": "rail-warehouse-5",
+      "label": "Night Freight Office",
+      "type": "cityAtlasBuilding",
+      "district": "South Row / Rail Ward",
+      "bounds": {
+        "minX": 45.3,
+        "maxX": 50,
+        "minY": 91.7,
+        "maxY": 93.8
+      },
+      "path": [
+        {
+          "x": 47.65,
+          "y": 95
+        },
+        {
+          "x": 47.65,
+          "y": 94.39999999999999
+        }
+      ],
+      "door": {
+        "x": 47.65,
+        "y": 94.39999999999999
+      }
+    },
+    {
+      "id": "westgate-shops-0",
+      "label": "Quarry Provisions",
+      "type": "townBuilding",
+      "district": "Market / Roxy Parade",
+      "bounds": {
+        "minX": 8,
+        "maxX": 12,
+        "minY": 55.5,
+        "maxY": 58
+      },
+      "path": [
+        {
+          "x": 10,
+          "y": 61
+        },
+        {
+          "x": 10,
+          "y": 58.6
+        }
+      ],
+      "door": {
+        "x": 10,
+        "y": 58.6
+      }
+    },
+    {
+      "id": "hospital-row-0-1",
+      "label": "Ward Staff Lodgings",
+      "type": "townBuilding",
+      "district": "Eastbank",
+      "bounds": {
+        "minX": 70.5,
+        "maxX": 75,
+        "minY": 45.4,
+        "maxY": 47.8
+      },
+      "path": [
+        {
+          "x": 72.75,
+          "y": 50
+        },
+        {
+          "x": 72.75,
+          "y": 48.4
+        }
+      ],
+      "door": {
+        "x": 72.75,
+        "y": 48.4
+      }
+    },
+    {
+      "id": "hospital-row-0-2",
+      "label": "Hospital Records",
+      "type": "townBuilding",
+      "district": "Eastbank",
+      "bounds": {
+        "minX": 76.5,
+        "maxX": 81,
+        "minY": 45.4,
+        "maxY": 47.8
+      },
+      "path": [
+        {
+          "x": 78.75,
+          "y": 50
+        },
+        {
+          "x": 78.75,
+          "y": 48.4
+        }
+      ],
+      "door": {
+        "x": 78.75,
+        "y": 48.4
+      }
+    },
+    {
+      "id": "hospital-row-1-1",
+      "label": "Eastbank Tailor",
+      "type": "townBuilding",
+      "district": "Eastbank",
+      "bounds": {
+        "minX": 70.5,
+        "maxX": 75,
+        "minY": 51.6,
+        "maxY": 54
+      },
+      "path": [
+        {
+          "x": 75.8,
+          "y": 50
+        },
+        {
+          "x": 75.8,
+          "y": 54.6
+        },
+        {
+          "x": 72.75,
+          "y": 54.6
+        }
+      ],
+      "door": {
+        "x": 72.75,
+        "y": 54.6
+      }
+    },
+    {
+      "id": "meridian-west",
+      "label": "Meridian Records House",
+      "type": "cityAtlasBuilding",
+      "district": "Meridian CBD",
+      "bounds": {
+        "minX": 45.5,
+        "maxX": 48.5,
+        "minY": 7.5,
+        "maxY": 14.5
+      },
+      "path": [
+        {
+          "x": 47,
+          "y": 17
+        },
+        {
+          "x": 47,
+          "y": 15.1
+        }
+      ],
+      "door": {
+        "x": 47,
+        "y": 15.1
+      }
+    },
+    {
+      "id": "eastbank-lodge",
+      "label": "Eastbank Boarding House",
+      "type": "cityAtlasBuilding",
+      "district": "Meridian CBD",
+      "bounds": {
+        "minX": 91,
+        "maxX": 96,
+        "minY": 7.5,
+        "maxY": 14.5
+      },
+      "path": [
+        {
+          "x": 93.5,
+          "y": 20
+        },
+        {
+          "x": 93.5,
+          "y": 15.1
+        }
+      ],
+      "door": {
+        "x": 93.5,
+        "y": 15.1
+      }
+    },
+    {
+      "id": "frontage-36--1-872",
+      "label": "125 Birch",
+      "type": "townBuilding",
+      "district": "Ash / Birch / Cedar",
+      "bounds": {
+        "minX": 84.39999999999996,
+        "maxX": 87.19999999999996,
+        "minY": 31.499999999999996,
+        "maxY": 33.8
+      },
+      "path": [
+        {
+          "x": 85.79999999999995,
+          "y": 36
+        },
+        {
+          "x": 85.79999999999995,
+          "y": 34.4
+        }
+      ],
+      "door": {
+        "x": 85.79999999999995,
+        "y": 34.4
+      }
+    },
+    {
+      "id": "frontage-71--1-882",
+      "label": "126 Parade",
+      "type": "townBuilding",
+      "district": "Market / Roxy Parade",
+      "bounds": {
+        "minX": 85.39999999999996,
+        "maxX": 88.19999999999996,
+        "minY": 66.5,
+        "maxY": 68.8
+      },
+      "path": [
+        {
+          "x": 86.79999999999995,
+          "y": 71
+        },
+        {
+          "x": 86.79999999999995,
+          "y": 69.39999999999999
+        }
+      ],
+      "door": {
+        "x": 86.79999999999995,
+        "y": 69.39999999999999
+      }
+    }
+  ],
+  "roads": [
+    {
+      "id": "Ash Street",
+      "axis": "x",
+      "from": {
+        "x": 10,
+        "y": 20
+      },
+      "to": {
+        "x": 44,
+        "y": 20
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "Birch Street",
+      "axis": "x",
+      "from": {
+        "x": 10,
+        "y": 36
+      },
+      "to": {
+        "x": 44,
+        "y": 36
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "Cedar Street",
+      "axis": "x",
+      "from": {
+        "x": 10,
+        "y": 52
+      },
+      "to": {
+        "x": 40,
+        "y": 52
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "North link 10",
+      "axis": "y",
+      "from": {
+        "x": 10,
+        "y": 20
+      },
+      "to": {
+        "x": 10,
+        "y": 52
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "North link 29",
+      "axis": "y",
+      "from": {
+        "x": 29,
+        "y": 20
+      },
+      "to": {
+        "x": 29,
+        "y": 71
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "North link 44",
+      "axis": "y",
+      "from": {
+        "x": 44,
+        "y": 20
+      },
+      "to": {
+        "x": 44,
+        "y": 36
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "Market Street",
+      "axis": "x",
+      "from": {
+        "x": 29,
+        "y": 61
+      },
+      "to": {
+        "x": 88,
+        "y": 61
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "Market east link",
+      "axis": "y",
+      "from": {
+        "x": 72,
+        "y": 61
+      },
+      "to": {
+        "x": 72,
+        "y": 67
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "East Ash Street",
+      "axis": "x",
+      "from": {
+        "x": 44,
+        "y": 20
+      },
+      "to": {
+        "x": 94,
+        "y": 20
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "East Birch Street",
+      "axis": "x",
+      "from": {
+        "x": 63,
+        "y": 36
+      },
+      "to": {
+        "x": 94,
+        "y": 36
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "East Avenue",
+      "axis": "y",
+      "from": {
+        "x": 94,
+        "y": 20
+      },
+      "to": {
+        "x": 94,
+        "y": 71
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "Market extension",
+      "axis": "x",
+      "from": {
+        "x": 88,
+        "y": 61
+      },
+      "to": {
+        "x": 94,
+        "y": 61
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "School approach",
+      "axis": "x",
+      "from": {
+        "x": 86,
+        "y": 71
+      },
+      "to": {
+        "x": 94,
+        "y": 71
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "Clinic approach",
+      "axis": "x",
+      "from": {
+        "x": 86,
+        "y": 52
+      },
+      "to": {
+        "x": 94,
+        "y": 52
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Memorial walk",
+      "axis": "x",
+      "from": {
+        "x": 72,
+        "y": 88
+      },
+      "to": {
+        "x": 82,
+        "y": 88
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Waterworks access",
+      "axis": "x",
+      "from": {
+        "x": 82,
+        "y": 88
+      },
+      "to": {
+        "x": 88,
+        "y": 88
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Old crossing",
+      "axis": "x",
+      "from": {
+        "x": 64,
+        "y": 95
+      },
+      "to": {
+        "x": 86,
+        "y": 95
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Crossing east path",
+      "axis": "y",
+      "from": {
+        "x": 86,
+        "y": 88
+      },
+      "to": {
+        "x": 86,
+        "y": 95
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "South Row",
+      "axis": "x",
+      "from": {
+        "x": 14,
+        "y": 83
+      },
+      "to": {
+        "x": 54,
+        "y": 83
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "West Gate Road",
+      "axis": "y",
+      "from": {
+        "x": 14,
+        "y": 71
+      },
+      "to": {
+        "x": 14,
+        "y": 83
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "Gate Road junction",
+      "axis": "x",
+      "from": {
+        "x": 14,
+        "y": 71
+      },
+      "to": {
+        "x": 20,
+        "y": 71
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "Roxy Lane",
+      "axis": "y",
+      "from": {
+        "x": 54,
+        "y": 71
+      },
+      "to": {
+        "x": 54,
+        "y": 83
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Reservoir Road",
+      "axis": "x",
+      "from": {
+        "x": 14,
+        "y": 9
+      },
+      "to": {
+        "x": 44,
+        "y": 9
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Reservoir north link",
+      "axis": "y",
+      "from": {
+        "x": 29,
+        "y": 9
+      },
+      "to": {
+        "x": 29,
+        "y": 20
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Reservoir east link",
+      "axis": "y",
+      "from": {
+        "x": 44,
+        "y": 9
+      },
+      "to": {
+        "x": 44,
+        "y": 20
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "West Market link",
+      "axis": "x",
+      "from": {
+        "x": 14,
+        "y": 61
+      },
+      "to": {
+        "x": 29,
+        "y": 61
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "West Gate continuation",
+      "axis": "y",
+      "from": {
+        "x": 14,
+        "y": 52
+      },
+      "to": {
+        "x": 14,
+        "y": 71
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "Cedar west connection",
+      "axis": "x",
+      "from": {
+        "x": 10,
+        "y": 52
+      },
+      "to": {
+        "x": 14,
+        "y": 52
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Rail Ward lane",
+      "axis": "x",
+      "from": {
+        "x": 14,
+        "y": 95
+      },
+      "to": {
+        "x": 54,
+        "y": 95
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "South Row east return",
+      "axis": "y",
+      "from": {
+        "x": 54,
+        "y": 83
+      },
+      "to": {
+        "x": 54,
+        "y": 95
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Hospital Row",
+      "axis": "x",
+      "from": {
+        "x": 64,
+        "y": 50
+      },
+      "to": {
+        "x": 81,
+        "y": 50
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Hospital service link",
+      "axis": "y",
+      "from": {
+        "x": 79,
+        "y": 50
+      },
+      "to": {
+        "x": 79,
+        "y": 61
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Meridian service lane",
+      "axis": "x",
+      "from": {
+        "x": 45,
+        "y": 17
+      },
+      "to": {
+        "x": 73,
+        "y": 17
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Meridian west approach",
+      "axis": "y",
+      "from": {
+        "x": 46,
+        "y": 17
+      },
+      "to": {
+        "x": 46,
+        "y": 20
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Main Street",
+      "from": {
+        "x": 44,
+        "y": 71
+      },
+      "to": {
+        "x": 72,
+        "y": 71
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Chapel Road",
+      "from": {
+        "x": 44,
+        "y": 71
+      },
+      "to": {
+        "x": 44,
+        "y": 67
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Chapel Road",
+      "from": {
+        "x": 44,
+        "y": 67
+      },
+      "to": {
+        "x": 72,
+        "y": 67
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Chapel Road",
+      "from": {
+        "x": 72,
+        "y": 67
+      },
+      "to": {
+        "x": 72,
+        "y": 71
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Rail Approach",
+      "from": {
+        "x": 58,
+        "y": 71
+      },
+      "to": {
+        "x": 58,
+        "y": 88
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Rail Approach",
+      "from": {
+        "x": 58,
+        "y": 88
+      },
+      "to": {
+        "x": 64,
+        "y": 88
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Works Road",
+      "from": {
+        "x": 64,
+        "y": 88
+      },
+      "to": {
+        "x": 82,
+        "y": 88
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Works Road",
+      "from": {
+        "x": 82,
+        "y": 88
+      },
+      "to": {
+        "x": 82,
+        "y": 86
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Civic Back Road",
+      "from": {
+        "x": 82,
+        "y": 86
+      },
+      "to": {
+        "x": 82,
+        "y": 78
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Civic Back Road",
+      "from": {
+        "x": 82,
+        "y": 78
+      },
+      "to": {
+        "x": 72,
+        "y": 78
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Civic Back Road",
+      "from": {
+        "x": 72,
+        "y": 78
+      },
+      "to": {
+        "x": 72,
+        "y": 71
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Hospital turnoff",
+      "from": {
+        "x": 72,
+        "y": 67
+      },
+      "to": {
+        "x": 76,
+        "y": 67
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Hospital turnoff",
+      "from": {
+        "x": 76,
+        "y": 67
+      },
+      "to": {
+        "x": 76,
+        "y": 62
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "School turnoff",
+      "from": {
+        "x": 72,
+        "y": 71
+      },
+      "to": {
+        "x": 86,
+        "y": 71
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Memorial turnoff",
+      "from": {
+        "x": 72,
+        "y": 78
+      },
+      "to": {
+        "x": 72,
+        "y": 82
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Memorial turnoff",
+      "from": {
+        "x": 72,
+        "y": 82
+      },
+      "to": {
+        "x": 70,
+        "y": 82
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Bridge turnoff",
+      "from": {
+        "x": 64,
+        "y": 88
+      },
+      "to": {
+        "x": 64,
+        "y": 95
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Bridge turnoff",
+      "from": {
+        "x": 64,
+        "y": 95
+      },
+      "to": {
+        "x": 68,
+        "y": 95
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "West Gate extension",
+      "from": {
+        "x": 14,
+        "y": 83
+      },
+      "to": {
+        "x": 14,
+        "y": 95
+      },
+      "halfWidth": 1
+    },
+    {
+      "id": "Lantern Pier approach",
+      "from": {
+        "x": 13,
+        "y": 11
+      },
+      "to": {
+        "x": 13,
+        "y": 20
+      },
+      "halfWidth": 0
+    },
+    {
+      "id": "Lantern Pier forecourt",
+      "from": {
+        "x": 8,
+        "y": 11
+      },
+      "to": {
+        "x": 13,
+        "y": 11
+      },
+      "halfWidth": 0
+    }
+  ],
+  "walls": [
+    {
+      "x": 65.5,
+      "y": 50,
+      "end": {
+        "x": 65.45221867286348,
+        "y": 51.2161159837816,
+        "height": 2.260505041373516
+      }
+    },
+    {
+      "x": 65.45221867286348,
+      "y": 51.2161159837816,
+      "end": {
+        "x": 65.30916927922463,
+        "y": 52.42473420812358,
+        "height": 2.2704295724882795
+      }
+    },
+    {
+      "x": 65.30916927922463,
+      "y": 52.42473420812358,
+      "end": {
+        "x": 65.07173376616399,
+        "y": 53.618403139766535,
+        "height": 2.2792251621748583
+      }
+    },
+    {
+      "x": 65.07173376616399,
+      "y": 53.618403139766535,
+      "end": {
+        "x": 64.74137600257488,
+        "y": 54.78976341281169,
+        "height": 2.2864057647468727
+      }
+    },
+    {
+      "x": 64.74137600257488,
+      "y": 54.78976341281169,
+      "end": {
+        "x": 64.32013275392495,
+        "y": 55.93159320165889,
+        "height": 2.291574578963008
+      }
+    },
+    {
+      "x": 64.32013275392495,
+      "y": 55.93159320165889,
+      "end": {
+        "x": 63.8106011249197,
+        "y": 57.036852745962975,
+        "height": 2.294445975326781
+      }
+    },
+    {
+      "x": 63.8106011249197,
+      "y": 57.036852745962975,
+      "end": {
+        "x": 63.21592254748843,
+        "y": 58.09872775309721,
+        "height": 2.2948612800179906
+      }
+    },
+    {
+      "x": 63.21592254748843,
+      "y": 58.09872775309721,
+      "end": {
+        "x": 62.53976341281169,
+        "y": 59.110671410533335,
+        "height": 2.292797543233282
+      }
+    },
+    {
+      "x": 62.53976341281169,
+      "y": 59.110671410533335,
+      "end": {
+        "x": 61.786292466800475,
+        "y": 60.06644474911785,
+        "height": 2.2883688073959343
+      }
+    },
+    {
+      "x": 61.786292466800475,
+      "y": 60.06644474911785,
+      "end": {
+        "x": 60.96015510839149,
+        "y": 60.96015510839149,
+        "height": 2.2818198051533947
+      }
+    },
+    {
+      "x": 60.96015510839149,
+      "y": 60.96015510839149,
+      "end": {
+        "x": 60.06644474911785,
+        "y": 61.78629246680048,
+        "height": 2.2735124354122176
+      }
+    },
+    {
+      "x": 60.06644474911785,
+      "y": 61.78629246680048,
+      "end": {
+        "x": 59.110671410533335,
+        "y": 62.53976341281169,
+        "height": 2.2639057647468728
+      }
+    },
+    {
+      "x": 59.110671410533335,
+      "y": 62.53976341281169,
+      "end": {
+        "x": 58.09872775309721,
+        "y": 63.21592254748843,
+        "height": 2.253530659307753
+      }
+    },
+    {
+      "x": 58.09872775309721,
+      "y": 63.21592254748843,
+      "end": {
+        "x": 57.036852745962975,
+        "y": 63.8106011249197,
+        "height": 2.24296044907319
+      }
+    },
+    {
+      "x": 57.036852745962975,
+      "y": 63.8106011249197,
+      "end": {
+        "x": 55.93159320165889,
+        "y": 64.32013275392495,
+        "height": 2.232779245543571
+      }
+    },
+    {
+      "x": 55.93159320165889,
+      "y": 64.32013275392495,
+      "end": {
+        "x": 54.78976341281169,
+        "y": 64.74137600257488,
+        "height": 2.2235496636468386
+      }
+    },
+    {
+      "x": 54.78976341281169,
+      "y": 64.74137600257488,
+      "end": {
+        "x": 53.618403139766535,
+        "y": 65.07173376616399,
+        "height": 2.215781731547999
+      }
+    },
+    {
+      "x": 53.618403139766535,
+      "y": 65.07173376616399,
+      "end": {
+        "x": 52.42473420812358,
+        "y": 65.30916927922463,
+        "height": 2.2099047064115234
+      }
+    },
+    {
+      "x": 52.42473420812358,
+      "y": 65.30916927922463,
+      "end": {
+        "x": 51.2161159837816,
+        "y": 65.45221867286348,
+        "height": 2.2062433535821047
+      }
+    },
+    {
+      "x": 51.2161159837816,
+      "y": 65.45221867286348,
+      "end": {
+        "x": 50,
+        "y": 65.5,
+        "height": 2.205
+      }
+    },
+    {
+      "x": 50,
+      "y": 65.5,
+      "end": {
+        "x": 48.7838840162184,
+        "y": 65.45221867286348,
+        "height": 2.2062433535821047
+      }
+    },
+    {
+      "x": 48.7838840162184,
+      "y": 65.45221867286348,
+      "end": {
+        "x": 47.57526579187642,
+        "y": 65.30916927922463,
+        "height": 2.2099047064115234
+      }
+    },
+    {
+      "x": 47.57526579187642,
+      "y": 65.30916927922463,
+      "end": {
+        "x": 46.38159686023347,
+        "y": 65.07173376616399,
+        "height": 2.2157817315479984
+      }
+    },
+    {
+      "x": 46.38159686023347,
+      "y": 65.07173376616399,
+      "end": {
+        "x": 45.21023658718832,
+        "y": 64.74137600257488,
+        "height": 2.2235496636468386
+      }
+    },
+    {
+      "x": 45.21023658718832,
+      "y": 64.74137600257488,
+      "end": {
+        "x": 44.06840679834111,
+        "y": 64.32013275392495,
+        "height": 2.232779245543571
+      }
+    },
+    {
+      "x": 44.06840679834111,
+      "y": 64.32013275392495
+    },
+    {
+      "x": 35.679867246075055,
+      "y": 55.93159320165889,
+      "end": {
+        "x": 35.25862399742512,
+        "y": 54.78976341281169,
+        "height": 2.2864057647468727
+      }
+    },
+    {
+      "x": 35.25862399742512,
+      "y": 54.78976341281169,
+      "end": {
+        "x": 34.92826623383601,
+        "y": 53.618403139766535,
+        "height": 2.2792251621748583
+      }
+    },
+    {
+      "x": 34.92826623383601,
+      "y": 53.618403139766535,
+      "end": {
+        "x": 34.69083072077537,
+        "y": 52.42473420812358,
+        "height": 2.2704295724882795
+      }
+    },
+    {
+      "x": 34.69083072077537,
+      "y": 52.42473420812358,
+      "end": {
+        "x": 34.54778132713652,
+        "y": 51.2161159837816,
+        "height": 2.260505041373516
+      }
+    },
+    {
+      "x": 34.54778132713652,
+      "y": 51.2161159837816,
+      "end": {
+        "x": 34.5,
+        "y": 50,
+        "height": 2.25
+      }
+    },
+    {
+      "x": 34.5,
+      "y": 50,
+      "end": {
+        "x": 34.54778132713652,
+        "y": 48.783884016218416,
+        "height": 2.2394949586264845
+      }
+    },
+    {
+      "x": 34.54778132713652,
+      "y": 48.783884016218416,
+      "end": {
+        "x": 34.69083072077537,
+        "y": 47.575265791876426,
+        "height": 2.2295704275117205
+      }
+    },
+    {
+      "x": 34.69083072077537,
+      "y": 47.575265791876426,
+      "end": {
+        "x": 34.92826623383601,
+        "y": 46.381596860233465,
+        "height": 2.2207748378251417
+      }
+    },
+    {
+      "x": 34.92826623383601,
+      "y": 46.381596860233465,
+      "end": {
+        "x": 35.25862399742512,
+        "y": 45.21023658718831,
+        "height": 2.2135942352531273
+      }
+    },
+    {
+      "x": 35.25862399742512,
+      "y": 45.21023658718831,
+      "end": {
+        "x": 35.679867246075055,
+        "y": 44.06840679834111,
+        "height": 2.208425421036992
+      }
+    },
+    {
+      "x": 35.679867246075055,
+      "y": 44.06840679834111,
+      "end": {
+        "x": 36.18939887508029,
+        "y": 42.96314725403703,
+        "height": 2.205554024673219
+      }
+    },
+    {
+      "x": 36.18939887508029,
+      "y": 42.96314725403703,
+      "end": {
+        "x": 36.78407745251157,
+        "y": 41.90127224690279,
+        "height": 2.2051387199820094
+      }
+    },
+    {
+      "x": 36.78407745251157,
+      "y": 41.90127224690279,
+      "end": {
+        "x": 37.46023658718831,
+        "y": 40.88932858946667,
+        "height": 2.207202456766718
+      }
+    },
+    {
+      "x": 37.46023658718831,
+      "y": 40.88932858946667,
+      "end": {
+        "x": 38.213707533199525,
+        "y": 39.93355525088215,
+        "height": 2.2116311926040657
+      }
+    },
+    {
+      "x": 38.213707533199525,
+      "y": 39.93355525088215,
+      "end": {
+        "x": 39.03984489160851,
+        "y": 39.03984489160851,
+        "height": 2.2181801948466053
+      }
+    },
+    {
+      "x": 39.03984489160851,
+      "y": 39.03984489160851,
+      "end": {
+        "x": 39.93355525088215,
+        "y": 38.213707533199525,
+        "height": 2.2264875645877824
+      }
+    },
+    {
+      "x": 39.93355525088215,
+      "y": 38.213707533199525,
+      "end": {
+        "x": 40.889328589466665,
+        "y": 37.46023658718832,
+        "height": 2.2360942352531272
+      }
+    },
+    {
+      "x": 40.889328589466665,
+      "y": 37.46023658718832,
+      "end": {
+        "x": 41.901272246902785,
+        "y": 36.784077452511575,
+        "height": 2.246469340692247
+      }
+    },
+    {
+      "x": 41.901272246902785,
+      "y": 36.784077452511575,
+      "end": {
+        "x": 42.963147254037025,
+        "y": 36.1893988750803,
+        "height": 2.25703955092681
+      }
+    },
+    {
+      "x": 42.963147254037025,
+      "y": 36.1893988750803,
+      "end": {
+        "x": 44.0684067983411,
+        "y": 35.67986724607506,
+        "height": 2.267220754456429
+      }
+    },
+    {
+      "x": 44.0684067983411,
+      "y": 35.67986724607506,
+      "end": {
+        "x": 45.21023658718831,
+        "y": 35.25862399742512,
+        "height": 2.2764503363531614
+      }
+    },
+    {
+      "x": 45.21023658718831,
+      "y": 35.25862399742512,
+      "end": {
+        "x": 46.38159686023347,
+        "y": 34.92826623383601,
+        "height": 2.2842182684520016
+      }
+    },
+    {
+      "x": 46.38159686023347,
+      "y": 34.92826623383601,
+      "end": {
+        "x": 47.57526579187642,
+        "y": 34.69083072077537,
+        "height": 2.2900952935884766
+      }
+    },
+    {
+      "x": 47.57526579187642,
+      "y": 34.69083072077537,
+      "end": {
+        "x": 48.78388401621841,
+        "y": 34.54778132713652,
+        "height": 2.2937566464178953
+      }
+    },
+    {
+      "x": 48.78388401621841,
+      "y": 34.54778132713652,
+      "end": {
+        "x": 50,
+        "y": 34.5,
+        "height": 2.295
+      }
+    },
+    {
+      "x": 50,
+      "y": 34.5,
+      "end": {
+        "x": 51.216115983781584,
+        "y": 34.54778132713652,
+        "height": 2.2937566464178953
+      }
+    },
+    {
+      "x": 51.216115983781584,
+      "y": 34.54778132713652,
+      "end": {
+        "x": 52.424734208123574,
+        "y": 34.69083072077537,
+        "height": 2.2900952935884766
+      }
+    },
+    {
+      "x": 52.424734208123574,
+      "y": 34.69083072077537,
+      "end": {
+        "x": 53.61840313976652,
+        "y": 34.92826623383601,
+        "height": 2.2842182684520016
+      }
+    },
+    {
+      "x": 53.61840313976652,
+      "y": 34.92826623383601,
+      "end": {
+        "x": 54.78976341281168,
+        "y": 35.25862399742512,
+        "height": 2.2764503363531614
+      }
+    },
+    {
+      "x": 54.78976341281168,
+      "y": 35.25862399742512,
+      "end": {
+        "x": 55.9315932016589,
+        "y": 35.679867246075055,
+        "height": 2.267220754456429
+      }
+    },
+    {
+      "x": 55.9315932016589,
+      "y": 35.679867246075055,
+      "end": {
+        "x": 57.036852745962975,
+        "y": 36.18939887508029,
+        "height": 2.2570395509268106
+      }
+    },
+    {
+      "x": 57.036852745962975,
+      "y": 36.18939887508029,
+      "end": {
+        "x": 58.09872775309721,
+        "y": 36.784077452511575,
+        "height": 2.246469340692247
+      }
+    },
+    {
+      "x": 58.09872775309721,
+      "y": 36.784077452511575,
+      "end": {
+        "x": 59.11067141053333,
+        "y": 37.46023658718831,
+        "height": 2.2360942352531277
+      }
+    },
+    {
+      "x": 59.11067141053333,
+      "y": 37.46023658718831,
+      "end": {
+        "x": 60.06644474911785,
+        "y": 38.213707533199525,
+        "height": 2.2264875645877824
+      }
+    },
+    {
+      "x": 60.06644474911785,
+      "y": 38.213707533199525,
+      "end": {
+        "x": 60.96015510839148,
+        "y": 39.03984489160851,
+        "height": 2.2181801948466053
+      }
+    },
+    {
+      "x": 60.96015510839148,
+      "y": 39.03984489160851,
+      "end": {
+        "x": 61.786292466800475,
+        "y": 39.93355525088215,
+        "height": 2.2116311926040657
+      }
+    },
+    {
+      "x": 61.786292466800475,
+      "y": 39.93355525088215,
+      "end": {
+        "x": 62.53976341281168,
+        "y": 40.889328589466665,
+        "height": 2.207202456766718
+      }
+    },
+    {
+      "x": 62.53976341281168,
+      "y": 40.889328589466665,
+      "end": {
+        "x": 63.215922547488425,
+        "y": 41.901272246902785,
+        "height": 2.2051387199820094
+      }
+    },
+    {
+      "x": 63.215922547488425,
+      "y": 41.901272246902785,
+      "end": {
+        "x": 63.8106011249197,
+        "y": 42.963147254037025,
+        "height": 2.205554024673219
+      }
+    },
+    {
+      "x": 63.8106011249197,
+      "y": 42.963147254037025,
+      "end": {
+        "x": 64.32013275392494,
+        "y": 44.0684067983411,
+        "height": 2.208425421036992
+      }
+    },
+    {
+      "x": 64.32013275392494,
+      "y": 44.0684067983411,
+      "end": {
+        "x": 64.74137600257488,
+        "y": 45.21023658718831,
+        "height": 2.2135942352531273
+      }
+    },
+    {
+      "x": 64.74137600257488,
+      "y": 45.21023658718831,
+      "end": {
+        "x": 65.07173376616399,
+        "y": 46.38159686023347,
+        "height": 2.2207748378251417
+      }
+    },
+    {
+      "x": 65.07173376616399,
+      "y": 46.38159686023347,
+      "end": {
+        "x": 65.30916927922463,
+        "y": 47.57526579187642,
+        "height": 2.2295704275117205
+      }
+    },
+    {
+      "x": 65.30916927922463,
+      "y": 47.57526579187642,
+      "end": {
+        "x": 65.45221867286348,
+        "y": 48.78388401621841,
+        "height": 2.2394949586264845
+      }
+    },
+    {
+      "x": 65.45221867286348,
+      "y": 48.78388401621841,
+      "end": {
+        "x": 65.5,
+        "y": 50,
+        "height": 2.25
+      }
+    }
+  ],
+  "fractures": [
+    {
+      "side": "north",
+      "a": 0,
+      "b": 4,
+      "edge": [
+        {
+          "x": 0,
+          "y": 4.583112902027349
+        },
+        {
+          "x": 0.5,
+          "y": 4.583112902027349
+        },
+        {
+          "x": 1,
+          "y": 4.6049002054624495
+        },
+        {
+          "x": 1.5,
+          "y": 4.6049002054624495
+        },
+        {
+          "x": 2,
+          "y": 4.458395053646154
+        },
+        {
+          "x": 2.5,
+          "y": 4.458395053646154
+        },
+        {
+          "x": 3,
+          "y": 4.462036400372637
+        },
+        {
+          "x": 3.5,
+          "y": 4.462036400372637
+        },
+        {
+          "x": 4,
+          "y": 4.382556691296063
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 4,
+      "b": 8,
+      "edge": [
+        {
+          "x": 4,
+          "y": 4.382556691296063
+        },
+        {
+          "x": 4.5,
+          "y": 4.382556691296063
+        },
+        {
+          "x": 5,
+          "y": 4.496348580880172
+        },
+        {
+          "x": 5.5,
+          "y": 4.496348580880172
+        },
+        {
+          "x": 6,
+          "y": 4.52026375888853
+        },
+        {
+          "x": 6.5,
+          "y": 4.52026375888853
+        },
+        {
+          "x": 7,
+          "y": 4.563363570152633
+        },
+        {
+          "x": 7.5,
+          "y": 4.563363570152633
+        },
+        {
+          "x": 8,
+          "y": 4.419928879667989
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 8,
+      "b": 12,
+      "edge": [
+        {
+          "x": 8,
+          "y": 4.419928879667989
+        },
+        {
+          "x": 8.5,
+          "y": 4.419928879667989
+        },
+        {
+          "x": 9,
+          "y": 4.620999373069732
+        },
+        {
+          "x": 9.5,
+          "y": 4.620999373069732
+        },
+        {
+          "x": 10,
+          "y": 4.391349340088514
+        },
+        {
+          "x": 10.5,
+          "y": 4.391349340088514
+        },
+        {
+          "x": 11,
+          "y": 4.431315354369887
+        },
+        {
+          "x": 11.5,
+          "y": 4.431315354369887
+        },
+        {
+          "x": 12,
+          "y": 4.483381221555961
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 12,
+      "b": 16,
+      "edge": [
+        {
+          "x": 12,
+          "y": 4.483381221555961
+        },
+        {
+          "x": 12.5,
+          "y": 4.483381221555961
+        },
+        {
+          "x": 13,
+          "y": 4.309704431567738
+        },
+        {
+          "x": 13.5,
+          "y": 4.309704431567738
+        },
+        {
+          "x": 14,
+          "y": 4.352330711391366
+        },
+        {
+          "x": 14.5,
+          "y": 4.352330711391366
+        },
+        {
+          "x": 15,
+          "y": 4.642748954529583
+        },
+        {
+          "x": 15.5,
+          "y": 4.642748954529583
+        },
+        {
+          "x": 16,
+          "y": 4.488750788217585
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 16,
+      "b": 20,
+      "edge": [
+        {
+          "x": 16,
+          "y": 4.488750788217585
+        },
+        {
+          "x": 16.5,
+          "y": 4.488750788217585
+        },
+        {
+          "x": 17,
+          "y": 4.314458930600542
+        },
+        {
+          "x": 17.5,
+          "y": 4.314458930600542
+        },
+        {
+          "x": 18,
+          "y": 4.476615455473451
+        },
+        {
+          "x": 18.5,
+          "y": 4.476615455473451
+        },
+        {
+          "x": 19,
+          "y": 4.392230383258367
+        },
+        {
+          "x": 19.5,
+          "y": 4.392230383258367
+        },
+        {
+          "x": 20,
+          "y": 4.4628678737936704
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 20,
+      "b": 24,
+      "edge": [
+        {
+          "x": 20,
+          "y": 4.4628678737936704
+        },
+        {
+          "x": 20.5,
+          "y": 4.4628678737936704
+        },
+        {
+          "x": 21,
+          "y": 4.631544706046475
+        },
+        {
+          "x": 21.5,
+          "y": 4.631544706046475
+        },
+        {
+          "x": 22,
+          "y": 4.603543985717359
+        },
+        {
+          "x": 22.5,
+          "y": 4.603543985717359
+        },
+        {
+          "x": 23,
+          "y": 4.54202213759814
+        },
+        {
+          "x": 23.5,
+          "y": 4.54202213759814
+        },
+        {
+          "x": 24,
+          "y": 4.58693806330835
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 24,
+      "b": 28,
+      "edge": [
+        {
+          "x": 24,
+          "y": 4.58693806330835
+        },
+        {
+          "x": 24.5,
+          "y": 4.58693806330835
+        },
+        {
+          "x": 25,
+          "y": 4.637561324142749
+        },
+        {
+          "x": 25.5,
+          "y": 4.637561324142749
+        },
+        {
+          "x": 26,
+          "y": 4.353598664538842
+        },
+        {
+          "x": 26.5,
+          "y": 4.603598664538842
+        },
+        {
+          "x": 27,
+          "y": 4.81371319984638
+        },
+        {
+          "x": 27.5,
+          "y": 5.06371319984638
+        },
+        {
+          "x": 28,
+          "y": 5.404599305906938
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 28,
+      "b": 32,
+      "edge": [
+        {
+          "x": 28,
+          "y": 5.404599305906938
+        },
+        {
+          "x": 28.5,
+          "y": 5.654599305906938
+        },
+        {
+          "x": 29,
+          "y": 5.9327523103176505
+        },
+        {
+          "x": 29.5,
+          "y": 5.6827523103176505
+        },
+        {
+          "x": 30,
+          "y": 5.570062505691327
+        },
+        {
+          "x": 30.5,
+          "y": 5.320062505691327
+        },
+        {
+          "x": 31,
+          "y": 4.915725990295346
+        },
+        {
+          "x": 31.5,
+          "y": 4.665725990295346
+        },
+        {
+          "x": 32,
+          "y": 4.4625558802770815
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 32,
+      "b": 36,
+      "edge": [
+        {
+          "x": 32,
+          "y": 4.4625558802770815
+        },
+        {
+          "x": 32.5,
+          "y": 4.4625558802770815
+        },
+        {
+          "x": 33,
+          "y": 4.486394439320172
+        },
+        {
+          "x": 33.5,
+          "y": 4.486394439320172
+        },
+        {
+          "x": 34,
+          "y": 4.4318929225746295
+        },
+        {
+          "x": 34.5,
+          "y": 4.4318929225746295
+        },
+        {
+          "x": 35,
+          "y": 4.608914761456874
+        },
+        {
+          "x": 35.5,
+          "y": 4.608914761456874
+        },
+        {
+          "x": 36,
+          "y": 4.631193420228361
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 36,
+      "b": 40,
+      "edge": [
+        {
+          "x": 36,
+          "y": 4.631193420228361
+        },
+        {
+          "x": 36.5,
+          "y": 4.631193420228361
+        },
+        {
+          "x": 37,
+          "y": 4.590491984991937
+        },
+        {
+          "x": 37.5,
+          "y": 4.590491984991937
+        },
+        {
+          "x": 38,
+          "y": 4.3924325791868455
+        },
+        {
+          "x": 38.5,
+          "y": 4.3924325791868455
+        },
+        {
+          "x": 39,
+          "y": 4.392885730937795
+        },
+        {
+          "x": 39.5,
+          "y": 4.392885730937795
+        },
+        {
+          "x": 40,
+          "y": 4.36711307819167
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 40,
+      "b": 44,
+      "edge": [
+        {
+          "x": 40,
+          "y": 4.36711307819167
+        },
+        {
+          "x": 40.5,
+          "y": 4.36711307819167
+        },
+        {
+          "x": 41,
+          "y": 4.349338137346631
+        },
+        {
+          "x": 41.5,
+          "y": 4.349338137346631
+        },
+        {
+          "x": 42,
+          "y": 4.460107144855454
+        },
+        {
+          "x": 42.5,
+          "y": 4.460107144855454
+        },
+        {
+          "x": 43,
+          "y": 4.646227830100392
+        },
+        {
+          "x": 43.5,
+          "y": 4.646227830100392
+        },
+        {
+          "x": 44,
+          "y": 4.49568533422325
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 44,
+      "b": 48,
+      "edge": [
+        {
+          "x": 44,
+          "y": 4.49568533422325
+        },
+        {
+          "x": 44.5,
+          "y": 4.49568533422325
+        },
+        {
+          "x": 45,
+          "y": 4.420947187037894
+        },
+        {
+          "x": 45.5,
+          "y": 4.420947187037894
+        },
+        {
+          "x": 46,
+          "y": 4.60344451365607
+        },
+        {
+          "x": 46.5,
+          "y": 4.60344451365607
+        },
+        {
+          "x": 47,
+          "y": 4.415828090351035
+        },
+        {
+          "x": 47.5,
+          "y": 4.415828090351035
+        },
+        {
+          "x": 48,
+          "y": 4.543077064862726
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 48,
+      "b": 52,
+      "edge": [
+        {
+          "x": 48,
+          "y": 4.543077064862726
+        },
+        {
+          "x": 48.5,
+          "y": 4.543077064862726
+        },
+        {
+          "x": 49,
+          "y": 4.510866622652594
+        },
+        {
+          "x": 49.5,
+          "y": 4.510866622652594
+        },
+        {
+          "x": 50,
+          "y": 4.62013146759014
+        },
+        {
+          "x": 50.5,
+          "y": 4.62013146759014
+        },
+        {
+          "x": 51,
+          "y": 4.439847769620793
+        },
+        {
+          "x": 51.5,
+          "y": 4.439847769620793
+        },
+        {
+          "x": 52,
+          "y": 4.413666910110895
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 52,
+      "b": 56,
+      "edge": [
+        {
+          "x": 52,
+          "y": 4.413666910110895
+        },
+        {
+          "x": 52.5,
+          "y": 4.413666910110895
+        },
+        {
+          "x": 53,
+          "y": 4.415064646039406
+        },
+        {
+          "x": 53.5,
+          "y": 4.415064646039406
+        },
+        {
+          "x": 54,
+          "y": 4.33874616950954
+        },
+        {
+          "x": 54.5,
+          "y": 4.33874616950954
+        },
+        {
+          "x": 55,
+          "y": 4.320770368531991
+        },
+        {
+          "x": 55.5,
+          "y": 4.320770368531991
+        },
+        {
+          "x": 56,
+          "y": 4.353246405884448
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 56,
+      "b": 60,
+      "edge": [
+        {
+          "x": 56,
+          "y": 4.353246405884448
+        },
+        {
+          "x": 56.5,
+          "y": 4.353246405884448
+        },
+        {
+          "x": 57,
+          "y": 4.412530773752958
+        },
+        {
+          "x": 57.5,
+          "y": 4.412530773752958
+        },
+        {
+          "x": 58,
+          "y": 4.438315396101288
+        },
+        {
+          "x": 58.5,
+          "y": 4.438315396101288
+        },
+        {
+          "x": 59,
+          "y": 4.557370660967979
+        },
+        {
+          "x": 59.5,
+          "y": 4.557370660967979
+        },
+        {
+          "x": 60,
+          "y": 4.629706894287306
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 60,
+      "b": 64,
+      "edge": [
+        {
+          "x": 60,
+          "y": 4.629706894287306
+        },
+        {
+          "x": 60.5,
+          "y": 4.629706894287306
+        },
+        {
+          "x": 61,
+          "y": 4.499650177534122
+        },
+        {
+          "x": 61.5,
+          "y": 4.499650177534122
+        },
+        {
+          "x": 62,
+          "y": 4.414460002948637
+        },
+        {
+          "x": 62.5,
+          "y": 4.414460002948637
+        },
+        {
+          "x": 63,
+          "y": 4.392140826499588
+        },
+        {
+          "x": 63.5,
+          "y": 4.392140826499588
+        },
+        {
+          "x": 64,
+          "y": 4.431786439703262
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 64,
+      "b": 68,
+      "edge": [
+        {
+          "x": 64,
+          "y": 4.431786439703262
+        },
+        {
+          "x": 64.5,
+          "y": 4.431786439703262
+        },
+        {
+          "x": 65,
+          "y": 4.370772742973821
+        },
+        {
+          "x": 65.5,
+          "y": 4.370772742973821
+        },
+        {
+          "x": 66,
+          "y": 4.500628485181515
+        },
+        {
+          "x": 66.5,
+          "y": 4.500628485181515
+        },
+        {
+          "x": 67,
+          "y": 4.341172148564638
+        },
+        {
+          "x": 67.5,
+          "y": 4.341172148564638
+        },
+        {
+          "x": 68,
+          "y": 4.323043071029951
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 68,
+      "b": 72,
+      "edge": [
+        {
+          "x": 68,
+          "y": 4.323043071029951
+        },
+        {
+          "x": 68.5,
+          "y": 4.323043071029951
+        },
+        {
+          "x": 69,
+          "y": 4.555075035047502
+        },
+        {
+          "x": 69.5,
+          "y": 4.555075035047502
+        },
+        {
+          "x": 70,
+          "y": 4.317228823822743
+        },
+        {
+          "x": 70.5,
+          "y": 4.317228823822743
+        },
+        {
+          "x": 71,
+          "y": 4.422277941746237
+        },
+        {
+          "x": 71.5,
+          "y": 4.422277941746237
+        },
+        {
+          "x": 72,
+          "y": 4.627182131604567
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 72,
+      "b": 76,
+      "edge": [
+        {
+          "x": 72,
+          "y": 4.627182131604567
+        },
+        {
+          "x": 72.5,
+          "y": 4.627182131604567
+        },
+        {
+          "x": 73,
+          "y": 4.613962659941512
+        },
+        {
+          "x": 73.5,
+          "y": 4.613962659941512
+        },
+        {
+          "x": 74,
+          "y": 4.471404190901994
+        },
+        {
+          "x": 74.5,
+          "y": 4.471404190901994
+        },
+        {
+          "x": 75,
+          "y": 4.463443689214402
+        },
+        {
+          "x": 75.5,
+          "y": 4.463443689214402
+        },
+        {
+          "x": 76,
+          "y": 4.631524271187727
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 76,
+      "b": 80,
+      "edge": [
+        {
+          "x": 76,
+          "y": 4.631524271187727
+        },
+        {
+          "x": 76.5,
+          "y": 4.631524271187727
+        },
+        {
+          "x": 77,
+          "y": 4.477521931409725
+        },
+        {
+          "x": 77.5,
+          "y": 4.477521931409725
+        },
+        {
+          "x": 78,
+          "y": 4.604766548938296
+        },
+        {
+          "x": 78.5,
+          "y": 4.604766548938296
+        },
+        {
+          "x": 79,
+          "y": 4.343073351959017
+        },
+        {
+          "x": 79.5,
+          "y": 4.343073351959017
+        },
+        {
+          "x": 80,
+          "y": 4.331235381316215
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 80,
+      "b": 84,
+      "edge": [
+        {
+          "x": 80,
+          "y": 4.331235381316215
+        },
+        {
+          "x": 80.5,
+          "y": 4.331235381316215
+        },
+        {
+          "x": 81,
+          "y": 4.461629174838688
+        },
+        {
+          "x": 81.5,
+          "y": 4.461629174838688
+        },
+        {
+          "x": 82,
+          "y": 4.323257346328641
+        },
+        {
+          "x": 82.5,
+          "y": 4.323257346328641
+        },
+        {
+          "x": 83,
+          "y": 4.49696305493055
+        },
+        {
+          "x": 83.5,
+          "y": 4.49696305493055
+        },
+        {
+          "x": 84,
+          "y": 4.6252562869631815
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 84,
+      "b": 88,
+      "edge": [
+        {
+          "x": 84,
+          "y": 4.6252562869631815
+        },
+        {
+          "x": 84.5,
+          "y": 4.6252562869631815
+        },
+        {
+          "x": 85,
+          "y": 4.404293485638754
+        },
+        {
+          "x": 85.5,
+          "y": 4.404293485638754
+        },
+        {
+          "x": 86,
+          "y": 4.630141581869717
+        },
+        {
+          "x": 86.5,
+          "y": 4.630141581869717
+        },
+        {
+          "x": 87,
+          "y": 4.50626044985984
+        },
+        {
+          "x": 87.5,
+          "y": 4.50626044985984
+        },
+        {
+          "x": 88,
+          "y": 4.412204839292031
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 88,
+      "b": 92,
+      "edge": [
+        {
+          "x": 88,
+          "y": 4.412204839292031
+        },
+        {
+          "x": 88.5,
+          "y": 4.412204839292031
+        },
+        {
+          "x": 89,
+          "y": 4.389603148840742
+        },
+        {
+          "x": 89.5,
+          "y": 4.389603148840742
+        },
+        {
+          "x": 90,
+          "y": 4.64497190156136
+        },
+        {
+          "x": 90.5,
+          "y": 4.64497190156136
+        },
+        {
+          "x": 91,
+          "y": 4.579147117824561
+        },
+        {
+          "x": 91.5,
+          "y": 4.579147117824561
+        },
+        {
+          "x": 92,
+          "y": 4.529876241618739
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 92,
+      "b": 96,
+      "edge": [
+        {
+          "x": 92,
+          "y": 4.529876241618739
+        },
+        {
+          "x": 92.5,
+          "y": 4.529876241618739
+        },
+        {
+          "x": 93,
+          "y": 4.3957038929093875
+        },
+        {
+          "x": 93.5,
+          "y": 4.3957038929093875
+        },
+        {
+          "x": 94,
+          "y": 4.577803459874774
+        },
+        {
+          "x": 94.5,
+          "y": 4.577803459874774
+        },
+        {
+          "x": 95,
+          "y": 4.510606813107293
+        },
+        {
+          "x": 95.5,
+          "y": 4.510606813107293
+        },
+        {
+          "x": 96,
+          "y": 4.374139132414512
+        }
+      ]
+    },
+    {
+      "side": "north",
+      "a": 96,
+      "b": 100,
+      "edge": [
+        {
+          "x": 96,
+          "y": 4.374139132414512
+        },
+        {
+          "x": 96.5,
+          "y": 4.374139132414512
+        },
+        {
+          "x": 97,
+          "y": 4.412761093190118
+        },
+        {
+          "x": 97.5,
+          "y": 4.412761093190118
+        },
+        {
+          "x": 98,
+          "y": 4.343949502262741
+        },
+        {
+          "x": 98.5,
+          "y": 4.343949502262741
+        },
+        {
+          "x": 99,
+          "y": 4.637313080820561
+        },
+        {
+          "x": 99.5,
+          "y": 4.637313080820561
+        },
+        {
+          "x": 100,
+          "y": 4.35231436198864
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 0,
+      "b": 4,
+      "edge": [
+        {
+          "x": 1.8327843416325713,
+          "y": 0
+        },
+        {
+          "x": 1.8327843416325713,
+          "y": 0.5
+        },
+        {
+          "x": 1.7234769398750451,
+          "y": 1
+        },
+        {
+          "x": 1.7234769398750451,
+          "y": 1.5
+        },
+        {
+          "x": 1.984141953052986,
+          "y": 2
+        },
+        {
+          "x": 1.984141953052986,
+          "y": 2.5
+        },
+        {
+          "x": 1.8536719524193723,
+          "y": 3
+        },
+        {
+          "x": 1.8536719524193723,
+          "y": 3.5
+        },
+        {
+          "x": 2.0321624683291097,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 4,
+      "b": 8,
+      "edge": [
+        {
+          "x": 2.0321624683291097,
+          "y": 4
+        },
+        {
+          "x": 2.0321624683291097,
+          "y": 4.5
+        },
+        {
+          "x": 1.722916326712099,
+          "y": 5
+        },
+        {
+          "x": 1.722916326712099,
+          "y": 5.5
+        },
+        {
+          "x": 1.966220575574837,
+          "y": 6
+        },
+        {
+          "x": 1.966220575574837,
+          "y": 6.5
+        },
+        {
+          "x": 1.9846892375114118,
+          "y": 7
+        },
+        {
+          "x": 1.9846892375114118,
+          "y": 7.5
+        },
+        {
+          "x": 1.7612903942496727,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 8,
+      "b": 12,
+      "edge": [
+        {
+          "x": 1.7612903942496727,
+          "y": 8
+        },
+        {
+          "x": 1.7612903942496727,
+          "y": 8.5
+        },
+        {
+          "x": 1.8577428913576863,
+          "y": 9
+        },
+        {
+          "x": 1.8577428913576863,
+          "y": 9.5
+        },
+        {
+          "x": 1.7493004522051896,
+          "y": 10
+        },
+        {
+          "x": 1.7493004522051896,
+          "y": 10.5
+        },
+        {
+          "x": 1.9009985925049984,
+          "y": 11
+        },
+        {
+          "x": 1.9009985925049984,
+          "y": 11.5
+        },
+        {
+          "x": 1.889009427230109,
+          "y": 12
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 12,
+      "b": 16,
+      "edge": [
+        {
+          "x": 1.889009427230109,
+          "y": 12
+        },
+        {
+          "x": 1.889009427230109,
+          "y": 12.5
+        },
+        {
+          "x": 1.8039853764590774,
+          "y": 13
+        },
+        {
+          "x": 1.8039853764590774,
+          "y": 13.5
+        },
+        {
+          "x": 1.786169838320038,
+          "y": 14
+        },
+        {
+          "x": 1.786169838320038,
+          "y": 14.5
+        },
+        {
+          "x": 1.9206407931681353,
+          "y": 15
+        },
+        {
+          "x": 1.9206407931681353,
+          "y": 15.5
+        },
+        {
+          "x": 1.9943192330874315,
+          "y": 16
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 16,
+      "b": 20,
+      "edge": [
+        {
+          "x": 1.9943192330874315,
+          "y": 16
+        },
+        {
+          "x": 1.9943192330874315,
+          "y": 16.5
+        },
+        {
+          "x": 1.7655079461670267,
+          "y": 17
+        },
+        {
+          "x": 1.7655079461670267,
+          "y": 17.5
+        },
+        {
+          "x": 1.9049161306128177,
+          "y": 18
+        },
+        {
+          "x": 1.9049161306128177,
+          "y": 18.5
+        },
+        {
+          "x": 1.7283833008674867,
+          "y": 19
+        },
+        {
+          "x": 1.7283833008674867,
+          "y": 19.5
+        },
+        {
+          "x": 1.8255291007751435,
+          "y": 20
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 20,
+      "b": 24,
+      "edge": [
+        {
+          "x": 1.8255291007751435,
+          "y": 20
+        },
+        {
+          "x": 1.8255291007751435,
+          "y": 20.5
+        },
+        {
+          "x": 1.748699882102362,
+          "y": 21
+        },
+        {
+          "x": 1.748699882102362,
+          "y": 21.5
+        },
+        {
+          "x": 1.8867060448594173,
+          "y": 22
+        },
+        {
+          "x": 1.8867060448594173,
+          "y": 22.5
+        },
+        {
+          "x": 1.7680906991167207,
+          "y": 23
+        },
+        {
+          "x": 1.7680906991167207,
+          "y": 23.5
+        },
+        {
+          "x": 1.8735166387920075,
+          "y": 24
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 24,
+      "b": 28,
+      "edge": [
+        {
+          "x": 1.8735166387920075,
+          "y": 24
+        },
+        {
+          "x": 1.8735166387920075,
+          "y": 24.5
+        },
+        {
+          "x": 2.018593347263195,
+          "y": 25
+        },
+        {
+          "x": 2.018593347263195,
+          "y": 25.5
+        },
+        {
+          "x": 1.7014350603105117,
+          "y": 26
+        },
+        {
+          "x": 1.7014350603105117,
+          "y": 26.5
+        },
+        {
+          "x": 1.744231370939927,
+          "y": 27
+        },
+        {
+          "x": 1.744231370939927,
+          "y": 27.5
+        },
+        {
+          "x": 1.7979068518145724,
+          "y": 28
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 28,
+      "b": 32,
+      "edge": [
+        {
+          "x": 1.7979068518145724,
+          "y": 28
+        },
+        {
+          "x": 1.7979068518145724,
+          "y": 28.5
+        },
+        {
+          "x": 1.7531892566017782,
+          "y": 29
+        },
+        {
+          "x": 1.7531892566017782,
+          "y": 29.5
+        },
+        {
+          "x": 1.7589250597774344,
+          "y": 30
+        },
+        {
+          "x": 1.7589250597774344,
+          "y": 30.5
+        },
+        {
+          "x": 2.009918291135672,
+          "y": 31
+        },
+        {
+          "x": 2.009918291135672,
+          "y": 31.5
+        },
+        {
+          "x": 1.7698628316330405,
+          "y": 32
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 32,
+      "b": 36,
+      "edge": [
+        {
+          "x": 1.7698628316330405,
+          "y": 32
+        },
+        {
+          "x": 1.7698628316330405,
+          "y": 32.5
+        },
+        {
+          "x": 1.728445338534295,
+          "y": 33
+        },
+        {
+          "x": 1.728445338534295,
+          "y": 33.5
+        },
+        {
+          "x": 1.964349767650559,
+          "y": 34
+        },
+        {
+          "x": 1.964349767650559,
+          "y": 34.5
+        },
+        {
+          "x": 1.763989847622344,
+          "y": 35
+        },
+        {
+          "x": 1.763989847622344,
+          "y": 35.5
+        },
+        {
+          "x": 1.7953615484166336,
+          "y": 36
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 36,
+      "b": 40,
+      "edge": [
+        {
+          "x": 1.7953615484166336,
+          "y": 36
+        },
+        {
+          "x": 1.7953615484166336,
+          "y": 36.5
+        },
+        {
+          "x": 1.8773107768798507,
+          "y": 37
+        },
+        {
+          "x": 1.8773107768798507,
+          "y": 37.5
+        },
+        {
+          "x": 1.819064155749293,
+          "y": 38
+        },
+        {
+          "x": 1.819064155749293,
+          "y": 38.5
+        },
+        {
+          "x": 1.8594068578117078,
+          "y": 39
+        },
+        {
+          "x": 1.8594068578117078,
+          "y": 39.5
+        },
+        {
+          "x": 1.7833624081065327,
+          "y": 40
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 40,
+      "b": 44,
+      "edge": [
+        {
+          "x": 1.7833624081065327,
+          "y": 40
+        },
+        {
+          "x": 1.7833624081065327,
+          "y": 40.5
+        },
+        {
+          "x": 2.049056508694556,
+          "y": 41
+        },
+        {
+          "x": 2.049056508694556,
+          "y": 41.5
+        },
+        {
+          "x": 1.7210237799144872,
+          "y": 42
+        },
+        {
+          "x": 1.7210237799144872,
+          "y": 42.5
+        },
+        {
+          "x": 1.9239333464703368,
+          "y": 43
+        },
+        {
+          "x": 1.9239333464703368,
+          "y": 43.5
+        },
+        {
+          "x": 1.971291988045278,
+          "y": 44
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 44,
+      "b": 48,
+      "edge": [
+        {
+          "x": 1.971291988045278,
+          "y": 44
+        },
+        {
+          "x": 1.971291988045278,
+          "y": 44.5
+        },
+        {
+          "x": 1.8032618890873302,
+          "y": 45
+        },
+        {
+          "x": 1.8032618890873302,
+          "y": 45.5
+        },
+        {
+          "x": 1.829989562365224,
+          "y": 46
+        },
+        {
+          "x": 1.829989562365224,
+          "y": 46.5
+        },
+        {
+          "x": 1.7833453627730127,
+          "y": 47
+        },
+        {
+          "x": 1.7833453627730127,
+          "y": 47.5
+        },
+        {
+          "x": 1.7496433522202177,
+          "y": 48
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 48,
+      "b": 52,
+      "edge": [
+        {
+          "x": 1.7496433522202177,
+          "y": 48
+        },
+        {
+          "x": 1.7496433522202177,
+          "y": 48.5
+        },
+        {
+          "x": 1.8787297994896606,
+          "y": 49
+        },
+        {
+          "x": 2.0787297994896607,
+          "y": 49.5
+        },
+        {
+          "x": 2.1942876866190435,
+          "y": 50
+        },
+        {
+          "x": 2.3942876866190432,
+          "y": 50.5
+        },
+        {
+          "x": 2.787597251727152,
+          "y": 51
+        },
+        {
+          "x": 2.987597251727152,
+          "y": 51.5
+        },
+        {
+          "x": 3.2461497267000725,
+          "y": 52
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 52,
+      "b": 56,
+      "edge": [
+        {
+          "x": 3.2461497267000725,
+          "y": 52
+        },
+        {
+          "x": 3.046149726700073,
+          "y": 52.5
+        },
+        {
+          "x": 2.6444699363537296,
+          "y": 53
+        },
+        {
+          "x": 2.4444699363537294,
+          "y": 53.5
+        },
+        {
+          "x": 2.176387326984291,
+          "y": 54
+        },
+        {
+          "x": 1.9763873269842909,
+          "y": 54.5
+        },
+        {
+          "x": 1.7570248037942278,
+          "y": 55
+        },
+        {
+          "x": 1.7570248037942278,
+          "y": 55.5
+        },
+        {
+          "x": 1.8690193993782205,
+          "y": 56
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 56,
+      "b": 60,
+      "edge": [
+        {
+          "x": 1.8690193993782205,
+          "y": 56
+        },
+        {
+          "x": 1.8690193993782205,
+          "y": 56.5
+        },
+        {
+          "x": 1.8403825926804875,
+          "y": 57
+        },
+        {
+          "x": 1.8403825926804875,
+          "y": 57.5
+        },
+        {
+          "x": 1.8951613481261678,
+          "y": 58
+        },
+        {
+          "x": 1.8951613481261678,
+          "y": 58.5
+        },
+        {
+          "x": 1.930972206227242,
+          "y": 59
+        },
+        {
+          "x": 1.930972206227242,
+          "y": 59.5
+        },
+        {
+          "x": 1.9728895900824317,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 60,
+      "b": 64,
+      "edge": [
+        {
+          "x": 1.9728895900824317,
+          "y": 60
+        },
+        {
+          "x": 1.9728895900824317,
+          "y": 60.5
+        },
+        {
+          "x": 1.9589340272846014,
+          "y": 61
+        },
+        {
+          "x": 1.9589340272846014,
+          "y": 61.5
+        },
+        {
+          "x": 2.0438057110164793,
+          "y": 62
+        },
+        {
+          "x": 2.0438057110164793,
+          "y": 62.5
+        },
+        {
+          "x": 1.7879350767209976,
+          "y": 63
+        },
+        {
+          "x": 1.7879350767209976,
+          "y": 63.5
+        },
+        {
+          "x": 1.7120243050535267,
+          "y": 64
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 64,
+      "b": 68,
+      "edge": [
+        {
+          "x": 1.7120243050535267,
+          "y": 64
+        },
+        {
+          "x": 1.7120243050535267,
+          "y": 64.5
+        },
+        {
+          "x": 1.9578144059185438,
+          "y": 65
+        },
+        {
+          "x": 1.9578144059185438,
+          "y": 65.5
+        },
+        {
+          "x": 1.7967635165659628,
+          "y": 66
+        },
+        {
+          "x": 1.7967635165659628,
+          "y": 66.5
+        },
+        {
+          "x": 1.9253769809090013,
+          "y": 67
+        },
+        {
+          "x": 1.9253769809090013,
+          "y": 67.5
+        },
+        {
+          "x": 2.0206101575565083,
+          "y": 68
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 68,
+      "b": 72,
+      "edge": [
+        {
+          "x": 2.0206101575565083,
+          "y": 68
+        },
+        {
+          "x": 2.0206101575565083,
+          "y": 68.5
+        },
+        {
+          "x": 1.858243275784944,
+          "y": 69
+        },
+        {
+          "x": 1.858243275784944,
+          "y": 69.5
+        },
+        {
+          "x": 1.9288183392907536,
+          "y": 70
+        },
+        {
+          "x": 1.9288183392907536,
+          "y": 70.5
+        },
+        {
+          "x": 1.8771576974487765,
+          "y": 71
+        },
+        {
+          "x": 1.8771576974487765,
+          "y": 71.5
+        },
+        {
+          "x": 1.8076035784342335,
+          "y": 72
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 72,
+      "b": 76,
+      "edge": [
+        {
+          "x": 1.8076035784342335,
+          "y": 72
+        },
+        {
+          "x": 1.8076035784342335,
+          "y": 72.5
+        },
+        {
+          "x": 1.7275856298807977,
+          "y": 73
+        },
+        {
+          "x": 1.7275856298807977,
+          "y": 73.5
+        },
+        {
+          "x": 1.7202339445869983,
+          "y": 74
+        },
+        {
+          "x": 1.7202339445869983,
+          "y": 74.5
+        },
+        {
+          "x": 1.7287692714200285,
+          "y": 75
+        },
+        {
+          "x": 1.7287692714200285,
+          "y": 75.5
+        },
+        {
+          "x": 1.9611774208283,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 76,
+      "b": 80,
+      "edge": [
+        {
+          "x": 1.9611774208283,
+          "y": 76
+        },
+        {
+          "x": 1.9611774208283,
+          "y": 76.5
+        },
+        {
+          "x": 1.8912124133531965,
+          "y": 77
+        },
+        {
+          "x": 1.8912124133531965,
+          "y": 77.5
+        },
+        {
+          "x": 1.8606077567233257,
+          "y": 78
+        },
+        {
+          "x": 1.8606077567233257,
+          "y": 78.5
+        },
+        {
+          "x": 1.9215307238794703,
+          "y": 79
+        },
+        {
+          "x": 1.9215307238794703,
+          "y": 79.5
+        },
+        {
+          "x": 2.0018337764548684,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 80,
+      "b": 84,
+      "edge": [
+        {
+          "x": 2.0018337764548684,
+          "y": 80
+        },
+        {
+          "x": 2.0018337764548684,
+          "y": 80.5
+        },
+        {
+          "x": 1.774410758440944,
+          "y": 81
+        },
+        {
+          "x": 1.774410758440944,
+          "y": 81.5
+        },
+        {
+          "x": 1.7417258513140785,
+          "y": 82
+        },
+        {
+          "x": 1.7417258513140785,
+          "y": 82.5
+        },
+        {
+          "x": 2.013632618592501,
+          "y": 83
+        },
+        {
+          "x": 2.013632618592501,
+          "y": 83.5
+        },
+        {
+          "x": 1.8300774951768288,
+          "y": 84
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 84,
+      "b": 88,
+      "edge": [
+        {
+          "x": 1.8300774951768288,
+          "y": 84
+        },
+        {
+          "x": 1.8300774951768288,
+          "y": 84.5
+        },
+        {
+          "x": 1.8115884890806835,
+          "y": 85
+        },
+        {
+          "x": 1.8115884890806835,
+          "y": 85.5
+        },
+        {
+          "x": 1.9636780566334906,
+          "y": 86
+        },
+        {
+          "x": 1.9636780566334906,
+          "y": 86.5
+        },
+        {
+          "x": 1.7480074985995908,
+          "y": 87
+        },
+        {
+          "x": 1.7480074985995908,
+          "y": 87.5
+        },
+        {
+          "x": 1.9484948506458883,
+          "y": 88
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 88,
+      "b": 92,
+      "edge": [
+        {
+          "x": 1.9484948506458883,
+          "y": 88
+        },
+        {
+          "x": 1.9484948506458883,
+          "y": 88.5
+        },
+        {
+          "x": 1.9098493945458554,
+          "y": 89
+        },
+        {
+          "x": 1.9098493945458554,
+          "y": 89.5
+        },
+        {
+          "x": 1.7356564114186113,
+          "y": 90
+        },
+        {
+          "x": 1.7356564114186113,
+          "y": 90.5
+        },
+        {
+          "x": 1.8953362844291461,
+          "y": 91
+        },
+        {
+          "x": 1.8953362844291461,
+          "y": 91.5
+        },
+        {
+          "x": 1.9985859611534016,
+          "y": 92
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 92,
+      "b": 96,
+      "edge": [
+        {
+          "x": 1.9985859611534016,
+          "y": 92
+        },
+        {
+          "x": 1.9985859611534016,
+          "y": 92.5
+        },
+        {
+          "x": 1.8718345224791753,
+          "y": 93
+        },
+        {
+          "x": 1.8718345224791753,
+          "y": 93.5
+        },
+        {
+          "x": 2.0402148283180352,
+          "y": 94
+        },
+        {
+          "x": 2.0402148283180352,
+          "y": 94.5
+        },
+        {
+          "x": 1.8847566815872576,
+          "y": 95
+        },
+        {
+          "x": 1.8847566815872576,
+          "y": 95.5
+        },
+        {
+          "x": 1.7700177528359968,
+          "y": 96
+        }
+      ]
+    },
+    {
+      "side": "west",
+      "a": 96,
+      "b": 100,
+      "edge": [
+        {
+          "x": 1.7700177528359968,
+          "y": 96
+        },
+        {
+          "x": 1.7700177528359968,
+          "y": 96.5
+        },
+        {
+          "x": 1.725318813376436,
+          "y": 97
+        },
+        {
+          "x": 1.725318813376436,
+          "y": 97.5
+        },
+        {
+          "x": 2.048707180772607,
+          "y": 98
+        },
+        {
+          "x": 2.048707180772607,
+          "y": 98.5
+        },
+        {
+          "x": 1.7875166523241246,
+          "y": 99
+        },
+        {
+          "x": 1.7875166523241246,
+          "y": 99.5
+        },
+        {
+          "x": 1.9603606211162081,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 0,
+      "b": 4,
+      "edge": [
+        {
+          "x": 98.06721565836743,
+          "y": 0
+        },
+        {
+          "x": 98.06721565836743,
+          "y": 0.5
+        },
+        {
+          "x": 98.17652306012495,
+          "y": 1
+        },
+        {
+          "x": 98.17652306012495,
+          "y": 1.5
+        },
+        {
+          "x": 97.91585804694701,
+          "y": 2
+        },
+        {
+          "x": 97.91585804694701,
+          "y": 2.5
+        },
+        {
+          "x": 98.04632804758063,
+          "y": 3
+        },
+        {
+          "x": 98.04632804758063,
+          "y": 3.5
+        },
+        {
+          "x": 97.86783753167089,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 4,
+      "b": 8,
+      "edge": [
+        {
+          "x": 97.86783753167089,
+          "y": 4
+        },
+        {
+          "x": 97.86783753167089,
+          "y": 4.5
+        },
+        {
+          "x": 98.1770836732879,
+          "y": 5
+        },
+        {
+          "x": 98.1770836732879,
+          "y": 5.5
+        },
+        {
+          "x": 97.93377942442515,
+          "y": 6
+        },
+        {
+          "x": 97.93377942442515,
+          "y": 6.5
+        },
+        {
+          "x": 97.91531076248859,
+          "y": 7
+        },
+        {
+          "x": 97.91531076248859,
+          "y": 7.5
+        },
+        {
+          "x": 98.13870960575032,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 8,
+      "b": 12,
+      "edge": [
+        {
+          "x": 98.13870960575032,
+          "y": 8
+        },
+        {
+          "x": 98.13870960575032,
+          "y": 8.5
+        },
+        {
+          "x": 98.04225710864232,
+          "y": 9
+        },
+        {
+          "x": 98.04225710864232,
+          "y": 9.5
+        },
+        {
+          "x": 98.1506995477948,
+          "y": 10
+        },
+        {
+          "x": 98.1506995477948,
+          "y": 10.5
+        },
+        {
+          "x": 97.999001407495,
+          "y": 11
+        },
+        {
+          "x": 97.999001407495,
+          "y": 11.5
+        },
+        {
+          "x": 98.01099057276988,
+          "y": 12
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 12,
+      "b": 16,
+      "edge": [
+        {
+          "x": 98.01099057276988,
+          "y": 12
+        },
+        {
+          "x": 98.01099057276988,
+          "y": 12.5
+        },
+        {
+          "x": 98.09601462354092,
+          "y": 13
+        },
+        {
+          "x": 98.09601462354092,
+          "y": 13.5
+        },
+        {
+          "x": 98.11383016167996,
+          "y": 14
+        },
+        {
+          "x": 98.11383016167996,
+          "y": 14.5
+        },
+        {
+          "x": 97.97935920683186,
+          "y": 15
+        },
+        {
+          "x": 97.97935920683186,
+          "y": 15.5
+        },
+        {
+          "x": 97.90568076691257,
+          "y": 16
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 16,
+      "b": 20,
+      "edge": [
+        {
+          "x": 97.90568076691257,
+          "y": 16
+        },
+        {
+          "x": 97.90568076691257,
+          "y": 16.5
+        },
+        {
+          "x": 98.13449205383297,
+          "y": 17
+        },
+        {
+          "x": 98.13449205383297,
+          "y": 17.5
+        },
+        {
+          "x": 97.99508386938717,
+          "y": 18
+        },
+        {
+          "x": 97.99508386938717,
+          "y": 18.5
+        },
+        {
+          "x": 98.17161669913251,
+          "y": 19
+        },
+        {
+          "x": 98.17161669913251,
+          "y": 19.5
+        },
+        {
+          "x": 98.07447089922485,
+          "y": 20
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 20,
+      "b": 24,
+      "edge": [
+        {
+          "x": 98.07447089922485,
+          "y": 20
+        },
+        {
+          "x": 98.07447089922485,
+          "y": 20.5
+        },
+        {
+          "x": 98.15130011789763,
+          "y": 21
+        },
+        {
+          "x": 98.15130011789763,
+          "y": 21.5
+        },
+        {
+          "x": 98.01329395514058,
+          "y": 22
+        },
+        {
+          "x": 98.01329395514058,
+          "y": 22.5
+        },
+        {
+          "x": 98.13190930088328,
+          "y": 23
+        },
+        {
+          "x": 98.13190930088328,
+          "y": 23.5
+        },
+        {
+          "x": 98.026483361208,
+          "y": 24
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 24,
+      "b": 28,
+      "edge": [
+        {
+          "x": 98.026483361208,
+          "y": 24
+        },
+        {
+          "x": 98.026483361208,
+          "y": 24.5
+        },
+        {
+          "x": 97.8814066527368,
+          "y": 25
+        },
+        {
+          "x": 97.8814066527368,
+          "y": 25.5
+        },
+        {
+          "x": 98.19856493968949,
+          "y": 26
+        },
+        {
+          "x": 98.19856493968949,
+          "y": 26.5
+        },
+        {
+          "x": 98.15576862906008,
+          "y": 27
+        },
+        {
+          "x": 98.15576862906008,
+          "y": 27.5
+        },
+        {
+          "x": 98.10209314818542,
+          "y": 28
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 28,
+      "b": 32,
+      "edge": [
+        {
+          "x": 98.10209314818542,
+          "y": 28
+        },
+        {
+          "x": 98.10209314818542,
+          "y": 28.5
+        },
+        {
+          "x": 98.14681074339822,
+          "y": 29
+        },
+        {
+          "x": 98.14681074339822,
+          "y": 29.5
+        },
+        {
+          "x": 98.14107494022257,
+          "y": 30
+        },
+        {
+          "x": 98.14107494022257,
+          "y": 30.5
+        },
+        {
+          "x": 97.89008170886433,
+          "y": 31
+        },
+        {
+          "x": 97.89008170886433,
+          "y": 31.5
+        },
+        {
+          "x": 98.13013716836696,
+          "y": 32
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 32,
+      "b": 36,
+      "edge": [
+        {
+          "x": 98.13013716836696,
+          "y": 32
+        },
+        {
+          "x": 98.13013716836696,
+          "y": 32.5
+        },
+        {
+          "x": 98.1715546614657,
+          "y": 33
+        },
+        {
+          "x": 98.1715546614657,
+          "y": 33.5
+        },
+        {
+          "x": 97.93565023234943,
+          "y": 34
+        },
+        {
+          "x": 97.93565023234943,
+          "y": 34.5
+        },
+        {
+          "x": 98.13601015237765,
+          "y": 35
+        },
+        {
+          "x": 98.13601015237765,
+          "y": 35.5
+        },
+        {
+          "x": 98.10463845158337,
+          "y": 36
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 36,
+      "b": 40,
+      "edge": [
+        {
+          "x": 98.10463845158337,
+          "y": 36
+        },
+        {
+          "x": 98.10463845158337,
+          "y": 36.5
+        },
+        {
+          "x": 98.02268922312015,
+          "y": 37
+        },
+        {
+          "x": 98.02268922312015,
+          "y": 37.5
+        },
+        {
+          "x": 98.0809358442507,
+          "y": 38
+        },
+        {
+          "x": 98.0809358442507,
+          "y": 38.5
+        },
+        {
+          "x": 98.04059314218829,
+          "y": 39
+        },
+        {
+          "x": 98.04059314218829,
+          "y": 39.5
+        },
+        {
+          "x": 98.11663759189346,
+          "y": 40
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 40,
+      "b": 44,
+      "edge": [
+        {
+          "x": 98.11663759189346,
+          "y": 40
+        },
+        {
+          "x": 98.11663759189346,
+          "y": 40.5
+        },
+        {
+          "x": 97.85094349130544,
+          "y": 41
+        },
+        {
+          "x": 97.85094349130544,
+          "y": 41.5
+        },
+        {
+          "x": 98.17897622008552,
+          "y": 42
+        },
+        {
+          "x": 98.17897622008552,
+          "y": 42.5
+        },
+        {
+          "x": 97.97606665352966,
+          "y": 43
+        },
+        {
+          "x": 97.97606665352966,
+          "y": 43.5
+        },
+        {
+          "x": 97.92870801195473,
+          "y": 44
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 44,
+      "b": 48,
+      "edge": [
+        {
+          "x": 97.92870801195473,
+          "y": 44
+        },
+        {
+          "x": 97.92870801195473,
+          "y": 44.5
+        },
+        {
+          "x": 98.09673811091267,
+          "y": 45
+        },
+        {
+          "x": 98.09673811091267,
+          "y": 45.5
+        },
+        {
+          "x": 98.07001043763478,
+          "y": 46
+        },
+        {
+          "x": 98.07001043763478,
+          "y": 46.5
+        },
+        {
+          "x": 98.11665463722699,
+          "y": 47
+        },
+        {
+          "x": 98.11665463722699,
+          "y": 47.5
+        },
+        {
+          "x": 98.15035664777977,
+          "y": 48
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 48,
+      "b": 52,
+      "edge": [
+        {
+          "x": 98.15035664777977,
+          "y": 48
+        },
+        {
+          "x": 98.15035664777977,
+          "y": 48.5
+        },
+        {
+          "x": 98.02127020051033,
+          "y": 49
+        },
+        {
+          "x": 98.02127020051033,
+          "y": 49.5
+        },
+        {
+          "x": 98.10571231338095,
+          "y": 50
+        },
+        {
+          "x": 98.10571231338095,
+          "y": 50.5
+        },
+        {
+          "x": 97.91240274827284,
+          "y": 51
+        },
+        {
+          "x": 97.91240274827284,
+          "y": 51.5
+        },
+        {
+          "x": 97.85385027329993,
+          "y": 52
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 52,
+      "b": 56,
+      "edge": [
+        {
+          "x": 97.85385027329993,
+          "y": 52
+        },
+        {
+          "x": 97.85385027329993,
+          "y": 52.5
+        },
+        {
+          "x": 98.05553006364627,
+          "y": 53
+        },
+        {
+          "x": 98.05553006364627,
+          "y": 53.5
+        },
+        {
+          "x": 98.1236126730157,
+          "y": 54
+        },
+        {
+          "x": 98.1236126730157,
+          "y": 54.5
+        },
+        {
+          "x": 98.14297519620577,
+          "y": 55
+        },
+        {
+          "x": 98.14297519620577,
+          "y": 55.5
+        },
+        {
+          "x": 98.03098060062177,
+          "y": 56
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 56,
+      "b": 60,
+      "edge": [
+        {
+          "x": 98.03098060062177,
+          "y": 56
+        },
+        {
+          "x": 98.03098060062177,
+          "y": 56.5
+        },
+        {
+          "x": 98.05961740731951,
+          "y": 57
+        },
+        {
+          "x": 98.05961740731951,
+          "y": 57.5
+        },
+        {
+          "x": 98.00483865187383,
+          "y": 58
+        },
+        {
+          "x": 97.85483865187383,
+          "y": 58.5
+        },
+        {
+          "x": 97.66902779377276,
+          "y": 59
+        },
+        {
+          "x": 97.51902779377275,
+          "y": 59.5
+        },
+        {
+          "x": 97.32711040991757,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 60,
+      "b": 64,
+      "edge": [
+        {
+          "x": 97.32711040991757,
+          "y": 60
+        },
+        {
+          "x": 97.17711040991756,
+          "y": 60.5
+        },
+        {
+          "x": 97.0410659727154,
+          "y": 61
+        },
+        {
+          "x": 97.19106597271539,
+          "y": 61.5
+        },
+        {
+          "x": 97.25619428898352,
+          "y": 62
+        },
+        {
+          "x": 97.40619428898351,
+          "y": 62.5
+        },
+        {
+          "x": 97.812064923279,
+          "y": 63
+        },
+        {
+          "x": 97.962064923279,
+          "y": 63.5
+        },
+        {
+          "x": 98.18797569494647,
+          "y": 64
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 64,
+      "b": 68,
+      "edge": [
+        {
+          "x": 98.18797569494647,
+          "y": 64
+        },
+        {
+          "x": 98.18797569494647,
+          "y": 64.5
+        },
+        {
+          "x": 97.94218559408145,
+          "y": 65
+        },
+        {
+          "x": 97.94218559408145,
+          "y": 65.5
+        },
+        {
+          "x": 98.10323648343403,
+          "y": 66
+        },
+        {
+          "x": 98.10323648343403,
+          "y": 66.5
+        },
+        {
+          "x": 97.974623019091,
+          "y": 67
+        },
+        {
+          "x": 97.974623019091,
+          "y": 67.5
+        },
+        {
+          "x": 97.87938984244349,
+          "y": 68
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 68,
+      "b": 72,
+      "edge": [
+        {
+          "x": 97.87938984244349,
+          "y": 68
+        },
+        {
+          "x": 97.87938984244349,
+          "y": 68.5
+        },
+        {
+          "x": 98.04175672421505,
+          "y": 69
+        },
+        {
+          "x": 98.04175672421505,
+          "y": 69.5
+        },
+        {
+          "x": 97.97118166070925,
+          "y": 70
+        },
+        {
+          "x": 97.97118166070925,
+          "y": 70.5
+        },
+        {
+          "x": 98.02284230255123,
+          "y": 71
+        },
+        {
+          "x": 98.02284230255123,
+          "y": 71.5
+        },
+        {
+          "x": 98.09239642156577,
+          "y": 72
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 72,
+      "b": 76,
+      "edge": [
+        {
+          "x": 98.09239642156577,
+          "y": 72
+        },
+        {
+          "x": 98.09239642156577,
+          "y": 72.5
+        },
+        {
+          "x": 98.1724143701192,
+          "y": 73
+        },
+        {
+          "x": 98.1724143701192,
+          "y": 73.5
+        },
+        {
+          "x": 98.179766055413,
+          "y": 74
+        },
+        {
+          "x": 98.179766055413,
+          "y": 74.5
+        },
+        {
+          "x": 98.17123072857997,
+          "y": 75
+        },
+        {
+          "x": 98.17123072857997,
+          "y": 75.5
+        },
+        {
+          "x": 97.9388225791717,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 76,
+      "b": 80,
+      "edge": [
+        {
+          "x": 97.9388225791717,
+          "y": 76
+        },
+        {
+          "x": 97.9388225791717,
+          "y": 76.5
+        },
+        {
+          "x": 98.0087875866468,
+          "y": 77
+        },
+        {
+          "x": 98.0087875866468,
+          "y": 77.5
+        },
+        {
+          "x": 98.03939224327667,
+          "y": 78
+        },
+        {
+          "x": 98.03939224327667,
+          "y": 78.5
+        },
+        {
+          "x": 97.97846927612052,
+          "y": 79
+        },
+        {
+          "x": 97.97846927612052,
+          "y": 79.5
+        },
+        {
+          "x": 97.89816622354513,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 80,
+      "b": 84,
+      "edge": [
+        {
+          "x": 97.89816622354513,
+          "y": 80
+        },
+        {
+          "x": 97.89816622354513,
+          "y": 80.5
+        },
+        {
+          "x": 98.12558924155906,
+          "y": 81
+        },
+        {
+          "x": 98.12558924155906,
+          "y": 81.5
+        },
+        {
+          "x": 98.15827414868592,
+          "y": 82
+        },
+        {
+          "x": 98.15827414868592,
+          "y": 82.5
+        },
+        {
+          "x": 97.8863673814075,
+          "y": 83
+        },
+        {
+          "x": 97.8863673814075,
+          "y": 83.5
+        },
+        {
+          "x": 98.06992250482317,
+          "y": 84
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 84,
+      "b": 88,
+      "edge": [
+        {
+          "x": 98.06992250482317,
+          "y": 84
+        },
+        {
+          "x": 98.06992250482317,
+          "y": 84.5
+        },
+        {
+          "x": 98.08841151091931,
+          "y": 85
+        },
+        {
+          "x": 98.08841151091931,
+          "y": 85.5
+        },
+        {
+          "x": 97.93632194336651,
+          "y": 86
+        },
+        {
+          "x": 97.93632194336651,
+          "y": 86.5
+        },
+        {
+          "x": 98.1519925014004,
+          "y": 87
+        },
+        {
+          "x": 98.1519925014004,
+          "y": 87.5
+        },
+        {
+          "x": 97.9515051493541,
+          "y": 88
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 88,
+      "b": 92,
+      "edge": [
+        {
+          "x": 97.9515051493541,
+          "y": 88
+        },
+        {
+          "x": 97.9515051493541,
+          "y": 88.5
+        },
+        {
+          "x": 97.99015060545415,
+          "y": 89
+        },
+        {
+          "x": 97.99015060545415,
+          "y": 89.5
+        },
+        {
+          "x": 98.16434358858139,
+          "y": 90
+        },
+        {
+          "x": 98.16434358858139,
+          "y": 90.5
+        },
+        {
+          "x": 98.00466371557086,
+          "y": 91
+        },
+        {
+          "x": 98.00466371557086,
+          "y": 91.5
+        },
+        {
+          "x": 97.9014140388466,
+          "y": 92
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 92,
+      "b": 96,
+      "edge": [
+        {
+          "x": 97.9014140388466,
+          "y": 92
+        },
+        {
+          "x": 97.9014140388466,
+          "y": 92.5
+        },
+        {
+          "x": 98.02816547752082,
+          "y": 93
+        },
+        {
+          "x": 98.02816547752082,
+          "y": 93.5
+        },
+        {
+          "x": 97.85978517168196,
+          "y": 94
+        },
+        {
+          "x": 97.85978517168196,
+          "y": 94.5
+        },
+        {
+          "x": 98.01524331841274,
+          "y": 95
+        },
+        {
+          "x": 98.01524331841274,
+          "y": 95.5
+        },
+        {
+          "x": 98.129982247164,
+          "y": 96
+        }
+      ]
+    },
+    {
+      "side": "east",
+      "a": 96,
+      "b": 100,
+      "edge": [
+        {
+          "x": 98.129982247164,
+          "y": 96
+        },
+        {
+          "x": 98.129982247164,
+          "y": 96.5
+        },
+        {
+          "x": 98.17468118662356,
+          "y": 97
+        },
+        {
+          "x": 98.17468118662356,
+          "y": 97.5
+        },
+        {
+          "x": 97.8512928192274,
+          "y": 98
+        },
+        {
+          "x": 97.8512928192274,
+          "y": 98.5
+        },
+        {
+          "x": 98.11248334767588,
+          "y": 99
+        },
+        {
+          "x": 98.11248334767588,
+          "y": 99.5
+        },
+        {
+          "x": 97.93963937888378,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 0,
+      "b": 4,
+      "edge": [
+        {
+          "x": 0,
+          "y": 97.91688709797265
+        },
+        {
+          "x": 0.5,
+          "y": 97.91688709797265
+        },
+        {
+          "x": 1,
+          "y": 97.89509979453754
+        },
+        {
+          "x": 1.5,
+          "y": 97.89509979453754
+        },
+        {
+          "x": 2,
+          "y": 98.04160494635384
+        },
+        {
+          "x": 2.5,
+          "y": 98.04160494635384
+        },
+        {
+          "x": 3,
+          "y": 98.03796359962736
+        },
+        {
+          "x": 3.5,
+          "y": 98.03796359962736
+        },
+        {
+          "x": 4,
+          "y": 98.11744330870394
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 4,
+      "b": 8,
+      "edge": [
+        {
+          "x": 4,
+          "y": 98.11744330870394
+        },
+        {
+          "x": 4.5,
+          "y": 98.11744330870394
+        },
+        {
+          "x": 5,
+          "y": 98.00365141911982
+        },
+        {
+          "x": 5.5,
+          "y": 98.00365141911982
+        },
+        {
+          "x": 6,
+          "y": 97.97973624111147
+        },
+        {
+          "x": 6.5,
+          "y": 97.97973624111147
+        },
+        {
+          "x": 7,
+          "y": 97.93663642984737
+        },
+        {
+          "x": 7.5,
+          "y": 97.93663642984737
+        },
+        {
+          "x": 8,
+          "y": 98.08007112033201
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 8,
+      "b": 12,
+      "edge": [
+        {
+          "x": 8,
+          "y": 98.08007112033201
+        },
+        {
+          "x": 8.5,
+          "y": 98.08007112033201
+        },
+        {
+          "x": 9,
+          "y": 97.87900062693026
+        },
+        {
+          "x": 9.5,
+          "y": 97.87900062693026
+        },
+        {
+          "x": 10,
+          "y": 98.10865065991149
+        },
+        {
+          "x": 10.5,
+          "y": 98.10865065991149
+        },
+        {
+          "x": 11,
+          "y": 98.06868464563011
+        },
+        {
+          "x": 11.5,
+          "y": 97.90201797896344
+        },
+        {
+          "x": 12,
+          "y": 97.6832854451107
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 12,
+      "b": 16,
+      "edge": [
+        {
+          "x": 12,
+          "y": 97.6832854451107
+        },
+        {
+          "x": 12.5,
+          "y": 97.51661877844404
+        },
+        {
+          "x": 13,
+          "y": 97.52362890176559
+        },
+        {
+          "x": 13.5,
+          "y": 97.35696223509892
+        },
+        {
+          "x": 14,
+          "y": 97.14766928860863
+        },
+        {
+          "x": 14.5,
+          "y": 97.3143359552753
+        },
+        {
+          "x": 15,
+          "y": 97.19058437880375
+        },
+        {
+          "x": 15.5,
+          "y": 97.35725104547042
+        },
+        {
+          "x": 16,
+          "y": 97.67791587844908
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 16,
+      "b": 20,
+      "edge": [
+        {
+          "x": 16,
+          "y": 97.67791587844908
+        },
+        {
+          "x": 16.5,
+          "y": 97.84458254511574
+        },
+        {
+          "x": 17,
+          "y": 98.18554106939946
+        },
+        {
+          "x": 17.5,
+          "y": 98.18554106939946
+        },
+        {
+          "x": 18,
+          "y": 98.02338454452655
+        },
+        {
+          "x": 18.5,
+          "y": 98.02338454452655
+        },
+        {
+          "x": 19,
+          "y": 98.10776961674163
+        },
+        {
+          "x": 19.5,
+          "y": 98.10776961674163
+        },
+        {
+          "x": 20,
+          "y": 98.03713212620633
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 20,
+      "b": 24,
+      "edge": [
+        {
+          "x": 20,
+          "y": 98.03713212620633
+        },
+        {
+          "x": 20.5,
+          "y": 98.03713212620633
+        },
+        {
+          "x": 21,
+          "y": 97.86845529395352
+        },
+        {
+          "x": 21.5,
+          "y": 97.86845529395352
+        },
+        {
+          "x": 22,
+          "y": 97.89645601428263
+        },
+        {
+          "x": 22.5,
+          "y": 97.89645601428263
+        },
+        {
+          "x": 23,
+          "y": 97.95797786240186
+        },
+        {
+          "x": 23.5,
+          "y": 97.95797786240186
+        },
+        {
+          "x": 24,
+          "y": 97.91306193669165
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 24,
+      "b": 28,
+      "edge": [
+        {
+          "x": 24,
+          "y": 97.91306193669165
+        },
+        {
+          "x": 24.5,
+          "y": 97.91306193669165
+        },
+        {
+          "x": 25,
+          "y": 97.86243867585725
+        },
+        {
+          "x": 25.5,
+          "y": 97.86243867585725
+        },
+        {
+          "x": 26,
+          "y": 98.14640133546115
+        },
+        {
+          "x": 26.5,
+          "y": 98.14640133546115
+        },
+        {
+          "x": 27,
+          "y": 98.18628680015362
+        },
+        {
+          "x": 27.5,
+          "y": 98.18628680015362
+        },
+        {
+          "x": 28,
+          "y": 98.09540069409306
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 28,
+      "b": 32,
+      "edge": [
+        {
+          "x": 28,
+          "y": 98.09540069409306
+        },
+        {
+          "x": 28.5,
+          "y": 98.09540069409306
+        },
+        {
+          "x": 29,
+          "y": 98.06724768968235
+        },
+        {
+          "x": 29.5,
+          "y": 98.06724768968235
+        },
+        {
+          "x": 30,
+          "y": 97.92993749430867
+        },
+        {
+          "x": 30.5,
+          "y": 97.92993749430867
+        },
+        {
+          "x": 31,
+          "y": 98.08427400970466
+        },
+        {
+          "x": 31.5,
+          "y": 98.08427400970466
+        },
+        {
+          "x": 32,
+          "y": 98.03744411972292
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 32,
+      "b": 36,
+      "edge": [
+        {
+          "x": 32,
+          "y": 98.03744411972292
+        },
+        {
+          "x": 32.5,
+          "y": 98.03744411972292
+        },
+        {
+          "x": 33,
+          "y": 98.01360556067982
+        },
+        {
+          "x": 33.5,
+          "y": 98.01360556067982
+        },
+        {
+          "x": 34,
+          "y": 98.06810707742537
+        },
+        {
+          "x": 34.5,
+          "y": 98.06810707742537
+        },
+        {
+          "x": 35,
+          "y": 97.89108523854313
+        },
+        {
+          "x": 35.5,
+          "y": 97.89108523854313
+        },
+        {
+          "x": 36,
+          "y": 97.86880657977164
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 36,
+      "b": 40,
+      "edge": [
+        {
+          "x": 36,
+          "y": 97.86880657977164
+        },
+        {
+          "x": 36.5,
+          "y": 97.86880657977164
+        },
+        {
+          "x": 37,
+          "y": 97.90950801500806
+        },
+        {
+          "x": 37.5,
+          "y": 97.90950801500806
+        },
+        {
+          "x": 38,
+          "y": 98.10756742081315
+        },
+        {
+          "x": 38.5,
+          "y": 98.10756742081315
+        },
+        {
+          "x": 39,
+          "y": 98.10711426906221
+        },
+        {
+          "x": 39.5,
+          "y": 98.10711426906221
+        },
+        {
+          "x": 40,
+          "y": 98.13288692180832
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 40,
+      "b": 44,
+      "edge": [
+        {
+          "x": 40,
+          "y": 98.13288692180832
+        },
+        {
+          "x": 40.5,
+          "y": 98.13288692180832
+        },
+        {
+          "x": 41,
+          "y": 98.15066186265337
+        },
+        {
+          "x": 41.5,
+          "y": 98.15066186265337
+        },
+        {
+          "x": 42,
+          "y": 98.03989285514454
+        },
+        {
+          "x": 42.5,
+          "y": 98.03989285514454
+        },
+        {
+          "x": 43,
+          "y": 97.8537721698996
+        },
+        {
+          "x": 43.5,
+          "y": 97.8537721698996
+        },
+        {
+          "x": 44,
+          "y": 98.00431466577675
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 44,
+      "b": 48,
+      "edge": [
+        {
+          "x": 44,
+          "y": 98.00431466577675
+        },
+        {
+          "x": 44.5,
+          "y": 98.00431466577675
+        },
+        {
+          "x": 45,
+          "y": 98.0790528129621
+        },
+        {
+          "x": 45.5,
+          "y": 98.0790528129621
+        },
+        {
+          "x": 46,
+          "y": 97.89655548634393
+        },
+        {
+          "x": 46.5,
+          "y": 97.89655548634393
+        },
+        {
+          "x": 47,
+          "y": 98.08417190964896
+        },
+        {
+          "x": 47.5,
+          "y": 98.08417190964896
+        },
+        {
+          "x": 48,
+          "y": 97.95692293513727
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 48,
+      "b": 52,
+      "edge": [
+        {
+          "x": 48,
+          "y": 97.95692293513727
+        },
+        {
+          "x": 48.5,
+          "y": 97.95692293513727
+        },
+        {
+          "x": 49,
+          "y": 97.9891333773474
+        },
+        {
+          "x": 49.5,
+          "y": 97.9891333773474
+        },
+        {
+          "x": 50,
+          "y": 97.87986853240986
+        },
+        {
+          "x": 50.5,
+          "y": 97.87986853240986
+        },
+        {
+          "x": 51,
+          "y": 98.0601522303792
+        },
+        {
+          "x": 51.5,
+          "y": 98.0601522303792
+        },
+        {
+          "x": 52,
+          "y": 98.0863330898891
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 52,
+      "b": 56,
+      "edge": [
+        {
+          "x": 52,
+          "y": 98.0863330898891
+        },
+        {
+          "x": 52.5,
+          "y": 98.0863330898891
+        },
+        {
+          "x": 53,
+          "y": 98.08493535396059
+        },
+        {
+          "x": 53.5,
+          "y": 98.08493535396059
+        },
+        {
+          "x": 54,
+          "y": 98.16125383049045
+        },
+        {
+          "x": 54.5,
+          "y": 98.16125383049045
+        },
+        {
+          "x": 55,
+          "y": 98.179229631468
+        },
+        {
+          "x": 55.5,
+          "y": 98.179229631468
+        },
+        {
+          "x": 56,
+          "y": 98.14675359411555
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 56,
+      "b": 60,
+      "edge": [
+        {
+          "x": 56,
+          "y": 98.14675359411555
+        },
+        {
+          "x": 56.5,
+          "y": 98.14675359411555
+        },
+        {
+          "x": 57,
+          "y": 98.08746922624704
+        },
+        {
+          "x": 57.5,
+          "y": 98.08746922624704
+        },
+        {
+          "x": 58,
+          "y": 98.06168460389871
+        },
+        {
+          "x": 58.5,
+          "y": 98.06168460389871
+        },
+        {
+          "x": 59,
+          "y": 97.94262933903202
+        },
+        {
+          "x": 59.5,
+          "y": 97.94262933903202
+        },
+        {
+          "x": 60,
+          "y": 97.87029310571269
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 60,
+      "b": 64,
+      "edge": [
+        {
+          "x": 60,
+          "y": 97.87029310571269
+        },
+        {
+          "x": 60.5,
+          "y": 97.87029310571269
+        },
+        {
+          "x": 61,
+          "y": 98.00034982246588
+        },
+        {
+          "x": 61.5,
+          "y": 98.00034982246588
+        },
+        {
+          "x": 62,
+          "y": 98.08553999705136
+        },
+        {
+          "x": 62.5,
+          "y": 98.08553999705136
+        },
+        {
+          "x": 63,
+          "y": 98.10785917350042
+        },
+        {
+          "x": 63.5,
+          "y": 98.10785917350042
+        },
+        {
+          "x": 64,
+          "y": 98.06821356029674
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 64,
+      "b": 68,
+      "edge": [
+        {
+          "x": 64,
+          "y": 98.06821356029674
+        },
+        {
+          "x": 64.5,
+          "y": 98.06821356029674
+        },
+        {
+          "x": 65,
+          "y": 98.12922725702617
+        },
+        {
+          "x": 65.5,
+          "y": 98.12922725702617
+        },
+        {
+          "x": 66,
+          "y": 97.99937151481848
+        },
+        {
+          "x": 66.5,
+          "y": 97.99937151481848
+        },
+        {
+          "x": 67,
+          "y": 98.15882785143536
+        },
+        {
+          "x": 67.5,
+          "y": 98.15882785143536
+        },
+        {
+          "x": 68,
+          "y": 98.17695692897004
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 68,
+      "b": 72,
+      "edge": [
+        {
+          "x": 68,
+          "y": 98.17695692897004
+        },
+        {
+          "x": 68.5,
+          "y": 98.17695692897004
+        },
+        {
+          "x": 69,
+          "y": 97.94492496495249
+        },
+        {
+          "x": 69.5,
+          "y": 97.94492496495249
+        },
+        {
+          "x": 70,
+          "y": 98.18277117617725
+        },
+        {
+          "x": 70.5,
+          "y": 98.18277117617725
+        },
+        {
+          "x": 71,
+          "y": 98.07772205825376
+        },
+        {
+          "x": 71.5,
+          "y": 98.07772205825376
+        },
+        {
+          "x": 72,
+          "y": 97.87281786839543
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 72,
+      "b": 76,
+      "edge": [
+        {
+          "x": 72,
+          "y": 97.87281786839543
+        },
+        {
+          "x": 72.5,
+          "y": 97.87281786839543
+        },
+        {
+          "x": 73,
+          "y": 97.88603734005848
+        },
+        {
+          "x": 73.5,
+          "y": 97.88603734005848
+        },
+        {
+          "x": 74,
+          "y": 98.02859580909801
+        },
+        {
+          "x": 74.5,
+          "y": 98.02859580909801
+        },
+        {
+          "x": 75,
+          "y": 98.0365563107856
+        },
+        {
+          "x": 75.5,
+          "y": 97.8865563107856
+        },
+        {
+          "x": 76,
+          "y": 97.56847572881227
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 76,
+      "b": 80,
+      "edge": [
+        {
+          "x": 76,
+          "y": 97.56847572881227
+        },
+        {
+          "x": 76.5,
+          "y": 97.41847572881227
+        },
+        {
+          "x": 77,
+          "y": 97.42247806859027
+        },
+        {
+          "x": 77.5,
+          "y": 97.27247806859027
+        },
+        {
+          "x": 78,
+          "y": 96.9952334510617
+        },
+        {
+          "x": 78.5,
+          "y": 97.1452334510617
+        },
+        {
+          "x": 79,
+          "y": 97.55692664804099
+        },
+        {
+          "x": 79.5,
+          "y": 97.70692664804098
+        },
+        {
+          "x": 80,
+          "y": 97.86876461868378
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 80,
+      "b": 84,
+      "edge": [
+        {
+          "x": 80,
+          "y": 97.86876461868378
+        },
+        {
+          "x": 80.5,
+          "y": 98.01876461868378
+        },
+        {
+          "x": 81,
+          "y": 98.03837082516131
+        },
+        {
+          "x": 81.5,
+          "y": 98.03837082516131
+        },
+        {
+          "x": 82,
+          "y": 98.17674265367135
+        },
+        {
+          "x": 82.5,
+          "y": 98.17674265367135
+        },
+        {
+          "x": 83,
+          "y": 98.00303694506945
+        },
+        {
+          "x": 83.5,
+          "y": 98.00303694506945
+        },
+        {
+          "x": 84,
+          "y": 97.87474371303682
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 84,
+      "b": 88,
+      "edge": [
+        {
+          "x": 84,
+          "y": 97.87474371303682
+        },
+        {
+          "x": 84.5,
+          "y": 97.87474371303682
+        },
+        {
+          "x": 85,
+          "y": 98.09570651436124
+        },
+        {
+          "x": 85.5,
+          "y": 98.09570651436124
+        },
+        {
+          "x": 86,
+          "y": 97.86985841813028
+        },
+        {
+          "x": 86.5,
+          "y": 97.86985841813028
+        },
+        {
+          "x": 87,
+          "y": 97.99373955014016
+        },
+        {
+          "x": 87.5,
+          "y": 97.99373955014016
+        },
+        {
+          "x": 88,
+          "y": 98.08779516070797
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 88,
+      "b": 92,
+      "edge": [
+        {
+          "x": 88,
+          "y": 98.08779516070797
+        },
+        {
+          "x": 88.5,
+          "y": 98.08779516070797
+        },
+        {
+          "x": 89,
+          "y": 98.11039685115925
+        },
+        {
+          "x": 89.5,
+          "y": 98.11039685115925
+        },
+        {
+          "x": 90,
+          "y": 97.85502809843864
+        },
+        {
+          "x": 90.5,
+          "y": 97.85502809843864
+        },
+        {
+          "x": 91,
+          "y": 97.92085288217544
+        },
+        {
+          "x": 91.5,
+          "y": 97.92085288217544
+        },
+        {
+          "x": 92,
+          "y": 97.97012375838126
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 92,
+      "b": 96,
+      "edge": [
+        {
+          "x": 92,
+          "y": 97.97012375838126
+        },
+        {
+          "x": 92.5,
+          "y": 97.97012375838126
+        },
+        {
+          "x": 93,
+          "y": 98.1042961070906
+        },
+        {
+          "x": 93.5,
+          "y": 98.1042961070906
+        },
+        {
+          "x": 94,
+          "y": 97.92219654012523
+        },
+        {
+          "x": 94.5,
+          "y": 97.92219654012523
+        },
+        {
+          "x": 95,
+          "y": 97.9893931868927
+        },
+        {
+          "x": 95.5,
+          "y": 97.9893931868927
+        },
+        {
+          "x": 96,
+          "y": 98.12586086758549
+        }
+      ]
+    },
+    {
+      "side": "south",
+      "a": 96,
+      "b": 100,
+      "edge": [
+        {
+          "x": 96,
+          "y": 98.12586086758549
+        },
+        {
+          "x": 96.5,
+          "y": 98.12586086758549
+        },
+        {
+          "x": 97,
+          "y": 98.08723890680989
+        },
+        {
+          "x": 97.5,
+          "y": 98.08723890680989
+        },
+        {
+          "x": 98,
+          "y": 98.15605049773725
+        },
+        {
+          "x": 98.5,
+          "y": 98.15605049773725
+        },
+        {
+          "x": 99,
+          "y": 97.86268691917944
+        },
+        {
+          "x": 99.5,
+          "y": 97.86268691917944
+        },
+        {
+          "x": 100,
+          "y": 98.14768563801135
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "side": "north",
+      "at": 29,
+      "name": "Reservoir Bridge",
+      "reach": 1.5
+    },
+    {
+      "side": "west",
+      "at": 52,
+      "name": "Quarry Road",
+      "reach": 1.2
+    },
+    {
+      "side": "east",
+      "at": 61,
+      "name": "Eastbank Outbound",
+      "reach": 0.9
+    },
+    {
+      "side": "south",
+      "at": 14,
+      "name": "South Row Bridge",
+      "reach": 1
+    },
+    {
+      "side": "south",
+      "at": 78,
+      "name": "Rail Viaduct",
+      "reach": 0.9
+    }
+  ],
+  "stops": [
+    {
+      "name": "Holdfast",
+      "x": 50,
+      "y": 60,
+      "id": "briefing"
+    },
+    {
+      "name": "Eastbank Clinic",
+      "x": 86.25,
+      "y": 48.5,
+      "id": "clinic"
+    },
+    {
+      "name": "Municipal School",
+      "x": 92.5,
+      "y": 79.5,
+      "id": "school"
+    },
+    {
+      "name": "West Gate Police",
+      "x": 8,
+      "y": 76.7,
+      "id": "police"
+    },
+    {
+      "name": "South Row Firehouse",
+      "x": 8,
+      "y": 93.7,
+      "id": "firehouse"
+    },
+    {
+      "name": "Lantern Pier",
+      "x": 8,
+      "y": 10.7,
+      "id": "park"
+    },
+    {
+      "name": "Waterworks",
+      "x": 88,
+      "y": 88,
+      "id": "water"
+    },
+    {
+      "name": "Rail Signal",
+      "x": 64,
+      "y": 89.5,
+      "id": "signal"
+    },
+    {
+      "name": "Warden / Old Crossing",
+      "x": 78,
+      "y": 95,
+      "id": "warden"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "release": "The Fractured Town",
+  "tests": 252,
+  "unit_failures": 0,
+  "world": {
+    "structures": 144,
+    "added": 27,
+    "districts": 6,
+    "broken_exits": 5,
+    "quest_stops_reachable": 9,
+    "all_new_approaches_clear": true
+  },
+  "native_city_review": "PASS",
+  "native_campaign": "ENGINE_SMOKE_PASS",
+  "native_errors": [],
+  "monster_families": {
+    "school": "absentee",
+    "police": "redactor",
+    "firehouse": "backdraft",
+    "park": "usher"
+  },
+  "max_accounted_interior_bytes": 73146928,
+  "interior_budget_bytes": 100663296,
+  "music": {
+    "new_tracks": 4,
+    "duration_each_seconds": 90,
+    "streaming_players": 2,
+    "decoded_music_buffers": 0,
+    "subjective_listening_verified": false
+  },
+  "foley": {
+    "new_recordings": 4,
+    "duration_each_seconds": 8,
+    "active_voice_cap": 3,
+    "technical_decode_level_checks": true,
+    "subjective_listening_verified": false
+  },
+  "performance": {
+    "native_town_frames": 66,
+    "cold_ground_bakes": 0,
+    "prepared_ground_bytes": 158661608,
+    "native_rss_bytes": 1648033792,
+    "native_median_ms": 125,
+    "browser_fps_qualified": false
+  },
+  "limitations": [
+    "Native offscreen software timings and RSS do not qualify browser GPU performance",
+    "Scripted positioning/probe combat is not uninterrupted manual play",
+    "Long-session device soak and subjective listening remain pending",
+    "Facades are not all enterable dungeons"
+  ]
+}

@@ -42,6 +42,7 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  const game=await moduleAt(root+'/game.js');await game.evaluate();
  for(let i=0;i<2400&&!window.__townDebug;i++)await new Promise(r=>realTimeout(r,25));
  const d=window.__townDebug;if(!d)throw Error('Engine startup did not reach the town debug surface: '+errors.join('\n'));
+ if(process.env.TOWN_CITY_EXPORT){fs.writeFileSync(process.env.TOWN_CITY_EXPORT,JSON.stringify({structures:d.world.structures,wallSegments:d.world.wallSegments,props:d.world.props,trees:d.world.trees,finish:d.finish,map:d.map},null,2));console.log('CITY_EXPORT_PASS');process.exit(0);}
  console.log('ENGINE_START',JSON.stringify({structures:d.world.structures.length,enemies:d.enemies.length,chapterFlags:[...d.runtime.journey.flags],player:{x:d.player.x,y:d.player.y}}));
  if(document.getElementById('town-journey').style.display!=='none'||document.getElementById('town-boss').style.display!=='none')throw Error('Town HUD leaked onto title screen');
  if(d.blocked(d.player.x,d.player.y))throw Error('Player checkpoint is blocked');
@@ -62,6 +63,26 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  // Batched full reads and optional GC keep harness scratch buffers bounded.
  let flushed=0;
  async function frames(count=1){for(let n=0;n<count;n++){clock+=16;const callbacks=[...raf.values()];raf.clear();for(const f of callbacks)f(clock);const surface=document.getElementById('game-canvas')._nativeCanvas;if(surface){const full=++flushed%4===0;surface.getContext('2d').getImageData(0,0,full?surface.width:1,full?surface.height:1);}if(flushed%16===0)global.gc?.();await new Promise(r=>realTimeout(r,1));}}
+ if(process.env.TOWN_CITY_REVIEW){
+  const {MAP_STOPS,cityMapSVG}=await import(root+'/world-art/world-map.mjs');
+  const clear=(x,y)=>[[0,0],[.22,0],[-.22,0],[0,.22],[0,-.22]].every(([dx,dy])=>!d.blocked(x+dx,y+dy));
+  const queue=[[100,120]],seen=new Set(['100,120']);for(let i=0;i<queue.length;i++){const [x,y]=queue[i];for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){const a=x+dx,b=y+dy,key=a+','+b;if(a<0||b<0||a>200||b>200||seen.has(key)||!clear(a/2,b/2))continue;seen.add(key);queue.push([a,b]);}}
+  for(const p of MAP_STOPS)if(!queue.some(([x,y])=>Math.hypot(x/2-p.x,y/2-p.y)<1.1))throw Error('Disconnected quest location: '+p.name);
+  console.log('CITY_CONNECTIVITY_PASS',JSON.stringify({buildings:d.world.structures.length,newBuildings:d.finish.city.structures.length,reachable:seen.size,stops:MAP_STOPS.length}));
+  fs.writeFileSync(artifactDir+'/world-map.json',JSON.stringify(d.map,null,2));fs.writeFileSync(artifactDir+'/world-map.svg',cityMapSVG(d.map));
+  const mapKey=()=>document.dispatchEvent(Object.assign(new window.Event('keydown',{bubbles:true}),{key:'m'}));mapKey();if(document.getElementById('city-map').hidden)throw Error('Map did not open');const before={x:d.player.x,y:d.player.y},timer=d.enemies[0]?.stateTimer;await frames(3);if(d.enemies[0]?.stateTimer!==timer)throw Error('Exterior map did not pause');mapKey();if(!document.getElementById('city-map').hidden)throw Error('Map did not close');console.log('CITY_MAP_EXTERIOR_PAUSE_PASS');
+  for(const e of d.enemies)e.dead=true;
+  for(const [label,x,y]of [['meridian-cbd',54,18],['west-market',29,71],['hospital-row',76,50],['rail-ward',35,95],['reservoir-road',29,9],['fracture-east',97,61],['fracture-south',78,97]]){Object.assign(d.player,{x,y,invulnTimer:999});Object.assign(d.camera,{x:(x-y)*32,y:(x+y)*16,targetX:(x-y)*32,targetY:(x+y)*16});await frames(2);fs.writeFileSync(artifactDir+'/'+label+'.webp',document.getElementById('game-canvas')._nativeCanvas.toBuffer('image/webp'));}
+  for(const id of ['briefing','medicine','records','police','firehouse'])d.runtime.journey.flags.add(id);
+  for(const [id,type]of Object.entries({school:'absentee',police:'redactor',firehouse:'backdraft',park:'usher'})){
+   if(!d.interior.enter(id))throw Error('New monster interior entry failed '+id);const f=d.interior.floorData,e=f.enemies[0];if(e.type!==type)throw Error('Wrong monster family');Object.assign(d.interior.active.pos,{x:15,y:12});for(const other of f.enemies)if(other!==e)other.hp=0;Object.assign(e,{x:17.2,y:12,mode:'windup',timer:.9,windup:1.1});d.interior.update(.01,{keys:{},mouse:{}});await frames(2);
+   const cv=document.getElementById('game-canvas');const px=cv.width*.5+160,py=cv.height*.58+30;document.getElementById('ui-overlay').dispatchEvent(Object.assign(new window.Event('pointermove',{bubbles:true}),{clientX:px*1440/cv.width,clientY:py*900/cv.height}));await frames(2);fs.writeFileSync(artifactDir+'/'+type+'-tell.webp',cv._nativeCanvas.toBuffer('image/webp'));
+   mapKey();if(document.getElementById('city-map').hidden)throw Error('Map unavailable indoors');const timer=e.timer;await frames(3);if(e.timer!==timer)throw Error('Interior map did not pause');mapKey();
+   Object.assign(e,{mode:'charge',timer:.3,aim:{...d.interior.active.pos},attackPulse:.28});await frames(2);fs.writeFileSync(artifactDir+'/'+type+'-attack.webp',cv._nativeCanvas.toBuffer('image/webp'));
+   const bytes=d.interior.shellStats.bytes+d.interior.flashlight.maskBytes;if(bytes>96*1024*1024)throw Error('New creature exceeded accounted interior surface budget');console.log('INSTITUTION_MONSTER_PASS',JSON.stringify({id,type,hp:e.hp,bytes}));d.interior.leave();
+  }
+  console.log('CITY_REVIEW_ERRORS',JSON.stringify(errors));if(errors.length)throw Error('City review errors');console.log('CITY_REVIEW_PASS');process.exit(0);
+ }
  if(process.env.TOWN_TRAVERSE){
   for(const id of ['briefing','holdfast-gate','chapel-road','market-turn','delivery-bag','clinic-threshold','medicine','first-return'])d.runtime.journey.flags.add(id);d.runtime.sync(true);
   const route=[[50,60],[39,61],[41,63],[44,67],[50,67],[58,67],[64,67],[72,67],[72,71],[66,71],[60,71],[54,71],[48,71],[44,71],[38,71],[30,71],[20,71],[14,76],[14,83],[24,83],[34,83],[44,83],[54,83],[54,76],[54,71]];
@@ -173,7 +194,7 @@ function moduleAt(file){file=file.split('?')[0];if(modules.has(file))return modu
  if(process.env.TOWN_FINISH){
   const {outsideTown,finishingLots}=await import(root+'/world-art/town-finish.mjs');
   if(d.finish.homes.length!==finishingLots().length)throw Error('Finishing lots rejected: '+d.finish.rejected);
-  for(const home of [...d.finish.homes,...d.world.structures.filter(s=>['birch-provisions','birch-repairs'].includes(s.id))])for(let i=1;i<home.path.length;i++){const a=home.path[i-1],b=home.path[i];for(let n=0;n<=80;n++)for(const [dx,dy]of [[0,0],[.24,0],[-.24,0],[0,.24],[0,-.24]])if(d.blocked(a.x+(b.x-a.x)*n/80+dx,a.y+(b.y-a.y)*n/80+dy))throw Error('New door route blocked: '+home.id+' at '+(a.x+(b.x-a.x)*n/80+dx)+','+(a.y+(b.y-a.y)*n/80+dy));}
+  for(const home of [...d.finish.homes,...d.finish.city.structures,...d.world.structures.filter(s=>['birch-provisions','birch-repairs'].includes(s.id))])for(let i=1;i<home.path.length;i++){const a=home.path[i-1],b=home.path[i];for(let n=0;n<=80;n++)for(const [dx,dy]of [[0,0],[.24,0],[-.24,0],[0,.24],[0,-.24]])if(d.blocked(a.x+(b.x-a.x)*n/80+dx,a.y+(b.y-a.y)*n/80+dy))throw Error('New door route blocked: '+home.id+' at '+(a.x+(b.x-a.x)*n/80+dx)+','+(a.y+(b.y-a.y)*n/80+dy));}
   for(let n=0;n<=100;n+=.5)for(const p of [[0,n],[99,n],[n,3],[n,99]])if(!outsideTown(...p)||!d.blocked(...p))throw Error('Perimeter escape');
   const scenes=[['reservoir-mews',82.7,10.2],['birch-cottages',61,33.5],['westgate',14,83],['reservoir',29,6.5],['quarry',3.5,52],['ridge',97,61],['railcut',78,97]];
   for(const e of d.enemies)e.dead=true;

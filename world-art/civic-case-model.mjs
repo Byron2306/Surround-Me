@@ -1,4 +1,4 @@
-import {interiorEnemy} from './interior-combat.mjs';
+import {interiorEnemy} from './interior-combat.mjs?v=20270102-fractured-city-1';
 const room=(x,y,w,h,dx,dy,label,prop,text)=>({x,y,w,h,door:{x:dx,y:dy},label,prop,text});
 const north=(x,w,label,prop,text)=>room(x,1,w,8,x+Math.min(3,w-3),9,label,prop,text),south=(x,w,label,prop,text)=>room(x,15,w,9,x+Math.min(3,w-3),14,label,prop,text);
 const station=(id,x,y,label,text,options,answer,success)=>({id,x,y,label,text,options,answer,success});
@@ -27,4 +27,4 @@ export function civicCaseFloor(id,n){const plan=CIVIC_CASES[id][n],cells=new Uin
   if(n===1)furniture.push({x:6.5,y:3.5,parkProp:1},{x:9.5,y:6.5,parkProp:1},{x:5,y:7,parkProp:1});
   if(n===2)furniture.push({x:6.5,y:6.5,parkProp:3},{x:21,y:5,parkProp:0});
  }
- return{n,title:plan.title,cells,rooms:plan.rooms,furniture,clues:plan.clues,station:plan.stage,secret:plan.secret,stairRequires:n<CIVIC_CASES[id].length-1?plan.stage?.id:null,stairHint:'The access mechanism is held. Search the rooms and restore its original instruction.',stairsUp:n<CIVIC_CASES[id].length-1?{x:29,y:12}:null,stairsDown:n>0?{x:2,y:12}:null,exit:n===0?{x:2,y:12}:null,cabinet:n===CIVIC_CASES[id].length-1?{x:28,y:22}:null,enemies:[interiorEnemy(id==='police'?'remembered':id==='firehouse'?'deferred':'rehearsed',`${id}-${n}-hall`,18,12,n),...(n?[interiorEnemy('drifting',`${id}-${n}-room`,25,18,n)]:[])]};}
+ return{n,title:plan.title,cells,rooms:plan.rooms,furniture,clues:plan.clues,station:plan.stage,secret:plan.secret,stairRequires:n<CIVIC_CASES[id].length-1?plan.stage?.id:null,stairHint:'The access mechanism is held. Search the rooms and restore its original instruction.',stairsUp:n<CIVIC_CASES[id].length-1?{x:29,y:12}:null,stairsDown:n>0?{x:2,y:12}:null,exit:n===0?{x:2,y:12}:null,cabinet:n===CIVIC_CASES[id].length-1?{x:28,y:22}:null,enemies:[interiorEnemy(id==='police'?'redactor':id==='firehouse'?'backdraft':'usher',`${id}-${n}-hall`,18,12,n),...(n?[interiorEnemy(id==='police'?'redactor':id==='firehouse'?'backdraft':'usher',`${id}-${n}-room`,25,18,n)]:[])]};}

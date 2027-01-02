@@ -1,0 +1,93 @@
+{
+  "listeningReview": false,
+  "files": [
+    {
+      "id": "school",
+      "kind": "music",
+      "duration": 90.044,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peakDb": -7.18,
+      "rmsDb": -20.93,
+      "longestInteriorQuietSeconds": 0.0,
+      "decodes": true
+    },
+    {
+      "id": "police",
+      "kind": "music",
+      "duration": 90.044,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peakDb": -10.62,
+      "rmsDb": -24.84,
+      "longestInteriorQuietSeconds": 0.0,
+      "decodes": true
+    },
+    {
+      "id": "firehouse",
+      "kind": "music",
+      "duration": 90.044,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peakDb": -9.79,
+      "rmsDb": -24.96,
+      "longestInteriorQuietSeconds": 0.0,
+      "decodes": true
+    },
+    {
+      "id": "park",
+      "kind": "music",
+      "duration": 90.044,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peakDb": -5.3,
+      "rmsDb": -21.67,
+      "longestInteriorQuietSeconds": 0.0,
+      "decodes": true
+    },
+    {
+      "id": "absentee",
+      "kind": "enemy",
+      "duration": 8.064,
+      "sampleRate": 24000,
+      "channels": 1,
+      "peakDb": -5.24,
+      "rmsDb": -28.61,
+      "longestInteriorQuietSeconds": 0.4,
+      "decodes": true
+    },
+    {
+      "id": "redactor",
+      "kind": "enemy",
+      "duration": 8.064,
+      "sampleRate": 24000,
+      "channels": 1,
+      "peakDb": -4.64,
+      "rmsDb": -31.65,
+      "longestInteriorQuietSeconds": 0.0,
+      "decodes": true
+    },
+    {
+      "id": "backdraft",
+      "kind": "enemy",
+      "duration": 8.064,
+      "sampleRate": 24000,
+      "channels": 1,
+      "peakDb": -10.41,
+      "rmsDb": -28.77,
+      "longestInteriorQuietSeconds": 0.2,
+      "decodes": true
+    },
+    {
+      "id": "usher",
+      "kind": "enemy",
+      "duration": 8.064,
+      "sampleRate": 24000,
+      "channels": 1,
+      "peakDb": -6.41,
+      "rmsDb": -34.15,
+      "longestInteriorQuietSeconds": 0.0,
+      "decodes": true
+    }
+  ]
+}

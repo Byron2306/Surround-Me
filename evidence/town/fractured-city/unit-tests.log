@@ -1,0 +1,1522 @@
+TAP version 13
+# Subtest: projects eight accepted movement vectors to screen compass directions
+ok 1 - projects eight accepted movement vectors to screen compass directions
+  ---
+  duration_ms: 7.667885
+  type: 'test'
+  ...
+# Subtest: travel drives foot phase and a wall holds the last facing without walking in place
+ok 2 - travel drives foot phase and a wall holds the last facing without walking in place
+  ---
+  duration_ms: 0.803074
+  type: 'test'
+  ...
+# Subtest: crouch entry, crouch walking and rise use separate motion states
+ok 3 - crouch entry, crouch walking and rise use separate motion states
+  ---
+  duration_ms: 0.285714
+  type: 'test'
+  ...
+# Subtest: shot retains its aim while moving and dash uses its own heading and timer
+ok 4 - shot retains its aim while moving and dash uses its own heading and timer
+  ---
+  duration_ms: 1.16472
+  type: 'test'
+  ...
+# Subtest: each requested clip samples every facing and each strike starts on contact
+ok 5 - each requested clip samples every facing and each strike starts on contact
+  ---
+  duration_ms: 3.504322
+  type: 'test'
+  ...
+# Subtest: only successful authored discoveries produce Aliza reactions
+ok 6 - only successful authored discoveries produce Aliza reactions
+  ---
+  duration_ms: 6.011685
+  type: 'test'
+  ...
+# Subtest: residents have two-way exchanges and Keeper recognises the return
+ok 7 - residents have two-way exchanges and Keeper recognises the return
+  ---
+  duration_ms: 0.854015
+  type: 'test'
+  ...
+# Subtest: every modern resident, item and remaining enemy form resolves to local art
+ok 8 - every modern resident, item and remaining enemy form resolves to local art
+  ---
+  duration_ms: 6.172427
+  type: 'test'
+  ...
+# Subtest: reactions wait behind notes, dismiss, expire and do not replay during the session
+ok 9 - reactions wait behind notes, dismiss, expire and do not replay during the session
+  ---
+  duration_ms: 1.985506
+  type: 'test'
+  ...
+# Subtest: continuous runs cover every solid boundary exactly once, on all four sides
+ok 10 - continuous runs cover every solid boundary exactly once, on all four sides
+  ---
+  duration_ms: 23.173271
+  type: 'test'
+  ...
+# Subtest: enclosed rooms retain two-cell door openings and a traversable corridor
+ok 11 - enclosed rooms retain two-cell door openings and a traversable corridor
+  ---
+  duration_ms: 37.196738
+  type: 'test'
+  ...
+# Subtest: only foreground walls around the occupied room lower; distant rooms stay closed
+ok 12 - only foreground walls around the occupied room lower; distant rooms stay closed
+  ---
+  duration_ms: 2.150303
+  type: 'test'
+  ...
+# Subtest: taller north/west room faces cut away when they overlap Aliza in the corridor
+ok 13 - taller north/west room faces cut away when they overlap Aliza in the corridor
+  ---
+  duration_ms: 0.578286
+  type: 'test'
+  ...
+# Subtest: location ambience uses real exported beds and distinct cue palettes without automatic knocks
+ok 14 - location ambience uses real exported beds and distinct cue palettes without automatic knocks
+  ---
+  duration_ms: 3.125888
+  type: 'test'
+  ...
+# Subtest: ambient scheduling varies cues, pauses with notes, crossfades scenes and keeps a bounded player pool
+ok 15 - ambient scheduling varies cues, pauses with notes, crossfades scenes and keeps a bounded player pool
+  ---
+  duration_ms: 18.369224
+  type: 'test'
+  ...
+# Subtest: the three-branch tree has eighteen unique nodes and a valid directed prerequisite graph
+ok 16 - the three-branch tree has eighteen unique nodes and a valid directed prerequisite graph
+  ---
+  duration_ms: 2.719767
+  type: 'test'
+  ...
+# Subtest: rank, previous tiers, cross-branch prerequisites, points and mastery gate investment
+ok 17 - rank, previous tiers, cross-branch prerequisites, points and mastery gate investment
+  ---
+  duration_ms: 1.410665
+  type: 'test'
+  ...
+# Subtest: loaded owned tiers remain recorded even when an old save predates the new prerequisite graph
+ok 18 - loaded owned tiers remain recorded even when an old save predates the new prerequisite graph
+  ---
+  duration_ms: 0.242612
+  type: 'test'
+  ...
+# Subtest: all six techniques gain real duration, reach, radius or cooldown effects without mutating Greyline
+ok 19 - all six techniques gain real duration, reach, radius or cooldown effects without mutating Greyline
+  ---
+  duration_ms: 0.560353
+  type: 'test'
+  ...
+# Subtest: indoor techniques spend stamina once per press and retain shared cooldowns across scene resets
+ok 20 - indoor techniques spend stamina once per press and retain shared cooldowns across scene resets
+  ---
+  duration_ms: 1.929425
+  type: 'test'
+  ...
+# Subtest: Motion samples the path and stops before a thin indoor blocker
+ok 21 - Motion samples the path and stops before a thin indoor blocker
+  ---
+  duration_ms: 0.618308
+  type: 'test'
+  ...
+# Subtest: Reclamation heals locally, stops at max health and does not cross walls
+ok 22 - Reclamation heals locally, stops at max health and does not cross walls
+  ---
+  duration_ms: 0.838274
+  type: 'test'
+  ...
+# Subtest: Snare weakens and slows a reachable enemy once, not through a wall
+ok 23 - Snare weakens and slows a reachable enemy once, not through a wall
+  ---
+  duration_ms: 2.701112
+  type: 'test'
+  ...
+# Subtest: Attunement and Shadow alter damage; low health prevents unsafe Shadow activation
+ok 24 - Attunement and Shadow alter damage; low health prevents unsafe Shadow activation
+  ---
+  duration_ms: 0.446677
+  type: 'test'
+  ...
+# Subtest: Burden Shift guards then releases a local attack with bounded particle and zone counts
+ok 25 - Burden Shift guards then releases a local attack with bounded particle and zone counts
+  ---
+  duration_ms: 0.839855
+  type: 'test'
+  ...
+# Subtest: indoor lighting uses at most four reusable fixtures, twenty-four dust motes and no added surfaces
+ok 26 - indoor lighting uses at most four reusable fixtures, twenty-four dust motes and no added surfaces
+  ---
+  duration_ms: 1.930342
+  type: 'test'
+  ...
+# Subtest: steady lamps remain constant; atmospheric failure varies slowly within a restrained range
+ok 27 - steady lamps remain constant; atmospheric failure varies slowly within a restrained range
+  ---
+  duration_ms: 1.509413
+  type: 'test'
+  ...
+# Subtest: the original score streams through two reusable players after a gesture and respects mute and visibility
+ok 28 - the original score streams through two reusable players after a gesture and respects mute and visibility
+  ---
+  duration_ms: 2.856296
+  type: 'test'
+  ...
+# Subtest: scene transitions preserve the composition, dialogue ducks it and Greyline changes actual pitch
+ok 29 - scene transitions preserve the composition, dialogue ducks it and Greyline changes actual pitch
+  ---
+  duration_ms: 3.239156
+  type: 'test'
+  ...
+# Subtest: a pending score start is revoked by pause and a failed recording is not retried every frame
+ok 30 - a pending score start is revoked by pause and a failed recording is not retried every frame
+  ---
+  duration_ms: 12.89018
+  type: 'test'
+  ...
+# Subtest: central frontage and southwest blocks occupy the reported gaps without overlapping existing buildings
+ok 31 - central frontage and southwest blocks occupy the reported gaps without overlapping existing buildings
+  ---
+  duration_ms: 109.4067
+  type: 'test'
+  ...
+# Subtest: first-walk route and all observations keep body clearance
+ok 32 - first-walk route and all observations keep body clearance
+  ---
+  duration_ms: 84.403179
+  type: 'test'
+  ...
+# Subtest: new streets connect southwest housing to Fringe Junction and every new front door is reachable
+ok 33 - new streets connect southwest housing to Fringe Junction and every new front door is reachable
+  ---
+  duration_ms: 170.578074
+  type: 'test'
+  ...
+# Subtest: installation retains authored landmarks, and ground uses globally ordered paint stages
+ok 34 - installation retains authored landmarks, and ground uses globally ordered paint stages
+  ---
+  duration_ms: 67.839311
+  type: 'test'
+  ...
+# Subtest: infill paving cannot paint grass across existing Main, Chapel or Market roads
+ok 35 - infill paving cannot paint grass across existing Main, Chapel or Market roads
+  ---
+  duration_ms: 127.094482
+  type: 'test'
+  ...
+# Subtest: Civic Loop builds its road ground without a residential area
+ok 36 - Civic Loop builds its road ground without a residential area
+  ---
+  duration_ms: 112.0555
+  type: 'test'
+  ...
+# Subtest: clinic services have distinct walkable plans, room functions and clues
+ok 37 - clinic services have distinct walkable plans, room functions and clues
+  ---
+  duration_ms: 7.387765
+  type: 'test'
+  ...
+# Subtest: clinic state rejects unknown or duplicate progress and preserves old completed saves
+ok 38 - clinic state rejects unknown or duplicate progress and preserves old completed saves
+  ---
+  duration_ms: 2.054141
+  type: 'test'
+  ...
+# Subtest: basic weapon hits preserve smaller damage but cannot erase full health
+ok 39 - basic weapon hits preserve smaller damage but cannot erase full health
+  ---
+  duration_ms: 1.347912
+  type: 'test'
+  ...
+# Subtest: dash stops before a thin blocker even when the endpoint is clear
+ok 40 - dash stops before a thin blocker even when the endpoint is clear
+  ---
+  duration_ms: 0.344067
+  type: 'test'
+  ...
+# Subtest: final dash tick spends only remaining time; overcommit range stays bounded
+ok 41 - final dash tick spends only remaining time; overcommit range stays bounded
+  ---
+  duration_ms: 0.483964
+  type: 'test'
+  ...
+# Subtest: real displacement reversals plus rushed attacks create a warning before a single encounter
+ok 42 - real displacement reversals plus rushed attacks create a warning before a single encounter
+  ---
+  duration_ms: 28.262701
+  type: 'test'
+  ...
+# Subtest: steady walking, mouse-free idling and one direction change do not count as frantic play
+ok 43 - steady walking, mouse-free idling and one direction change do not count as frantic play
+  ---
+  duration_ms: 13.377836
+  type: 'test'
+  ...
+# Subtest: an isolated travelling player can receive a slow patrol independently of agitation
+ok 44 - an isolated travelling player can receive a slow patrol independently of agitation
+  ---
+  duration_ms: 13.20362
+  type: 'test'
+  ...
+# Subtest: opening, refuge, low health, bosses, busy fights and the live cap suppress added pressure
+ok 45 - opening, refuge, low health, bosses, busy fights and the live cap suppress added pressure
+  ---
+  duration_ms: 17.091235
+  type: 'test'
+  ...
+# Subtest: pause cancels a pending warning and an exposed reserved position is cancelled, not force-spawned
+ok 46 - pause cancels a pending warning and an exposed reserved position is cancelled, not force-spawned
+  ---
+  duration_ms: 6.661197
+  type: 'test'
+  ...
+# Subtest: floor budgets and cooldown survive save/reload without saving a psychological profile
+ok 47 - floor budgets and cooldown survive save/reload without saving a psychological profile
+  ---
+  duration_ms: 25.000713
+  type: 'test'
+  ...
+# Subtest: bounded spawn search requires reachable body-clear hidden floor and keeps away from protected points
+ok 48 - bounded spawn search requires reachable body-clear hidden floor and keeps away from protected points
+  ---
+  duration_ms: 7.023481
+  type: 'test'
+  ...
+# Subtest: clinic enemies survive normal and upgraded opening hits; equipment still increases damage
+ok 49 - clinic enemies survive normal and upgraded opening hits; equipment still increases damage
+  ---
+  duration_ms: 1.951437
+  type: 'test'
+  ...
+# Subtest: poise limits stagger and preserves committed attacks during stagger resistance
+ok 50 - poise limits stagger and preserves committed attacks during stagger resistance
+  ---
+  duration_ms: 0.396507
+  type: 'test'
+  ...
+# Subtest: aim chooses the visible enemy in the beam direction rather than the first array entry
+ok 51 - aim chooses the visible enemy in the beam direction rather than the first array entry
+  ---
+  duration_ms: 0.604867
+  type: 'test'
+  ...
+# Subtest: indoor pursuit can route around an occluded corner using bounded waypoints
+ok 52 - indoor pursuit can route around an occluded corner using bounded waypoints
+  ---
+  duration_ms: 7.44291
+  type: 'test'
+  ...
+# Subtest: Greyline shapes the next stalking archetype without rewriting an enemy mid-fight
+ok 53 - Greyline shapes the next stalking archetype without rewriting an enemy mid-fight
+  ---
+  duration_ms: 9.465515
+  type: 'test'
+  ...
+# Subtest: Deferred actually erupts; restraint prolongs its warning and compulsion shortens it
+ok 54 - Deferred actually erupts; restraint prolongs its warning and compulsion shortens it
+  ---
+  duration_ms: 35.847964
+  type: 'test'
+  ...
+# Subtest: Rehearsed changes time to lunge in the opposite direction without stat inflation
+ok 55 - Rehearsed changes time to lunge in the opposite direction without stat inflation
+  ---
+  duration_ms: 76.886776
+  type: 'test'
+  ...
+# Subtest: state transformations dwell, blend and resist threshold chatter without changing combat stats
+ok 56 - state transformations dwell, blend and resist threshold chatter without changing combat stats
+  ---
+  duration_ms: 8.303398
+  type: 'test'
+  ...
+# Subtest: windup sounds occur once per committed attack rather than once per frame
+ok 57 - windup sounds occur once per committed attack rather than once per frame
+  ---
+  duration_ms: 0.512492
+  type: 'test'
+  ...
+# Subtest: a Greyline swing animates at most two transformations together and releases completed slots
+ok 58 - a Greyline swing animates at most two transformations together and releases completed slots
+  ---
+  duration_ms: 16.050608
+  type: 'test'
+  ...
+# Subtest: interior families stalk, wait, circle and track a delayed position differently
+ok 59 - interior families stalk, wait, circle and track a delayed position differently
+  ---
+  duration_ms: 1.681093
+  type: 'test'
+  ...
+# Subtest: torch reaction uses the actual cone and never sees an enemy behind Aliza
+ok 60 - torch reaction uses the actual cone and never sees an enemy behind Aliza
+  ---
+  duration_ms: 4.953533
+  type: 'test'
+  ...
+# Subtest: articulated attack poses have anticipation, follow-through and bounded draw work during a morph
+ok 61 - articulated attack poses have anticipation, follow-through and bounded draw work during a morph
+  ---
+  duration_ms: 12.505091
+  type: 'test'
+  ...
+# Subtest: every family has a cue; directional and wall-muted mixes retain readable bounded levels
+ok 62 - every family has a cue; directional and wall-muted mixes retain readable bounded levels
+  ---
+  duration_ms: 1.293913
+  type: 'test'
+  ...
+# Subtest: Rehearsed lunge commits to its warned position and respects refuge and wall collision
+ok 63 - Rehearsed lunge commits to its warned position and respects refuge and wall collision
+  ---
+  duration_ms: 10.341298
+  type: 'test'
+  ...
+# Subtest: Thirteen family recordings decode once after a gesture and caps voices, rate, mute and hidden-tab work
+ok 64 - Thirteen family recordings decode once after a gesture and caps voices, rate, mute and hidden-tab work
+  ---
+  duration_ms: 6.93688
+  type: 'test'
+  ...
+# Subtest: a committed attack tell can supersede an incidental presence cue immediately
+ok 65 - a committed attack tell can supersede an incidental presence cue immediately
+  ---
+  duration_ms: 3.895805
+  type: 'test'
+  ...
+# Subtest: fresh opening requires discoveries, clinic supplies and a return before the wider circuit
+ok 66 - fresh opening requires discoveries, clinic supplies and a return before the wider circuit
+  ---
+  duration_ms: 14.849809
+  type: 'test'
+  ...
+# Subtest: first walk stages survive reload without replaying rewards; old saves retain their existing order
+ok 67 - first walk stages survive reload without replaying rewards; old saves retain their existing order
+  ---
+  duration_ms: 1.449594
+  type: 'test'
+  ...
+# Subtest: neighbourhood threats remain active while the clinic threat is discovery gated
+ok 68 - neighbourhood threats remain active while the clinic threat is discovery gated
+  ---
+  duration_ms: 2.645727
+  type: 'test'
+  ...
+# Subtest: opening route stays outside every authored building, including the clinic approach
+ok 69 - opening route stays outside every authored building, including the clinic approach
+  ---
+  duration_ms: 105.24468
+  type: 'test'
+  ...
+# Subtest: separate opening saves and backup writes cannot replace an existing chapter slot
+ok 70 - separate opening saves and backup writes cannot replace an existing chapter slot
+  ---
+  duration_ms: 0.8975
+  type: 'test'
+  ...
+# Subtest: the return compass follows the validated road in reverse and recovers at the Holdfast after death
+ok 71 - the return compass follows the validated road in reverse and recovers at the Holdfast after death
+  ---
+  duration_ms: 0.840967
+  type: 'test'
+  ...
+# Subtest: four new locations select four original recordings while clinic and town retain their songs
+ok 72 - four new locations select four original recordings while clinic and town retain their songs
+  ---
+  duration_ms: 1.471555
+  type: 'test'
+  ...
+# Subtest: rapid environment changes retain exactly two streaming decks, pause hidden playback and keep state pitch
+ok 73 - rapid environment changes retain exactly two streaming decks, pause hidden playback and keep state pitch
+  ---
+  duration_ms: 1.625144
+  type: 'test'
+  ...
+# Subtest: every floor in each new environment uses its own monster family and substantial durability
+ok 74 - every floor in each new environment uses its own monster family and substantial durability
+  ---
+  duration_ms: 3.922143
+  type: 'test'
+  ...
+# Subtest: new monster tactics respond differently to the torch, movement and position
+ok 75 - new monster tactics respond differently to the torch, movement and position
+  ---
+  duration_ms: 1.072635
+  type: 'test'
+  ...
+# Subtest: all new monsters have eight nonempty poses and render actual attack/recoil frames within a bounded atlas
+ok 76 - all new monsters have eight nonempty poses and render actual attack/recoil frames within a bounded atlas
+  ---
+  duration_ms: 104.289955
+  type: 'test'
+  ...
+# Subtest: all five broken exits use the same jagged edge for physical exclusion and the map
+ok 77 - all five broken exits use the same jagged edge for physical exclusion and the map
+  ---
+  duration_ms: 0.645183
+  type: 'test'
+  ...
+# Subtest: the inspectable map reflects actual footprints, quest order and escaped building names
+ok 78 - the inspectable map reflects actual footprints, quest order and escaped building names
+  ---
+  duration_ms: 77.974135
+  type: 'test'
+  ...
+# Subtest: slow rendering never removes late-listed enemies from simulation or hit testing
+ok 79 - slow rendering never removes late-listed enemies from simulation or hit testing
+  ---
+  duration_ms: 1.478473
+  type: 'test'
+  ...
+# Subtest: optional visual arrays can still be reduced to their rendering budget
+ok 80 - optional visual arrays can still be reduced to their rendering budget
+  ---
+  duration_ms: 0.626996
+  type: 'test'
+  ...
+# Subtest: compulsion cannot turn movement response into extra world speed
+ok 81 - compulsion cannot turn movement response into extra world speed
+  ---
+  duration_ms: 21.818372
+  type: 'test'
+  ...
+# Subtest: all eight families dispatch their own AI at close range under extreme restraint
+ok 82 - all eight families dispatch their own AI at close range under extreme restraint
+  ---
+  duration_ms: 36.387205
+  type: 'test'
+  ...
+# Subtest: preparing a ground chunk removes its first-visit bake from the drawing path
+ok 83 - preparing a ground chunk removes its first-visit bake from the drawing path
+  ---
+  duration_ms: 2.268607
+  type: 'test'
+  ...
+# Subtest: ambient haze remains measurable at both extremes and in flux without local pools
+ok 84 - ambient haze remains measurable at both extremes and in flux without local pools
+  ---
+  duration_ms: 49.85473
+  type: 'test'
+  ...
+# Subtest: stacking identical sources has exactly the density of one source
+ok 85 - stacking identical sources has exactly the density of one source
+  ---
+  duration_ms: 9.528086
+  type: 'test'
+  ...
+# Subtest: visible sources are culled and prioritized before the patch budget is applied
+ok 86 - visible sources are culled and prioritized before the patch budget is applied
+  ---
+  duration_ms: 2.790379
+  type: 'test'
+  ...
+# Subtest: the low-resolution field is reused between updates while the camera pans
+ok 87 - the low-resolution field is reused between updates while the camera pans
+  ---
+  duration_ms: 6.848705
+  type: 'test'
+  ...
+# Subtest: House A truth overlay preserves the approved physical and game-space law
+ok 88 - House A truth overlay preserves the approved physical and game-space law
+  ---
+  duration_ms: 2.060118
+  type: 'test'
+  ...
+# Subtest: House A truth overlay uses the live 64x32 projection and immutable vertical scale
+ok 89 - House A truth overlay uses the live 64x32 projection and immutable vertical scale
+  ---
+  duration_ms: 0.565151
+  type: 'test'
+  ...
+# Subtest: House A solid greybox exposes deterministic wall roof and opening shapes
+ok 90 - House A solid greybox exposes deterministic wall roof and opening shapes
+  ---
+  duration_ms: 1.297316
+  type: 'test'
+  ...
+# Subtest: removes opaque border background while preserving enclosed dark details
+ok 91 - removes opaque border background while preserving enclosed dark details
+  ---
+  duration_ms: 1.909393
+  type: 'test'
+  ...
+# Subtest: keeps valid alpha and rejects mismatched dimensions
+ok 92 - keeps valid alpha and rejects mismatched dimensions
+  ---
+  duration_ms: 1.678847
+  type: 'test'
+  ...
+# Subtest: transparent canvas does not exempt attached black silhouette from repair
+ok 93 - transparent canvas does not exempt attached black silhouette from repair
+  ---
+  duration_ms: 0.284891
+  type: 'test'
+  ...
+# Subtest: metadata supplies anchor and collision
+ok 94 - metadata supplies anchor and collision
+  ---
+  duration_ms: 2.390935
+  type: 'test'
+  ...
+# Subtest: review plots stay inside perimeter and share projected ground height
+ok 95 - review plots stay inside perimeter and share projected ground height
+  ---
+  duration_ms: 0.533972
+  type: 'test'
+  ...
+# Subtest: every interior floor connects all rooms, clues, stairs and cabinet through traversable doors
+ok 96 - every interior floor connects all rooms, clues, stairs and cabinet through traversable doors
+  ---
+  duration_ms: 194.049746
+  type: 'test'
+  ...
+# Subtest: all three cards exist exactly once, riddles require an actual order and each building has its own wording
+ok 97 - all three cards exist exactly once, riddles require an actual order and each building has its own wording
+  ---
+  duration_ms: 3.128357
+  type: 'test'
+  ...
+# Subtest: interior evidence survives a journey reload and malformed state cannot create unbounded floors or card lists
+ok 98 - interior evidence survives a journey reload and malformed state cannot create unbounded floors or card lists
+  ---
+  duration_ms: 10.395233
+  type: 'test'
+  ...
+# Subtest: new civic sites preserve anonymous Holdfast structures and all new footprints remain separate
+ok 99 - new civic sites preserve anonymous Holdfast structures and all new footprints remain separate
+  ---
+  duration_ms: 58.805736
+  type: 'test'
+  ...
+# Subtest: small houses and shops gain full storey heights without shrinking large buildings
+ok 100 - small houses and shops gain full storey heights without shrinking large buildings
+  ---
+  duration_ms: 0.580043
+  type: 'test'
+  ...
+# Subtest: recorded dialogue and atmosphere have local runtime files
+ok 101 - recorded dialogue and atmosphere have local runtime files
+  ---
+  duration_ms: 0.732194
+  type: 'test'
+  ...
+# Subtest: taller foreground buildings fade only when near and covering the player
+ok 102 - taller foreground buildings fade only when near and covering the player
+  ---
+  duration_ms: 0.2679
+  type: 'test'
+  ...
+# Subtest: the five-location campaign is ordered and new originals cannot be collected at an entrance
+ok 103 - the five-location campaign is ordered and new originals cannot be collected at an entrance
+  ---
+  duration_ms: 2.394144
+  type: 'test'
+  ...
+# Subtest: an older completed campaign keeps earned flags and rewards through two new-version reloads
+ok 104 - an older completed campaign keeps earned flags and rewards through two new-version reloads
+  ---
+  duration_ms: 2.405599
+  type: 'test'
+  ...
+# Subtest: every new civic floor has its own plan, three clues per institution, and meaningful mechanisms
+ok 105 - every new civic floor has its own plan, three clues per institution, and meaningful mechanisms
+  ---
+  duration_ms: 3.054745
+  type: 'test'
+  ...
+# Subtest: normalized furnishings stay within rooms, clear clues and keys, and cannot overlap each other
+ok 106 - normalized furnishings stay within rooms, clear clues and keys, and cannot overlap each other
+  ---
+  duration_ms: 28.793932
+  type: 'test'
+  ...
+# Subtest: all normalized new civic evidence remains reachable through real openable doors
+ok 107 - all normalized new civic evidence remains reachable through real openable doors
+  ---
+  duration_ms: 79.672077
+  type: 'test'
+  ...
+# Subtest: depth panels preserve exact wall coverage and share a continuous parent cutaway height
+ok 108 - depth panels preserve exact wall coverage and share a continuous parent cutaway height
+  ---
+  duration_ms: 5.775964
+  type: 'test'
+  ...
+# Subtest: a clipped prop atlas has transparent padding and a stable contact rectangle
+ok 109 - a clipped prop atlas has transparent padding and a stable contact rectangle
+  ---
+  duration_ms: 291.71511
+  type: 'test'
+  ...
+# Subtest: wall and prop lighting retain a fixed surface count, opaque walls still block hidden faces
+ok 110 - wall and prop lighting retain a fixed surface count, opaque walls still block hidden faces
+  ---
+  duration_ms: 224.980026
+  type: 'test'
+  ...
+# Subtest: new saved institutional mechanisms reject unknown and malformed data
+ok 111 - new saved institutional mechanisms reject unknown and malformed data
+  ---
+  duration_ms: 0.898115
+  type: 'test'
+  ...
+# Subtest: Keeper leads use the existing cast and exact local dialogue; every new Aliza discovery has a recording
+ok 112 - Keeper leads use the existing cast and exact local dialogue; every new Aliza discovery has a recording
+  ---
+  duration_ms: 6.01312
+  type: 'test'
+  ...
+# Subtest: wall spot projection follows the actual hit plane and refuses walls behind the torch
+ok 113 - wall spot projection follows the actual hit plane and refuses walls behind the torch
+  ---
+  duration_ms: 0.787496
+  type: 'test'
+  ...
+# Subtest: depth-panel spot centres stay continuous across a single wall rather than resetting at each panel
+ok 114 - depth-panel spot centres stay continuous across a single wall rather than resetting at each panel
+  ---
+  duration_ms: 0.58834
+  type: 'test'
+  ...
+# Subtest: a foreground wall removes the floor beam slice and receives a separate soft hit spot
+ok 115 - a foreground wall removes the floor beam slice and receives a separate soft hit spot
+  ---
+  duration_ms: 407.766495
+  type: 'test'
+  ...
+# Subtest: authored enemies spawn clear of normalized furniture and closed door apertures
+ok 116 - authored enemies spawn clear of normalized furniture and closed door apertures
+  ---
+  duration_ms: 8.254757
+  type: 'test'
+  ...
+# Subtest: governed anchor matches collision coordinates without half footprint shift
+ok 117 - governed anchor matches collision coordinates without half footprint shift
+  ---
+  duration_ms: 2.988718
+  type: 'test'
+  ...
+# Subtest: legacy footprint origin retains centred sprite anchor
+ok 118 - legacy footprint origin retains centred sprite anchor
+  ---
+  duration_ms: 0.242716
+  type: 'test'
+  ...
+# Subtest: human actors share player metre scale while burdened stays larger
+ok 119 - human actors share player metre scale while burdened stays larger
+  ---
+  duration_ms: 0.283507
+  type: 'test'
+  ...
+# Subtest: portrait and landscape preserve viewport aspect without cropping
+ok 120 - portrait and landscape preserve viewport aspect without cropping
+  ---
+  duration_ms: 0.391507
+  type: 'test'
+  ...
+# Subtest: wall face follows world endpoints instead of a screen vertical rectangle
+ok 121 - wall face follows world endpoints instead of a screen vertical rectangle
+  ---
+  duration_ms: 0.691935
+  type: 'test'
+  ...
+# Subtest: optional evidence is collected once, survives old/new saves, and never gates the opening
+ok 122 - optional evidence is collected once, survives old/new saves, and never gates the opening
+  ---
+  duration_ms: 4.409678
+  type: 'test'
+  ...
+# Subtest: flashlight rays stop at opaque cells, borders and stay open down a corridor
+ok 123 - flashlight rays stop at opaque cells, borders and stay open down a corridor
+  ---
+  duration_ms: 0.886025
+  type: 'test'
+  ...
+# Subtest: darkness mask is bounded, darker without torch, and does not accumulate darkness while moving
+ok 124 - darkness mask is bounded, darker without torch, and does not accumulate darkness while moving
+  ---
+  duration_ms: 136.671817
+  type: 'test'
+  ...
+# Subtest: CSS colour grades retain authored values within a quarter percent
+ok 125 - CSS colour grades retain authored values within a quarter percent
+  ---
+  duration_ms: 0.567011
+  type: 'test'
+  ...
+# Subtest: compiled terrain coverage preserves exact four-cell edges and holes
+ok 126 - compiled terrain coverage preserves exact four-cell edges and holes
+  ---
+  duration_ms: 2.034637
+  type: 'test'
+  ...
+# Subtest: compaction retains crossing sprites, large towers, depth stability and original object identities
+ok 127 - compaction retains crossing sprites, large towers, depth stability and original object identities
+  ---
+  duration_ms: 0.672593
+  type: 'test'
+  ...
+# Subtest: the actual outdoor Reclamation method applies duration and radius tiers in every Greyline state
+ok 128 - the actual outdoor Reclamation method applies duration and radius tiers in every Greyline state
+  ---
+  duration_ms: 10.191782
+  type: 'test'
+  ...
+# Subtest: the actual outdoor Burden Shift reaches a more distant target only after radius investment
+ok 129 - the actual outdoor Burden Shift reaches a more distant target only after radius investment
+  ---
+  duration_ms: 7.165981
+  type: 'test'
+  ...
+# Subtest: the actual outdoor Shadow method extends its active window and improves recovery
+ok 130 - the actual outdoor Shadow method extends its active window and improves recovery
+  ---
+  duration_ms: 7.913215
+  type: 'test'
+  ...
+# Subtest: Pages opens only the current town demo and canonicalises legacy review bookmarks
+ok 131 - Pages opens only the current town demo and canonicalises legacy review bookmarks
+  ---
+  duration_ms: 3.290301
+  type: 'test'
+  ...
+# Subtest: local review URLs and unrelated GitHub projects remain untouched
+ok 132 - local review URLs and unrelated GitHub projects remain untouched
+  ---
+  duration_ms: 0.427461
+  type: 'test'
+  ...
+# Subtest: ramp, sidewalk and porch connect, but review cannot admit production
+ok 133 - ramp, sidewalk and porch connect, but review cannot admit production
+  ---
+  duration_ms: 4.443977
+  type: 'test'
+  ...
+# Subtest: ordinary curb cannot be substituted for driveway
+ok 134 - ordinary curb cannot be substituted for driveway
+  ---
+  duration_ms: 1.631046
+  type: 'test'
+  ...
+# Subtest: road across middle of the route refuses despite clear endpoints
+ok 135 - road across middle of the route refuses despite clear endpoints
+  ---
+  duration_ms: 1.218665
+  type: 'test'
+  ...
+# Subtest: Debian street layout admits the actual relocated A-01 route
+ok 136 - Debian street layout admits the actual relocated A-01 route
+  ---
+  duration_ms: 47.477679
+  type: 'test'
+  ...
+# Subtest: public infrastructure is excluded from buildable cells
+ok 137 - public infrastructure is excluded from buildable cells
+  ---
+  duration_ms: 1.848584
+  type: 'test'
+  ...
+# Subtest: original A01 footprint conflicts with sidewalk
+ok 138 - original A01 footprint conflicts with sidewalk
+  ---
+  duration_ms: 0.731512
+  type: 'test'
+  ...
+# Subtest: A01 shifted half a tile clears public infrastructure
+ok 139 - A01 shifted half a tile clears public infrastructure
+  ---
+  duration_ms: 1.040628
+  type: 'test'
+  ...
+# Subtest: original A02 footprint remains clear
+ok 140 - original A02 footprint remains clear
+  ---
+  duration_ms: 0.400328
+  type: 'test'
+  ...
+# Subtest: A01 porch without footprint refuses admission
+ok 141 - A01 porch without footprint refuses admission
+  ---
+  duration_ms: 3.341103
+  type: 'test'
+  ...
+# Subtest: access without route proof refuses admission
+ok 142 - access without route proof refuses admission
+  ---
+  duration_ms: 0.691748
+  type: 'test'
+  ...
+# Subtest: actual porch dimensions are bound
+ok 143 - actual porch dimensions are bound
+  ---
+  duration_ms: 2.934672
+  type: 'test'
+  ...
+# Subtest: porch centre follows door lateral position
+ok 144 - porch centre follows door lateral position
+  ---
+  duration_ms: 0.454416
+  type: 'test'
+  ...
+# Subtest: porch is attached to front facade
+ok 145 - porch is attached to front facade
+  ---
+  duration_ms: 0.183615
+  type: 'test'
+  ...
+# Subtest: porch clears public infrastructure
+ok 146 - porch clears public infrastructure
+  ---
+  duration_ms: 1.158648
+  type: 'test'
+  ...
+# Subtest: coordinate authority remains provisional
+ok 147 - coordinate authority remains provisional
+  ---
+  duration_ms: 0.253542
+  type: 'test'
+  ...
+# Subtest: access cannot pass without segment proof
+ok 148 - access cannot pass without segment proof
+  ---
+  duration_ms: 1.287643
+  type: 'test'
+  ...
+# Subtest: A01 overlapping sidewalk is refused
+ok 149 - A01 overlapping sidewalk is refused
+  ---
+  duration_ms: 11.97017
+  type: 'test'
+  ...
+# Subtest: A02 has no building/public infrastructure overlap
+ok 150 - A02 has no building/public infrastructure overlap
+  ---
+  duration_ms: 7.445629
+  type: 'test'
+  ...
+# Subtest: parcel infrastructure conflicts are reported
+ok 151 - parcel infrastructure conflicts are reported
+  ---
+  duration_ms: 2.445046
+  type: 'test'
+  ...
+# Subtest: full Restraint is dark, desaturated and vision-limited
+ok 152 - full Restraint is dark, desaturated and vision-limited
+  ---
+  duration_ms: 1.767064
+  type: 'test'
+  ...
+# Subtest: Compulsion, ordinary and pressure never gain the blindfold
+ok 153 - Compulsion, ordinary and pressure never gain the blindfold
+  ---
+  duration_ms: 0.261832
+  type: 'test'
+  ...
+# Subtest: restraint entry and release use smooth intensity rather than snapping
+ok 154 - restraint entry and release use smooth intensity rather than snapping
+  ---
+  duration_ms: 0.209363
+  type: 'test'
+  ...
+# Subtest: one bounded screen-space composite; no per-pixel noise or offscreen buffers
+ok 155 - one bounded screen-space composite; no per-pixel noise or offscreen buffers
+  ---
+  duration_ms: 2.089847
+  type: 'test'
+  ...
+# Subtest: bleed and district pressure appear before a sustained fall
+ok 156 - bleed and district pressure appear before a sustained fall
+  ---
+  duration_ms: 2.708358
+  type: 'test'
+  ...
+# Subtest: fall holds its polarity and releases only after depth and persistence ease
+ok 157 - fall holds its polarity and releases only after depth and persistence ease
+  ---
+  duration_ms: 0.469346
+  type: 'test'
+  ...
+# Subtest: review commands exercise the same transitions and yield to live Greyline
+ok 158 - review commands exercise the same transitions and yield to live Greyline
+  ---
+  duration_ms: 2.182816
+  type: 'test'
+  ...
+# Subtest: sustained edge pressure builds depth at ordinary persistence and fades near centre
+ok 159 - sustained edge pressure builds depth at ordinary persistence and fades near centre
+  ---
+  duration_ms: 0.774372
+  type: 'test'
+  ...
+# Subtest: school plans have three distinct services, reachable evidence metadata and two separate secrets
+ok 160 - school plans have three distinct services, reachable evidence metadata and two separate secrets
+  ---
+  duration_ms: 8.249223
+  type: 'test'
+  ...
+# Subtest: school deductions differ and saved mechanisms / secrets survive reload without accepting unknown entries
+ok 161 - school deductions differ and saved mechanisms / secrets survive reload without accepting unknown entries
+  ---
+  duration_ms: 4.668745
+  type: 'test'
+  ...
+# Subtest: review spec is a stable two-street crossroad
+ok 162 - review spec is a stable two-street crossroad
+  ---
+  duration_ms: 3.282274
+  type: 'test'
+  ...
+# Subtest: review cells preserve deterministic road curb sidewalk priority
+ok 163 - review cells preserve deterministic road curb sidewalk priority
+  ---
+  duration_ms: 7.502811
+  type: 'test'
+  ...
+# Subtest: review layout exposes house sockets tied to driveway frontage
+ok 164 - review layout exposes house sockets tied to driveway frontage
+  ---
+  duration_ms: 5.473316
+  type: 'test'
+  ...
+# Subtest: review house sockets face the street using governed House A orientation
+ok 165 - review house sockets face the street using governed House A orientation
+  ---
+  duration_ms: 2.414389
+  type: 'test'
+  ...
+# Subtest: review deterministically alternates governed A-01 and A-02 across legal lots
+ok 166 - review deterministically alternates governed A-01 and A-02 across legal lots
+  ---
+  duration_ms: 4.516626
+  type: 'test'
+  ...
+# Subtest: review fit keeps road and governed house visible bounds inside viewport
+ok 167 - review fit keeps road and governed house visible bounds inside viewport
+  ---
+  duration_ms: 4.361384
+  type: 'test'
+  ...
+# Subtest: polished review hides construction overlays unless debug is explicit
+ok 168 - polished review hides construction overlays unless debug is explicit
+  ---
+  duration_ms: 0.279017
+  type: 'test'
+  ...
+# Subtest: driveway curb renders as lowered ramp while normal curb stays raised
+ok 169 - driveway curb renders as lowered ramp while normal curb stays raised
+  ---
+  duration_ms: 0.159146
+  type: 'test'
+  ...
+# Subtest: polished driveway is grid-aligned from curb toward house socket
+ok 170 - polished driveway is grid-aligned from curb toward house socket
+  ---
+  duration_ms: 41.462614
+  type: 'test'
+  ...
+# Subtest: elevated renderables sort by deterministic ground depth instead of asset type
+ok 171 - elevated renderables sort by deterministic ground depth instead of asset type
+  ---
+  duration_ms: 21.790399
+  type: 'test'
+  ...
+# Subtest: house projection conformance compares visible base axes to 2:1 dimetric street axes
+ok 172 - house projection conformance compares visible base axes to 2:1 dimetric street axes
+  ---
+  duration_ms: 0.45177
+  type: 'test'
+  ...
+# Subtest: straight street compiles deterministic road curb sidewalk rings
+ok 173 - straight street compiles deterministic road curb sidewalk rings
+  ---
+  duration_ms: 11.944595
+  type: 'test'
+  ...
+# Subtest: crossing streets union into one deterministic intersection
+ok 174 - crossing streets union into one deterministic intersection
+  ---
+  duration_ms: 7.298198
+  type: 'test'
+  ...
+# Subtest: road cells have priority over curb and sidewalk
+ok 175 - road cells have priority over curb and sidewalk
+  ---
+  duration_ms: 1.463955
+  type: 'test'
+  ...
+# Subtest: rejects diagonal segment masquerading as horizontal street
+ok 176 - rejects diagonal segment masquerading as horizontal street
+  ---
+  duration_ms: 0.93324
+  type: 'test'
+  ...
+# Subtest: road cells expose deterministic cardinal connectivity and topology variants
+ok 177 - road cells expose deterministic cardinal connectivity and topology variants
+  ---
+  duration_ms: 1.476962
+  type: 'test'
+  ...
+# Subtest: marking authority comes from street ownership centerlines, not thick-road neighbors
+ok 178 - marking authority comes from street ownership centerlines, not thick-road neighbors
+  ---
+  duration_ms: 4.864995
+  type: 'test'
+  ...
+# Subtest: curb cells expose deterministic module type, gutter edge and drain sockets
+ok 179 - curb cells expose deterministic module type, gutter edge and drain sockets
+  ---
+  duration_ms: 9.509461
+  type: 'test'
+  ...
+# Subtest: curb corners never receive storm drains
+ok 180 - curb corners never receive storm drains
+  ---
+  duration_ms: 1.385252
+  type: 'test'
+  ...
+# Subtest: residential frontage compiler emits deterministic lots and driveway cuts
+ok 181 - residential frontage compiler emits deterministic lots and driveway cuts
+  ---
+  duration_ms: 3.305029
+  type: 'test'
+  ...
+# Subtest: driveway cuts mutate only matching straight curb modules
+ok 182 - driveway cuts mutate only matching straight curb modules
+  ---
+  duration_ms: 3.903326
+  type: 'test'
+  ...
+# Subtest: residential lots refuse frontage that crosses another street or junction
+ok 183 - residential lots refuse frontage that crosses another street or junction
+  ---
+  duration_ms: 1.694208
+  type: 'test'
+  ...
+# Subtest: house socket stays inside its lot at deterministic curb setback
+ok 184 - house socket stays inside its lot at deterministic curb setback
+  ---
+  duration_ms: 1.431505
+  type: 'test'
+  ...
+# Subtest: entering gameplay revokes an MP3 still starting and prevents a new title attempt
+ok 185 - entering gameplay revokes an MP3 still starting and prevents a new title attempt
+  ---
+  duration_ms: 5.599159
+  type: 'test'
+  ...
+# Subtest: a rejected title attempt after exit never starts a procedural fallback
+ok 186 - a rejected title attempt after exit never starts a procedural fallback
+  ---
+  duration_ms: 1.999923
+  type: 'test'
+  ...
+# Subtest: firing initializes the gameplay sound engine and never requests the title cue
+ok 187 - firing initializes the gameplay sound engine and never requests the title cue
+  ---
+  duration_ms: 1.299848
+  type: 'test'
+  ...
+# Subtest: chapter has twenty-five additional homes, accessible clinic/school and separate building footprints
+ok 188 - chapter has twenty-five additional homes, accessible clinic/school and separate building footprints
+  ---
+  duration_ms: 137.89762
+  type: 'test'
+  ...
+# Subtest: eastern streets and crossing connect back into the authored town road network
+ok 189 - eastern streets and crossing connect back into the authored town road network
+  ---
+  duration_ms: 59.495568
+  type: 'test'
+  ...
+# Subtest: new paving layers never overwrite an expanded road with grass
+ok 190 - new paving layers never overwrite an expanded road with grass
+  ---
+  duration_ms: 804.065411
+  type: 'test'
+  ...
+# Subtest: installation retains existing town and civic landmarks while clearing new-area blockers
+ok 191 - installation retains existing town and civic landmarks while clearing new-area blockers
+  ---
+  duration_ms: 28.737992
+  type: 'test'
+  ...
+# Subtest: the main quest follows clinic, school, police, firehouse and park before the old crossing
+ok 192 - the main quest follows clinic, school, police, firehouse and park before the old crossing
+  ---
+  duration_ms: 1.364444
+  type: 'test'
+  ...
+# Subtest: danger prevents examining and repeated objectives cannot award another reward
+ok 193 - danger prevents examining and repeated objectives cannot award another reward
+  ---
+  duration_ms: 0.519344
+  type: 'test'
+  ...
+# Subtest: checkpoints require both field notes; completed progress survives a reload
+ok 194 - checkpoints require both field notes; completed progress survives a reload
+  ---
+  duration_ms: 0.677971
+  type: 'test'
+  ...
+# Subtest: malformed saves, unsupported versions and unavailable storage recover visibly
+ok 195 - malformed saves, unsupported versions and unavailable storage recover visibly
+  ---
+  duration_ms: 0.463738
+  type: 'test'
+  ...
+# Subtest: inconsistent boss defeat cannot softlock a repaired save
+ok 196 - inconsistent boss defeat cannot softlock a repaired save
+  ---
+  duration_ms: 0.219574
+  type: 'test'
+  ...
+# Subtest: rank, purchased inventory, potion counts and currency restore within valid limits
+ok 197 - rank, purchased inventory, potion counts and currency restore within valid limits
+  ---
+  duration_ms: 1.913735
+  type: 'test'
+  ...
+# Subtest: live runtime rewards each milestone once and restores equipment/progression without respawning defeated encounters
+ok 198 - live runtime rewards each milestone once and restores equipment/progression without respawning defeated encounters
+  ---
+  duration_ms: 3.736503
+  type: 'test'
+  ...
+# Subtest: late chapter objectives remain on authored corridors rather than lethal boundary haze
+ok 199 - late chapter objectives remain on authored corridors rather than lethal boundary haze
+  ---
+  duration_ms: 2.849769
+  type: 'test'
+  ...
+# Subtest: Town spatial collision matches the original engine, including boundaries and passable props
+ok 200 - Town spatial collision matches the original engine, including boundaries and passable props
+  ---
+  duration_ms: 716.33607
+  type: 'test'
+  ...
+# Subtest: all eight normal archetypes have unique authored placements, with a separately gated Warden
+ok 201 - all eight normal archetypes have unique authored placements, with a separately gated Warden
+  ---
+  duration_ms: 2.046433
+  type: 'test'
+  ...
+# Subtest: spawn selection respects buildings, world bounds, the safe hub and distance from Aliza
+ok 202 - spawn selection respects buildings, world bounds, the safe hub and distance from Aliza
+  ---
+  duration_ms: 75.990215
+  type: 'test'
+  ...
+# Subtest: melee attacks have a visible windup, committed aim and recovery rather than immediate contact damage
+ok 203 - melee attacks have a visible windup, committed aim and recovery rather than immediate contact damage
+  ---
+  duration_ms: 7.19824
+  type: 'test'
+  ...
+# Subtest: watchful projectiles launch only after a tell and an unobstructed sightline
+ok 204 - watchful projectiles launch only after a tell and an unobstructed sightline
+  ---
+  duration_ms: 14.936335
+  type: 'test'
+  ...
+# Subtest: Greyline changes tactics and timings without changing health or base damage
+ok 205 - Greyline changes tactics and timings without changing health or base damage
+  ---
+  duration_ms: 3.284479
+  type: 'test'
+  ...
+# Subtest: compulsion flankers still close to attack range
+ok 206 - compulsion flankers still close to attack range
+  ---
+  duration_ms: 9.382431
+  type: 'test'
+  ...
+# Subtest: nearby visible allies investigate but distant enemies are not globally alerted
+ok 207 - nearby visible allies investigate but distant enemies are not globally alerted
+  ---
+  duration_ms: 2.526373
+  type: 'test'
+  ...
+# Subtest: movement samples thin blockers and cannot enter the safe hub
+ok 208 - movement samples thin blockers and cannot enter the safe hub
+  ---
+  duration_ms: 2.549981
+  type: 'test'
+  ...
+# Subtest: pursuit stays bounded by the home leash
+ok 209 - pursuit stays bounded by the home leash
+  ---
+  duration_ms: 37.249158
+  type: 'test'
+  ...
+# Subtest: boss cycles through slam, charge and void patterns with readable windups
+ok 210 - boss cycles through slam, charge and void patterns with readable windups
+  ---
+  duration_ms: 8.489929
+  type: 'test'
+  ...
+# Subtest: void hazards warn before damage, respect cover and expire
+ok 211 - void hazards warn before damage, respect cover and expire
+  ---
+  duration_ms: 0.434199
+  type: 'test'
+  ...
+# Subtest: 36 addressed homes and four commercial premises occupy separate parcels
+ok 212 - 36 addressed homes and four commercial premises occupy separate parcels
+  ---
+  duration_ms: 40.432612
+  type: 'test'
+  ...
+# Subtest: roads are connected from existing Fringe Junction to every street and approach
+ok 213 - roads are connected from existing Fringe Junction to every street and approach
+  ---
+  duration_ms: 64.552706
+  type: 'test'
+  ...
+# Subtest: installation removes authored blockers while retaining unrelated structures and hub walls
+ok 214 - installation removes authored blockers while retaining unrelated structures and hub walls
+  ---
+  duration_ms: 39.448032
+  type: 'test'
+  ...
+# Subtest: ground chunks contain yard and driveway surfaces and both altered forms
+ok 215 - ground chunks contain yard and driveway surfaces and both altered forms
+  ---
+  duration_ms: 676.016746
+  type: 'test'
+  ...
+# Subtest: the existing four Fringe Street home footprints survive expansion clearing
+ok 216 - the existing four Fringe Street home footprints survive expansion clearing
+  ---
+  duration_ms: 15.151828
+  type: 'test'
+  ...
+# Subtest: HUD pointer mapping uses CSS scale and screen origin, including a zero coordinate
+ok 217 - HUD pointer mapping uses CSS scale and screen origin, including a zero coordinate
+  ---
+  duration_ms: 1.644872
+  type: 'test'
+  ...
+# Subtest: HD beam has smooth side feathering, a bright core and a soft finite end
+ok 218 - HD beam has smooth side feathering, a bright core and a soft finite end
+  ---
+  duration_ms: 0.277496
+  type: 'test'
+  ...
+# Subtest: distance fog keeps near interactions clear, obscures the horizon and never exceeds its cap
+ok 219 - distance fog keeps near interactions clear, obscures the horizon and never exceeds its cap
+  ---
+  duration_ms: 0.746859
+  type: 'test'
+  ...
+# Subtest: fog reuses one bounded field between animation ticks while the camera pans
+ok 220 - fog reuses one bounded field between animation ticks while the camera pans
+  ---
+  duration_ms: 48.011148
+  type: 'test'
+  ...
+# Subtest: finished lots have clear new and old door approaches; boundaries retain every objective and observation
+ok 221 - finished lots have clear new and old door approaches; boundaries retain every objective and observation
+  ---
+  duration_ms: 219.041815
+  type: 'test'
+  ...
+# Subtest: grass never paints over the final road surface at chunk boundaries
+ok 222 - grass never paints over the final road surface at chunk boundaries
+  ---
+  duration_ms: 1477.190676
+  type: 'test'
+  ...
+# Subtest: calibrated facade base edges follow exact 2:1 world axes without leaning vertical walls
+ok 223 - calibrated facade base edges follow exact 2:1 world axes without leaning vertical walls
+  ---
+  duration_ms: 0.562303
+  type: 'test'
+  ...
+# Subtest: Holdfast replacements preserve collisions, structure identity and NPCs
+ok 224 - Holdfast replacements preserve collisions, structure identity and NPCs
+  ---
+  duration_ms: 1.690823
+  type: 'test'
+  ...
+# Subtest: commercial premises do not displace the nine original Holdfast structures
+ok 225 - commercial premises do not displace the nine original Holdfast structures
+  ---
+  duration_ms: 11.009193
+  type: 'test'
+  ...
+# Subtest: combining Civic Loop and town layers keeps verges below roads
+ok 226 - combining Civic Loop and town layers keeps verges below roads
+  ---
+  duration_ms: 130.872331
+  type: 'test'
+  ...
+# Subtest: house roof is one continuous planar slope with a straight ridge parallel to depth
+ok 227 - house roof is one continuous planar slope with a straight ridge parallel to depth
+  ---
+  duration_ms: 1.801869
+  type: 'test'
+  ...
+# Subtest: four commercial premises use four distinct registered asset files
+ok 228 - four commercial premises use four distinct registered asset files
+  ---
+  duration_ms: 27.203469
+  type: 'test'
+  ...
+# Subtest: 25 original observations span distinct districts and four valid connections
+ok 229 - 25 original observations span distinct districts and four valid connections
+  ---
+  duration_ms: 3.577392
+  type: 'test'
+  ...
+# Subtest: observations are optional and safely repeatable without farming rewards
+ok 230 - observations are optional and safely repeatable without farming rewards
+  ---
+  duration_ms: 5.129897
+  type: 'test'
+  ...
+# Subtest: saved observations validate known IDs and preserve legacy progression
+ok 231 - saved observations validate known IDs and preserve legacy progression
+  ---
+  duration_ms: 0.536007
+  type: 'test'
+  ...
+# Subtest: connections require every supporting observation
+ok 232 - connections require every supporting observation
+  ---
+  duration_ms: 0.335258
+  type: 'test'
+  ...
+# Subtest: inspection respects chapter state, distance and visibility
+ok 233 - inspection respects chapter state, distance and visibility
+  ---
+  duration_ms: 0.454856
+  type: 'test'
+  ...
+# Subtest: Waterworks evidence changes after the bypass, retaining its identity
+ok 234 - Waterworks evidence changes after the bypass, retaining its identity
+  ---
+  duration_ms: 0.246903
+  type: 'test'
+  ...
+# Subtest: the 65-home town has a bounded static scene budget
+ok 235 - the 65-home town has a bounded static scene budget
+  ---
+  duration_ms: 55.811776
+  type: 'test'
+  ...
+# Subtest: observation points and every home approach have body clearance
+ok 236 - observation points and every home approach have body clearance
+  ---
+  duration_ms: 266.5021
+  type: 'test'
+  ...
+# Subtest: parked vehicles are solid and demo completion remains a single reward
+ok 237 - parked vehicles are solid and demo completion remains a single reward
+  ---
+  duration_ms: 43.506029
+  type: 'test'
+  ...
+# Subtest: building composites crop unused space while retaining roof contours
+ok 238 - building composites crop unused space while retaining roof contours
+  ---
+  duration_ms: 23.550119
+  type: 'test'
+  ...
+# Subtest: every town resident line and Keeper phase has a local recording with its authored caption
+ok 239 - every town resident line and Keeper phase has a local recording with its authored caption
+  ---
+  duration_ms: 6.035741
+  type: 'test'
+  ...
+# Subtest: recorded dialogue reuses one media element and respects gesture, mute and visibility
+ok 240 - recorded dialogue reuses one media element and respects gesture, mute and visibility
+  ---
+  duration_ms: 2.769646
+  type: 'test'
+  ...
+# Subtest: the complete tree has 18 different disciplines, 30 valid nodes and original local illustrations
+ok 241 - the complete tree has 18 different disciplines, 30 valid nodes and original local illustrations
+  ---
+  duration_ms: 8.530483
+  type: 'test'
+  ...
+# Subtest: six skill slots reject locked/passive/duplicate entries, support swapping and survive reload
+ok 242 - six skill slots reject locked/passive/duplicate entries, support swapping and survive reload
+  ---
+  duration_ms: 1.877284
+  type: 'test'
+  ...
+# Subtest: Rupture deals actual damage, Undertow slows and a wire hits each actor only once
+ok 243 - Rupture deals actual damage, Undertow slows and a wire hits each actor only once
+  ---
+  duration_ms: 1.312941
+  type: 'test'
+  ...
+# Subtest: Return Thread cannot teleport through a newly closed way, and scene changes erase anchors
+ok 244 - Return Thread cannot teleport through a newly closed way, and scene changes erase anchors
+  ---
+  duration_ms: 0.849555
+  type: 'test'
+  ...
+# Subtest: new passive combat and healing effects differ from the original tier upgrades
+ok 245 - new passive combat and healing effects differ from the original tier upgrades
+  ---
+  duration_ms: 0.258727
+  type: 'test'
+  ...
+# Subtest: False Signal leaves a pursuer target and Let It Go spends burden for a real local hit
+ok 246 - False Signal leaves a pursuer target and Let It Go spends burden for a real local hit
+  ---
+  duration_ms: 0.188341
+  type: 'test'
+  ...
+# Subtest: the piano/guitar recordings and four location themes retain Greyline pitch and tone
+ok 247 - the piano/guitar recordings and four location themes retain Greyline pitch and tone
+  ---
+  duration_ms: 0.593498
+  type: 'test'
+  ...
+# Subtest: all nine enemy families have three complete frame sequences and individual local sounds
+ok 248 - all nine enemy families have three complete frame sequences and individual local sounds
+  ---
+  duration_ms: 1.071932
+  type: 'test'
+  ...
+# Subtest: pose selection follows movement, anticipation, strike, recovery and death with at most two draws
+ok 249 - pose selection follows movement, anticipation, strike, recovery and death with at most two draws
+  ---
+  duration_ms: 0.940994
+  type: 'test'
+  ...
+# Subtest: closed hospital doors obstruct bodies and the light grid; opening and closing rebuild visibility
+ok 250 - closed hospital doors obstruct bodies and the light grid; opening and closing rebuild visibility
+  ---
+  duration_ms: 4.014066
+  type: 'test'
+  ...
+# Subtest: keyed and stuck doors return distinct failures; occupied doors cannot close and tested states persist
+ok 251 - keyed and stuck doors return distinct failures; occupied doors cannot close and tested states persist
+  ---
+  duration_ms: 1.593633
+  type: 'test'
+  ...
+# Subtest: a corridor walk can collect the complete clinic key chain and enter every playable room
+ok 252 - a corridor walk can collect the complete clinic key chain and enter every playable room
+  ---
+  duration_ms: 273.005316
+  type: 'test'
+  ...
+1..252
+# tests 252
+# suites 0
+# pass 252
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4021.7069

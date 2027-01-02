@@ -1,19 +1,36 @@
 {
-  "source": "Original Sound instrumental compositions",
-  "tracks": [
+  "source": "Original Sound compositions; existing approved town and clinic songs retained",
+  "active_tracks": [
     {
-      "title": "The Last Admission",
-      "file": "last-admission.mp3",
-      "duration": "120.024000",
-      "size": "2040788"
+      "title": "Under the Skin",
+      "file": "nerves-main.mp3"
     },
     {
-      "title": "A Shift Without End",
-      "file": "shift-without-end.mp3",
-      "duration": "120.024000",
-      "size": "2325116"
+      "title": "The Last Admission",
+      "file": "last-admission.mp3"
+    },
+    {
+      "title": "After the Last Bell",
+      "file": "district-school.mp3",
+      "duration_seconds": 90
+    },
+    {
+      "title": "Names in the Static",
+      "file": "district-police.mp3",
+      "duration_seconds": 90
+    },
+    {
+      "title": "The Engine That Never Came",
+      "file": "district-firehouse.mp3",
+      "duration_seconds": 90
+    },
+    {
+      "title": "One Ticket Left",
+      "file": "district-park.mp3",
+      "duration_seconds": 90
     }
   ],
-  "processing": "Quiet -22 LUFS target, -3 dBTP ceiling, gentle opening and six-second ending fades. Original WAVs and signed continuations retained privately.",
-  "review": "Decode, duration and level checks. Subjective listening and instrument realism remain unverified."
+  "runtime": "Two streaming decks with location crossfade, Greyline pitch and low-pass colour; no decoded music buffers",
+  "review": "Technical decode/duration/level checks passed. Subjective listening and loop seam review pending.",
+  "source_preservation": "Original WAVs and matching continuations retained privately."
 }

@@ -1,0 +1,88 @@
+{
+  "source": "Original Sound nonverbal creature Foley",
+  "clips": {
+    "absentee": {
+      "file": "enemy-absentee.mp3",
+      "duration_seconds": 8,
+      "presence": [
+        0,
+        1.8
+      ],
+      "tell_attack": [
+        2,
+        2.3
+      ],
+      "hurt": [
+        4,
+        2.3
+      ],
+      "transformation": [
+        5.5,
+        2.3
+      ]
+    },
+    "redactor": {
+      "file": "enemy-redactor.mp3",
+      "duration_seconds": 8,
+      "presence": [
+        0,
+        1.8
+      ],
+      "tell_attack": [
+        2,
+        2.3
+      ],
+      "hurt": [
+        4,
+        2.3
+      ],
+      "transformation": [
+        5.5,
+        2.3
+      ]
+    },
+    "backdraft": {
+      "file": "enemy-backdraft.mp3",
+      "duration_seconds": 8,
+      "presence": [
+        0,
+        1.8
+      ],
+      "tell_attack": [
+        2,
+        2.3
+      ],
+      "hurt": [
+        4,
+        2.3
+      ],
+      "transformation": [
+        5.5,
+        2.3
+      ]
+    },
+    "usher": {
+      "file": "enemy-usher.mp3",
+      "duration_seconds": 8,
+      "presence": [
+        0,
+        1.8
+      ],
+      "tell_attack": [
+        2,
+        2.3
+      ],
+      "hurt": [
+        4,
+        2.3
+      ],
+      "transformation": [
+        5.5,
+        2.3
+      ]
+    }
+  },
+  "processing": "-23 LUFS target, post-normalization limiter and attenuation, short edge fades, mono 24kHz MP3",
+  "review": "Full decode, duration, level and quiet-run checks; subjective listening pending",
+  "active_voice_cap": 3
+}

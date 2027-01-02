@@ -1,6 +1,6 @@
 {
-  "release": "town-the-uncorrected-list-2027-01-02",
-  "content_base_commit": "e0a73bed0db3a3e084b1d0452540abedd4ccd981",
+  "release": "town-the-fractured-town-2027-01-02",
+  "content_base_commit": "dfa22b126a3026d98335cc1fe2497cef44c98e4d",
   "development_branch": "main",
   "entry": "?district=town&first-walk=1",
   "includes": [
@@ -45,12 +45,39 @@
     "Iris Vale evidence thread, contextual Keeper leads and responsive Aliza replies",
     "seven new existing-cast quest voice clips",
     "old earned flags and institutional progress preserved across repeated migration saves",
-    "245 passing automated tests and a completed scripted five-institution campaign"
+    "245 passing automated tests and a completed scripted five-institution campaign",
+    "144-structure enclosed town, 27 new frontage/depot/skyline buildings and six named districts",
+    "shared jagged missing-ground collision and cliff rendering at five outbound roads",
+    "in-game M map with combat pause and separately inspectable actual world map",
+    "four original piano/guitar-led location themes using two reusable streaming decks",
+    "four institution-specific monster families with eight poses, distinct recorded Foley and area-specific pressure spawns",
+    "ordered animated-actor flashlight silhouettes without added lighting surfaces"
   ],
   "known_limits": [
     "scripted native runs use staged positions and probe defeats; not a manual uninterrupted playthrough",
     "native CPU render timings do not establish browser/GPU frame rates or long-session stability",
     "new speech decodes and levels were checked; subjective performance/listening review remains pending",
     "mobile layout still requires real-device review"
+  ],
+  "fractured_town": {
+    "structures": 144,
+    "added_structures": 27,
+    "districts": 6,
+    "broken_exits": 5,
+    "new_music_tracks": 4,
+    "new_music_seconds": 360,
+    "new_monster_families": 4,
+    "new_monster_frames": 32,
+    "new_monster_recordings": 4,
+    "music_players": 2,
+    "maximum_monster_voices": 3,
+    "map": "world-map.html",
+    "map_key": "M",
+    "tested_unit_count": 252
+  },
+  "qualification_limits": [
+    "Native scripted campaign is not uninterrupted manual play",
+    "Native timing/RSS is not browser GPU FPS or device memory qualification",
+    "Subjective music/Foley listening and long-session device checks pending"
   ]
 }

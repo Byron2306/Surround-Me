@@ -1,4 +1,4 @@
-import {sightClear,iso} from './interior-scene.mjs?v=20270102-uncorrected-list-1';
+import {sightClear,iso} from './interior-scene.mjs?v=20270102-fractured-city-1';
 // Light is cast on the floor topology; a solid cell stops each ray.
 export function beamPolygon(floor,pos,angle,{range=270,spread=.48,rays=96}={}){
  const points=[];for(let i=0;i<=rays;i++){const a=angle-spread+2*spread*i/rays,sx=Math.cos(a),sy=Math.sin(a);let end=0;
@@ -19,7 +19,7 @@ export function createInteriorLight(document){
  beamTexture();
  return{get stats(){return{wallFaces,propMasks,extraSurfaces:1};},get bytes(){return mask.width*mask.height*4+illumination.width*illumination.height*4+640*640*4;},draw(g,W,H,{floor,pos,cam,zoom,on,angle,project,lamps=[],surfaces=[]}){
   if(floor!==oldFloor){oldFloor=floor;oldKey='';}if(mask.width!==W||mask.height!==H){mask.width=illumination.width=W;mask.height=illumination.height=H;oldKey='';}
-  const key=[floor.n,floor.doorRevision??0,pos.x.toFixed(2),pos.y.toFixed(2),angle.toFixed(3),zoom,on,cam.x.toFixed(1),cam.y.toFixed(1),...lamps.map(l=>l.intensity.toFixed(1))].join(':');
+  const key=[floor.n,floor.doorRevision??0,pos.x.toFixed(2),pos.y.toFixed(2),angle.toFixed(3),zoom,on,cam.x.toFixed(1),cam.y.toFixed(1),...lamps.map(l=>l.intensity.toFixed(1)),...surfaces.filter(s=>s.actor).map(s=>[s.x.toFixed(1),s.y.toFixed(1),s.source.x,s.source.y].join(','))].join(':');
   if(key!==oldKey){oldKey=key;wallFaces=propMasks=0;const c=mask.getContext('2d'),l=illumination.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='copy';c.fillStyle='rgba(1,4,6,.965)';c.fillRect(0,0,W,H);l.setTransform(1,0,0,1,0,0);l.globalCompositeOperation='source-over';l.clearRect(0,0,W,H);
    const origin=project(pos.x,pos.y),x=(origin.x+cam.x)*zoom,groundY=(origin.y+cam.y)*zoom,y=groundY-24*zoom;
    if(on){const beam=beamPolygon(floor,pos,angle);l.save();l.beginPath();l.moveTo(x,groundY);for(const q of beam)l.lineTo(x+q.x*zoom,groundY+q.y*zoom);l.closePath();l.clip();l.translate(x,y);l.rotate(angle);l.scale(zoom,zoom);l.drawImage(beamTexture(),-320,-320);l.restore();}
@@ -34,10 +34,10 @@ export function createInteriorLight(document){
      const spot=on&&wallFaces<32&&surface.lit?wallBeamSpot(wall,pos,angle):null;
      if(spot){l.clip();l.globalCompositeOperation='source-over';const length=Math.hypot(wall.b.x-wall.a.x,wall.b.y-wall.a.y)*32;l.transform((b.x-a.x)/length*zoom,(b.y-a.y)/length*zoom,0,zoom,(a.x+cam.x)*zoom,(a.y+cam.y)*zoom);l.scale(1,.72);const centre=-spot.height/.72,gradient=l.createRadialGradient(spot.along,centre,0,spot.along,centre,spot.radius);gradient.addColorStop(0,'rgba(0,0,0,'+spot.alpha+')');gradient.addColorStop(.35,'rgba(0,0,0,'+spot.alpha*.78+')');gradient.addColorStop(1,'rgba(0,0,0,0)');l.fillStyle=gradient;l.fillRect(spot.along-spot.radius,centre-spot.radius,spot.radius*2,spot.radius*2);wallFaces++;}l.restore();
     }else if(surface.type==='sprite'){
-     const s=surface,r=s.source;l.save();l.globalCompositeOperation='destination-out';l.drawImage(s.image,r.x,r.y,r.w,r.h,s.x*zoom,s.y*zoom,s.w*zoom,s.h*zoom);let amount=0;
+     const s=surface,r=s.source;const paint=()=>{l.save();if(s.flip){l.translate((s.x+s.w)*zoom,s.y*zoom);l.scale(-1,1);l.drawImage(s.image,r.x,r.y,r.w,r.h,0,0,s.w*zoom,s.h*zoom);}else l.drawImage(s.image,r.x,r.y,r.w,r.h,s.x*zoom,s.y*zoom,s.w*zoom,s.h*zoom);l.restore();};l.save();l.globalCompositeOperation='destination-out';paint();let amount=0;
      if(on&&sightClear(floor,pos,s.world)){const v=iso(s.world.x-pos.x,s.world.y-pos.y),dx=v.x,dy=v.y-Math.min(55,s.h*.55)+24,ca=Math.cos(angle),sa=Math.sin(angle);amount=beamAlpha(dx*ca+dy*sa,-dx*sa+dy*ca)*.9;}
      for(const lamp of lamps){const room=lamp.room;if(s.world.x>=room.x&&s.world.x<room.x+room.w&&s.world.y>=room.y&&s.world.y<room.y+room.h)amount=Math.max(amount,lamp.intensity*.6*Math.exp(-(Math.hypot(lamp.x-s.world.x,lamp.y-s.world.y)**2)/7));}
-     if(amount>.025&&propMasks<24){l.globalCompositeOperation='source-over';l.globalAlpha=Math.min(.88,amount);l.drawImage(s.image,r.x,r.y,r.w,r.h,s.x*zoom,s.y*zoom,s.w*zoom,s.h*zoom);propMasks++;}l.restore();
+     if(amount>.025&&propMasks<24){l.globalCompositeOperation='source-over';l.globalAlpha=Math.min(.88,amount);paint();propMasks++;}l.restore();
     }
    }
    c.globalCompositeOperation='destination-out';c.drawImage(illumination,0,0);const near=c.createRadialGradient(x,y,0,x,y,(on?55:35)*zoom);near.addColorStop(0,on?'rgba(0,0,0,.72)':'rgba(0,0,0,.35)');near.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=near;c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over';

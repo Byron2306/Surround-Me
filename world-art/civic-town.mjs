@@ -1,5 +1,5 @@
-import { compileStreetLayout } from './street-layout.mjs';
-import { alteredFringeGround, drawFringeGround, fringeStreetGround } from './validation/fringe-street.mjs';
+import { compileStreetLayout } from './street-layout.mjs?v=20270102-fractured-city-1';
+import { alteredFringeGround, drawFringeGround, fringeStreetGround } from './validation/fringe-street.mjs?v=20270102-fractured-city-1';
 
 export const civicAssetIds = ['roxy','hall','rail','pump','huddled-ordinary','huddled-restraint','huddled-compulsion'];
 export const civicStart = {x:44,y:71};
