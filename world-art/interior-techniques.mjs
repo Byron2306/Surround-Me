@@ -1,5 +1,5 @@
-import {createSpecialistTechniques} from './specialist-skills.mjs?v=20270102-town-unified-1';
-import {improvedKnobs} from './insight-tree.mjs?v=20270102-town-unified-1';
+import {createSpecialistTechniques} from './specialist-skills.mjs?v=20270102-intact-town-1';
+import {improvedKnobs} from './insight-tree.mjs?v=20270102-intact-town-1';
 const names=['predatory','snare','reclaim','attune','burdenShift','shadow'],costs=[18,12,20,10,14,24],delays=[3,8,16,10,12,24],distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 export function createInteriorTechniques(ctx){
  const zones=[],motes=[];let held=new Set(),reveal=0,shadow=0,guard=0,scene=null,clock=0;

@@ -1,4 +1,4 @@
-import {drawEvidence} from './field-evidence.mjs?v=20270102-town-unified-1';
+import {drawEvidence} from './field-evidence.mjs?v=20270102-intact-town-1';
 // Opening direction is flag-driven, never a wall-clock wait or a global slow-motion rule.
 export const FIRST_WALK_OBJECTIVES=[
  {id:'holdfast-gate',title:'Through the Holdfast gate',x:41,y:63,requires:['briefing'],opening:true,automatic:true,action:'Leave through the stone gate toward Chapel Road',note:'The gate falls quiet behind you. The photograph rests against your ribs. Iris asked you to come; somebody here expected you. Keep to the road around the south wall.',reward:{}},

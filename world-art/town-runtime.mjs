@@ -1,11 +1,11 @@
-import {transformationGate,advancePresence,torchSees} from './enemy-presence.mjs?v=20270102-town-unified-1';
-import {EncounterDirector,pressurePosition} from './encounter-director.mjs?v=20270102-town-unified-1';
-import {FIELD_FINDS,fieldCaseReady,nearestField,collectField} from './field-evidence.mjs?v=20270102-town-unified-1';
-import {INTERIORS} from './interior-model.mjs?v=20270102-town-unified-1';
-import {TOWN_STORIES,nearestStory,examineStory,discoveredConnections,storyText} from './town-stories.mjs?v=20270102-town-unified-1';
-import {openingActive,openingEncounterAllows,openingTactics,drawFirstWalkProps,returnGuide} from './first-walk.mjs?v=20270102-town-unified-1';
-import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs?v=20270102-town-unified-1';
-import {TOWN_ENCOUNTERS,findTownSpawn,attachTownEncounter,stepTownEnemy,advanceTownHazards,hubSafe,lineClear} from './town-encounters.mjs?v=20270102-town-unified-1';
+import {transformationGate,advancePresence,torchSees} from './enemy-presence.mjs?v=20270102-intact-town-1';
+import {EncounterDirector,pressurePosition} from './encounter-director.mjs?v=20270102-intact-town-1';
+import {FIELD_FINDS,fieldCaseReady,nearestField,collectField} from './field-evidence.mjs?v=20270102-intact-town-1';
+import {INTERIORS} from './interior-model.mjs?v=20270102-intact-town-1';
+import {TOWN_STORIES,nearestStory,examineStory,discoveredConnections,storyText} from './town-stories.mjs?v=20270102-intact-town-1';
+import {openingActive,openingEncounterAllows,openingTactics,drawFirstWalkProps,returnGuide} from './first-walk.mjs?v=20270102-intact-town-1';
+import {OBJECTIVES,loadJourney,captureProgress,restoreProgress,saveJourney,nearestStation} from './town-journey.mjs?v=20270102-intact-town-1';
+import {TOWN_ENCOUNTERS,findTownSpawn,attachTownEncounter,stepTownEnemy,advanceTownHazards,hubSafe,lineClear} from './town-encounters.mjs?v=20270102-intact-town-1';
 export const examinationThreat=(actors,player,blocked)=>actors.some(e=>!e.dead&&Math.hypot(e.x-player.x,e.y-player.y)<7&&lineClear(e,player,blocked));
 export function createTownRuntime(ctx){
  // The world already uses exact spatial buckets. Retaining arbitrary floating

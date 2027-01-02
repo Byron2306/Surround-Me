@@ -1,17 +1,17 @@
-import {URBAN_STREETS} from './urban-district.mjs?v=20270102-town-unified-1';
-import {refreshGateHomes} from './town-surface.mjs?v=20270102-town-unified-1';
-import {broadenTownFrontages,westernCourtSlabs} from './street-polish.mjs?v=20270102-town-unified-1';
-import {PARKED_VEHICLES} from './town-scenes.mjs?v=20270102-town-unified-1';
-import {civicRoutes,CIVIC_STREETS} from './civic-town.mjs?v=20270102-town-unified-1';
-import {compileStreetLayout} from './street-layout.mjs?v=20270102-town-unified-1';
-import {fringeStreetGround,alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-town-unified-1';
-import {buildTownPlan,buildingCacheBounds} from './town-expansion.mjs?v=20270102-town-unified-1';
-import {buildChapterPlan} from './town-chapter.mjs?v=20270102-town-unified-1';
-import {buildCityPlan} from './city-blocks.mjs?v=20270102-town-unified-1';
-import {FIRST_WALK_ROUTE} from './first-walk.mjs?v=20270102-town-unified-1';
-import {OBJECTIVES} from './town-journey.mjs?v=20270102-town-unified-1';
-import {TOWN_STORIES} from './town-stories.mjs?v=20270102-town-unified-1';
-import {FIELD_FINDS} from './field-evidence.mjs?v=20270102-town-unified-1';
+import {URBAN_STREETS} from './urban-district.mjs?v=20270102-intact-town-1';
+import {refreshGateHomes} from './town-surface.mjs?v=20270102-intact-town-1';
+import {broadenTownFrontages,westernCourtSlabs} from './street-polish.mjs?v=20270102-intact-town-1';
+import {PARKED_VEHICLES} from './town-scenes.mjs?v=20270102-intact-town-1';
+import {civicRoutes,CIVIC_STREETS} from './civic-town.mjs?v=20270102-intact-town-1';
+import {compileStreetLayout} from './street-layout.mjs?v=20270102-intact-town-1';
+import {fringeStreetGround,alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-intact-town-1';
+import {buildTownPlan,buildingCacheBounds} from './town-expansion.mjs?v=20270102-intact-town-1';
+import {buildChapterPlan} from './town-chapter.mjs?v=20270102-intact-town-1';
+import {buildCityPlan} from './city-blocks.mjs?v=20270102-intact-town-1';
+import {FIRST_WALK_ROUTE} from './first-walk.mjs?v=20270102-intact-town-1';
+import {OBJECTIVES} from './town-journey.mjs?v=20270102-intact-town-1';
+import {TOWN_STORIES} from './town-stories.mjs?v=20270102-intact-town-1';
+import {FIELD_FINDS} from './field-evidence.mjs?v=20270102-intact-town-1';
 export const CITY_DISTRICTS=[
 {id:'north',name:'Reservoir Quarter',box:[3,5,44,20],text:'Boarding houses and the north road, severed above the reservoir.'},
 {id:'residential',name:'Ash / Birch / Cedar',box:[3,20,43,60],text:'Dense residential streets. Deliveries wait at doors that never answer.'},
@@ -72,7 +72,7 @@ export function completeCity(world,bounds){
  ['westgate-boarding','West Gate Boarding House',10.5,67.5,7,4,4,71,'Market / Roxy Parade']])add(id,label,x,y,w,d,'townCornerShop',roadY,district,art);
  // Complete the remaining street frontage, preserving each old doorway and story socket.
  for(const [roadY,x0,x1,name]of [[20,15,94,'Ash'],[36,15,91,'Birch'],[52,15,40,'Cedar'],[61,16,91,'Market'],[71,16,91,'Parade'],[83,16,52,'South Row']])for(const side of [-1,1])for(let x=x0;x<=x1;x+=3.8){const y=roadY+(side<0?-2.2:5.1),index=structures.length;add('frontage-'+roadY+'-'+side+'-'+Math.round(x*10),(100+index)+' '+name,x,y,2.8,2.3,roadY===61||roadY===71?['townCornerShop','townHardware','townPharmacy','townLaundrette'][index%4]:index%2?'townHouseBrick':'townHousePlaster',roadY,roadY===61||roadY===71?'Market / Roxy Parade':'Ash / Birch / Cedar');}
- for(const s of world.structures){if(['meridian-tower','meridian-west'].includes(s.id)){s.type='townBuilding';s.asset='townTowerOffice';delete s.cityArt;}if(s.id==='meridian-annex'){s.type='townBuilding';s.asset='townTowerApartments';delete s.cityArt;}if(s.asset==='townTowerOffice'||s.asset==='townTowerApartments')s.renderHeight=buildingCacheBounds(s).top;}
+ for(const s of world.structures){const institution={clinic:'townClinic',school:'townSchool','police-station':'townPolice',firehouse:'townFirehouse'}[s.id];if(institution){s.type='townBuilding';s.asset=institution;}if(['meridian-tower','meridian-west'].includes(s.id)){s.type='townBuilding';s.asset='townTowerOffice';delete s.cityArt;}if(s.id==='meridian-annex'){s.type='townBuilding';s.asset='townTowerApartments';delete s.cityArt;}if(s.asset==='townTowerOffice'||s.asset==='townTowerApartments')s.renderHeight=buildingCacheBounds(s).top;}
  const frontages=broadenTownFrontages(world,bounds,roads,reserved);
  const gateHomes=refreshGateHomes(world,bounds);
  const westCourts=westernCourtSlabs(world.structures,bounds,roads);
@@ -91,4 +91,14 @@ export function completedCityGround(plan){
  return [...chunks.values()].map(c=>({...c,altered:Object.fromEntries(['restraint','compulsion'].map(k=>[k,alteredFringeGround(c.slabs,{cells:[]},k)]))}));
 }
 const atlasCache=new WeakMap();
-export function drawCityAtlasBuilding(g,x,y,s,image,event={}){if(!image)return;let sprites=atlasCache.get(image);if(!sprites){sprites=[];for(let i=0;i<6;i++){const c=document.createElement('canvas');c.width=400;c.height=500;const p=c.getContext('2d');p.drawImage(image,i%3*image.width/3,Math.floor(i/3)*image.height/2,image.width/3,image.height/2,0,0,400,500);const pixels=p.getImageData(0,0,400,500),d=pixels.data;let minX=400,maxX=0,minY=500,maxY=0;for(let py=0;py<500;py++)for(let px=0;px<400;px++){const n=(py*400+px)*4;if(d[n+3]<100){d[n+3]=0;continue;}minX=Math.min(minX,px);maxX=Math.max(maxX,px);minY=Math.min(minY,py);maxY=Math.max(maxY,py);}p.putImageData(pixels,0,0);sprites.push({canvas:c,x:minX,y:minY,w:maxX-minX+1,h:maxY-minY+1});}atlasCache.set(image,sprites);}const p=sprites[s.cityArt??0],w=(s.w+s.d)*32,h=w*p.h/p.w;g.save();if(event.intensity>.001)g.globalAlpha=1-event.intensity*.1;g.drawImage(p.canvas,p.x,p.y,p.w,p.h,x-s.w*32,y-h,w,h);g.restore();}
+function atlasFrames(image){
+ let frames=atlasCache.get(image);if(frames)return frames;frames=[];
+ for(let i=0;i<6;i++){const c=document.createElement('canvas');const split=Math.round(image.height*575/1024),sourceY=i<3?0:split;c.width=image.width/3;c.height=i<3?split:image.height-split;const g=c.getContext('2d');g.drawImage(image,i%3*c.width,sourceY,c.width,c.height,0,0,c.width,c.height);
+ const pixels=g.getImageData(0,0,c.width,c.height),d=pixels.data;let x0=c.width,x1=0,y0=c.height,y1=0;
+ for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const n=(y*c.width+x)*4;if(d[n+3]<100){d[n+3]=0;continue;}x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+ g.putImageData(pixels,0,0);let sum=0,count=0;for(let y=y1-2;y<=y1;y++)for(let x=x0;x<=x1;x++)if(d[(y*c.width+x)*4+3]>=160){sum+=x;count++;}
+ frames.push({canvas:c,x:x0,y:y0,w:x1-x0+1,h:y1-y0+1,pin:count?sum/count:(x0+x1)/2});
+ }atlasCache.set(image,frames);return frames;
+}
+export function cityAtlasBuildingBounds(s,image){if(!image)return{left:s.w*32,right:s.d*32,top:512};const p=atlasFrames(image)[s.cityArt??0],scale=(s.w+s.d)*32/p.w,left=(p.pin-p.x)*scale;return{left,right:p.w*scale-left,top:p.h*scale};}
+export function drawCityAtlasBuilding(g,x,y,s,image,event={}){if(!image)return;const p=atlasFrames(image)[s.cityArt??0],scale=(s.w+s.d)*32/p.w,left=(p.pin-p.x)*scale;g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';if(event.intensity>.001)g.globalAlpha*=1-event.intensity*.1;g.drawImage(p.canvas,p.x,p.y,p.w,p.h,x-left,y-p.h*scale,p.w*scale,p.h*scale);g.restore();}

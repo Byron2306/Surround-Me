@@ -1,18 +1,20 @@
-import {houseRoofGeometry, roofGeometryFor, roofWallPolygon, polygon, drawContinuousRoof} from './town-roofs.mjs?v=20270102-town-unified-1';
+import {intactBuildingGeometry,drawIntactBuilding} from './intact-buildings.mjs?v=20270102-intact-town-1';
+import {houseRoofGeometry, roofGeometryFor} from './town-roofs.mjs?v=20270102-intact-town-1';
 export {houseRoofGeometry};
-import {compileStreetLayout} from './street-layout.mjs?v=20270102-town-unified-1';
-import {fringeStreetGround, alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-town-unified-1';
+import {compileStreetLayout} from './street-layout.mjs?v=20270102-intact-town-1';
+import {fringeStreetGround, alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-intact-town-1';
 
 export const townAssetPaths = {
+    townClinic:'./assets/town/clinic-v2.webp',townSchool:'./assets/town/school-v2.webp',townPolice:'./assets/town/police-v2.webp',townFirehouse:'./assets/town/firehouse-v2.webp',
     townTowerOffice:'./assets/town/meridian-office-v2.webp',
     townTowerApartments:'./assets/town/meridian-apartments-v2.webp',
     townStoryProps:'./assets/town/story-props-v1.webp',
-    townHousePlaster:'./assets/town/house-plaster-v1.webp',
-    townHouseBrick:'./assets/town/house-brick-v1.webp',
-    townCornerShop:'./assets/town/corner-shop-v1.webp',
-    townPharmacy:'./assets/town/pharmacy-v1.webp',
-    townHardware:'./assets/town/hardware-v1.webp',
-    townLaundrette:'./assets/town/laundrette-v1.webp',
+    townHousePlaster:'./assets/town/house-plaster-v2.webp',
+    townHouseBrick:'./assets/town/house-brick-v2.webp',
+    townCornerShop:'./assets/town/corner-shop-v2.webp',
+    townPharmacy:'./assets/town/pharmacy-v2.webp',
+    townHardware:'./assets/town/hardware-v2.webp',
+    townLaundrette:'./assets/town/laundrette-v2.webp',
     townChapel:'./assets/town/holdfast-chapel-v1.webp',
     townGrass:'./assets/town/materials/verge-v1.webp',
     townDirt:'./assets/town/materials/soil-v1.webp',
@@ -118,7 +120,8 @@ export function townLocation(x,y) {
     if(y<62&&x<44) return 'North Suburb · Ash / Birch / Cedar Streets';
     return null;
 }
-// Contact points measured on the immutable source sprites, normalized to their canvas.
+// Legacy projection diagnostics. Live art uses intactBuildingGeometry instead.
+// Contact points measured on the original source sprites, normalized to their canvas.
 // Each facade is corrected separately; shared vertical corners remain continuous.
 const CONTACTS={
  townTowerOffice:{contact:{x:476/627,y:1241/1254},left:{x:91/627,y:1224/1254},right:{x:581/627,y:1204/1254}},
@@ -141,49 +144,9 @@ export function buildingFaceTransforms(asset,w,d) {
   b:(y-vertical*(source.y-points.contact.y))/(source.x-points.contact.x),c:0,d:vertical});
  return {contact:points.contact,left:face(points.left,-w*32,-w*16),right:face(points.right,d*32,-d*16)};
 }
-function paintTownBuilding(ctx,sx,sy,s,image,event) {
- if(!image)return;
- const {contact,left,right}=buildingFaceTransforms(s.asset,s.w,s.d);
- const roof=roofGeometryFor({...s,spriteContactY:contact.y});
- ctx.save();ctx.translate(sx,sy);
- if(event.intensity>.001&&event.polarity==='restraint')ctx.filter=`saturate(${1-event.intensity*.65})`;
- if(event.intensity>.001&&event.polarity==='compulsion')ctx.filter=`sepia(${event.intensity*.45})`;
- for(const [side,m]of [['left',left],['right',right]]) {
-  ctx.save();
-  if(roof){polygon(ctx,roofWallPolygon(s,side,roof.wallHeight));ctx.clip();}
-  ctx.transform(m.a,m.b,m.c,m.d,0,0);
-  ctx.beginPath();ctx.rect(side==='left'?-2:0,-3,2,4);ctx.clip();
-  ctx.drawImage(image,-contact.x,-contact.y,1,1);ctx.restore();
- }
- if(roof)drawContinuousRoof(ctx,s,image,roof);
- ctx.restore();
-}
-// Neutral composites share across identical footprints; Greyline grading stays live.
-// A bounded LRU avoids retaining an unbounded set of texture-sized canvases.
-const buildingCache=new WeakMap();
-export function buildingCacheBounds(s){
- const {contact}=buildingFaceTransforms(s.asset,s.w,s.d),roof=roofGeometryFor({...s,spriteContactY:contact.y});
- const height=roof?Math.max(roof.wallHeight+Math.max(s.w,s.d)*16,...roof.slope.map(p=>-p.y),...(roof.gable??[]).map(p=>-p.y))+8:Math.max((s.w+s.d)*48+32,...Object.values(buildingFaceTransforms(s.asset,s.w,s.d)).filter(m=>m.d).map(m=>m.d*contact.y+Math.abs(m.b)+16));
- return {left:Math.ceil(s.w*32+8),right:Math.ceil(s.d*32+8),top:Math.ceil(height),bottom:16};
-}
-export function drawTownBuilding(ctx,sx,sy,s,image,event) {
- if(!image)return;
- if(typeof document==='undefined'){paintTownBuilding(ctx,sx,sy,s,image,event);return;}
- let cache=buildingCache.get(image);if(!cache){cache=new Map();buildingCache.set(image,cache);}
- const key=`${s.asset}:${s.w}:${s.d}`;let entry=cache.get(key);
- if(!entry){
-  const {left,right,top,bottom}=buildingCacheBounds(s);
-  const canvas=document.createElement('canvas');canvas.width=left+right;canvas.height=top+bottom;
-  const c=canvas.getContext('2d');
-  paintTownBuilding(c,left,top,s,image,{polarity:'neutral',intensity:0});
-  entry={canvas,left,top};cache.set(key,entry);
-  if(cache.size>12)cache.delete(cache.keys().next().value);
- }else{cache.delete(key);cache.set(key,entry);}
- ctx.save();
- if(event.intensity>.001&&event.polarity==='restraint')ctx.filter=`saturate(${1-event.intensity*.65})`;
- if(event.intensity>.001&&event.polarity==='compulsion')ctx.filter=`sepia(${event.intensity*.45})`;
- ctx.drawImage(entry.canvas,sx-entry.left,sy-entry.top);ctx.restore();
-}
+// Live bounds and drawing share the complete artwork's measured ground pin.
+export function buildingCacheBounds(s){const q=intactBuildingGeometry(s);return{left:Math.ceil(q.left),right:Math.ceil(q.right),top:Math.ceil(q.top),bottom:Math.ceil(q.bottom)};}
+export function drawTownBuilding(ctx,sx,sy,s,image,event){drawIntactBuilding(ctx,sx,sy,s,image,event);}
 const HOLDFAST_LABELS=new Set(['The Holdfast','Dwelling','Storehouse','Archive','Workshop','Hut','Quarters','Armory']);
 const isHoldfastStructure=s=>HOLDFAST_LABELS.has(s.label)&&Math.hypot(s.x-50,s.y-50)<=12;
 export function prepareHoldfastArt(world,structureBounds) {

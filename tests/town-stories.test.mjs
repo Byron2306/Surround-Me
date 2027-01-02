@@ -48,6 +48,7 @@ test('parked vehicles are solid and demo completion remains a single reward',()=
  const j=new TownJourney({version:1,flags:['briefing','medicine','records','water','signal','warden'],defeated:[]});const r=j.interact('return');assert.equal(r.reading.end,true);assert.ok(r.reading.title.includes('Demo complete'));assert.equal(j.interact('return').reward,undefined);
 });
 
-test('building composites crop unused space while retaining roof contours',()=>{
- for(const s of [...buildTownPlan().buildings,...buildChapterPlan().buildings]){const b=buildingCacheBounds(s);assert.ok(b.top<(s.w+s.d)*64+32);assert.ok(b.left>=s.w*32&&b.right>=s.d*32);assert.ok(b.top>60);}
+test('whole-building cache bounds retain complete silhouettes within a bounded surface',async()=>{
+ const {intactBuildingGeometry}=await import('../world-art/intact-buildings.mjs');
+ for(const s of [...buildTownPlan().buildings,...buildChapterPlan().buildings]){const b=buildingCacheBounds(s),q=intactBuildingGeometry(s);assert.ok(b.top>60&&b.top<425);assert.ok(b.left+b.right>=q.width);assert.ok(b.top+b.bottom>=q.height);assert.ok((b.left+b.right)*(b.top+b.bottom)*16<4*1024*1024);}
 });

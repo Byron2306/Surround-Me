@@ -2136,7 +2136,7 @@
     {
       "id": "school",
       "label": "Municipal School",
-      "type": "civicLandmark",
+      "type": "townBuilding",
       "district": "Market / Roxy Parade",
       "bounds": {
         "minX": 90,
@@ -2808,7 +2808,7 @@
     {
       "id": "police-station",
       "label": "West Gate Police Station",
-      "type": "civicLandmark",
+      "type": "townBuilding",
       "district": "Civic outskirts",
       "bounds": {
         "minX": 4,
@@ -2825,7 +2825,7 @@
     {
       "id": "firehouse",
       "label": "South Row Firehouse",
-      "type": "civicLandmark",
+      "type": "townBuilding",
       "district": "South Row / Rail Ward",
       "bounds": {
         "minX": 4,

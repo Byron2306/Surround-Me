@@ -1,0 +1,42 @@
+(node:481) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ENGINE_START {"structures":144,"enemies":11,"chapterFlags":[],"player":{"x":50,"y":60}}
+INTERIOR_ENTRANCES_PASS
+FIRST_WALK_FULL_WORLD_ROUTE_PASS
+BRIEFING_REWARD 10 ENCOUNTERS 11
+OBJECTIVE_PASS holdfast-gate
+OBJECTIVE_PASS chapel-road
+OBJECTIVE_PASS market-turn
+OBJECTIVE_PASS delivery-bag
+OBJECTIVE_PASS clinic-threshold
+CLINIC_MOVING_BENCH {"floor":0,"medianMs":2.79,"p95Ms":3.7,"maxMs":5.01,"shell":{"floors":0,"wallBitmaps":0,"propSprites":42,"enemySprites":0,"bytes":50232224}}
+CLINIC_MOVING_BENCH {"floor":1,"medianMs":2.59,"p95Ms":4.89,"maxMs":5.19,"shell":{"floors":0,"wallBitmaps":0,"propSprites":42,"enemySprites":0,"bytes":50232224}}
+CLINIC_MOVING_BENCH {"floor":2,"medianMs":2.66,"p95Ms":4.18,"maxMs":6.63,"shell":{"floors":0,"wallBitmaps":0,"propSprites":42,"enemySprites":0,"bytes":50232224}}
+INTERIOR_PASS clinic
+OBJECTIVE_PASS medicine
+OBJECTIVE_PASS first-return
+SCHOOL_MOVING_BENCH {"floor":0,"medianMs":2.64,"p95Ms":4.19,"maxMs":4.42,"shell":{"floors":0,"wallBitmaps":0,"propSprites":42,"enemySprites":0,"bytes":50232224}}
+SCHOOL_MOVING_BENCH {"floor":1,"medianMs":3.03,"p95Ms":4.88,"maxMs":4.97,"shell":{"floors":0,"wallBitmaps":0,"propSprites":42,"enemySprites":0,"bytes":50232224}}
+SCHOOL_MOVING_BENCH {"floor":2,"medianMs":4,"p95Ms":5.29,"maxMs":5.38,"shell":{"floors":0,"wallBitmaps":0,"propSprites":42,"enemySprites":0,"bytes":50232224}}
+INTERIOR_PASS school
+OBJECTIVE_PASS records
+POLICE_MOVING_BENCH {"floor":0,"medianMs":2.31,"p95Ms":3.91,"maxMs":4.23,"shell":{"floors":0,"wallBitmaps":0,"propSprites":42,"enemySprites":0,"bytes":50232224}}
+POLICE_MOVING_BENCH {"floor":1,"medianMs":3.01,"p95Ms":3.87,"maxMs":5.46,"shell":{"floors":0,"wallBitmaps":0,"propSprites":42,"enemySprites":0,"bytes":50232224}}
+INTERIOR_PASS police
+OBJECTIVE_PASS police
+FIREHOUSE_MOVING_BENCH {"floor":0,"medianMs":2.51,"p95Ms":4.85,"maxMs":5.27,"shell":{"floors":0,"wallBitmaps":0,"propSprites":42,"enemySprites":0,"bytes":50232224}}
+FIREHOUSE_MOVING_BENCH {"floor":1,"medianMs":3.29,"p95Ms":30.15,"maxMs":37.21,"shell":{"floors":0,"wallBitmaps":0,"propSprites":42,"enemySprites":0,"bytes":50232224}}
+INTERIOR_PASS firehouse
+OBJECTIVE_PASS firehouse
+PARK_MOVING_BENCH {"floor":0,"medianMs":2.48,"p95Ms":4.18,"maxMs":4.4,"shell":{"floors":0,"wallBitmaps":0,"propSprites":42,"enemySprites":0,"bytes":50232224}}
+PARK_MOVING_BENCH {"floor":1,"medianMs":2.94,"p95Ms":4.03,"maxMs":4.18,"shell":{"floors":0,"wallBitmaps":0,"propSprites":42,"enemySprites":0,"bytes":50232224}}
+PARK_MOVING_BENCH {"floor":2,"medianMs":2.67,"p95Ms":4.63,"maxMs":5.89,"shell":{"floors":0,"wallBitmaps":0,"propSprites":42,"enemySprites":0,"bytes":50232224}}
+INTERIOR_PASS park
+OBJECTIVE_PASS park
+OBJECTIVE_PASS water
+OBJECTIVE_PASS signal
+CHAPTER_COMPLETE {"rank":6,"points":12,"defeated":19,"patterns":["slam","charge","void"],"checkpoint":"records"}
+DEATH_RECOVERY_PASS
+SEPARATE_JOURNEY_SAVE_PASS
+ENGINE_ERRORS []
+ENGINE_SMOKE_PASS
