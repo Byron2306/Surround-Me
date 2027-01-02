@@ -1,6 +1,6 @@
-import {TOWN_PLACEMENT,townPlacementKey} from './town-placement.mjs?v=20270102-rigid-town-1';
-import {inCityFracture} from './city-fractures.mjs?v=20270102-rigid-town-1';
-import {intactBuildingGeometry} from './intact-buildings.mjs?v=20270102-rigid-town-1';
+import {TOWN_PLACEMENT,townPlacementKey} from './town-placement.mjs?v=20270102-street-life-1';
+import {inCityFracture} from './city-fractures.mjs?v=20270102-street-life-1';
+import {intactBuildingGeometry} from './intact-buildings.mjs?v=20270102-street-life-1';
 const unproject=p=>({x:(p.x/32+p.y/16)/2,y:(p.y/16-p.x/32)/2});
 export function artGroundPolygon(s){if(s.type!=='townBuilding')return null;const q=intactBuildingGeometry(s),points=q.profile.ground;if(!points)return null;return points.map(([x,y])=>{const p=unproject(q.project(x,y));return{x:s.x+p.x,y:s.y+p.y};});}
 export const polygonBounds=p=>({minX:Math.min(...p.map(q=>q.x)),maxX:Math.max(...p.map(q=>q.x)),minY:Math.min(...p.map(q=>q.y)),maxY:Math.max(...p.map(q=>q.y))});

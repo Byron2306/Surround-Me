@@ -1,62 +1,65 @@
-import {INTERIORS} from './world-art/interior-model.mjs?v=20270102-rigid-town-1';
-import {FIRST_WALK_ROUTE} from './world-art/first-walk.mjs?v=20270102-rigid-town-1';
-import {OBJECTIVES} from './world-art/town-journey.mjs?v=20270102-rigid-town-1';
-import {TOWN_STORIES} from './world-art/town-stories.mjs?v=20270102-rigid-town-1';
-import {auditTownGround,prepareTownGroundFit,rerouteTownApproaches,rigidTownGround} from './world-art/town-ground-fit.mjs?v=20270102-rigid-town-1';
-import {createArsenal,WEAPONS,weaponHits,moveSwept,aimWorld,drawHeldWeapon} from './world-art/arsenal.mjs?v=20270102-rigid-town-1';
-import {compositeTownGround} from './world-art/ground-composite.mjs?v=20270102-rigid-town-1';
-import {createTitleRecording} from './world-art/title-recording.mjs?v=20270102-rigid-town-1';
-import {drawStreetProp,streetPropStats,warmStreetProps,drawGatePier} from './world-art/street-props.mjs?v=20270102-rigid-town-1';
-import {intactBuildingStats} from './world-art/intact-buildings.mjs?v=20270102-rigid-town-1';
-import {unifyTownGround} from './world-art/town-surface.mjs?v=20270102-rigid-town-1';
-import {mountReturnIntro,shouldPlayReturn} from './world-art/the-return.mjs?v=20270102-rigid-town-1';
-import {createFrameAudit} from './world-art/frame-audit.mjs?v=20270102-rigid-town-1';
-import {prepareHoldfastWalls} from './world-art/holdfast-walls.mjs?v=20270102-rigid-town-1';
-import {cityMapSnapshot,mountCityMap} from './world-art/world-map.mjs?v=20270102-rigid-town-1';
-import {completeCity,completedCityGround,drawCityAtlasBuilding,cityAtlasBuildingBounds} from './world-art/completed-city.mjs?v=20270102-rigid-town-1';
-import {inCityFracture,drawCityFractures} from './world-art/city-fractures.mjs?v=20270102-rigid-town-1';
-import {expandProgression,loadoutFor,bindTechnique,createSpecialistTechniques,BASE_TECHNIQUES,weaponSkillMultiplier,careMultiplier} from './world-art/specialist-skills.mjs?v=20270102-rigid-town-1';
-import {ANIMATION_ASSETS,drawAnimatedEnemy} from './world-art/enemy-animation.mjs?v=20270102-rigid-town-1';
-import {mountCasebook,paintCaseHUD} from './world-art/casebook-ui.mjs?v=20270102-rigid-town-1';
-import {improvedKnobs,canImproveSkill,mountInsightTree} from './world-art/insight-tree.mjs?v=20270102-rigid-town-1';
-import {drawEnemyPresence} from './world-art/enemy-presence.mjs?v=20270102-rigid-town-1';
-import {finishTown,finishGround,outsideTown,drawBoundaryTerrain,drawEdgeScenery} from './world-art/town-finish.mjs?v=20270102-rigid-town-1';
-import {createTownFog} from './world-art/town-fog.mjs?v=20270102-rigid-town-1';
-import {mapAimPointer} from './world-art/pointer-aim.mjs?v=20270102-rigid-town-1';
-import {opaqueTerrainCoverage,compactVisible} from './world-art/town-render-budget.mjs?v=20270102-rigid-town-1';
-import {canvasGrade} from './world-art/canvas-grade.mjs?v=20270102-rigid-town-1';
-import {FIELD_FINDS,drawEvidence} from './world-art/field-evidence.mjs?v=20270102-rigid-town-1';
-import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs?v=20270102-rigid-town-1';
-import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270102-rigid-town-1';
-import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs?v=20270102-rigid-town-1';
-import {createTownAudio} from './world-art/town-audio.mjs?v=20270102-rigid-town-1';
-import {modernAssetPaths} from './world-art/modern-asset-paths.mjs?v=20270102-rigid-town-1';
-import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs?v=20270102-rigid-town-1';
-import {buildCityPlan,prepareCityBlocks,buildCityGround,inCityArea} from './world-art/city-blocks.mjs?v=20270102-rigid-town-1';
-import {warmGroundChunks,prepareFringeGround,groundCacheStats} from './world-art/validation/fringe-street.mjs?v=20270102-rigid-town-1';
-import {buildTownScenes,PARKED_VEHICLES,buildSceneGround,drawTownDetail} from './world-art/town-scenes.mjs?v=20270102-rigid-town-1';
-import {firstWalkSaveKey} from './world-art/first-walk.mjs?v=20270102-rigid-town-1';
-import {indexTownCollision} from './world-art/town-collision.mjs?v=20270102-rigid-town-1';
-import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=20270102-rigid-town-1';
-import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270102-rigid-town-1';
-import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270102-rigid-town-1';
-import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, buildingCacheBounds, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=20270102-rigid-town-1';
-import { createGroundAtlas } from './verge-ground.mjs?v=20270102-rigid-town-1';
+import {varyTownBuildings} from './world-art/town-variety.mjs?v=20270102-street-life-1';
+import {dressFittedTown,warmStreetLife,drawLampLife,drawBarrelLife,streetSeed,streetLifeStats} from './world-art/town-street-life.mjs?v=20270102-street-life-1';
+import {drawTownWear,warmTownWear} from './world-art/street-props.mjs?v=20270102-street-life-1';
+import {INTERIORS} from './world-art/interior-model.mjs?v=20270102-street-life-1';
+import {FIRST_WALK_ROUTE} from './world-art/first-walk.mjs?v=20270102-street-life-1';
+import {OBJECTIVES} from './world-art/town-journey.mjs?v=20270102-street-life-1';
+import {TOWN_STORIES} from './world-art/town-stories.mjs?v=20270102-street-life-1';
+import {auditTownGround,prepareTownGroundFit,rerouteTownApproaches,rigidTownGround} from './world-art/town-ground-fit.mjs?v=20270102-street-life-1';
+import {createArsenal,WEAPONS,weaponHits,moveSwept,aimWorld,drawHeldWeapon} from './world-art/arsenal.mjs?v=20270102-street-life-1';
+import {compositeTownGround} from './world-art/ground-composite.mjs?v=20270102-street-life-1';
+import {createTitleRecording} from './world-art/title-recording.mjs?v=20270102-street-life-1';
+import {drawStreetProp,streetPropStats,warmStreetProps,drawGatePier} from './world-art/street-props.mjs?v=20270102-street-life-1';
+import {intactBuildingStats} from './world-art/intact-buildings.mjs?v=20270102-street-life-1';
+import {unifyTownGround} from './world-art/town-surface.mjs?v=20270102-street-life-1';
+import {mountReturnIntro,shouldPlayReturn} from './world-art/the-return.mjs?v=20270102-street-life-1';
+import {createFrameAudit} from './world-art/frame-audit.mjs?v=20270102-street-life-1';
+import {prepareHoldfastWalls} from './world-art/holdfast-walls.mjs?v=20270102-street-life-1';
+import {cityMapSnapshot,mountCityMap} from './world-art/world-map.mjs?v=20270102-street-life-1';
+import {completeCity,completedCityGround,drawCityAtlasBuilding,cityAtlasBuildingBounds} from './world-art/completed-city.mjs?v=20270102-street-life-1';
+import {inCityFracture,drawCityFractures} from './world-art/city-fractures.mjs?v=20270102-street-life-1';
+import {expandProgression,loadoutFor,bindTechnique,createSpecialistTechniques,BASE_TECHNIQUES,weaponSkillMultiplier,careMultiplier} from './world-art/specialist-skills.mjs?v=20270102-street-life-1';
+import {ANIMATION_ASSETS,drawAnimatedEnemy} from './world-art/enemy-animation.mjs?v=20270102-street-life-1';
+import {mountCasebook,paintCaseHUD} from './world-art/casebook-ui.mjs?v=20270102-street-life-1';
+import {improvedKnobs,canImproveSkill,mountInsightTree} from './world-art/insight-tree.mjs?v=20270102-street-life-1';
+import {drawEnemyPresence} from './world-art/enemy-presence.mjs?v=20270102-street-life-1';
+import {finishTown,finishGround,outsideTown,drawBoundaryTerrain,drawEdgeScenery} from './world-art/town-finish.mjs?v=20270102-street-life-1';
+import {createTownFog} from './world-art/town-fog.mjs?v=20270102-street-life-1';
+import {mapAimPointer} from './world-art/pointer-aim.mjs?v=20270102-street-life-1';
+import {opaqueTerrainCoverage,compactVisible} from './world-art/town-render-budget.mjs?v=20270102-street-life-1';
+import {canvasGrade} from './world-art/canvas-grade.mjs?v=20270102-street-life-1';
+import {FIELD_FINDS,drawEvidence} from './world-art/field-evidence.mjs?v=20270102-street-life-1';
+import {drawPerimeterMasonry,drawMasonryPier} from './world-art/architectural-walls.mjs?v=20270102-street-life-1';
+import {createInteriorRuntime} from './world-art/interior-runtime.mjs?v=20270102-street-life-1';
+import {prepareUrbanDistrict,buildUrbanGround,inUrbanArea,urbanAssetPaths} from './world-art/urban-district.mjs?v=20270102-street-life-1';
+import {createTownAudio} from './world-art/town-audio.mjs?v=20270102-street-life-1';
+import {modernAssetPaths} from './world-art/modern-asset-paths.mjs?v=20270102-street-life-1';
+import {mountAlizaPresence,npcExchange} from './world-art/aliza-presence.mjs?v=20270102-street-life-1';
+import {buildCityPlan,prepareCityBlocks,buildCityGround,inCityArea} from './world-art/city-blocks.mjs?v=20270102-street-life-1';
+import {warmGroundChunks,prepareFringeGround,groundCacheStats} from './world-art/validation/fringe-street.mjs?v=20270102-street-life-1';
+import {buildTownScenes,PARKED_VEHICLES,buildSceneGround,drawTownDetail} from './world-art/town-scenes.mjs?v=20270102-street-life-1';
+import {firstWalkSaveKey} from './world-art/first-walk.mjs?v=20270102-street-life-1';
+import {indexTownCollision} from './world-art/town-collision.mjs?v=20270102-street-life-1';
+import {buildChapterPlan, prepareChapterWorld, buildChapterGround, chapterLocation, inChapterArea} from './world-art/town-chapter.mjs?v=20270102-street-life-1';
+import {createTownRuntime, drawTownSignals, mountTownJournal} from './world-art/town-runtime.mjs?v=20270102-street-life-1';
+import {lineClear, hubSafe, moveTownActor} from './world-art/town-encounters.mjs?v=20270102-street-life-1';
+import {townAssetPaths, buildTownPlan, prepareTownExpansion, buildTownGround, inTownArea, townLocation, drawTownBuilding, buildingCacheBounds, prepareHoldfastArt} from './world-art/town-expansion.mjs?v=20270102-street-life-1';
+import { createGroundAtlas } from './verge-ground.mjs?v=20270102-street-life-1';
 import { civicStart, civicAssetIds, civicLocation, civicExposure, civicHazePools, civicDressingSites,
     civicSigns, civicStreetCells, huddledPositions, prepareCivicTown, buildCivicGround, drawCivicGround,
-    drawCivicLandmark, civicLandmarkBounds, drawCivicSign, civicHuddledPose, civicStrikeClear } from './world-art/civic-town.mjs?v=20270102-rigid-town-1';
-import { createFringeArtKit } from './world-art/fringe-art-kit-v1/kit-runtime.mjs?v=20270102-rigid-town-1';
-import { advanceSamsarraDepth, createSamsarraEvent, samsarraEnemyForm } from './world-art/samsarra-event.mjs?v=20270102-rigid-town-1';
-import { createGreylineSonorisDirector, greylinePulseBpm } from './world-art/greyline-sonoris-director.mjs?v=20270102-rigid-town-1';
-import { drawRestraintSamsarraVeil } from './world-art/restraint-samsarra-veil.mjs?v=20270102-rigid-town-1';
-import { createHazeRenderer } from './world-art/haze-renderer.mjs?v=20270102-rigid-town-1';
-import { enemyTellScale } from './world-art/enemy-greyline.mjs?v=20270102-rigid-town-1';
-import { buildFringeDressing, drawFringeDressing, drawFringeLamp, loadFringeCraftArt } from './world-art/fringe-craft-art.mjs?v=20270102-rigid-town-1';
-import { clearLingeringStrike, drawEnemyCraftForm, drawEnemyCraftFrame, enemyCraftPose, lingeringWindup } from './world-art/fringe-craft-motion.mjs?v=20270102-rigid-town-1';
-import { basicHitDamage, dashDuration, dashFrame, walkVelocity } from './world-art/combat-motion.mjs?v=20270102-rigid-town-1';
-import { variantStructure, loadVariant, reviewLayout } from './world-art/house-variant-runtime.mjs?v=20270102-rigid-town-1';
-import { prepareHouseRuntime } from './world-art/house-runtime-alpha.mjs?v=20270102-rigid-town-1';
-import { structureAnchor, structureBounds, actorHeight, viewportSize, placementClear, wallFace, buildingOccludesPlayer } from './world-art/live-world-spatial.mjs?v=20270102-rigid-town-1';
+    drawCivicLandmark, civicLandmarkBounds, drawCivicSign, civicHuddledPose, civicStrikeClear } from './world-art/civic-town.mjs?v=20270102-street-life-1';
+import { createFringeArtKit } from './world-art/fringe-art-kit-v1/kit-runtime.mjs?v=20270102-street-life-1';
+import { advanceSamsarraDepth, createSamsarraEvent, samsarraEnemyForm } from './world-art/samsarra-event.mjs?v=20270102-street-life-1';
+import { createGreylineSonorisDirector, greylinePulseBpm } from './world-art/greyline-sonoris-director.mjs?v=20270102-street-life-1';
+import { drawRestraintSamsarraVeil } from './world-art/restraint-samsarra-veil.mjs?v=20270102-street-life-1';
+import { createHazeRenderer } from './world-art/haze-renderer.mjs?v=20270102-street-life-1';
+import { enemyTellScale } from './world-art/enemy-greyline.mjs?v=20270102-street-life-1';
+import { buildFringeDressing, drawFringeDressing, drawFringeLamp, loadFringeCraftArt } from './world-art/fringe-craft-art.mjs?v=20270102-street-life-1';
+import { clearLingeringStrike, drawEnemyCraftForm, drawEnemyCraftFrame, enemyCraftPose, lingeringWindup } from './world-art/fringe-craft-motion.mjs?v=20270102-street-life-1';
+import { basicHitDamage, dashDuration, dashFrame, walkVelocity } from './world-art/combat-motion.mjs?v=20270102-street-life-1';
+import { variantStructure, loadVariant, reviewLayout } from './world-art/house-variant-runtime.mjs?v=20270102-street-life-1';
+import { prepareHouseRuntime } from './world-art/house-runtime-alpha.mjs?v=20270102-street-life-1';
+import { structureAnchor, structureBounds, actorHeight, viewportSize, placementClear, wallFace, buildingOccludesPlayer } from './world-art/live-world-spatial.mjs?v=20270102-street-life-1';
 // SURROUND ME — The Verge (Area 1)
 // An isometric dark fantasy action RPG that asks whether the player can remain present
 // ============================================================
@@ -2847,7 +2850,7 @@ resize();
 import {
     ALIZA_GUN_DURATION, advanceAlizaMotion, alizaDirection, alizaFrame, alizaPose,
     alizaWorldDirection, createAlizaMotion, drawAlizaFrame, loadAlizaAtlas,
-} from './world-art/aliza-animation.mjs?v=20270102-rigid-town-1';
+} from './world-art/aliza-animation.mjs?v=20270102-street-life-1';
 let alizaAtlas = null;
 
 // ISOMETRIC HELPERS
@@ -9401,12 +9404,13 @@ function render() {
     }
 
     if (civicGround) for (const sign of [...civicSigns.filter(sign=>!TOWN_REVIEW || !['HOSPITAL RD','SCHOOL RD','MEMORIAL RD','BRIDGE RD'].includes(sign.text)), ...(townPlan?.signs ?? []), ...(chapterPlan?.signs ?? []),...(cityPlan?.signs??[])]) {
+        if(townScenes?.surface.road(sign.x,sign.y,.35))continue;
         const pos=worldToScreen(sign.x,sign.y);
         renderables.push({type:'civic_sign',data:sign,y:pos.y,pos});
     }
     if(chapterPlan){
-        for(const lamp of [...chapterPlan.lamps,...(cityPlan?.lamps??[])]){const pos=worldToScreen(lamp.x,lamp.y);renderables.push({type:'fringe_lamp',y:pos.y,pos});}
-        for(const box of [...townPlan.homes.map(s=>({x:s.x+.45,y:s.y+.65})),...chapterPlan.mailboxes]){
+        for(const lamp of (townScenes?.lamps??[...chapterPlan.lamps,...(cityPlan?.lamps??[])])){const pos=worldToScreen(lamp.x,lamp.y);renderables.push({type:'fringe_lamp',data:lamp,y:pos.y,pos});}
+        for(const box of (townScenes?[]:[...townPlan.homes.map(s=>({x:s.x+.45,y:s.y+.65})),...chapterPlan.mailboxes])){
             const pos=worldToScreen(box.x,box.y);renderables.push({type:'fringe_mailbox',y:pos.y,pos});
         }
     }
@@ -9518,9 +9522,9 @@ function render() {
             case 'edge_scenery':drawEdgeScenery(ctx,loadedImages.townEdges,r.data,sx,sy);break;
             case 'town_edge':drawPerimeterMasonry(ctx,sx,sy,r.data,worldToScreen,loadedImages.architectureMaterials);break;
             case 'field_evidence': drawEvidence(ctx,loadedImages.fieldEvidence,r.data.art,sx,sy,r.data.size);break;
-            case 'town_detail': drawTownDetail(ctx,sx,sy,r.data,townRuntime?.journey,loadedImages.townStoryProps,loadedImages.townVehicles,loadedImages.streetProps);break;
+            case 'town_detail': if(r.data.kind==='barrel'){drawTownWear(ctx,sx,sy,'barrel',loadedImages.townWear);drawBarrelLife(ctx,sx,sy,performance.now()/1000,streetSeed(r.data.context),audioSettings.steadyLamps||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,window.perfQuality??1);}else drawTownDetail(ctx,sx,sy,r.data,townRuntime?.journey,loadedImages.townStoryProps,loadedImages.townVehicles,loadedImages.streetProps);break;
             case 'civic_sign': drawCivicSign(ctx, sx, sy, r.data, event); break;
-            case 'fringe_lamp': if(fringeCraftArt.streetlamp)drawFringeLamp(ctx, fringeCraftArt.streetlamp, sx, sy, event); break;
+            case 'fringe_lamp': if(fringeCraftArt.streetlamp)drawFringeLamp(ctx, fringeCraftArt.streetlamp, sx, sy, event);if(r.data)drawLampLife(ctx,sx,sy,r.data,performance.now()/1000,audioSettings.steadyLamps||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);break;
             case 'structure': {
                 if(TOWN_REVIEW&&['townBuilding','civicLandmark','cityAtlasBuilding'].includes(r.data.type)){
                     const b=r.data;let extent;
@@ -15238,7 +15242,7 @@ async function init() {
         panel.style.cssText='position:fixed;bottom:10px;left:10px;z-index:99999;background:#211d16;color:#eee;padding:10px;font:14px system-ui';
         document.body.appendChild(panel);
         try {
-            const suburb=await import('./world-art/validation/suburb-playtest.mjs?v=20270102-rigid-town-1');
+            const suburb=await import('./world-art/validation/suburb-playtest.mjs?v=20270102-street-life-1');
             const variant=await loadVariant();
             suburbReview=await suburb.installSuburbPlaytest({
                 world,structureBounds,variant,variantStructure,loadedImages,isBlockedAt,
@@ -15271,11 +15275,13 @@ async function init() {
                         if(s.type==='civicLandmark'&&['roxy','hall','pump','rail'].includes(s.id)){const im=loadedImages[s.id];s.artHeight=(s.w+s.d)*32*im.height/im.width;s.type='townBuilding';s.asset={roxy:'townRoxy',hall:'townHall',pump:'townPump',rail:'townRail'}[s.id];}
                     }
                     for(const s of world.structures){const id=({'police-station':'police'})[s.id]??s.id;if(INTERIORS[id]&&['clinic','school','police','firehouse'].includes(id))s.door={...INTERIORS[id].entrance};}
+                    townFinish.variety=varyTownBuildings(world);
                     townFinish.groundReview=prepareTownGroundFit(world,townFinish.city.streetLayout,{reserved:[...OBJECTIVES,...TOWN_STORIES,...FIELD_FINDS,...world.structures.map(s=>s.door).filter(Boolean)],routes:[FIRST_WALK_ROUTE],solids:PARKED_VEHICLES.map(p=>({minX:p.x-(p.kind==='vehicle-ew'?1.32:.57),maxX:p.x,minY:p.y-(p.kind==='vehicle-ew'?.57:1.32),maxY:p.y}))});
                     townScenes=buildTownScenes(townPlan,{...chapterPlan,homes:[...chapterPlan.homes,...cityPlan.homes,...townFinish.homes],shops:[...chapterPlan.shops,...cityPlan.shops]});
                     townScenes.props=townScenes.props.filter(p=>!townFinish.city.structures.some(s=>{const b=structureBounds(s);return p.x>b.minX-.15&&p.x<b.maxX+.15&&p.y>b.minY-.15&&p.y<b.maxY+.15;}));
                     townFinish.wallReview=prepareHoldfastWalls(world,structureBounds);
                     townFinish.groundReview.approaches=rerouteTownApproaches(world,townFinish.city.streetLayout,{solids:PARKED_VEHICLES.map(p=>({minX:p.x-(p.kind==='vehicle-ew'?1.32:.57),maxX:p.x,minY:p.y-(p.kind==='vehicle-ew'?.57:1.32),maxY:p.y}))});
+                    townScenes=dressFittedTown(world,townFinish.city.streetLayout,townScenes,[...chapterPlan.lamps,...(cityPlan?.lamps??[])]);
                     townCollision=indexTownCollision(world,structureBounds,4,townScenes.solids);
                     civicGround=compositeTownGround(unifyTownGround([...buildTownGround(townPlan),...buildChapterGround(chapterPlan),...buildSceneGround(),...buildCityGround(cityPlan),...buildUrbanGround(),...completedCityGround(townFinish.city),...rigidTownGround(world),...finishGround(townFinish),...civicGround],townFinish.city.streetLayout));
                     const prompt=document.getElementById('title-prompt');
@@ -15285,7 +15291,7 @@ async function init() {
                     for(const s of world.structures)if(s.type==='cityAtlasBuilding'){s.renderBounds=cityAtlasBuildingBounds(s,loadedImages.cityBuildings);drawCityAtlasBuilding(warmCtx,0,0,s,loadedImages.cityBuildings,{intensity:0});}
                     for(const s of world.structures)if(s.type==='civicLandmark'){s.renderBounds=civicLandmarkBounds(s,loadedImages[s.id]);s.renderHeight=s.renderBounds.top;drawCivicLandmark(warmCtx,0,0,s,loadedImages[s.id],{intensity:0});}
                     for(const s of world.structures)if(s.type==='townBuilding'){s.renderBounds=buildingCacheBounds(s);s.renderHeight=s.renderBounds.top;drawTownBuilding(warmCtx,0,0,s,loadedImages[s.asset],{intensity:0});}
-                    warmStreetProps(loadedImages);
+                    warmStreetProps(loadedImages);warmTownWear(loadedImages.townWear);warmStreetLife(loadedImages.barrelFire);
                     for(const w of world.wallSegments)drawPerimeterMasonry(warmCtx,0,0,w,worldToScreen,loadedImages.architectureMaterials);
                     for(const w of townFinish.edges)drawPerimeterMasonry(warmCtx,0,0,w,worldToScreen,loadedImages.architectureMaterials);
                     for(const p of townFinish.scenery)drawEdgeScenery(warmCtx,loadedImages.townEdges,p,0,0);
@@ -15297,7 +15303,7 @@ async function init() {
                     }
                     townTerrainCover=opaqueTerrainCoverage(townGroundCover,WORLD_SIZE);
                 }
-                if (FRINGE_CRAFT_ART) civicDressing = civicDressingSites.map(mailbox=>
+                if (FRINGE_CRAFT_ART&&!TOWN_REVIEW) civicDressing = civicDressingSites.map(mailbox=>
                     buildFringeDressing({layout:{cells:civicStreetCells},mailbox},worldToScreen)).filter(Boolean);
                 fringeHazePools.push(...civicHazePools);
                 Object.assign(player,TOWN_REVIEW ? {x:29,y:52} : civicStart);
@@ -15487,7 +15493,7 @@ async function init() {
     });
     
     if(TOWN_REVIEW && suburbQuery.has('town-debug'))window.__townDebug={
-        get combat(){return fieldCombat;},get input(){return input;},get map(){return cityMapSnapshot(world);},get camera(){return camera;},get finish(){return townFinish;},get fogStats(){return townFog.stats;},get groundStats(){return {...groundCacheStats};},get architectureStats(){return {...intactBuildingStats};},get streetPropStats(){return {...streetPropStats};},get runtime(){return townRuntime;},get player(){return player;},get enemies(){return enemies;},get world(){return world;},
+        get combat(){return fieldCombat;},get input(){return input;},get map(){return cityMapSnapshot(world);},get camera(){return camera;},get finish(){return townFinish;},get fogStats(){return townFog.stats;},get groundStats(){return {...groundCacheStats};},get architectureStats(){return {...intactBuildingStats};},get streetLife(){return {...streetLifeStats};},get streetDressing(){return townScenes;},get streetPropStats(){return {...streetPropStats};},get runtime(){return townRuntime;},get player(){return player;},get enemies(){return enemies;},get world(){return world;},
         get interior(){return interiorSystem;},get greyline(){return greyline;},get economy(){return economy;},get drops(){return worldDrops;},get progression(){return progression;},get gameState(){return gameState;},blocked:isBlockedAt,
         interact:()=>townRuntime.interact(),tick:dt=>{townRuntime.update(dt);for(const e of enemies)e.update(dt);},
     };

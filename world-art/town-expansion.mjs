@@ -1,9 +1,10 @@
-import {RIGID_TOWN_ASSETS} from './rigid-town-assets.mjs?v=20270102-rigid-town-1';
-import {intactBuildingGeometry,drawIntactBuilding} from './intact-buildings.mjs?v=20270102-rigid-town-1';
-import {houseRoofGeometry, roofGeometryFor} from './town-roofs.mjs?v=20270102-rigid-town-1';
+import {VARIETY_ASSETS} from './town-variety-assets.mjs?v=20270102-street-life-1';
+import {RIGID_TOWN_ASSETS} from './rigid-town-assets.mjs?v=20270102-street-life-1';
+import {intactBuildingGeometry,drawIntactBuilding} from './intact-buildings.mjs?v=20270102-street-life-1';
+import {houseRoofGeometry, roofGeometryFor} from './town-roofs.mjs?v=20270102-street-life-1';
 export {houseRoofGeometry};
-import {compileStreetLayout} from './street-layout.mjs?v=20270102-rigid-town-1';
-import {fringeStreetGround, alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-rigid-town-1';
+import {compileStreetLayout} from './street-layout.mjs?v=20270102-street-life-1';
+import {fringeStreetGround, alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-street-life-1';
 
 export const townAssetPaths = {
     townClinic:'./assets/town/clinic-v2.webp',townSchool:'./assets/town/school-v2.webp',townPolice:'./assets/town/police-v2.webp',townFirehouse:'./assets/town/firehouse-v2.webp',
@@ -19,7 +20,7 @@ export const townAssetPaths = {
     townChapel:'./assets/town/holdfast-chapel-v1.webp',
     townGrass:'./assets/town/materials/verge-v1.webp',
     townDirt:'./assets/town/materials/soil-v1.webp',
-    ...RIGID_TOWN_ASSETS,
+    barrelFire:'./assets/animation/barrel-fire-v1.webp',townWear:'./assets/town/town-wear-v1.webp',...VARIETY_ASSETS,...RIGID_TOWN_ASSETS,
 };
 export const townAreas = [
     {minX:2,maxX:43,minY:8,maxY:61},

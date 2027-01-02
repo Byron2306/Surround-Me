@@ -1,4 +1,4 @@
-import {pointInPolygon} from './town-ground-fit.mjs?v=20270102-rigid-town-1';
+import {pointInPolygon} from './town-ground-fit.mjs?v=20270102-street-life-1';
 // Static Town geometry is indexed once after world authoring, before encounters spawn.
 // The narrow phase retains the engine's strict rectangle/circle boundary semantics.
 export function indexTownCollision(world,bounds,cellSize=4,extraBounds=[]){

@@ -1,8 +1,8 @@
-import {TOWN_PERSPECTIVE,projectedGeometry,drawProjectedCutout,projectionCacheStats} from './town-perspective.mjs?v=20270102-rigid-town-1';
-import {INTACT_BUILDINGS} from './intact-building-profiles.mjs?v=20270102-rigid-town-1';
+import {TOWN_PERSPECTIVE,projectedGeometry,drawProjectedCutout,projectionCacheStats} from './town-perspective.mjs?v=20270102-street-life-1';
+import {INTACT_BUILDINGS} from './intact-building-profiles.mjs?v=20270102-street-life-1';
 // Art is a complete cutout, never a source of independently stretched walls.
 // One scale applies to both axes, even on the shallowest admitted parcel.
-export const BUILDING_HEIGHTS={townHouseBrick:270,townHousePlaster:270,townCornerShop:310,townPharmacy:250,townHardware:250,townLaundrette:250,townChapel:350,townClinic:360,townSchool:360,townPolice:360,townFirehouse:350,townTowerOffice:650,townTowerApartments:620};
+export const BUILDING_HEIGHTS={townHouseStone:270,townHouseOchre:270,townHouseTimber:270,townHouseDormer:270,townBakery:310,townNewsagent:310,townHouseBrick:270,townHousePlaster:270,townCornerShop:310,townPharmacy:250,townHardware:250,townLaundrette:250,townChapel:350,townClinic:360,townSchool:360,townPolice:360,townFirehouse:350,townTowerOffice:650,townTowerApartments:620};
 const geometries=new WeakMap();
 export function intactBuildingGeometry(s){
  const old=geometries.get(s),dx=s.door?.x,dy=s.door?.y;

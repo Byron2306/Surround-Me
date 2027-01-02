@@ -15,3 +15,5 @@ All town surfaces are warmed before play. Traversal creates no further ground, b
 Evidence: `evidence/town/rigid-town/`. The standalone map has been regenerated from the fitted runtime world.
 
 The scripted native campaign completes all five institution interiors and bosses, the crossing encounter, chapter return, death recovery and 25 story investigations. This exercises real interaction and combat wiring with deliberately placed test positions; it is not an uninterrupted manual playthrough or a human balance assessment.
+
+Follow-up: `STREET-LIFE.md` documents the expanded 25-family collection, reduced street clutter and environmental effects.

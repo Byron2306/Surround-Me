@@ -1,6 +1,6 @@
 {
-  "release": "rigid-town-2027-01-02",
-  "content_base_commit": "9b7ed45e74514e51bad040588fc15bd296f6da11",
+  "release": "street-life-2027-01-02",
+  "content_base_commit": "6f5be273b10e3880110138c189b8bde5250429eb",
   "development_branch": "main",
   "entry": "?district=town&first-walk=1",
   "includes": [
@@ -139,6 +139,33 @@
     "ground_bakes": 170,
     "roof_shear": false,
     "uniform_scaling": true,
-    "qualification": "scripted native rendering and source-pixel checks; browser GPU and manual long-session review pending"
+    "qualification": "scripted native rendering and source-pixel checks; browser GPU and manual long-session review pending",
+    "superseded_by": "street_life"
+  },
+  "street_life": {
+    "cache_tag": "20270102-street-life-1",
+    "unit_tests": 304,
+    "town_views": 23,
+    "building_families": 25,
+    "new_building_variants": 6,
+    "structures": 144,
+    "dressing_before": 277,
+    "dressing_after": 89,
+    "story_objects": 25,
+    "parked_vehicles": 15,
+    "road_furniture_intrusions": 0,
+    "street_lamps": 29,
+    "fire_barrels": 3,
+    "fire_frames": 8,
+    "maximum_embers": 30,
+    "effect_surface_bytes": 135168,
+    "architecture_entries": 34,
+    "architecture_bytes": 40950964,
+    "ground_bakes": 170,
+    "ground_bytes": 82996308,
+    "foundation_road_overlaps": 0,
+    "source_base_pixels_checked": 51856,
+    "source_pixel_road_intrusions": 0,
+    "qualification": "scripted native rendering and campaign checks; browser GPU qualification and manual long-session review pending"
   }
 }

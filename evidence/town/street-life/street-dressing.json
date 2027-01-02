@@ -1,0 +1,1725 @@
+{
+  "props": [
+    {
+      "kind": "crates",
+      "x": 17.2,
+      "y": 14.65,
+      "variant": 0,
+      "storyId": "milk-round",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "letters",
+      "x": 24.2,
+      "y": 26.65,
+      "variant": 0,
+      "storyId": "returned-letters",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "washing",
+      "x": 16.7,
+      "y": 30.65,
+      "variant": 0,
+      "storyId": "washing-line",
+      "footRadius": 0.7,
+      "visualOnly": true
+    },
+    {
+      "kind": "table",
+      "x": 37.7,
+      "y": 42.9,
+      "variant": 0,
+      "storyId": "breakfast-table",
+      "footRadius": 0.7,
+      "visualOnly": true
+    },
+    {
+      "kind": "boots",
+      "x": 24.2,
+      "y": 46.65,
+      "variant": 0,
+      "storyId": "cedar-boots",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "pram",
+      "x": 17.2,
+      "y": 58.65,
+      "variant": 0,
+      "storyId": "empty-pram",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "barrier",
+      "x": 50.95,
+      "y": 26.4,
+      "variant": 0,
+      "storyId": "east-seal",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "board",
+      "x": 64.7,
+      "y": 26.65,
+      "variant": 0,
+      "storyId": "bell-card",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "workbench",
+      "x": 74.2,
+      "y": 44.15,
+      "variant": 0,
+      "storyId": "repair-bench",
+      "footRadius": 0.7,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 64,
+      "y": 57.65,
+      "variant": 0,
+      "storyId": "grocer-stubs",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "board",
+      "x": 69.5,
+      "y": 58.6,
+      "variant": 0,
+      "storyId": "pharmacy-ledger",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "workbench",
+      "x": 75.5,
+      "y": 58.6,
+      "variant": 0,
+      "storyId": "hardware-order",
+      "footRadius": 0.7,
+      "visualOnly": true
+    },
+    {
+      "kind": "washing",
+      "x": 81.5,
+      "y": 58.6,
+      "variant": 0,
+      "storyId": "laundry-tags",
+      "footRadius": 0.7,
+      "visualOnly": true
+    },
+    {
+      "kind": "busstop",
+      "x": 91.3,
+      "y": 58.8,
+      "variant": 0,
+      "storyId": "bus-timetable",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "board",
+      "x": 89.7,
+      "y": 50.2,
+      "variant": 0,
+      "storyId": "clinic-intake",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "desk",
+      "x": 96.2,
+      "y": 80.6,
+      "variant": 0,
+      "storyId": "school-roll",
+      "footRadius": 0.7,
+      "visualOnly": true
+    },
+    {
+      "kind": "washing",
+      "x": 92,
+      "y": 88.6,
+      "variant": 0,
+      "storyId": "playground-coats",
+      "footRadius": 0.7,
+      "visualOnly": true
+    },
+    {
+      "kind": "board",
+      "x": 76.75,
+      "y": 75.95,
+      "variant": 0,
+      "storyId": "hall-permit",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "tickets",
+      "x": 63,
+      "y": 78.4,
+      "variant": 0,
+      "storyId": "cinema-tickets",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 66.7,
+      "y": 85.85,
+      "variant": 0,
+      "storyId": "rail-manifest",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "workbench",
+      "x": 88.7,
+      "y": 86.7,
+      "variant": 0,
+      "storyId": "pump-roster",
+      "after": "water",
+      "footRadius": 0.7,
+      "visualOnly": true
+    },
+    {
+      "kind": "bench",
+      "x": 76,
+      "y": 85.55,
+      "variant": 0,
+      "storyId": "memorial-rubbing",
+      "footRadius": 0.85,
+      "visualOnly": true
+    },
+    {
+      "kind": "case",
+      "x": 70,
+      "y": 96.8,
+      "variant": 0,
+      "storyId": "crossing-luggage",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "board",
+      "x": 46,
+      "y": 68.05,
+      "variant": 0,
+      "storyId": "chapel-notices",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "bench",
+      "x": 72.25,
+      "y": 48.5,
+      "variant": 0,
+      "storyId": "waiting-garden",
+      "footRadius": 0.85,
+      "visualOnly": true
+    },
+    {
+      "kind": "vehicle-ew",
+      "x": 16,
+      "y": 18.5,
+      "variant": 0,
+      "visualOnly": true
+    },
+    {
+      "kind": "vehicle-ew",
+      "x": 36.5,
+      "y": 18.5,
+      "variant": 1,
+      "visualOnly": true
+    },
+    {
+      "kind": "vehicle-ew",
+      "x": 57,
+      "y": 18.5,
+      "variant": 2,
+      "visualOnly": true
+    },
+    {
+      "kind": "vehicle-ew",
+      "x": 78,
+      "y": 18.5,
+      "variant": 0,
+      "visualOnly": true
+    },
+    {
+      "kind": "vehicle-ew",
+      "x": 90,
+      "y": 18.5,
+      "variant": 1,
+      "visualOnly": true
+    },
+    {
+      "kind": "vehicle-ew",
+      "x": 16,
+      "y": 34.5,
+      "variant": 2,
+      "visualOnly": true
+    },
+    {
+      "kind": "vehicle-ew",
+      "x": 36.5,
+      "y": 34.5,
+      "variant": 0,
+      "visualOnly": true
+    },
+    {
+      "kind": "vehicle-ew",
+      "x": 74.4,
+      "y": 34.5,
+      "variant": 1,
+      "visualOnly": true
+    },
+    {
+      "kind": "vehicle-ew",
+      "x": 90.3,
+      "y": 34.5,
+      "variant": 2,
+      "visualOnly": true
+    },
+    {
+      "kind": "vehicle-ew",
+      "x": 16,
+      "y": 50.5,
+      "variant": 0,
+      "visualOnly": true
+    },
+    {
+      "kind": "vehicle-ew",
+      "x": 36.5,
+      "y": 50.5,
+      "variant": 1,
+      "visualOnly": true
+    },
+    {
+      "kind": "vehicle-ew",
+      "x": 88.8,
+      "y": 60.1,
+      "variant": 2,
+      "visualOnly": true
+    },
+    {
+      "kind": "vehicle-ns",
+      "x": 92,
+      "y": 40,
+      "variant": 0,
+      "visualOnly": true
+    },
+    {
+      "kind": "vehicle-ns",
+      "x": 92,
+      "y": 66,
+      "variant": 1,
+      "visualOnly": true
+    },
+    {
+      "kind": "vehicle-ns",
+      "x": 68.5,
+      "y": 90,
+      "variant": 2,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 52.41210595446585,
+      "y": 52.34126532399299,
+      "variant": 0,
+      "context": "The Holdfast",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "mailbox",
+      "x": 48.85073138297872,
+      "y": 47.21522606382978,
+      "variant": 0,
+      "context": "Archive",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 55.35073138297872,
+      "y": 58.71522606382978,
+      "variant": 0,
+      "context": "Quarters",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "mailbox",
+      "x": 26.125,
+      "y": 67.8,
+      "variant": 0,
+      "context": "gate-home-1",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "mailbox",
+      "x": 41.5,
+      "y": 58.8,
+      "variant": 0,
+      "context": "gate-home-4",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "planter",
+      "x": 68.15129763936292,
+      "y": 85.44558802616609,
+      "variant": 0,
+      "context": "rail",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 26.75,
+      "y": 14.8,
+      "variant": 0,
+      "context": "home-2",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 25.23433924485126,
+      "y": 26.616576086956524,
+      "variant": 0,
+      "context": "home-5",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "planter",
+      "x": 26.75,
+      "y": 42.8,
+      "variant": 0,
+      "context": "home-11",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "planter",
+      "x": 24.98433924485126,
+      "y": 58.86657608695652,
+      "variant": 0,
+      "context": "home-17",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "bin",
+      "x": 21.75,
+      "y": 14.05,
+      "variant": 0,
+      "context": "terrace-0-1",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "mailbox",
+      "x": 21.5,
+      "y": 26.3,
+      "variant": 0,
+      "context": "terrace-1-1",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 18.796241554054053,
+      "y": 33.92943412162162,
+      "variant": 0,
+      "context": "terrace-2-1",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 14.484339244851258,
+      "y": 45.11657608695652,
+      "variant": 0,
+      "context": "terrace-3-1",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 22,
+      "y": 45.8,
+      "variant": 0,
+      "context": "terrace-4-1",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 22,
+      "y": 57.8,
+      "variant": 0,
+      "context": "terrace-5-1",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 73.06107062780269,
+      "y": 54.7474495515695,
+      "variant": 0,
+      "context": "shop-2",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 81,
+      "y": 14.3,
+      "variant": 0,
+      "context": "east-home-22",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 71.75,
+      "y": 25.8,
+      "variant": 0,
+      "context": "east-home-25",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "mailbox",
+      "x": 88,
+      "y": 14.8,
+      "variant": 0,
+      "context": "infill-ash-30",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "mailbox",
+      "x": 78.25,
+      "y": 26.3,
+      "variant": 0,
+      "context": "infill-ash-33",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 91.5,
+      "y": 30.8,
+      "variant": 0,
+      "context": "infill-birch-39",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 81.5,
+      "y": 42.8,
+      "variant": 0,
+      "context": "infill-birch-42",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 55.4306640625,
+      "y": 33.35817522321428,
+      "variant": 0,
+      "context": "birch-repairs",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "mailbox",
+      "x": 27.5,
+      "y": 79.8,
+      "variant": 0,
+      "context": "south-row-0-1",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "mailbox",
+      "x": 44.5,
+      "y": 79.8,
+      "variant": 0,
+      "context": "south-row-0-4",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "mailbox",
+      "x": 23.796241554054053,
+      "y": 91.92943412162163,
+      "variant": 0,
+      "context": "south-row-1-1",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "mailbox",
+      "x": 45,
+      "y": 90.55,
+      "variant": 0,
+      "context": "south-row-1-4",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "planter",
+      "x": 68.7610706278027,
+      "y": 65.9474495515695,
+      "variant": 0,
+      "context": "chapel-arcade-1",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "planter",
+      "x": 90,
+      "y": 65.75,
+      "variant": 0,
+      "context": "chapel-arcade-4",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "mailbox",
+      "x": 93.95073138297872,
+      "y": 84.01522606382979,
+      "variant": 0,
+      "context": "main-frontage-2",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 68.63789617486339,
+      "y": 15.709918032786886,
+      "variant": 0,
+      "context": "meridian-annex",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "planter",
+      "x": 81.23433924485126,
+      "y": 10.116576086956522,
+      "variant": 0,
+      "context": "reservoir-mews-1",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "bin",
+      "x": 57.25,
+      "y": 29.25,
+      "variant": 0,
+      "context": "birch-cottage-1",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "planter",
+      "x": 26.75,
+      "y": 7.35,
+      "variant": 0,
+      "context": "reservoir-front-1",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "bin",
+      "x": 11.85,
+      "y": 16.55,
+      "variant": 0,
+      "context": "west-residential-0",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "planter",
+      "x": 42.5,
+      "y": 17.3,
+      "variant": 0,
+      "context": "terrace-infill-0-3",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 24.51107062780269,
+      "y": 75.7474495515695,
+      "variant": 0,
+      "context": "market-infill-1",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 21.7569924714011,
+      "y": 93.98668643874457,
+      "variant": 0,
+      "context": "rail-warehouse-0",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 38.7569924714011,
+      "y": 93.73668643874457,
+      "variant": 0,
+      "context": "rail-warehouse-3",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "bin",
+      "x": 11.75,
+      "y": 57.8,
+      "variant": 0,
+      "context": "westgate-shops-0",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "mailbox",
+      "x": 77.79624155405405,
+      "y": 55.42943412162162,
+      "variant": 0,
+      "context": "hospital-row-1-1",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "crates",
+      "x": 80.58433924485122,
+      "y": 33.91657608695652,
+      "variant": 0,
+      "context": "frontage-36--1-872",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "bench",
+      "x": 72.25,
+      "y": 46.75,
+      "variant": 0,
+      "context": "clinic waiting garden",
+      "footRadius": 0.85,
+      "visualOnly": true
+    },
+    {
+      "kind": "bin",
+      "x": 90.25,
+      "y": 58.75,
+      "variant": 0,
+      "context": "bus stop",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "bench",
+      "x": 79,
+      "y": 85.55,
+      "variant": 0,
+      "context": "memorial garden",
+      "footRadius": 0.85,
+      "visualOnly": true
+    },
+    {
+      "kind": "barrel",
+      "x": 62,
+      "y": 85.75,
+      "variant": 0,
+      "context": "rail service yard",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "barrel",
+      "x": 8.5,
+      "y": 89,
+      "variant": 0,
+      "context": "firehouse yard",
+      "footRadius": 0.5,
+      "visualOnly": true
+    },
+    {
+      "kind": "barrel",
+      "x": 83,
+      "y": 52,
+      "variant": 0,
+      "context": "clinic service yard",
+      "footRadius": 0.5,
+      "visualOnly": true
+    }
+  ],
+  "lamps": [
+    {
+      "x": 46,
+      "y": 22.7,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.9659470508340746,
+      "lit": false,
+      "faulty": false
+    },
+    {
+      "x": 55,
+      "y": 22.7,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.9620407070033252,
+      "lit": true,
+      "faulty": true
+    },
+    {
+      "x": 61,
+      "y": 22.45,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.9581343631725758,
+      "lit": true,
+      "faulty": false
+    },
+    {
+      "x": 67.5,
+      "y": 22.7,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.9542280193418264,
+      "lit": true,
+      "faulty": false
+    },
+    {
+      "x": 73,
+      "y": 22.7,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.9815724261570722,
+      "lit": false,
+      "faulty": false
+    },
+    {
+      "x": 78.75,
+      "y": 22.2,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.9776660823263228,
+      "lit": true,
+      "faulty": false
+    },
+    {
+      "x": 83.75,
+      "y": 22.2,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.9737597384955734,
+      "lit": true,
+      "faulty": true
+    },
+    {
+      "x": 91,
+      "y": 22.7,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.969853394664824,
+      "lit": true,
+      "faulty": false
+    },
+    {
+      "x": 49,
+      "y": 38.7,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.9346963001880795,
+      "lit": false,
+      "faulty": false
+    },
+    {
+      "x": 55,
+      "y": 38.7,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.9307899563573301,
+      "lit": true,
+      "faulty": false
+    },
+    {
+      "x": 61.5,
+      "y": 37.95,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.2570879184640944,
+      "lit": true,
+      "faulty": false
+    },
+    {
+      "x": 67,
+      "y": 38.7,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.2609942622948438,
+      "lit": true,
+      "faulty": true
+    },
+    {
+      "x": 73,
+      "y": 38.7,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.24927523080259562,
+      "lit": false,
+      "faulty": false
+    },
+    {
+      "x": 79.25,
+      "y": 38.2,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.253181574633345,
+      "lit": true,
+      "faulty": false
+    },
+    {
+      "x": 85.25,
+      "y": 38.2,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.24146254314109683,
+      "lit": true,
+      "faulty": false
+    },
+    {
+      "x": 91,
+      "y": 38.7,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.24536888697184622,
+      "lit": true,
+      "faulty": false
+    },
+    {
+      "x": 91.6,
+      "y": 44,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.23364985547959805,
+      "lit": false,
+      "faulty": true
+    },
+    {
+      "x": 91.6,
+      "y": 49,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.23755619931034744,
+      "lit": true,
+      "faulty": false
+    },
+    {
+      "x": 91.6,
+      "y": 54,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.22583716781809926,
+      "lit": true,
+      "faulty": false
+    },
+    {
+      "x": 91.6,
+      "y": 57.75,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.22974351164884865,
+      "lit": true,
+      "faulty": false
+    },
+    {
+      "x": 91.6,
+      "y": 64,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.23361560725606978,
+      "lit": false,
+      "faulty": false
+    },
+    {
+      "x": 19,
+      "y": 85.6,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.2297092634253204,
+      "lit": true,
+      "faulty": true
+    },
+    {
+      "x": 31,
+      "y": 85.6,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.225802919594571,
+      "lit": true,
+      "faulty": false
+    },
+    {
+      "x": 43,
+      "y": 85.6,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.2218965757638216,
+      "lit": true,
+      "faulty": false
+    },
+    {
+      "x": 48,
+      "y": 73.4,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.24924098257906735,
+      "lit": false,
+      "faulty": false
+    },
+    {
+      "x": 52.5,
+      "y": 73.4,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.24533463874831796,
+      "lit": true,
+      "faulty": false
+    },
+    {
+      "x": 66,
+      "y": 73.4,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.24142829491756856,
+      "lit": true,
+      "faulty": true
+    },
+    {
+      "x": 74,
+      "y": 73.4,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.23752195108681917,
+      "lit": true,
+      "faulty": false
+    },
+    {
+      "x": 84.5,
+      "y": 73.15,
+      "kind": "lamp",
+      "footRadius": 0.5,
+      "seed": 0.20236485661007464,
+      "lit": false,
+      "faulty": false
+    }
+  ],
+  "report": {
+    "oldProps": 277,
+    "props": 89,
+    "removed": 188,
+    "relocated": [
+      {
+        "kind": "washing",
+        "from": [
+          17.2,
+          30.65
+        ],
+        "to": [
+          16.7,
+          30.65
+        ]
+      },
+      {
+        "kind": "table",
+        "from": [
+          37.2,
+          42.65
+        ],
+        "to": [
+          37.7,
+          42.9
+        ]
+      },
+      {
+        "kind": "barrier",
+        "from": [
+          50.2,
+          26.65
+        ],
+        "to": [
+          50.95,
+          26.4
+        ]
+      },
+      {
+        "kind": "board",
+        "from": [
+          65.2,
+          26.65
+        ],
+        "to": [
+          64.7,
+          26.65
+        ]
+      },
+      {
+        "kind": "workbench",
+        "from": [
+          74.2,
+          43.65
+        ],
+        "to": [
+          74.2,
+          44.15
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          63.5,
+          59.4
+        ],
+        "to": [
+          64,
+          57.65
+        ]
+      },
+      {
+        "kind": "busstop",
+        "from": [
+          91.3,
+          60.3
+        ],
+        "to": [
+          91.3,
+          58.8
+        ]
+      },
+      {
+        "kind": "board",
+        "from": [
+          78.5,
+          77.7
+        ],
+        "to": [
+          76.75,
+          75.95
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          66.7,
+          86.6
+        ],
+        "to": [
+          66.7,
+          85.85
+        ]
+      },
+      {
+        "kind": "bench",
+        "from": [
+          76,
+          85.8
+        ],
+        "to": [
+          76,
+          85.55
+        ]
+      },
+      {
+        "kind": "board",
+        "from": [
+          46,
+          67.8
+        ],
+        "to": [
+          46,
+          68.05
+        ]
+      },
+      {
+        "kind": "bench",
+        "from": [
+          74,
+          49
+        ],
+        "to": [
+          72.25,
+          48.5
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          52.41210595446585,
+          51.59126532399299
+        ],
+        "to": [
+          52.41210595446585,
+          52.34126532399299
+        ]
+      },
+      {
+        "kind": "mailbox",
+        "from": [
+          48.85073138297872,
+          46.46522606382978
+        ],
+        "to": [
+          48.85073138297872,
+          47.21522606382978
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          53.85073138297872,
+          59.21522606382978
+        ],
+        "to": [
+          55.35073138297872,
+          58.71522606382978
+        ]
+      },
+      {
+        "kind": "mailbox",
+        "from": [
+          25.875,
+          67.8
+        ],
+        "to": [
+          26.125,
+          67.8
+        ]
+      },
+      {
+        "kind": "mailbox",
+        "from": [
+          41,
+          58.8
+        ],
+        "to": [
+          41.5,
+          58.8
+        ]
+      },
+      {
+        "kind": "planter",
+        "from": [
+          67.65129763936292,
+          85.19558802616609
+        ],
+        "to": [
+          68.15129763936292,
+          85.44558802616609
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          26.5,
+          14.8
+        ],
+        "to": [
+          26.75,
+          14.8
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          24.48433924485126,
+          26.366576086956524
+        ],
+        "to": [
+          25.23433924485126,
+          26.616576086956524
+        ]
+      },
+      {
+        "kind": "planter",
+        "from": [
+          26.5,
+          42.8
+        ],
+        "to": [
+          26.75,
+          42.8
+        ]
+      },
+      {
+        "kind": "planter",
+        "from": [
+          24.48433924485126,
+          58.36657608695652
+        ],
+        "to": [
+          24.98433924485126,
+          58.86657608695652
+        ]
+      },
+      {
+        "kind": "bin",
+        "from": [
+          21.5,
+          14.05
+        ],
+        "to": [
+          21.75,
+          14.05
+        ]
+      },
+      {
+        "kind": "mailbox",
+        "from": [
+          22,
+          25.55
+        ],
+        "to": [
+          21.5,
+          26.3
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          20.796241554054053,
+          34.42943412162162
+        ],
+        "to": [
+          18.796241554054053,
+          33.92943412162162
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          14.484339244851258,
+          44.86657608695652
+        ],
+        "to": [
+          14.484339244851258,
+          45.11657608695652
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          21.5,
+          46.05
+        ],
+        "to": [
+          22,
+          45.8
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          21.5,
+          58.05
+        ],
+        "to": [
+          22,
+          57.8
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          73.56107062780269,
+          54.4974495515695
+        ],
+        "to": [
+          73.06107062780269,
+          54.7474495515695
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          80.5,
+          14.3
+        ],
+        "to": [
+          81,
+          14.3
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          71.5,
+          25.8
+        ],
+        "to": [
+          71.75,
+          25.8
+        ]
+      },
+      {
+        "kind": "mailbox",
+        "from": [
+          87.5,
+          14.8
+        ],
+        "to": [
+          88,
+          14.8
+        ]
+      },
+      {
+        "kind": "mailbox",
+        "from": [
+          77.5,
+          26.8
+        ],
+        "to": [
+          78.25,
+          26.3
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          91.25,
+          30.8
+        ],
+        "to": [
+          91.5,
+          30.8
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          81.25,
+          42.8
+        ],
+        "to": [
+          81.5,
+          42.8
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          55.6806640625,
+          32.85817522321428
+        ],
+        "to": [
+          55.4306640625,
+          33.35817522321428
+        ]
+      },
+      {
+        "kind": "mailbox",
+        "from": [
+          27,
+          79.8
+        ],
+        "to": [
+          27.5,
+          79.8
+        ]
+      },
+      {
+        "kind": "mailbox",
+        "from": [
+          44.25,
+          79.8
+        ],
+        "to": [
+          44.5,
+          79.8
+        ]
+      },
+      {
+        "kind": "mailbox",
+        "from": [
+          24.546241554054053,
+          90.92943412162163
+        ],
+        "to": [
+          23.796241554054053,
+          91.92943412162163
+        ]
+      },
+      {
+        "kind": "mailbox",
+        "from": [
+          44.25,
+          91.3
+        ],
+        "to": [
+          45,
+          90.55
+        ]
+      },
+      {
+        "kind": "planter",
+        "from": [
+          67.5110706278027,
+          65.9474495515695
+        ],
+        "to": [
+          68.7610706278027,
+          65.9474495515695
+        ]
+      },
+      {
+        "kind": "planter",
+        "from": [
+          89.75,
+          65.75
+        ],
+        "to": [
+          90,
+          65.75
+        ]
+      },
+      {
+        "kind": "mailbox",
+        "from": [
+          92.45073138297872,
+          84.51522606382979
+        ],
+        "to": [
+          93.95073138297872,
+          84.01522606382979
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          67.88789617486339,
+          14.709918032786886
+        ],
+        "to": [
+          68.63789617486339,
+          15.709918032786886
+        ]
+      },
+      {
+        "kind": "planter",
+        "from": [
+          80.48433924485126,
+          9.866576086956522
+        ],
+        "to": [
+          81.23433924485126,
+          10.116576086956522
+        ]
+      },
+      {
+        "kind": "bin",
+        "from": [
+          56.75,
+          29.5
+        ],
+        "to": [
+          57.25,
+          29.25
+        ]
+      },
+      {
+        "kind": "planter",
+        "from": [
+          26.25,
+          7.35
+        ],
+        "to": [
+          26.75,
+          7.35
+        ]
+      },
+      {
+        "kind": "bin",
+        "from": [
+          12.35,
+          16.05
+        ],
+        "to": [
+          11.85,
+          16.55
+        ]
+      },
+      {
+        "kind": "planter",
+        "from": [
+          42.25,
+          17.3
+        ],
+        "to": [
+          42.5,
+          17.3
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          24.51107062780269,
+          75.4974495515695
+        ],
+        "to": [
+          24.51107062780269,
+          75.7474495515695
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          20.7569924714011,
+          93.98668643874457
+        ],
+        "to": [
+          21.7569924714011,
+          93.98668643874457
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          37.7569924714011,
+          93.73668643874457
+        ],
+        "to": [
+          38.7569924714011,
+          93.73668643874457
+        ]
+      },
+      {
+        "kind": "bin",
+        "from": [
+          11.5,
+          57.8
+        ],
+        "to": [
+          11.75,
+          57.8
+        ]
+      },
+      {
+        "kind": "mailbox",
+        "from": [
+          76.54624155405405,
+          54.42943412162162
+        ],
+        "to": [
+          77.79624155405405,
+          55.42943412162162
+        ]
+      },
+      {
+        "kind": "crates",
+        "from": [
+          82.83433924485122,
+          34.66657608695652
+        ],
+        "to": [
+          80.58433924485122,
+          33.91657608695652
+        ]
+      },
+      {
+        "kind": "bench",
+        "from": [
+          73,
+          47
+        ],
+        "to": [
+          72.25,
+          46.75
+        ]
+      },
+      {
+        "kind": "bin",
+        "from": [
+          90.5,
+          59
+        ],
+        "to": [
+          90.25,
+          58.75
+        ]
+      },
+      {
+        "kind": "bench",
+        "from": [
+          79,
+          85.8
+        ],
+        "to": [
+          79,
+          85.55
+        ]
+      },
+      {
+        "kind": "barrel",
+        "from": [
+          62,
+          87
+        ],
+        "to": [
+          62,
+          85.75
+        ]
+      },
+      {
+        "kind": "barrel",
+        "from": [
+          9,
+          90
+        ],
+        "to": [
+          8.5,
+          89
+        ]
+      }
+    ],
+    "rejected": [],
+    "roadFurniture": 0
+  },
+  "life": {
+    "glowBakes": 1,
+    "glowBytes": 36864,
+    "flameBytes": 98304,
+    "maxEmbers": 30
+  },
+  "variety": {
+    "townHouseDormer": 15,
+    "townHouseTimber": 14,
+    "townHousePlaster": 9,
+    "townHouseStone": 20,
+    "townHouseOchre": 16,
+    "townHouseBrick": 21,
+    "townNewsagent": 4,
+    "townBakery": 2,
+    "townCornerShop": 3
+  }
+}

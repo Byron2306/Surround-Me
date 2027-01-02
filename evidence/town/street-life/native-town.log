@@ -1,0 +1,19 @@
+(node:56) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+RIGID_TRACE townFinish=finishTown 867
+RIGID_TRACE townScenes=buildTownScenes 915
+RIGID_TRACE townCollision=indexTownCollision 918
+RIGID_TRACE civicGround=compositeTownGround 918
+RIGID_TRACE await warmGroundChunks 1065
+RIGID_TRACE const warmCanvas=document.createElement 1131
+RIGID_TRACE warmStreetProps(loadedImages) 1307
+GROUND_PLACEMENT {"failed":[],"roads":[],"paths":[]}
+ENGINE_START {"structures":144,"enemies":11,"chapterFlags":[],"player":{"x":50,"y":60}}
+INTERIOR_ENTRANCES_PASS
+FIRST_WALK_FULL_WORLD_ROUTE_PASS
+RENDERED_GROUND_PASS {"checked":143,"roads":2131,"roadOverlaps":0,"failed":0,"paths":100}
+STREET_LIFE_PASS {"props":89,"lamps":29,"barrels":3,"roadFurniture":0,"life":{"glowBakes":1,"glowBytes":36864,"flameBytes":98304,"maxEmbers":30},"variety":{"townHouseDormer":15,"townHouseTimber":14,"townHousePlaster":9,"townHouseStone":20,"townHouseOchre":16,"townHouseBrick":21,"townNewsagent":4,"townBakery":2,"townCornerShop":3}}
+SURFACE_STATS {"bakes":170,"bytes":82996308}
+ARCHITECTURE_STATS {"bakes":34,"bytes":40950964,"entries":34}
+PROP_STATS {"bakes":31,"bytes":19810304}
+WEST_REVIEW_PASS

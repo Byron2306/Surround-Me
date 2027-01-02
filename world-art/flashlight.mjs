@@ -1,4 +1,4 @@
-import {sightClear,iso} from './interior-scene.mjs?v=20270102-rigid-town-1';
+import {sightClear,iso} from './interior-scene.mjs?v=20270102-street-life-1';
 // Light is cast on the floor topology; a solid cell stops each ray.
 export function beamPolygon(floor,pos,angle,{range=270,spread=.48,rays=96}={}){
  const points=[];for(let i=0;i<=rays;i++){const a=angle-spread+2*spread*i/rays,sx=Math.cos(a),sy=Math.sin(a);let end=0;

@@ -20,3 +20,7 @@ export function drawStreetProp(g,x,y,kind,image,storyImage=null,vehicles=null,va
 export function warmStreetProps(images){const c=document.createElement('canvas');c.width=1;c.height=1;const g=c.getContext('2d');drawGatePier(g,0,0,45,images.gatePier);for(const kind of [...Object.keys(STREET_PROPS),'board','busstop'])drawStreetProp(g,0,0,kind,images.streetProps,images.townStoryProps,images.townVehicles);for(const kind of ['vehicle-ew','vehicle-ns'])for(let i=0;i<3;i++)drawStreetProp(g,0,0,kind,images.streetProps,images.townStoryProps,images.townVehicles,i);}
 
 export function drawGatePier(g,x,y,height,image){if(!image)return false;const p=frame(image,0,1,1),scale=height/p.h;g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(p.canvas,p.x,p.y,p.w,p.h,x-p.w*scale/2,y-height,p.w*scale,height);g.restore();return true;}
+
+export const TOWN_WEAR={barrel:[0,34],brokenAsphalt:[1,100],markedAsphalt:[2,110],guardrail:[3,85],rubble:[4,66],brokenWall:[5,90]};
+export function drawTownWear(g,x,y,kind,image,mirror=false){if(!image)return false;const [i,size]=TOWN_WEAR[kind],p=frame(image,i,3,2),scale=size/Math.max(p.w,p.h);g.save();g.translate(x,y);if(mirror)g.scale(-1,1);g.drawImage(p.canvas,p.x,p.y,p.w,p.h,-p.w*scale/2,-p.h*scale,p.w*scale,p.h*scale);g.restore();return true;}
+export function warmTownWear(image){if(!image)return;const c=document.createElement('canvas');c.width=c.height=1;for(const k of Object.keys(TOWN_WEAR))drawTownWear(c.getContext('2d'),0,0,k,image);c.getContext('2d').getImageData(0,0,1,1);c.width=c.height=1;}

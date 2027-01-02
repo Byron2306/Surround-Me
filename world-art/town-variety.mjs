@@ -1,0 +1,4 @@
+import {VARIETY_ASSETS} from './town-variety-assets.mjs?v=20270102-street-life-1';
+import {streetSeed} from './town-street-life.mjs?v=20270102-street-life-1';
+export function varyTownBuildings(world){const houses=['townHouseBrick','townHousePlaster','townHouseStone','townHouseOchre','townHouseTimber','townHouseDormer'],shops=['townCornerShop','townBakery','townNewsagent'];const counts={};for(const s of world.structures){const pool=['townHouseBrick','townHousePlaster'].includes(s.asset)?houses:s.asset==='townCornerShop'&&s.district!=='holdfast'?shops:null;if(!pool)continue;const n=['birch-provisions','chapel-arcade-0'].includes(s.id)?1:Math.floor(streetSeed((s.id??s.label)+'|'+s.x+'|'+s.y)*pool.length);s.baseAsset=s.asset;s.asset=pool[n];counts[s.asset]=(counts[s.asset]??0)+1;}return counts;}
+export {VARIETY_ASSETS};

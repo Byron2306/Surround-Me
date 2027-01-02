@@ -1,6 +1,6 @@
 // One presentation surface for independently authored districts. Collision and
 // street admission remain owned by the original plans.
-import {fringeStreetGround,alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-rigid-town-1';
+import {fringeStreetGround,alteredFringeGround} from './validation/fringe-street.mjs?v=20270102-street-life-1';
 const key=(x,y)=>`${x},${y}`;
 export function refreshGateHomes(world,bounds){
  const changed=[];

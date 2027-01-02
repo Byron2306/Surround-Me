@@ -2,7 +2,7 @@
 import {
   checkStructure,
   structureFootprint
-} from './residential-admission-v7.mjs?v=20270102-rigid-town-1';
+} from './residential-admission-v7.mjs?v=20270102-street-life-1';
 
 const EPS=1e-9;
 
